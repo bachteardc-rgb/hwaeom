@@ -327,17 +327,25 @@
       if (!audioCtx) { audioCtx = new Ctx(); }
       if (audioCtx.state === 'suspended') { audioCtx.resume(); }
       var now = audioCtx.currentTime;
-      [1, 2.02, 3.01].forEach(function (ratio, idx) {
+      var base = freq || 528;
+      var partials = [
+        { ratio: 1.0,   amp: 0.14,  dur: 5.2 },
+        { ratio: 1.003, amp: 0.09,  dur: 5.0 },
+        { ratio: 2.756, amp: 0.045, dur: 3.4 },
+        { ratio: 5.404, amp: 0.018, dur: 2.0 }
+      ];
+      partials.forEach(function (p) {
         var osc = audioCtx.createOscillator();
         var gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime((freq || 264) * ratio, now);
-        gain.gain.setValueAtTime(0.08 / (idx + 1), now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+        osc.frequency.setValueAtTime(base * p.ratio, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(p.amp, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + p.dur);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 2.7);
+        osc.stop(now + p.dur + 0.05);
       });
     }
 
@@ -362,7 +370,7 @@
           circle.className = 'breath__circle';
           phaseEl.textContent = '고요히 마칩니다';
           startBtn.textContent = '다시 시작';
-          playBell(220);
+          playBell(396);
           return;
         }
       }
@@ -371,7 +379,7 @@
         phase = (phase + 1) % 3;
         left = cycle[phase].secs;
         circle.className = 'breath__circle is-' + ['in', 'hold', 'out'][phase];
-        if (phase === 0) { playBell(264); }
+        if (phase === 0) { playBell(528); }
       }
       phaseEl.textContent = cycle[phase].name;
     }
@@ -384,7 +392,7 @@
       phaseEl.textContent = cycle[0].name;
       countEl.textContent = fmt(total);
       startBtn.textContent = '다시 시작';
-      playBell(264);
+      playBell(528);
       tick = window.setInterval(step, 1000);
     }
     if (startBtn) { startBtn.addEventListener('click', function () { start(total || 60); }); }
@@ -403,7 +411,7 @@
         soundOn = soundBtn.getAttribute('aria-pressed') !== 'true';
         soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
         soundBtn.querySelector('[data-sound-label]').textContent = soundOn ? '소리 켜짐' : '소리 꺼짐';
-        if (soundOn) { playBell(330); }
+        if (soundOn) { playBell(528); }
       });
     }
     total = 60;

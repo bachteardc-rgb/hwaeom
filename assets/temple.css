@@ -190,20 +190,21 @@
 .t-sound {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-family: var(--sans);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  color: var(--ink-soft-t);
-  background: transparent;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-t);
+  background: rgba(61, 74, 60, 0.06);
   border: 1px solid var(--line-t);
   border-radius: 999px;
-  padding: 7px 14px;
+  padding: 10px 16px;
   cursor: pointer;
   transition: all 0.28s var(--ease);
 }
+.t-sound:hover { border-color: var(--pine); color: var(--pine); }
 .t-sound[aria-pressed="true"] { color: #F4EFE4; background: var(--pine); border-color: var(--pine); }
-.t-sound svg { width: 13px; height: 13px; }
+.t-sound svg { width: 15px; height: 15px; }
 .t-sound__dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.6; }
 
 @media (max-width: 640px) {
