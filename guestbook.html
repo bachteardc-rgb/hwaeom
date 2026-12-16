@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방문록 — 신세계</title>
+<meta name="description" content="지나가며 든 생각과 응원의 한 줄을 남기는 방문록. 디자인 프로토타입 화면입니다.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">신세계</span>
+      <span class="brand__sub">복지계 DX·AX 경험 공유</span>
+    </a>
+    <nav class="nav__links" aria-label="주요 메뉴">
+      <a class="nav__link" href="index.html"><span>01</span>홈</a>
+      <a class="nav__link" href="apps.html"><span>02</span>앱과 도구</a>
+      <a class="nav__link" href="media.html"><span>03</span>대치노인복지관</a>
+      <a class="nav__link" href="guardian.html"><span>04</span>윤리 지킴이</a>
+      <a class="nav__link" href="guestbook.html" aria-current="page"><span>05</span>방문록</a>
+      <a class="nav__link" href="temple.html"><span>06</span>조용한 산사</a>
+      <a class="nav__link" href="admin.html"><span>07</span>보관함</a>
+    </nav>
+    <button class="nav__toggle" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap page-head__inner">
+      <div>
+        <span class="eyebrow">05 — Guestbook</span>
+        <h1 class="page-head__title">방문록</h1>
+      </div>
+      <div class="page-head__index">
+        이름 · 소속 · 한 줄<br>마음을 잇는 자리
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="gb">
+        <div>
+          <span class="eyebrow">Leave a Line</span>
+          <h2 class="h2" style="margin-top:16px;">한 줄이면<br><em>충분합니다</em></h2>
+          <p class="lead" style="margin-top:20px;">
+            다녀가신 흔적으로 짧은 글 한 줄을 남겨 주세요. 지나가며 든 생각,
+            응원의 말, 함께 나누고 싶은 현장의 이야기 모두 좋습니다.
+            적어 주신 글은 이 방문록에 차곡차곡 쌓입니다.
+          </p>
+        </div>
+
+        <form class="gb__form" data-gb-form aria-label="방문록 작성 폼">
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="g-name">이름<span>*</span></label>
+              <input id="g-name" type="text" required placeholder="성함 또는 닉네임을 적어 주세요">
+            </div>
+            <div class="field">
+              <label class="field__label" for="g-org">소속</label>
+              <input id="g-org" type="text" placeholder="기관 또는 학교">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="g-msg">응원 한 줄<span>*</span></label>
+            <textarea id="g-msg" required placeholder="짧게 한 줄 남겨 주세요." style="min-height:112px;"></textarea>
+          </div>
+          <div class="form__foot">
+            <span class="form__hint" data-gb-status>작성하신 글은 현재 브라우저에 저장됩니다</span>
+            <button class="btn" type="submit">한 줄 남기기
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pink">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Visitors</span>
+          <h2 class="h2">남겨 주신 <em>한 줄들</em></h2>
+          <p class="lead">방문하신 분들이 남겨 주신 마음의 기록입니다.</p>
+        </div>
+        <div class="section-head__aside">
+          <span class="mark mark--quiet" data-gb-count>1편</span>
+        </div>
+      </div>
+
+      <div class="gb__list" data-gb-list>
+        <article class="gb-card">
+          <p class="gb-card__quote">
+            “복지 현장에서 덜어낸 시간만큼, 사람과 눈 맞출 시간이 돌아온다고 믿습니다. 오신 걸 환영합니다.”
+          </p>
+          <div class="gb-card__who">
+            <span><span class="gb-card__name">대치노인복지관 선주</span> <span class="gb-card__org">· 신세계 첫 인사</span></span>
+            <span class="gb-card__date">2026.12.16</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="gb__note" style="margin-top:32px;">
+        전체 공개 시에는 구글 시트(Apps Script)와 연결해 여러 방문자의 글이 함께 쌓이도록 확장할 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__wordmark">신세계</span>
+        <p class="footer__desc">복지계 DX·AX 경험 공유. 반복되는 일은 도구에 맡기고, 사람과 사람을 잇고 눈 맞출 시간을 지키는 기록입니다.</p>
+      </div>
+      <div class="footer__col">
+        <h4>사이트</h4>
+        <a href="index.html">홈</a>
+        <a href="apps.html">앱과 도구</a>
+        <a href="media.html">대치노인복지관</a>
+      </div>
+      <div class="footer__col">
+        <h4>더 보기</h4>
+        <a href="guardian.html">윤리 지킴이</a>
+        <a href="guestbook.html">방문록</a>
+        <a href="temple.html">조용한 산사</a>
+      </div>
+      <div class="footer__col">
+        <h4>안내</h4>
+        <span>대치노인복지관 선주</span>
+        <a href="admin.html">관리자 보관함</a>
+        <span>2026</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>신세계 · 복지계 DX·AX 경험 공유 · 대치노인복지관 선주</span>
+      <span>사람과 사람을 잇는 다리</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

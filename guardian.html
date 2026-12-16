@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 윤리기준 지킴이 — 신세계</title>
+<meta name="description" content="AI를 쓰기 전에 스스로 점검하는 AI 윤리기준 지킴이. 디자인 프로토타입 화면입니다.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">신세계</span>
+      <span class="brand__sub">복지계 DX·AX 경험 공유</span>
+    </a>
+    <nav class="nav__links" aria-label="주요 메뉴">
+      <a class="nav__link" href="index.html"><span>01</span>홈</a>
+      <a class="nav__link" href="apps.html"><span>02</span>앱과 도구</a>
+      <a class="nav__link" href="media.html"><span>03</span>대치노인복지관</a>
+      <a class="nav__link" href="guardian.html" aria-current="page"><span>04</span>윤리 지킴이</a>
+      <a class="nav__link" href="guestbook.html"><span>05</span>방문록</a>
+      <a class="nav__link" href="temple.html"><span>06</span>조용한 산사</a>
+      <a class="nav__link" href="admin.html"><span>07</span>보관함</a>
+    </nav>
+    <button class="nav__toggle" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap page-head__inner">
+      <div>
+        <span class="eyebrow">04 — Guardian</span>
+        <h1 class="page-head__title">AI 윤리기준 지킴이</h1>
+      </div>
+      <div class="page-head__index">
+        사전 진단 · 7대 기준 · 주문 프롬프트<br>AI 윤리기준 지킴이
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Before You Use</span>
+          <h2 class="h2">쓰기 전에, <em>세 걸음</em></h2>
+          <p class="lead">AI에 자료를 넣기 전에 스스로 묻는 세 단계입니다. 진단에서 시작해 기준을 확인하고, 안전한 프롬프트로 넘어갑니다.</p>
+        </div>
+        <div class="section-head__aside">
+          <span class="mark mark--quiet">실제 진단 도구</span>
+        </div>
+      </div>
+
+      <div class="steps">
+        <ul class="step-list">
+          <li class="step-row">
+            <span class="step-row__n">01</span>
+            <div>
+              <p class="step-row__t">사전 진단</p>
+              <p class="step-row__d">다루려는 자료에 개인정보가 있는지, 결과를 어디에 쓸 것인지 스스로 확인합니다.</p>
+            </div>
+          </li>
+          <li class="step-row">
+            <span class="step-row__n">02</span>
+            <div>
+              <p class="step-row__t">기준 확인</p>
+              <p class="step-row__d">일곱 가지 실천윤리 기준 가운데 이번 일에 걸리는 항목을 짚어 봅니다.</p>
+            </div>
+          </li>
+          <li class="step-row">
+            <span class="step-row__n">03</span>
+            <div>
+              <p class="step-row__t">프롬프트 만들기</p>
+              <p class="step-row__d">기준을 담은 문장을 만들어, 같은 실수를 반복하지 않도록 남깁니다.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="diag" data-diag>
+          <div class="diag__q" data-choice-group data-q="info">
+            <span class="diag__label"><b>01</b>이번에 다루는 자료에 이름·연락처·상담 내용 등이 들어 있나요?</span>
+            <div class="choices">
+              <button class="choice" type="button" data-val="none" aria-pressed="false">전혀 없음 (안전 N)</button>
+              <button class="choice" type="button" data-val="general" aria-pressed="false">일반 개인정보 (주의 P)</button>
+              <button class="choice" type="button" data-val="sensitive" aria-pressed="false">민감·상담 정보 (제한 S)</button>
+            </div>
+          </div>
+          <div class="diag__q" data-choice-group data-q="tool">
+            <span class="diag__label"><b>02</b>외부 AI 서비스(ChatGPT·Claude 등)에 자료를 입력하나요?</span>
+            <div class="choices">
+              <button class="choice" type="button" data-val="local" aria-pressed="false">직접 쓰지 않음</button>
+              <button class="choice" type="button" data-val="masked" aria-pressed="false">비식별화 후 사용</button>
+              <button class="choice" type="button" data-val="direct" aria-pressed="false">원문 그대로 입력</button>
+            </div>
+          </div>
+          <div class="diag__q" data-choice-group data-q="scope">
+            <span class="diag__label"><b>03</b>만들어진 결과물이나 앱을 누가 사용하나요?</span>
+            <div class="choices">
+              <button class="choice" type="button" data-val="solo" aria-pressed="false">나만 보기</button>
+              <button class="choice" type="button" data-val="staff" aria-pressed="false">기관 동료와 공유</button>
+              <button class="choice" type="button" data-val="public" aria-pressed="false">외부·이용자 공개</button>
+            </div>
+          </div>
+          <div class="diag__bar">
+            <span>응답 <strong data-count>0 / 3</strong></span>
+            <button class="btn btn--ghost" type="button" data-diag-run style="padding:10px 20px;">진단 결과 확인</button>
+          </div>
+          <div class="diag__result" data-diag-result hidden style="margin-top:18px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;line-height:1.7;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pink">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Seven Standards</span>
+          <h2 class="h2">일곱 가지 <em>실천윤리 기준</em></h2>
+          <p class="lead">기준 카드는 이름과 한 줄 설명만 남깁니다. 이 자리에 실제 기준 문구와 사례가 들어갑니다.</p>
+        </div>
+        <div class="section-head__aside">
+          <span class="mark mark--quiet">요약 카드 자리</span>
+        </div>
+      </div>
+
+      <div class="ethics-grid">
+        <article class="ethic">
+          <span class="ethic__n">기준 01</span>
+          <span class="ethic__name">인간중심성</span>
+          <p class="ethic__desc">최종 판단은 사람이 합니다. AI는 판단을 돕는 자리에 머뭅니다.</p>
+        </article>
+        <article class="ethic">
+          <span class="ethic__n">기준 02</span>
+          <span class="ethic__name">공공성</span>
+          <p class="ethic__desc">공적 자원으로 만든 결과가 공동체에 이롭게 쓰이도록 합니다.</p>
+        </article>
+        <article class="ethic">
+          <span class="ethic__n">기준 03</span>
+          <span class="ethic__name">형평성</span>
+          <p class="ethic__desc">디지털에 익숙하지 않은 사람이 소외되지 않게 합니다.</p>
+        </article>
+        <article class="ethic">
+          <span class="ethic__n">기준 04</span>
+          <span class="ethic__name">투명성</span>
+          <p class="ethic__desc">어디까지 AI를 썼는지 밝히고, 결과의 출처를 남깁니다.</p>
+        </article>
+        <article class="ethic">
+          <span class="ethic__n">기준 05</span>
+          <span class="ethic__name">책임성</span>
+          <p class="ethic__desc">결과에 대한 책임은 도구가 아니라 사용한 사람에게 있습니다.</p>
+        </article>
+        <article class="ethic">
+          <span class="ethic__n">기준 06</span>
+          <span class="ethic__name">안전성</span>
+          <p class="ethic__desc">틀린 결과가 사람에게 피해를 주지 않도록 한 번 더 확인합니다.</p>
+        </article>
+        <article class="ethic ethic--span2">
+          <span class="ethic__n">기준 07</span>
+          <span class="ethic__name">프라이버시 보호</span>
+          <p class="ethic__desc">이름·연락처·사진·상담 기록은 넣지 않습니다. 꼭 필요하면 지우고 바꿔서 넣는 절차를 먼저 밟습니다. 이 자리에는 기관의 실제 지침 문구가 들어갑니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">Prompt Builder</span>
+          <h2 class="h2">기준을 담은 <em>프롬프트</em></h2>
+          <p class="lead">상황을 고르면 지켜야 할 기준이 문장으로 정리되는 자리입니다. 프로그램 정의서와 로그 기록 요청까지 함께 담아, 같은 실수를 반복하지 않도록 남깁니다. 아래는 결과가 놓일 위치를 보여 주는 예시입니다.</p>
+        </div>
+      </div>
+
+      <div class="prompt-box" data-prompt-builder>
+        <div class="prompt-box__fields">
+          <div class="field">
+            <label class="field__label" for="p-scene">업무 유형</label>
+            <select id="p-scene">
+              <option value="출석·프로그램 관리 앱">출석·프로그램 관리 앱</option>
+              <option value="상담·사례관리 보조 도구">상담·사례관리 보조 도구</option>
+              <option value="설문·만족도 조사 페이지">설문·만족도 조사 페이지</option>
+              <option value="문서·보도자료 작성 보조">문서·보도자료 작성 보조</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="p-target">주 사용자</label>
+            <input id="p-target" type="text" placeholder="예: 복지관 사회복지사, 특강 수강생">
+          </div>
+          <div class="field">
+            <label class="field__label" for="p-purpose">핵심 목적</label>
+            <textarea id="p-purpose" placeholder="덜어내고 싶은 반복 업무와 지키고 싶은 시간을 적습니다." style="min-height:96px;"></textarea>
+          </div>
+          <div class="field">
+            <span class="field__label">반드시 넣을 안전장치</span>
+            <div class="choices" data-prompt-rules>
+              <button class="choice is-on" type="button" data-rule="sop" aria-pressed="true">소프트웨어 정의(중복 제거)</button>
+              <button class="choice is-on" type="button" data-rule="log" aria-pressed="true">조회·수정 로그</button>
+              <button class="choice is-on" type="button" data-rule="privacy" aria-pressed="true">개인정보 최소화</button>
+            </div>
+          </div>
+          <button class="btn btn--block" type="button" data-prompt-gen>주문 프롬프트 만들기
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="prompt-box__out">
+          <span class="field__label">바로 붙여 넣는 주문 프롬프트</span>
+          <div class="prompt-out" data-prompt-out style="user-select:all;">코드를 바로 짜지 말고 먼저 아래 3가지를 나에게 확인한 뒤 설계해 줘.
+1) 이 업무에서 없애거나 줄여도 되는 중복 절차가 무엇인지부터 짚고, 꼭 필요한 기능만 남긴다(소프트웨어 정의).
+2) 개인정보를 다루는 앱이라면 누가 언제 조회·수정·삭제했는지 기록(로그)과 조회 사유 칸을 반드시 넣는다.
+3) 직급·역할별로 볼 수 있는 정보 범위를 나누고, 불필요한 개인정보는 애초에 받지 않는다.</div>
+          <div class="form__foot">
+            <span class="form__hint" data-copy-status>복사 버튼을 누르거나 글자를 길게 눌러 복사하세요</span>
+            <button class="btn btn--ghost" type="button" data-prompt-copy style="padding:10px 20px;">프롬프트 복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__wordmark">신세계</span>
+        <p class="footer__desc">복지계 DX·AX 경험 공유. 반복되는 일은 도구에 맡기고, 사람과 사람을 잇고 눈 맞출 시간을 지키는 기록입니다.</p>
+      </div>
+      <div class="footer__col">
+        <h4>사이트</h4>
+        <a href="index.html">홈</a>
+        <a href="apps.html">앱과 도구</a>
+        <a href="media.html">대치노인복지관</a>
+      </div>
+      <div class="footer__col">
+        <h4>더 보기</h4>
+        <a href="guardian.html">윤리 지킴이</a>
+        <a href="guestbook.html">방문록</a>
+        <a href="temple.html">조용한 산사</a>
+      </div>
+      <div class="footer__col">
+        <h4>안내</h4>
+        <span>대치노인복지관 선주</span>
+        <a href="admin.html">관리자 보관함</a>
+        <span>2026</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>신세계 · 복지계 DX·AX 경험 공유 · 대치노인복지관 선주</span>
+      <span>사람과 사람을 잇는 다리</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+/* 신세계 · 복지계 DX·AX 경험 공유 — 공통 스크립트 */
+(function () {
+  'use strict';
+
+  /* ---------- 모바일 메뉴 ---------- */
+  var nav = document.querySelector('.nav');
+  var toggle = document.querySelector('.nav__toggle');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.querySelectorAll('.nav__link').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ---------- 선택형 칩 (단일 선택) ---------- */
+  document.querySelectorAll('[data-choice-group]').forEach(function (group) {
+    var chips = Array.prototype.slice.call(group.querySelectorAll('.choice'));
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('is-on'); c.setAttribute('aria-pressed', 'false'); });
+        chip.classList.add('is-on');
+        chip.setAttribute('aria-pressed', 'true');
+        var bar = group.closest('.diag');
+        if (bar) {
+          var answered = bar.querySelectorAll('.diag__q .choice.is-on').length;
+          var total = bar.querySelectorAll('.diag__q').length;
+          var label = bar.querySelector('[data-count]');
+          if (label) { label.textContent = answered + ' / ' + total; }
+        }
+      });
+    });
+  });
+
+  /* ---------- 윤리 지킴이: 사전 진단 실제 판정 ---------- */
+  var diagBox = document.querySelector('[data-diag]');
+  if (diagBox) {
+    var runBtn = diagBox.querySelector('[data-diag-run]');
+    var outBox = diagBox.querySelector('[data-diag-result]');
+    if (runBtn && outBox) {
+      runBtn.addEventListener('click', function () {
+        var vals = {};
+        diagBox.querySelectorAll('.diag__q').forEach(function (q) {
+          var key = q.getAttribute('data-q');
+          var on = q.querySelector('.choice.is-on');
+          if (key && on) { vals[key] = on.getAttribute('data-val'); }
+        });
+        if (!vals.info || !vals.tool || !vals.scope) {
+          outBox.hidden = false;
+          outBox.innerHTML = '<strong>확인 필요</strong> — 세 가지 문항을 모두 선택하면 바로 판정해 드립니다.';
+          return;
+        }
+        var lines = [];
+        if (vals.info === 'sensitive') {
+          lines.push('<strong>정보 등급: [제한 S] 민감·상담 정보</strong> — 상담 내용·건강·학대·수급 정보 등은 외부 일반 AI에 원문을 넣지 않는 것이 원칙입니다.');
+        } else if (vals.info === 'general') {
+          lines.push('<strong>정보 등급: [주의 P] 일반 개인정보</strong> — 이름·연락처는 가명·비식별화한 뒤 최소 범위만 다루세요.');
+        } else {
+          lines.push('<strong>정보 등급: [안전 N] 개인정보 없음</strong> — 통계·공지·일반 자료로, 비교적 자유롭게 AI와 도구를 활용할 수 있습니다.');
+        }
+        if (vals.tool === 'direct' && vals.info !== 'none') {
+          lines.push('<strong>주의 (외부 전송·국외이전)</strong> — 개인정보가 담긴 원문을 그대로 입력하면 개인정보 유출 및 국외이전 문제가 생길 수 있습니다. 반드시 이름·번호를 지우고 넣으세요.');
+        }
+        if (vals.scope === 'public') {
+          lines.push('<strong>권장 구조</strong> — 불특정 다수 공개 화면은 개인정보 저장 없이 정적 웹(GitHub Pages 등)으로 두거나, 설문/방문록 수신 시 Google Apps Script + 개인정보 수집·이용 동의가 필요합니다.');
+        } else if (vals.scope === 'staff') {
+          lines.push('<strong>권장 구조</strong> — 직원 공유 업무 앱은 로그인 권한 분리와 조회·수정 기록(로그), 파기 기한 설정이 반드시 포함되어야 합니다.');
+        } else {
+          lines.push('<strong>권장 구조</strong> — 개인 참고용이라도 민감 자료를 다룰 때는 로컬 파일이나 기관 승인 계정 안에서만 보관하세요.');
+        }
+        outBox.hidden = false;
+        outBox.innerHTML = lines.map(function (l) { return '<p style="margin:6px 0;">' + l + '</p>'; }).join('');
+      });
+    }
+  }
+
+  /* ---------- 윤리 지킴이: 주문 프롬프트 생성기 & 복사 ---------- */
+  var pBox = document.querySelector('[data-prompt-builder]');
+  if (pBox) {
+    pBox.querySelectorAll('[data-prompt-rules] .choice').forEach(function (c) {
+      c.addEventListener('click', function () {
+        var on = c.classList.toggle('is-on');
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+    var genBtn = pBox.querySelector('[data-prompt-gen]');
+    var copyBtn = pBox.querySelector('[data-prompt-copy]');
+    var outEl = pBox.querySelector('[data-prompt-out]');
+    var statusEl = pBox.querySelector('[data-copy-status]');
+
+    if (genBtn && outEl) {
+      genBtn.addEventListener('click', function () {
+        var scene = (document.getElementById('p-scene') || {}).value || '업무 도구';
+        var target = ((document.getElementById('p-target') || {}).value || '').trim() || '복지관 실무자';
+        var purpose = ((document.getElementById('p-purpose') || {}).value || '').trim() || '반복 행정을 덜어내고 사람과 마주할 시간을 확보하는 것';
+        var rules = [];
+        var n = 1;
+        pBox.querySelectorAll('[data-prompt-rules] .choice.is-on').forEach(function (c) {
+          var r = c.getAttribute('data-rule');
+          if (r === 'sop') {
+            rules.push((n++) + ') 이 업무에서 없애거나 줄여도 되는 중복 절차가 무엇인지부터 짚고, 꼭 필요한 기능만 남긴다(소프트웨어 정의).');
+          } else if (r === 'log') {
+            rules.push((n++) + ') 개인정보를 다루는 기능이라면 누가 언제 조회·수정·삭제했는지 기록(로그)과 조회 사유 칸을 반드시 넣는다.');
+          } else if (r === 'privacy') {
+            rules.push((n++) + ') 직급·역할별로 볼 수 있는 정보 범위를 나누고, 불필요한 개인정보는 애초에 받지 않는다.');
+          }
+        });
+        if (!rules.length) {
+          rules.push('1) 개인정보 보호와 역할 분리를 우선 확인한 뒤 설계한다.');
+        }
+        outEl.textContent =
+          '[작업 요청: ' + scene + ']\n' +
+          '대상: ' + target + ' / 목적: ' + purpose + '\n\n' +
+          '코드를 바로 짜지 말고 먼저 아래 사항을 나에게 확인한 뒤 설계해 줘.\n' +
+          rules.join('\n') + '\n' +
+          '설계안이 합의된 뒤에만 실제 코드를 작성해 줘.';
+        if (statusEl) { statusEl.textContent = '새 주문 프롬프트가 만들어졌습니다.'; }
+      });
+    }
+    if (copyBtn && outEl) {
+      copyBtn.addEventListener('click', function () {
+        var txt = outEl.textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            if (statusEl) { statusEl.textContent = '클립보드에 복사되었습니다.'; }
+          }).catch(function () {
+            if (statusEl) { statusEl.textContent = '위 상자를 길게 눌러 직접 복사해 주세요.'; }
+          });
+        } else {
+          if (statusEl) { statusEl.textContent = '위 상자를 길게 눌러 직접 복사해 주세요.'; }
+        }
+      });
+    }
+  }
+
+  /* ---------- 방문록: localStorage 저장 및 표시 ---------- */
+  var gbForm = document.querySelector('[data-gb-form]');
+  var gbList = document.querySelector('[data-gb-list]');
+  var gbCount = document.querySelector('[data-gb-count]');
+  var gbStatus = document.querySelector('[data-gb-status]');
+  if (gbForm && gbList) {
+    var GB_KEY = 'sinsegye_guestbook_v1';
+    function loadEntries() {
+      try { return JSON.parse(localStorage.getItem(GB_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function renderEntries() {
+      gbList.querySelectorAll('[data-gb-user]').forEach(function (el) { el.remove(); });
+      var list = loadEntries();
+      list.slice().reverse().forEach(function (item) {
+        var art = document.createElement('article');
+        art.className = 'gb-card';
+        art.setAttribute('data-gb-user', '1');
+        var q = document.createElement('p');
+        q.className = 'gb-card__quote';
+        q.textContent = '“' + item.msg + '”';
+        var who = document.createElement('div');
+        who.className = 'gb-card__who';
+        var left = document.createElement('span');
+        var nm = document.createElement('span');
+        nm.className = 'gb-card__name';
+        nm.textContent = item.name;
+        left.appendChild(nm);
+        if (item.org) {
+          var org = document.createElement('span');
+          org.className = 'gb-card__org';
+          org.textContent = ' · ' + item.org;
+          left.appendChild(org);
+        }
+        var dt = document.createElement('span');
+        dt.className = 'gb-card__date';
+        dt.textContent = item.date;
+        who.appendChild(left);
+        who.appendChild(dt);
+        art.appendChild(q);
+        art.appendChild(who);
+        gbList.appendChild(art);
+      });
+      if (gbCount) { gbCount.textContent = (1 + list.length) + '편'; }
+    }
+    renderEntries();
+    gbForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = (document.getElementById('g-name').value || '').trim();
+      var org = (document.getElementById('g-org').value || '').trim();
+      var msg = (document.getElementById('g-msg').value || '').trim();
+      if (!name || !msg) {
+        if (gbStatus) { gbStatus.textContent = '이름과 한 줄을 모두 적어 주세요.'; }
+        return;
+      }
+      var now = new Date();
+      var dStr = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
+      var list = loadEntries();
+      list.push({ name: name, org: org, msg: msg, date: dStr });
+      try { localStorage.setItem(GB_KEY, JSON.stringify(list)); } catch (err) {}
+      gbForm.reset();
+      renderEntries();
+      if (gbStatus) { gbStatus.textContent = '방문록에 남겼습니다. 고맙습니다.'; }
+    });
+  }
+
+  /* ---------- 관리자 보관함: SHA-256 진입 코드 + 106건 렌더링 ---------- */
+  var gate = document.querySelector('[data-gate]');
+  if (gate) {
+    var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+    var input = gate.querySelector('input');
+    var err = gate.querySelector('.gate__err');
+    var vaultBody = document.querySelector('[data-vault-body]');
+    var vaultTotal = document.querySelector('[data-vault-total]');
+    var vSearch = document.querySelector('[data-vault-search]');
+    var currentCat = 'all';
+
+    function renderVault() {
+      if (!vaultBody || !window.VAULT_DATA) { return; }
+      var q = ((vSearch && vSearch.value) || '').trim().toLowerCase();
+      var rows = window.VAULT_DATA.filter(function (it) {
+        var catOk = currentCat === 'all' || it.cat === currentCat;
+        var qOk = !q || it.title.toLowerCase().indexOf(q) !== -1 || it.folder.toLowerCase().indexOf(q) !== -1;
+        return catOk && qOk;
+      });
+      vaultBody.innerHTML = '';
+      rows.forEach(function (it, i) {
+        var tr = document.createElement('tr');
+        var tdNum = document.createElement('td'); tdNum.className = 't-num'; tdNum.textContent = String(i + 1).padStart(2, '0');
+        var tdCat = document.createElement('td'); tdCat.textContent = it.cat;
+        var tdTitle = document.createElement('td'); tdTitle.className = 't-title';
+        tdTitle.textContent = it.title + ' ';
+        var sub = document.createElement('span');
+        sub.style.cssText = 'display:block;font-size:12px;color:var(--muted);font-weight:400;';
+        sub.textContent = it.folder;
+        tdTitle.appendChild(sub);
+
+        var tdFmt = document.createElement('td'); tdFmt.textContent = it.fmt;
+        var tdDate = document.createElement('td'); tdDate.className = 't-date'; tdDate.textContent = it.date || '-';
+        var tdLink = document.createElement('td');
+        if (it.url && it.url.indexOf('http') === 0) {
+          var a = document.createElement('a');
+          a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
+          a.className = 'pill-mini';
+          a.textContent = it.scope === '공개' ? '열기' : '계정 열기';
+          tdLink.appendChild(a);
+        } else if (it.url && it.url.indexOf('media.html') === 0) {
+          var am = document.createElement('a');
+          am.href = it.url; am.className = 'pill-mini'; am.textContent = '재생';
+          tdLink.appendChild(am);
+        } else {
+          var sp = document.createElement('span');
+          sp.className = 'pill-mini pill-mini--rose';
+          sp.textContent = it.scope;
+          tdLink.appendChild(sp);
+        }
+        tr.appendChild(tdNum); tr.appendChild(tdCat); tr.appendChild(tdTitle);
+        tr.appendChild(tdFmt); tr.appendChild(tdDate); tr.appendChild(tdLink);
+        vaultBody.appendChild(tr);
+      });
+      if (vaultTotal) { vaultTotal.textContent = '표시 ' + rows.length + ' / 전체 ' + window.VAULT_DATA.length + '건'; }
+    }
+
+    document.querySelectorAll('[data-vault-tabs] .tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('[data-vault-tabs] .tab').forEach(function (t) { t.classList.remove('is-on'); });
+        tab.classList.add('is-on');
+        currentCat = tab.getAttribute('data-vtab') || 'all';
+        renderVault();
+      });
+    });
+    if (vSearch) { vSearch.addEventListener('input', renderVault); }
+
+    async function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        var buf = new TextEncoder().encode(str);
+        var hashBuf = await window.crypto.subtle.digest('SHA-256', buf);
+        return Array.prototype.map.call(new Uint8Array(hashBuf), function (b) { return ('00' + b.toString(16)).slice(-2); }).join('');
+      }
+      return '';
+    }
+
+    gate.querySelector('form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var val = (input.value || '').trim();
+      if (!val) {
+        err.textContent = '진입 코드를 입력해 주세요.';
+        input.focus();
+        return;
+      }
+      var hex = await sha256Hex(val);
+      if (hex && hex !== TARGET_HASH) {
+        err.textContent = '진입 코드가 맞지 않습니다.';
+        input.focus();
+        return;
+      }
+      gate.setAttribute('hidden', '');
+      var vault = document.querySelector('[data-vault]');
+      if (vault) {
+        vault.removeAttribute('hidden');
+        renderVault();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    });
+    input.addEventListener('input', function () { err.textContent = ''; });
+  }
+
+  /* ---------- 조용한 산사: 4-4-4 호흡 + 타이머 + 싱잉볼 + 오늘의 구절 ---------- */
+  var breath = document.querySelector('[data-breath]');
+  if (breath) {
+    var circle = breath.querySelector('.breath__circle');
+    var phaseEl = breath.querySelector('[data-phase]');
+    var countEl = breath.querySelector('[data-countdown]');
+    var startBtn = breath.querySelector('[data-breath-start]');
+    var stopBtn = breath.querySelector('[data-breath-stop]');
+    var soundBtn = document.querySelector('[data-sound]');
+    var tick = null, phase = 0, left = 4, total = 0, remainTotal = 0, soundOn = false, audioCtx = null;
+    var cycle = [
+      { name: '들이쉬어요', secs: 4 },
+      { name: '머물러요', secs: 4 },
+      { name: '내쉬어요', secs: 4 }
+    ];
+
+    function playBell(freq) {
+      if (!soundOn) { return; }
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) { return; }
+      if (!audioCtx) { audioCtx = new Ctx(); }
+      if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+      var now = audioCtx.currentTime;
+      [1, 2.02, 3.01].forEach(function (ratio, idx) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime((freq || 264) * ratio, now);
+        gain.gain.setValueAtTime(0.08 / (idx + 1), now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 2.7);
+      });
+    }
+
+    function fmt(s) {
+      var m = Math.floor(s / 60), r = s % 60;
+      return m + ':' + (r < 10 ? '0' + r : r);
+    }
+    function reset() {
+      if (tick) { window.clearInterval(tick); tick = null; }
+      phase = 0; left = cycle[0].secs; remainTotal = total;
+      circle.className = 'breath__circle';
+      phaseEl.textContent = '준비되면 시작하세요';
+      countEl.textContent = total ? fmt(total) : '1:00';
+      startBtn.textContent = '시작';
+    }
+    function step() {
+      if (remainTotal > 0) {
+        remainTotal -= 1;
+        countEl.textContent = fmt(remainTotal);
+        if (remainTotal === 0) {
+          if (tick) { window.clearInterval(tick); tick = null; }
+          circle.className = 'breath__circle';
+          phaseEl.textContent = '고요히 마칩니다';
+          startBtn.textContent = '다시 시작';
+          playBell(220);
+          return;
+        }
+      }
+      left -= 1;
+      if (left <= 0) {
+        phase = (phase + 1) % 3;
+        left = cycle[phase].secs;
+        circle.className = 'breath__circle is-' + ['in', 'hold', 'out'][phase];
+        if (phase === 0) { playBell(264); }
+      }
+      phaseEl.textContent = cycle[phase].name;
+    }
+    function start(seconds) {
+      if (tick) { window.clearInterval(tick); }
+      if (seconds) { total = seconds; }
+      remainTotal = total;
+      phase = 0; left = cycle[0].secs;
+      circle.className = 'breath__circle is-in';
+      phaseEl.textContent = cycle[0].name;
+      countEl.textContent = fmt(total);
+      startBtn.textContent = '다시 시작';
+      playBell(264);
+      tick = window.setInterval(step, 1000);
+    }
+    if (startBtn) { startBtn.addEventListener('click', function () { start(total || 60); }); }
+    if (stopBtn) { stopBtn.addEventListener('click', function () { reset(); }); }
+    document.querySelectorAll('[data-dur]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('[data-dur]').forEach(function (o) { o.classList.remove('is-on'); });
+        b.classList.add('is-on');
+        reset();
+        total = parseInt(b.getAttribute('data-dur'), 10);
+        countEl.textContent = fmt(total);
+      });
+    });
+    if (soundBtn) {
+      soundBtn.addEventListener('click', function () {
+        soundOn = soundBtn.getAttribute('aria-pressed') !== 'true';
+        soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        soundBtn.querySelector('[data-sound-label]').textContent = soundOn ? '소리 켜짐' : '소리 꺼짐';
+        if (soundOn) { playBell(330); }
+      });
+    }
+    total = 60;
+    reset();
+    countEl.textContent = fmt(total);
+
+    /* 오늘의 구절 7선 순환 */
+    var verses = [
+      { t: '한 호흡 들이쉬며 마음을 모으고,\n한 호흡 내쉬며 서두름을 내려놓습니다.', s: '마음챙김 첫 구절' },
+      { t: '어려움을 먼저 보는 눈이 있어야\n사람을 돕는 손도 제자리를 찾습니다.', s: '복지 현장의 사성제' },
+      { t: '도구는 거들 뿐,\n결국 사람 곁을 지키는 것은 사람의 온기입니다.', s: '대치노인복지관 선주' },
+      { t: '바쁨을 덜어 낸 자리에\n어르신과 눈 맞출 시간 하나가 남습니다.', s: '신세계 · 디지털 전환' },
+      { t: '고요한 물이라야\n지나가는 하늘과 사람을 온전히 비춥니다.', s: '산사 명상 구절' },
+      { t: '빠르게 가는 것보다\n아무도 놓치지 않고 함께 가는 길을 묻습니다.', s: '윤리기준 지킴이' },
+      { t: '오늘 하루도 스스로를 다그치지 말고\n지금 이 호흡 하나만 온전히 건너갑니다.', s: '마침의 인사' }
+    ];
+    var vBox = document.querySelector('[data-verse-box]');
+    var vText = document.querySelector('[data-verse-text]');
+    var vSrc = document.querySelector('[data-verse-src]');
+    var vIdx = 0;
+    if (vBox && vText && vSrc) {
+      vBox.addEventListener('click', function () {
+        vIdx = (vIdx + 1) % verses.length;
+        vText.innerHTML = '“' + verses[vIdx].t.replace('\n', '<br>') + '”';
+        vSrc.textContent = verses[vIdx].s + ' · 눌러서 다음 구절';
+      });
+    }
+  }
+})();
