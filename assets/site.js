@@ -138,20 +138,24 @@
     }
   }
 
-  /* ---------- 방문록: localStorage 저장 및 표시 ---------- */
+  /* ---------- 방문록: Google Sheets(Apps Script) + localStorage ---------- */
   var gbForm = document.querySelector('[data-gb-form]');
   var gbList = document.querySelector('[data-gb-list]');
   var gbCount = document.querySelector('[data-gb-count]');
   var gbStatus = document.querySelector('[data-gb-status]');
+  var GB_GAS_URL = '';
   if (gbForm && gbList) {
     var GB_KEY = 'sinsegye_guestbook_v1';
     function loadEntries() {
       try { return JSON.parse(localStorage.getItem(GB_KEY) || '[]'); } catch (e) { return []; }
     }
-    function renderEntries() {
+    function renderEntries(remoteList) {
       gbList.querySelectorAll('[data-gb-user]').forEach(function (el) { el.remove(); });
-      var list = loadEntries();
+      var list = Array.isArray(remoteList) ? remoteList : loadEntries();
+      var added = 0;
       list.slice().reverse().forEach(function (item) {
+        if (item.org === '화엄세계 첫 인사' && item.name === '대치노인복지관 선주') { return; }
+        added += 1;
         var art = document.createElement('article');
         art.className = 'gb-card';
         art.setAttribute('data-gb-user', '1');
@@ -180,9 +184,22 @@
         art.appendChild(who);
         gbList.appendChild(art);
       });
-      if (gbCount) { gbCount.textContent = (1 + list.length) + '편'; }
+      if (gbCount) { gbCount.textContent = (1 + added) + '편'; }
     }
-    renderEntries();
+    function fetchRemoteEntries() {
+      if (!GB_GAS_URL) { renderEntries(); return; }
+      fetch(GB_GAS_URL)
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok && Array.isArray(res.entries)) {
+            renderEntries(res.entries);
+          } else {
+            renderEntries();
+          }
+        })
+        .catch(function () { renderEntries(); });
+    }
+    fetchRemoteEntries();
     gbForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = (document.getElementById('g-name').value || '').trim();
@@ -194,12 +211,34 @@
       }
       var now = new Date();
       var dStr = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
-      var list = loadEntries();
-      list.push({ name: name, org: org, msg: msg, date: dStr });
-      try { localStorage.setItem(GB_KEY, JSON.stringify(list)); } catch (err) {}
-      gbForm.reset();
-      renderEntries();
-      if (gbStatus) { gbStatus.textContent = '방문록에 남겼습니다. 고맙습니다.'; }
+      if (GB_GAS_URL) {
+        if (gbStatus) { gbStatus.textContent = '방문록에 기록하고 있습니다...'; }
+        fetch(GB_GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name: name, org: org, msg: msg })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res && res.ok) {
+              gbForm.reset();
+              fetchRemoteEntries();
+              if (gbStatus) { gbStatus.textContent = '방문록에 남겼습니다. 고맙습니다.'; }
+            } else {
+              if (gbStatus) { gbStatus.textContent = (res && res.message) || '저장에 실패했습니다.'; }
+            }
+          })
+          .catch(function () {
+            if (gbStatus) { gbStatus.textContent = '잠시 후 다시 시도해 주세요.'; }
+          });
+      } else {
+        var list = loadEntries();
+        list.push({ name: name, org: org, msg: msg, date: dStr });
+        try { localStorage.setItem(GB_KEY, JSON.stringify(list)); } catch (err) {}
+        gbForm.reset();
+        renderEntries();
+        if (gbStatus) { gbStatus.textContent = '방문록에 남겼습니다. 고맙습니다.'; }
+      }
     });
   }
 
