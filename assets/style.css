@@ -1206,3 +1206,129 @@ table.idx td.t-date { font-variant-numeric: tabular-nums; white-space: nowrap; c
   .ethic__desc { font-size: 13px; }
   .vault__tabs .field { margin-left: 0; min-width: 100%; }
 }
+
+/* -------------------------------------------------------------- 03 DX 여정 연표 */
+
+.dx-phase {
+  margin-top: 56px;
+}
+.dx-phase:first-child { margin-top: 0; }
+.dx-phase__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid var(--ink);
+  flex-wrap: wrap;
+}
+.dx-phase__year {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.4vw, 28px);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.dx-phase__sub {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--rose);
+}
+.dx-list {
+  display: grid;
+}
+.dx-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px 32px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.dx-row__date {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.dx-row__title {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.dx-row__desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.dx-now {
+  margin-top: 56px;
+  padding: 34px 36px;
+  border-radius: 14px;
+  background: var(--paper, #f7f1eb);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--rose);
+}
+.dx-now__meta {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--rose);
+  margin-bottom: 10px;
+}
+.dx-now__title {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.dx-now__lead {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.dx-now__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.dx-now__list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.dx-now__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+@media (max-width: 720px) {
+  .dx-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 18px 0;
+  }
+  .dx-now {
+    padding: 26px 22px;
+    margin-top: 40px;
+  }
+}
