@@ -143,7 +143,7 @@
   var gbList = document.querySelector('[data-gb-list]');
   var gbCount = document.querySelector('[data-gb-count]');
   var gbStatus = document.querySelector('[data-gb-status]');
-  var GB_GAS_URL = '';
+  var GB_GAS_URL = 'https://script.google.com/macros/s/AKfycbyJct-sduZ1v6F0ZBHGiq6_VEyHetQGGMOd4XFtsadV_rDQPOTia6D2_0AEsZky0mw/exec';
   if (gbForm && gbList) {
     var GB_KEY = 'sinsegye_guestbook_v1';
     function loadEntries() {
