@@ -1341,3 +1341,16 @@ table.idx td.t-date { font-variant-numeric: tabular-nums; white-space: nowrap; c
   font-family: var(--sans);
   font-weight: 700;
 }
+.dx-row__link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--rose);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(143, 74, 84, 0.35);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+.dx-row__link:hover {
+  border-bottom-color: var(--rose);
+  opacity: 0.85;
+}
