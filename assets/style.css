@@ -1332,3 +1332,13 @@ table.idx td.t-date { font-variant-numeric: tabular-nums; white-space: nowrap; c
     margin-top: 40px;
   }
 }
+
+.em-invert {
+  font-style: normal;
+  display: inline-block;
+  padding: 2px 12px 4px;
+  border-radius: 6px;
+  background: var(--rose);
+  color: var(--cream);
+  line-height: 1.35;
+}
