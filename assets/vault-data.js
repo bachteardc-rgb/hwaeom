@@ -641,7 +641,7 @@ window.VAULT_DATA = [
   {
     "cat": "앱",
     "folder": "깃허브 내부",
-    "title": "work-attendance (직원 근태 기록)",
+    "title": "work-attendance (근태관리 앱)",
     "fmt": "WEB",
     "date": "2026-12-10",
     "scope": "비공개",
