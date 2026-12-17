@@ -1333,12 +1333,11 @@ table.idx td.t-date { font-variant-numeric: tabular-nums; white-space: nowrap; c
   }
 }
 
-.em-invert {
-  font-style: normal;
-  display: inline-block;
-  padding: 2px 12px 4px;
-  border-radius: 6px;
-  background: var(--rose);
-  color: var(--cream);
-  line-height: 1.35;
+.h2--invert {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+.h2--invert strong {
+  font-family: var(--sans);
+  font-weight: 700;
 }
