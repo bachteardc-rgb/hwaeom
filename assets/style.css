@@ -1518,11 +1518,16 @@ table.idx td.t-date { font-variant-numeric: tabular-nums; white-space: nowrap; c
 .dm-shot__img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center;
   display: block;
-  background: #f3ece7;
+  background: #faf6f3;
   border-bottom: 1px solid var(--line-soft);
+}
+.dm-gallery--2 .dm-shot__img {
+  aspect-ratio: auto;
+  height: auto;
+  max-height: 520px;
 }
 .dm-shot__cap {
   padding: 12px 14px;
