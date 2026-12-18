@@ -1501,6 +1501,7 @@ table.idx td.t-date { font-variant-numeric: tabular-nums; white-space: nowrap; c
   margin-top: 28px;
 }
 .dm-gallery--2 { grid-template-columns: repeat(2, 1fr); }
+.dm-gallery--1 { grid-template-columns: 1fr; }
 .dm-gallery--4 { grid-template-columns: repeat(4, 1fr); }
 .dm-shot {
   border: 1px solid var(--line);
@@ -1524,10 +1525,11 @@ table.idx td.t-date { font-variant-numeric: tabular-nums; white-space: nowrap; c
   background: #faf6f3;
   border-bottom: 1px solid var(--line-soft);
 }
-.dm-gallery--2 .dm-shot__img {
+.dm-gallery--2 .dm-shot__img,
+.dm-gallery--1 .dm-shot__img {
   aspect-ratio: auto;
   height: auto;
-  max-height: 520px;
+  max-height: none;
 }
 .dm-shot__cap {
   padding: 12px 14px;
