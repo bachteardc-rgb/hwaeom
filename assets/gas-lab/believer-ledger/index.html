@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신도대장 — 사찰 종무행정 통합장부</title>
+<meta name="description" content="사찰 종무행정용 신도대장입니다. 신도 검색, 연말정산용 기도비 합계 확인서, 법당 태블릿 축원카드, 신규 등록을 한 화면에서 다룹니다.">
+<link rel="icon" href="data:,">
+<style>
+/* ==========================================================================
+   신도대장 — 화엄세계 단아한 색감
+   팔레트: #FCF5F6 / #FAF0F2 / #FFFCFD / #F2D6DC / #8F4A54
+   원칙: 외부 글꼴·스크립트 없음, 이모지 없음, 그라데이션 없음, 얇은 선과 여백
+   레이아웃: 상단 한 줄 메뉴(50px) · 신도관리 / 기도접수 / 기도탭 / 축원카드
+   ========================================================================== */
+
+:root {
+  --bg: #FCF5F6;
+  --bg-alt: #FAF0F2;
+  --card: #FFFCFD;
+  --pink-3: #F2D6DC;
+  --ink: #1F1A1B;
+  --ink-soft: #4A4143;
+  --muted: #7C6F72;
+  --rose: #8F4A54;
+  --rose-deep: #6E3540;
+  --line: rgba(31, 26, 27, 0.12);
+  --line-soft: rgba(31, 26, 27, 0.07);
+  --sans: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --serif: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", "Apple SD Gothic Neo", "Batang", serif;
+  --st-rose-bg: #FCE8EB;
+  --st-rose-fg: #7A2430;
+  --st-green-bg: #E4F4EA;
+  --st-green-fg: #1F5E38;
+  --st-gray-bg: #F2EFEF;
+  --st-gray-fg: #5A5153;
+  --topbar-h: 50px;
+  --nav-h: 52px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.modal-open { overflow: hidden; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+input, select { font: inherit; color: inherit; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--pink-3); color: var(--ink); }
+
+.wrap { width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
+
+/* -------------------------------------------------------------- 상단 한 줄 메뉴 */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  width: 100%;
+  max-width: 1300px;
+  height: var(--topbar-h);
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+.brand { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; white-space: nowrap; }
+.brand-mark {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--rose-deep);
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+.brand-sub { display: none; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+.tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  padding: 0 10px;
+  height: 100%;
+  font-size: 14px;
+  color: var(--ink-soft);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.tab-btn:hover { color: var(--rose-deep); background: var(--bg-alt); }
+.tab-btn.is-active { color: var(--rose-deep); border-bottom-color: var(--rose); font-weight: 700; }
+.mode-badge {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--rose-deep);
+  background: var(--card);
+  white-space: nowrap;
+}
+body[data-mode="demo"] .mode-badge { background: var(--pink-3); border-color: var(--pink-3); color: var(--rose-deep); }
+
+/* -------------------------------------------------------------- 공통 */
+
+.tab-pane { padding: 12px 0 48px; }
+.eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: var(--rose);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--bg-alt); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn--rose { background: var(--rose); border-color: var(--rose); color: #FFFCFD; font-weight: 600; }
+.btn--rose:hover { background: var(--rose-deep); border-color: var(--rose-deep); color: #FFFCFD; }
+.btn--lg { padding: 12px 26px; font-size: 15.5px; }
+.btn--sm { padding: 5px 11px; font-size: 12.5px; border-radius: 8px; }
+.btn.is-active { background: var(--pink-3); border-color: var(--rose); color: var(--rose-deep); font-weight: 600; }
+
+.muted { color: var(--muted); font-size: 13px; }
+.hint { font-size: 12.5px; color: var(--muted); margin-top: 2px; word-break: keep-all; }
+.empty-state {
+  padding: 30px 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13.5px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  word-break: keep-all;
+}
+
+/* -------------------------------------------------------------- 신도관리 탭 */
+
+.search-bar { display: flex; gap: 8px; margin-bottom: 8px; }
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  border-radius: 11px;
+  padding: 11px 14px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-input:focus { border-color: var(--rose); }
+.quick-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  white-space: nowrap;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.quick-chips::-webkit-scrollbar { display: none; }
+.chip-label { font-size: 11.5px; color: var(--muted); margin-right: 2px; flex: 0 0 auto; }
+.chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 2px 11px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.chip:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--bg-alt); }
+
+.search-tools { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.stat-strip {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 1px;
+}
+.stat-strip::-webkit-scrollbar { display: none; }
+.stat-chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 10px;
+  padding: 4px 10px;
+  min-width: 60px;
+  text-align: center;
+  line-height: 1.3;
+}
+.stat-chip .sc-val { display: block; font-size: 15.5px; font-weight: 700; color: var(--rose-deep); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.stat-chip .sc-lbl { display: block; font-size: 10.5px; color: var(--muted); }
+#openRegBtn { flex: 0 0 auto; padding: 8px 12px; font-size: 13px; }
+
+.search-layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; align-items: start; }
+.result-pane, .detail-pane {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  min-width: 0;
+}
+.result-head { font-size: 12.5px; color: var(--muted); padding: 2px 4px 8px; border-bottom: 1px solid var(--line-soft); margin-bottom: 8px; }
+.result-head strong { color: var(--ink); }
+.result-head .cnt-num { color: var(--rose-deep); font-weight: 700; }
+.result-list { display: flex; flex-direction: column; gap: 6px; max-height: 72vh; overflow-y: auto; padding-right: 2px; }
+.result-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line-soft);
+  background: var(--card);
+  border-radius: 11px;
+  padding: 8px 10px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.result-item:hover { border-color: var(--rose); background: var(--bg-alt); }
+.result-item.is-active { border-color: var(--rose); background: var(--bg-alt); box-shadow: inset 3px 0 0 var(--rose); }
+.ri-top { display: flex; align-items: center; gap: 8px; }
+.fid { font-size: 11px; color: var(--rose-deep); border: 1px solid var(--pink-3); background: var(--bg-alt); border-radius: 6px; padding: 1px 6px; letter-spacing: 0.03em; white-space: nowrap; }
+.ri-name { font-size: 15px; }
+.ri-addr { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ri-meta { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
+.ri-match { font-size: 11.5px; color: var(--rose-deep); margin-top: 2px; word-break: break-all; }
+
+.family-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; padding-bottom: 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.family-name { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.family-id { font-size: 12.5px; font-weight: 500; color: var(--rose-deep); border: 1px solid var(--pink-3); background: var(--bg-alt); border-radius: 7px; padding: 2px 8px; vertical-align: middle; }
+.family-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.family-total { text-align: right; border-left: 1px solid var(--line); padding-left: 16px; }
+.family-total .lbl { font-size: 11.5px; color: var(--muted); }
+.family-total .val { font-size: 21px; font-weight: 700; color: var(--rose-deep); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.family-total .sub { font-size: 12px; color: var(--muted); }
+.family-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.detail-sec { margin-top: 18px; }
+.sec-title { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.count-chip { font-size: 11px; font-weight: 500; color: var(--rose-deep); background: var(--bg-alt); border: 1px solid var(--pink-3); border-radius: 999px; padding: 1px 8px; }
+.table-scroll { overflow-x: auto; }
+.mini-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mini-table th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--muted); background: var(--bg-alt); padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.mini-table td { padding: 7px 8px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+.mini-table .right, .mini-table th.right { text-align: right; }
+.mini-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mini-table .strong { font-weight: 600; }
+.spirit-list { display: flex; flex-direction: column; gap: 6px; }
+.spirit-item { border: 1px solid var(--line-soft); background: var(--bg-alt); border-radius: 10px; padding: 8px 12px; }
+.spirit-line { font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: 0.01em; }
+.spirit-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.year-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.year-chip { display: flex; align-items: baseline; gap: 8px; border: 1px solid var(--pink-3); background: var(--bg-alt); border-radius: 10px; padding: 6px 12px; }
+.yc-year { font-size: 12px; font-weight: 700; color: var(--rose-deep); }
+.yc-amt { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.yc-cnt { font-size: 11px; color: var(--muted); }
+
+/* -------------------------------------------------------------- 기도접수 탭 */
+
+.subtabs {
+  display: inline-flex;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card);
+  margin-bottom: 10px;
+}
+.subtab-btn {
+  border: 0;
+  background: transparent;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.subtab-btn + .subtab-btn { border-left: 1px solid var(--line); }
+.subtab-btn:hover { background: var(--bg-alt); color: var(--rose-deep); }
+.subtab-btn.is-active { background: var(--rose); color: #FFFCFD; font-weight: 700; }
+
+.subpane { min-width: 0; }
+.form-card--pray { max-width: 640px; margin: 0 auto; }
+
+.tax-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.field--inline { min-width: 140px; }
+.field--grow { flex: 1; min-width: 200px; }
+.field input, .field select {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 400;
+  outline: none;
+  width: 100%;
+}
+.field input:focus, .field select:focus { border-color: var(--rose); background: var(--card); }
+
+.tax-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; align-items: start; }
+.tax-list-pane { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.tax-list { display: flex; flex-direction: column; gap: 6px; max-height: 74vh; overflow-y: auto; }
+.tax-item {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  border: 1px solid var(--line-soft);
+  background: var(--card);
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+.tax-item:hover { border-color: var(--rose); background: var(--bg-alt); }
+.tax-item.is-active { border-color: var(--rose); background: var(--bg-alt); box-shadow: inset 3px 0 0 var(--rose); }
+.ti-left { min-width: 0; font-size: 13.5px; }
+.ti-addr { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+.ti-right { text-align: right; white-space: nowrap; }
+.ti-amt { font-size: 13px; font-weight: 700; color: var(--rose-deep); font-variant-numeric: tabular-nums; }
+.ti-cnt { display: block; font-size: 11px; color: var(--muted); }
+.ti-zero { font-size: 11.5px; color: var(--muted); }
+
+.tax-preview-pane { min-width: 0; }
+.preview-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.toolbar-note { font-size: 11.5px; color: var(--muted); }
+.receipt-area { min-width: 0; }
+
+.receipt {
+  background: #FFFCFD;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 34px 38px 30px;
+  max-width: 780px;
+  margin: 0 auto;
+  color: var(--ink);
+}
+.receipt-head { text-align: center; position: relative; padding-bottom: 14px; }
+.receipt-no { position: absolute; left: 0; top: 0; font-size: 11.5px; color: var(--muted); }
+.receipt-title { font-family: var(--serif); font-size: 27px; letter-spacing: 0.08em; font-weight: 700; padding-top: 14px; }
+.receipt-purpose { font-size: 12px; color: var(--rose-deep); letter-spacing: 0.12em; margin-top: 2px; }
+.receipt-info { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13.5px; }
+.receipt-info th { width: 88px; text-align: left; background: var(--bg-alt); color: var(--ink-soft); font-weight: 600; padding: 8px 10px; border: 1px solid var(--line); white-space: nowrap; }
+.receipt-info td { padding: 8px 12px; border: 1px solid var(--line); }
+.receipt-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13.5px; }
+.receipt-table th { background: var(--bg-alt); border: 1px solid var(--line); padding: 8px 10px; font-weight: 600; font-size: 12.5px; color: var(--ink-soft); }
+.receipt-table td { border: 1px solid var(--line); padding: 8px 10px; }
+.receipt-table .c { text-align: center; }
+.receipt-table .right { text-align: right; font-variant-numeric: tabular-nums; }
+.receipt-table tfoot td { font-weight: 700; background: var(--bg-alt); }
+.receipt-subtotals { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.receipt-korean { margin-top: 16px; font-size: 15px; }
+.receipt-korean strong { font-family: var(--serif); font-size: 18px; color: var(--rose-deep); letter-spacing: 0.02em; }
+.receipt-cert { margin-top: 14px; font-size: 14px; line-height: 1.9; }
+.receipt-empty { margin-top: 18px; padding: 22px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; font-size: 13.5px; }
+.receipt-date { text-align: center; margin-top: 22px; font-size: 14.5px; letter-spacing: 0.04em; }
+.receipt-issuer { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 18px; }
+.issuer-name { font-size: 14px; white-space: nowrap; }
+.blank-line { display: inline-block; width: min(210px, 42vw); border-bottom: 1px solid var(--ink-soft); height: 1.1em; vertical-align: baseline; }
+.stamp-box {
+  width: 74px;
+  height: 74px;
+  border: 2px solid #C98A95;
+  border-radius: 50%;
+  color: #C98A95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+
+/* -------------------------------------------------------------- 기도탭 */
+
+.pt-wrap { display: flex; flex-direction: column; gap: 18px; padding-top: 4px; }
+.pt-year-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.pt-year-title { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
+.pt-year-meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 14px;
+  padding: 11px 13px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.pt-card:hover { border-color: var(--rose); background: var(--bg-alt); }
+.pt-card.is-empty { opacity: 0.55; }
+.pt-name { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); white-space: nowrap; line-height: 1.4; }
+.pt-count { font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--rose-deep); font-variant-numeric: tabular-nums; }
+.pt-sub { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pt-go { font-size: 11.5px; color: var(--rose); margin-top: 6px; font-weight: 600; }
+
+/* -------------------------------------------------------------- 축원카드 (법당 태블릿) */
+
+#tab-tablet {
+  padding: 0 0 var(--nav-h);
+  height: calc(100vh - var(--topbar-h));
+  height: calc(100dvh - var(--topbar-h));
+}
+#tab-tablet .wrap { width: min(1240px, calc(100% - 32px)); height: 100%; }
+.tablet-shell {
+  --card-fs: 36px;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: background 0.2s, border-color 0.2s;
+}
+.tablet-shell:fullscreen { border-radius: 0; border: 0; width: 100vw; height: 100vh; }
+
+/* 상단 얇은 한 줄 바: 생축 | 영가 + 설정 */
+.tb-thinbar {
+  flex: 0 0 auto;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.tb-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--card); }
+.seg-btn { border: 0; background: transparent; height: 32px; padding: 0 18px; font-size: 14px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+.seg-btn + .seg-btn { border-left: 1px solid var(--line); }
+.seg-btn:hover { background: var(--bg-alt); }
+.seg-btn.is-active { background: var(--rose); color: #FFFCFD; font-weight: 700; }
+#tbSettingsBtn {
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-size: 13px;
+  white-space: nowrap;
+}
+#tbSettingsBtn:hover { border-color: var(--rose); color: var(--rose-deep); }
+#tbSettingsBtn[aria-expanded="true"] { background: var(--pink-3); border-color: var(--rose); color: var(--rose-deep); font-weight: 700; }
+
+/* 설정 서랍 — 설정을 눌렀을 때만 펼쳐진다 */
+.tb-settings {
+  flex: 0 0 auto;
+  max-height: 46vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 10px 9px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+}
+.tb-row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.tb-group { display: inline-flex; gap: 6px; align-items: center; }
+.tb-field { display: inline-flex; flex-direction: column; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); }
+.tb-field select {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  font-weight: 400;
+}
+.tb-settings .btn { padding: 5px 10px; font-size: 12.5px; border-radius: 8px; }
+.tb-settings .seg-btn { height: 30px; padding: 0 10px; font-size: 12.5px; }
+.tb-readout { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 46px; text-align: center; }
+.tb-progress { font-size: 13px; font-weight: 700; color: var(--rose-deep); font-variant-numeric: tabular-nums; }
+.tb-hint { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
+/* 카드 무대 — 화면 나머지 전체를 쓴다 */
+.tb-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 10px;
+  -webkit-overflow-scrolling: touch;
+}
+.tb-stage > .prayer-card { margin-top: auto; margin-bottom: auto; flex: 0 0 auto; }
+.tb-empty { margin: auto; text-align: center; color: var(--muted); font-size: 15px; line-height: 2; padding: 30px 12px; word-break: keep-all; }
+.tb-empty strong { color: var(--rose-deep); }
+.tb-all-item { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.prayer-card {
+  --fs: var(--card-fs);
+  width: min(980px, 100%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: calc(var(--fs) * 1.15) calc(var(--fs) * 1.1) calc(var(--fs) * 0.9);
+  text-align: center;
+  font-family: var(--serif);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.prayer-card.is-done { border-color: var(--rose); box-shadow: inset 0 0 0 2px var(--pink-3); }
+.card-eyebrow { font-family: var(--sans); font-size: calc(var(--fs) * 0.5); letter-spacing: 0.3em; color: var(--rose); font-weight: 700; }
+.card-year { font-family: var(--sans); font-size: calc(var(--fs) * 0.58); color: var(--ink-soft); margin-top: 2px; letter-spacing: 0.06em; }
+.card-address {
+  font-size: calc(var(--fs) * 1.32);
+  font-weight: 700;
+  line-height: 1.38;
+  margin-top: calc(var(--fs) * 0.5);
+  word-break: keep-all;
+  letter-spacing: -0.01em;
+}
+.card-rep { font-size: calc(var(--fs) * 0.86); margin-top: calc(var(--fs) * 0.22); color: var(--ink-soft); }
+.card-rule { width: 64px; height: 2px; background: var(--pink-3); margin: calc(var(--fs) * 0.5) auto 0; }
+.card-spirits { width: 100%; display: flex; flex-direction: column; gap: calc(var(--fs) * 0.5); margin-top: calc(var(--fs) * 0.55); }
+.card-spirits .spirit-line { font-size: calc(var(--fs) * 1.08); font-weight: 700; letter-spacing: 0.01em; word-break: keep-all; }
+.card-spirits .spirit-sub { font-family: var(--sans); font-size: calc(var(--fs) * 0.48); color: var(--muted); margin-top: 4px; }
+.card-members { width: 100%; max-width: 760px; margin-top: calc(var(--fs) * 0.45); }
+.card-members li {
+  display: grid;
+  grid-template-columns: 0.8fr 1.5fr 1.2fr;
+  gap: 10px;
+  align-items: center;
+  padding: calc(var(--fs) * 0.2) 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: calc(var(--fs) * 0.82);
+  text-align: center;
+}
+.card-members li:last-child { border-bottom: 0; }
+.m-rel { font-family: var(--sans); font-size: calc(var(--fs) * 0.62); color: var(--rose); font-weight: 700; }
+.m-birth { font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.m-name { font-weight: 700; }
+.card-none { font-family: var(--sans); font-size: calc(var(--fs) * 0.6); color: var(--muted); margin-top: calc(var(--fs) * 0.4); }
+.card-foot { font-family: var(--sans); font-size: calc(var(--fs) * 0.42); color: var(--muted); margin-top: calc(var(--fs) * 0.55); display: flex; gap: 10px; align-items: center; }
+.done-badge { background: var(--st-green-bg); color: var(--st-green-fg); border-radius: 999px; padding: 1px 10px; font-weight: 700; }
+.card-done-btn { margin-top: 2px; }
+
+/* 하단 고정 얇은 이전/다음 바 (축원카드 탭에서만 보임) */
+.tb-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+.tb-nav-btn, .tb-done-btn {
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--rose);
+  background: var(--card);
+  color: var(--rose-deep);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 0 8px;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.tb-nav-btn { flex: 1 1 0; min-width: 60px; max-width: 200px; }
+.tb-nav-btn:hover:not(:disabled) { background: var(--pink-3); }
+.tb-nav-btn:disabled { opacity: 0.32; cursor: default; }
+.tb-counter { flex: 0 0 auto; min-width: 56px; text-align: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.tb-done-btn { flex: 1.5 1 0; min-width: 84px; max-width: 280px; background: var(--card); }
+.tb-done-btn.is-done { background: var(--rose); color: #FFFCFD; border-color: var(--rose); }
+.tb-done-btn:hover:not(:disabled) { background: var(--pink-3); color: var(--rose-deep); }
+.tb-done-btn.is-done:hover:not(:disabled) { background: var(--rose-deep); color: #FFFCFD; }
+.tb-done-btn:disabled { opacity: 0.4; }
+
+/* 야간(어두운 법당) 고대비 반전 */
+.tablet-shell[data-night="true"] { background: #141011; border-color: #3D3033; color: #FFF7F8; }
+.tablet-shell[data-night="true"] .tb-thinbar { background: #141011; border-bottom-color: #3D3033; }
+.tablet-shell[data-night="true"] .tb-seg { background: #241C1E; border-color: #6B5458; }
+.tablet-shell[data-night="true"] .seg-btn { color: #E7D6D9; }
+.tablet-shell[data-night="true"] .seg-btn + .seg-btn { border-left-color: #4A3A3E; }
+.tablet-shell[data-night="true"] .seg-btn.is-active { background: #F2D6DC; color: #2A1A1D; }
+.tablet-shell[data-night="true"] #tbSettingsBtn { background: #241C1E; color: #FFF7F8; border-color: #6B5458; }
+.tablet-shell[data-night="true"] #tbSettingsBtn[aria-expanded="true"] { background: #F2D6DC; color: #2A1A1D; border-color: #F2D6DC; }
+.tablet-shell[data-night="true"] .tb-settings { background: #1A1415; border-bottom-color: #3D3033; }
+.tablet-shell[data-night="true"] .tb-field { color: #C9B4B8; }
+.tablet-shell[data-night="true"] .tb-field select,
+.tablet-shell[data-night="true"] .tb-settings .btn,
+.tablet-shell[data-night="true"] .tb-settings .seg-btn {
+  background: #241C1E;
+  color: #FFF7F8;
+  border-color: #6B5458;
+}
+.tablet-shell[data-night="true"] .tb-settings .btn.is-active { background: #F2D6DC; color: #2A1A1D; border-color: #F2D6DC; }
+.tablet-shell[data-night="true"] .tb-readout,
+.tablet-shell[data-night="true"] .tb-hint { color: #C9B4B8; }
+.tablet-shell[data-night="true"] .tb-progress { color: #F2D6DC; }
+.tablet-shell[data-night="true"] .tb-nav { background: #1D1718; border-top-color: #3D3033; }
+.tablet-shell[data-night="true"] .tb-nav-btn,
+.tablet-shell[data-night="true"] .tb-done-btn { background: #241C1E; color: #FFF7F8; border-color: #6B5458; }
+.tablet-shell[data-night="true"] .tb-done-btn.is-done { background: #F2D6DC; color: #2A1A1D; border-color: #F2D6DC; }
+.tablet-shell[data-night="true"] .tb-counter { color: #FFF7F8; }
+.tablet-shell[data-night="true"] .prayer-card { background: #1D1718; border-color: #5A4649; color: #FFF8F9; }
+.tablet-shell[data-night="true"] .prayer-card.is-done { border-color: #F2D6DC; box-shadow: inset 0 0 0 2px #5A4649; }
+.tablet-shell[data-night="true"] .card-eyebrow { color: #F2D6DC; }
+.tablet-shell[data-night="true"] .card-year,
+.tablet-shell[data-night="true"] .card-rep { color: #E7D6D9; }
+.tablet-shell[data-night="true"] .card-address,
+.tablet-shell[data-night="true"] .spirit-line,
+.tablet-shell[data-night="true"] .m-name { color: #FFF8F9; }
+.tablet-shell[data-night="true"] .card-rule { background: #6B5458; }
+.tablet-shell[data-night="true"] .card-spirits .spirit-sub,
+.tablet-shell[data-night="true"] .card-foot { color: #C9B4B8; }
+.tablet-shell[data-night="true"] .m-rel { color: #F2D6DC; }
+.tablet-shell[data-night="true"] .card-members li { border-bottom-color: #4A3A3E; }
+.tablet-shell[data-night="true"] .done-badge { background: #2C4A38; color: #D7F2E2; }
+.tablet-shell[data-night="true"] .tb-empty { color: #C9B4B8; }
+.tablet-shell[data-night="true"] .tb-empty strong { color: #F2D6DC; }
+
+/* -------------------------------------------------------------- 신규 등록 모달 */
+
+.modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(31, 26, 27, 0.42); }
+.modal-sheet {
+  position: relative;
+  z-index: 1;
+  width: min(760px, calc(100% - 24px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.modal-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--card); }
+.modal-title { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--rose-deep); }
+.modal-body { display: flex; flex-direction: column; gap: 10px; padding: 12px; overflow-y: auto; }
+
+.next-id-strip { display: flex; gap: 6px; flex-wrap: wrap; }
+.next-id-strip .nid { font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 2px 10px; }
+.next-id-strip .nid strong { color: var(--rose-deep); margin-left: 3px; letter-spacing: 0.03em; }
+
+.reg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+.form-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--line-soft); padding-bottom: 6px; flex-wrap: wrap; }
+.form-head h2 { font-size: 16px; font-weight: 700; }
+.next-id { font-size: 11.5px; color: var(--muted); }
+.next-id strong { color: var(--rose-deep); letter-spacing: 0.03em; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.form-actions { display: flex; justify-content: flex-end; margin-top: 2px; }
+.form-msg { font-size: 12.5px; min-height: 1.2em; line-height: 1.55; word-break: keep-all; }
+.form-msg.ok { color: var(--st-green-fg); background: var(--st-green-bg); border-radius: 8px; padding: 6px 10px; }
+.form-msg.err { color: var(--st-rose-fg); background: var(--st-rose-bg); border-radius: 8px; padding: 6px 10px; }
+.spirit-preview { font-size: 12.5px; color: var(--muted); }
+.spirit-preview strong { font-family: var(--serif); font-size: 14.5px; color: var(--rose-deep); }
+.demo-reset-line { margin-top: 4px; display: flex; justify-content: center; }
+
+/* -------------------------------------------------------------- 토스트 · 푸터 */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 66px;
+  transform: translateX(-50%) translateY(16px);
+  background: #1F1A1B;
+  color: #FFFCFD;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  max-width: calc(100% - 32px);
+  text-align: center;
+  word-break: keep-all;
+}
+.toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.foot { border-top: 1px solid var(--line); padding: 16px 0 26px; font-size: 12px; color: var(--muted); line-height: 1.9; }
+.foot-link { color: var(--rose-deep); text-decoration: underline; text-underline-offset: 2px; }
+.foot-link:hover { color: var(--rose); }
+
+/* -------------------------------------------------------------- 넓은 화면 보강 */
+
+@media (min-width: 900px) {
+  .brand-sub { display: inline; }
+  .topbar-inner { padding: 0 20px; gap: 16px; }
+  .tab-btn { padding: 0 16px; font-size: 15px; }
+  .tab-pane { padding: 16px 0 48px; }
+}
+
+/* -------------------------------------------------------------- 좁은 화면 */
+
+@media (max-width: 960px) {
+  .search-layout, .tax-layout { grid-template-columns: 1fr; }
+  .result-list, .tax-list { max-height: 42vh; }
+  .family-total { border-left: 0; padding-left: 0; text-align: left; }
+  .receipt { padding: 22px 16px; }
+  .receipt-no { position: static; text-align: right; margin-bottom: 4px; }
+  .receipt-title { padding-top: 0; font-size: 21px; }
+  #tab-tablet .wrap { width: 100%; }
+  .tablet-shell { border: 0; border-radius: 0; }
+}
+
+@media (max-width: 620px) {
+  .wrap { width: calc(100% - 24px); }
+  body { font-size: 15px; }
+  .topbar-inner { padding: 0 10px; gap: 6px; }
+  .brand-mark { font-size: 17px; }
+  .mode-badge { display: none; }
+  .tab-btn { padding: 0 8px; font-size: 14px; }
+
+  .tab-pane { padding: 8px 0 40px; }
+  #tab-tablet { padding: 0 0 var(--nav-h); }
+  .search-bar { flex-direction: row; gap: 6px; }
+  .search-input { padding: 10px 12px; font-size: 16px; border-radius: 10px; }
+  #searchBtn { padding: 0 14px; font-size: 14px; border-radius: 10px; }
+  .search-tools { margin-bottom: 8px; }
+  .stat-chip { padding: 3px 9px; min-width: 54px; }
+  .stat-chip .sc-val { font-size: 15px; }
+  .result-pane, .detail-pane { padding: 10px; border-radius: 12px; }
+  .family-name { font-size: 21px; }
+
+  .field-row { grid-template-columns: 1fr; }
+  .reg-grid { grid-template-columns: 1fr; }
+  .modal-sheet { width: 100%; height: 100vh; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+  .tax-controls { padding: 10px; gap: 8px; }
+  .field--inline { min-width: 0; flex: 1 1 40%; }
+  .field--grow { min-width: 0; flex: 1 1 100%; }
+  .tax-layout { display: flex; flex-direction: column; }
+  .tax-list-pane, .tax-preview-pane { width: 100%; }
+  .tax-list { max-height: 34vh; }
+  .preview-toolbar .btn { padding: 8px 12px; font-size: 13px; }
+  .receipt { padding: 18px 10px; }
+  .receipt-info th { width: 66px; padding: 6px 6px; font-size: 12px; }
+  .receipt-info td { padding: 6px 8px; font-size: 12.5px; }
+  .receipt-table th, .receipt-table td { padding: 6px 5px; font-size: 12px; }
+  .receipt-korean { font-size: 13.5px; }
+  .receipt-korean strong { font-size: 16px; }
+  .stamp-box { width: 58px; height: 58px; font-size: 11px; }
+  .issuer-name { font-size: 12.5px; white-space: normal; }
+
+  .subtabs { display: flex; width: 100%; }
+  .subtab-btn { flex: 1 1 0; padding: 8px 6px; font-size: 13px; text-align: center; }
+
+  .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pt-card { padding: 10px 11px; border-radius: 12px; }
+  .pt-name { font-size: 16px; }
+  .pt-year-title { font-size: 18px; }
+
+  /* 축원카드: 모바일에서는 글자 크기를 0.78배로 줄여 한 화면에 들어오게 한다 (설정 값 36 유지) */
+  .prayer-card { --fs: calc(var(--card-fs) * 0.78); border-radius: 18px; padding: calc(var(--fs) * 1.05) calc(var(--fs) * 0.85) calc(var(--fs) * 0.8); }
+  .card-members li { grid-template-columns: 0.8fr 1.45fr 1fr; gap: 6px; }
+  .tb-stage { padding: 8px 8px; }
+  .tb-thinbar { padding: 0 8px; }
+  .seg-btn { padding: 0 16px; }
+  .tb-nav { gap: 5px; padding: 0 6px; padding-bottom: env(safe-area-inset-bottom, 0); box-sizing: content-box; height: var(--nav-h); }
+  .tb-nav-btn, .tb-done-btn { font-size: 15px; height: 42px; border-radius: 11px; }
+  .tb-counter { min-width: 50px; font-size: 13px; }
+}
+
+/* -------------------------------------------------------------- 인쇄 */
+
+@media print {
+  @page { size: A4; margin: 16mm; }
+  body { background: #FFFFFF; }
+  body * { visibility: hidden; }
+  #receiptPrintable, #receiptPrintable * { visibility: visible; }
+  #receiptPrintable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 12pt;
+  }
+  #receiptPrintable .receipt-table th,
+  #receiptPrintable .receipt-info th,
+  #receiptPrintable .receipt-table tfoot td {
+    background: #F2EFEF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #receiptPrintable .receipt-korean strong { color: #000000; }
+  #receiptPrintable .stamp-box { border-color: #999999; color: #999999; }
+  #receiptPrintable .blank-line { border-bottom-color: #000000; }
+  .tb-nav { display: none !important; }
+}
+</style>
+</head>
+<body data-mode="loading">
+<div id="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">신도대장</span>
+        <span class="brand-sub">사찰 종무행정 통합장부</span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="주요 화면">
+        <button type="button" class="tab-btn" role="tab" data-tab="search">신도관리</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="tax">기도접수</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="prayers">기도탭</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="tablet">축원카드</button>
+      </nav>
+      <div class="mode-badge" id="modeBadge">불러오는 중</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================= 신도관리 -->
+    <section class="tab-pane" id="tab-search" role="tabpanel" aria-label="신도관리 — 신도 검색·조회">
+      <div class="wrap">
+        <div class="search-bar">
+          <input type="search" id="searchInput" class="search-input" placeholder="이름 · 연락처 뒷자리 · 주소 · 가족ID" autocomplete="off" enterkeyhint="search" aria-label="신도 검색어">
+          <button type="button" id="searchBtn" class="btn btn--rose btn--lg">검색</button>
+        </div>
+        <div class="quick-chips" id="quickChips">
+          <span class="chip-label">예</span>
+          <button type="button" class="chip" data-q="김">김</button>
+          <button type="button" class="chip" data-q="0101">0101</button>
+          <button type="button" class="chip" data-q="가상로 1길">가상로 1길</button>
+          <button type="button" class="chip" data-q="FAM-013">FAM-013</button>
+          <button type="button" class="chip" data-q="두식">두식 (영가)</button>
+        </div>
+        <div class="search-tools">
+          <div class="stat-strip" id="statStrip"></div>
+          <button type="button" id="openRegBtn" class="btn btn--rose btn--sm">신규 등록</button>
+        </div>
+
+        <div class="search-layout">
+          <div class="result-pane">
+            <div class="result-head" id="resultCount">가족을 불러오는 중</div>
+            <ul class="result-list" id="resultList"></ul>
+          </div>
+          <div class="detail-pane" id="familyDetail">
+            <div class="empty-state">검색 결과에서 가족을 선택하면 상세 카드가 표시됩니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================= 기도접수 -->
+    <section class="tab-pane" id="tab-tax" role="tabpanel" aria-label="기도접수" hidden>
+      <div class="wrap">
+        <div class="subtabs" id="praySubtabs" role="tablist" aria-label="기도접수 하위 메뉴">
+          <button type="button" class="subtab-btn is-active" role="tab" data-sub="pray" aria-selected="true">기도 접수</button>
+          <button type="button" class="subtab-btn" role="tab" data-sub="tax" aria-selected="false">연말정산(기도비 합계)</button>
+        </div>
+
+        <div id="subPray" class="subpane">
+          <form class="form-card form-card--pray" id="pryForm" autocomplete="off">
+            <div class="form-head"><h2>기도접수 등록</h2><div class="next-id">다음 접수ID <strong id="nextPrayerLabel">-</strong></div></div>
+            <label class="field">가족 <select id="pryFamily" required></select></label>
+            <div class="field-row">
+              <label class="field">접수년도 <select id="pryYear"></select></label>
+              <label class="field">기도종류
+                <select id="pryType">
+                  <option value="백중기도">백중기도</option>
+                  <option value="초하루">초하루</option>
+                  <option value="인등">인등</option>
+                  <option value="입춘기도">입춘기도</option>
+                  <option value="천도재">천도재</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">기도접수일 <input type="date" id="pryDate" required></label>
+              <label class="field">기도비(원) <input type="number" id="pryAmount" min="1" step="1" placeholder="200000" required></label>
+            </div>
+            <p class="hint" id="pryAmountHint">기도비 200,000원 · 백중기도 기본 금액</p>
+            <div class="form-actions"><button type="submit" class="btn btn--rose" id="prySubmit">기도접수 등록</button></div>
+            <div class="form-msg" id="pryMsg" role="status"></div>
+          </form>
+        </div>
+
+        <div id="subTax" class="subpane" hidden>
+          <div class="tax-controls">
+            <label class="field field--inline">귀속 연도 <select id="taxYear"></select></label>
+            <label class="field field--inline">기도종류 <select id="taxType"></select></label>
+            <label class="field field--inline field--grow">가족 찾기 <input type="search" id="taxSearch" placeholder="이름 · 가족ID · 주소로 찾기" autocomplete="off"></label>
+          </div>
+
+          <div class="tax-layout">
+            <div class="tax-list-pane">
+              <div class="result-head" id="taxListHead">가족 목록</div>
+              <ul class="tax-list" id="taxList"></ul>
+            </div>
+            <div class="tax-preview-pane">
+              <div class="preview-toolbar">
+                <button type="button" id="taxPrintBtn" class="btn btn--rose" disabled>인쇄 · PDF 저장</button>
+                <button type="button" id="taxCsvBtn" class="btn" disabled>CSV 내려받기</button>
+                <span class="toolbar-note" id="taxToolbarNote">사찰명과 직인 칸은 확인서에 빈칸으로 두었습니다.</span>
+              </div>
+              <div id="receiptArea" class="receipt-area">
+                <div class="empty-state">왼쪽 목록에서 가족을 선택하면 확인서 미리보기가 나타납니다.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================= 기도탭 -->
+    <section class="tab-pane" id="tab-prayers" role="tabpanel" aria-label="기도탭" hidden>
+      <div class="wrap">
+        <div id="prayerTabsWrap" class="pt-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ================================================= 축원카드 (법당 태블릿) -->
+    <section class="tab-pane" id="tab-tablet" role="tabpanel" aria-label="법당 태블릿 축원카드" hidden>
+      <div class="wrap">
+        <div class="tablet-shell" id="tabletShell">
+          <div class="tb-thinbar">
+            <div class="tb-seg" id="tbCardType" role="group" aria-label="축원카드 종류">
+              <button type="button" class="seg-btn" data-cardtype="live" aria-label="생축 축원카드">생축</button>
+              <button type="button" class="seg-btn" data-cardtype="spirit" aria-label="영가 축원카드">영가</button>
+            </div>
+            <button type="button" id="tbSettingsBtn" aria-expanded="false" aria-controls="tbSettings">설정</button>
+          </div>
+
+          <div class="tb-settings" id="tbSettings" hidden>
+            <div class="tb-row">
+              <label class="tb-field">접수년도 <select id="tbYear" aria-label="접수년도"></select></label>
+              <label class="tb-field">기도종류 <select id="tbType" aria-label="기도종류"></select></label>
+              <div class="tb-seg" id="tbViewMode" role="group" aria-label="보기 방식">
+                <button type="button" class="seg-btn" data-view="single">한 장씩 보기</button>
+                <button type="button" class="seg-btn" data-view="all">연속 보기(전체 스크롤)</button>
+              </div>
+            </div>
+            <div class="tb-row">
+              <div class="tb-group">
+                <button type="button" id="tbFontDown" class="btn btn--sm" aria-label="글자 작게">가-</button>
+                <span id="tbFontLabel" class="tb-readout">글자 36</span>
+                <button type="button" id="tbFontUp" class="btn btn--sm" aria-label="글자 크게">가+</button>
+              </div>
+              <button type="button" id="tbNightBtn" class="btn btn--sm" aria-pressed="false">야간(어두운 법당)</button>
+              <button type="button" id="tbFullBtn" class="btn btn--sm">전체 화면</button>
+              <button type="button" id="tbWakeBtn" class="btn btn--sm">화면 꺼짐 방지</button>
+            </div>
+            <div class="tb-row">
+              <div id="tbProgress" class="tb-progress">축원 완료 0 / 0</div>
+              <button type="button" id="tbResetDoneBtn" class="btn btn--sm">완료 초기화</button>
+              <div class="tb-hint" id="tbHint">키보드 좌우 화살표 · 버튼 · 밀어넘기기로 이동합니다.</div>
+            </div>
+          </div>
+
+          <div class="tb-stage" id="tbStage"></div>
+
+          <div class="tb-nav" id="tbNav">
+            <button type="button" id="tbPrev" class="tb-nav-btn">이전</button>
+            <div id="tbCounter" class="tb-counter" aria-live="polite">0 / 0</div>
+            <button type="button" id="tbDoneBtn" class="tb-done-btn" aria-label="축원 완료 체크">완료</button>
+            <button type="button" id="tbNext" class="tb-nav-btn">다음</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">신도대장 — 사찰 종무행정 통합장부 · 예시 연락처와 주소는 모두 가상입니다.<br><a class="foot-link" href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener noreferrer">화엄세계 — 복지계 DX·AX 경험 공유</a></div>
+  </footer>
+</div>
+
+<!-- 신규 등록 모달 (신도관리 탭의 '신규 등록' 버튼으로 연다) -->
+<div class="modal" id="regModal" hidden>
+  <div class="modal-backdrop" data-reg-close="1"></div>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="신규 등록">
+    <div class="modal-head">
+      <div class="modal-title">신규 등록</div>
+      <button type="button" id="regCloseBtn" class="btn btn--sm">닫기</button>
+    </div>
+    <div class="modal-body">
+      <div class="next-id-strip" id="nextIdStrip"></div>
+      <div class="reg-grid">
+        <form class="form-card" id="famForm" autocomplete="off">
+          <div class="form-head"><h2>가족 등록</h2><div class="next-id">다음 가족ID <strong id="nextFamilyLabel">-</strong></div></div>
+          <label class="field">가족대표 <input type="text" id="famName" maxlength="30" placeholder="예: 김철수" required></label>
+          <label class="field">주소 <input type="text" id="famAddress" maxlength="120" placeholder="예: 서울특별시 강남구 가상로 1길 10" required></label>
+          <label class="field">연락처 <input type="tel" id="famPhone" maxlength="16" placeholder="010-****-0000" inputmode="tel"></label>
+          <div class="form-actions"><button type="submit" class="btn btn--rose" id="famSubmit">가족 등록</button></div>
+          <div class="form-msg" id="famMsg" role="status"></div>
+        </form>
+
+        <form class="form-card" id="memForm" autocomplete="off">
+          <div class="form-head"><h2>구성원 등록</h2><div class="next-id">다음 구성원ID <strong id="nextMemberLabel">-</strong></div></div>
+          <label class="field">가족 <select id="memFamily" required></select></label>
+          <div class="field-row">
+            <label class="field">관계
+              <select id="memRelation">
+                <option value="본인">본인</option>
+                <option value="배우자">배우자</option>
+                <option value="자녀">자녀</option>
+                <option value="손주">손주</option>
+                <option value="며느리">며느리</option>
+                <option value="사위">사위</option>
+                <option value="기타">기타</option>
+              </select>
+            </label>
+            <label class="field">생년월일 <input type="date" id="memBirth" required></label>
+          </div>
+          <label class="field">이름 <input type="text" id="memName" maxlength="30" placeholder="예: 김성민" required></label>
+          <div class="form-actions"><button type="submit" class="btn btn--rose" id="memSubmit">구성원 등록</button></div>
+          <div class="form-msg" id="memMsg" role="status"></div>
+        </form>
+
+        <form class="form-card" id="sprForm" autocomplete="off">
+          <div class="form-head"><h2>영가 등록</h2><div class="next-id">다음 영가ID <strong id="nextSpiritLabel">-</strong></div></div>
+          <label class="field">가족 <select id="sprFamily" required></select></label>
+          <div class="field-row">
+            <label class="field">망인관계
+              <select id="sprRelation">
+                <option value="망부">망부</option>
+                <option value="망모">망모</option>
+                <option value="선고">선고</option>
+                <option value="선비">선비</option>
+                <option value="조부">조부</option>
+                <option value="조모">조모</option>
+                <option value="기타">기타</option>
+              </select>
+            </label>
+            <label class="field">본관 <input type="text" id="sprClan" list="clanList" maxlength="20" placeholder="예: 김해" required></label>
+          </div>
+          <div class="field-row">
+            <label class="field">호칭
+              <select id="sprTitle">
+                <option value="후인">후인 (남성)</option>
+                <option value="유인">유인 (여성)</option>
+              </select>
+            </label>
+            <label class="field">영가이름 <input type="text" id="sprName" maxlength="30" placeholder="예: 김두식" required></label>
+          </div>
+          <label class="field">제사일 <input type="text" id="sprMemorial" maxlength="40" placeholder="예: 음력 2월 15일"></label>
+          <p class="hint" id="sprTitleHint">망인관계를 고르면 호칭을 자동으로 제안합니다. 남성은 후인, 여성은 유인입니다.</p>
+          <div class="spirit-preview">축원문 미리보기: <strong id="sprPreview">-</strong></div>
+          <div class="form-actions"><button type="submit" class="btn btn--rose" id="sprSubmit">영가 등록</button></div>
+          <div class="form-msg" id="sprMsg" role="status"></div>
+        </form>
+      </div>
+      <p class="hint">번호는 자동으로 붙습니다. 전화는 010으로 시작하는 번호, 생년월일은 YYYY-MM-DD 형식으로 적어 주세요.</p>
+      <datalist id="clanList"></datalist>
+      <div class="demo-reset-line"><button type="button" id="demoResetBtn" class="btn btn--sm" hidden>체험 데이터 처음으로 되돌리기</button></div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================================
+   1. 시드 데이터 (20가족) — build_xlsx.py가 엑셀과 같은 내용으로 채운다.
+   ========================================================================== */
+
+/* <SEED_JSON_BEGIN> */
+window.TBL_SEED = {"families":[{"id":"FAM-001","name":"김철수","address":"서울특별시 강남구 가상로 1길 10","phone":"010-****-0101"},{"id":"FAM-002","name":"이순자","address":"서울특별시 강남구 가상로 2길 14","phone":"010-****-0102"},{"id":"FAM-003","name":"박상철","address":"서울특별시 강남구 가상로 3길 8","phone":"010-****-0103"},{"id":"FAM-004","name":"최영호","address":"서울특별시 강남구 가상로 4길 21","phone":"010-****-0104"},{"id":"FAM-005","name":"정만수","address":"서울특별시 강남구 가상로 5길 3","phone":"010-****-0105"},{"id":"FAM-006","name":"강기석","address":"서울특별시 강남구 가상로 6길 17","phone":"010-****-0106"},{"id":"FAM-007","name":"조승현","address":"서울특별시 강남구 가상로 7길 6","phone":"010-****-0107"},{"id":"FAM-008","name":"임태식","address":"서울특별시 강남구 가상로 8길 12","phone":"010-****-0108"},{"id":"FAM-009","name":"한광수","address":"서울특별시 강남구 가상로 9길 24","phone":"010-****-0109"},{"id":"FAM-010","name":"서정웅","address":"서울특별시 강남구 가상로 10길 5","phone":"010-****-0110"},{"id":"FAM-011","name":"안병철","address":"서울특별시 강남구 가상로 11길 9","phone":"010-****-0111"},{"id":"FAM-012","name":"신태현","address":"서울특별시 강남구 가상로 12길 2","phone":"010-****-0112"},{"id":"FAM-013","name":"송학수","address":"서울특별시 강남구 가상로 13길 15","phone":"010-****-0113"},{"id":"FAM-014","name":"권영식","address":"서울특별시 강남구 가상로 14길 7","phone":"010-****-0114"},{"id":"FAM-015","name":"황석민","address":"서울특별시 강남구 가상로 15길 30","phone":"010-****-0115"},{"id":"FAM-016","name":"오영수","address":"서울특별시 강남구 가상로 16길 11","phone":"010-****-0116"},{"id":"FAM-017","name":"배성호","address":"서울특별시 강남구 가상로 17길 4","phone":"010-****-0117"},{"id":"FAM-018","name":"문재호","address":"서울특별시 강남구 가상로 18길 19","phone":"010-****-0118"},{"id":"FAM-019","name":"유재훈","address":"서울특별시 강남구 가상로 19길 22","phone":"010-****-0119"},{"id":"FAM-020","name":"장승우","address":"서울특별시 강남구 가상로 20길 8","phone":"010-****-0120"}],"members":[{"id":"MEM-001","familyId":"FAM-001","relation":"본인","name":"김철수","birth":"1952-03-14"},{"id":"MEM-002","familyId":"FAM-001","relation":"배우자","name":"박영자","birth":"1954-07-21"},{"id":"MEM-003","familyId":"FAM-001","relation":"자녀","name":"김성민","birth":"1979-05-03"},{"id":"MEM-004","familyId":"FAM-001","relation":"자녀","name":"김성은","birth":"1982-11-19"},{"id":"MEM-005","familyId":"FAM-002","relation":"본인","name":"이순자","birth":"1948-10-02"},{"id":"MEM-006","familyId":"FAM-002","relation":"자녀","name":"박정훈","birth":"1974-04-18"},{"id":"MEM-007","familyId":"FAM-002","relation":"며느리","name":"최은영","birth":"1976-08-30"},{"id":"MEM-008","familyId":"FAM-002","relation":"손주","name":"박시우","birth":"2005-06-22"},{"id":"MEM-009","familyId":"FAM-003","relation":"본인","name":"박상철","birth":"1961-06-25"},{"id":"MEM-010","familyId":"FAM-003","relation":"배우자","name":"정미숙","birth":"1963-02-17"},{"id":"MEM-011","familyId":"FAM-003","relation":"자녀","name":"박지훈","birth":"1988-09-12"},{"id":"MEM-012","familyId":"FAM-003","relation":"자녀","name":"박지영","birth":"1991-12-05"},{"id":"MEM-013","familyId":"FAM-004","relation":"본인","name":"최영호","birth":"1957-12-09"},{"id":"MEM-014","familyId":"FAM-004","relation":"배우자","name":"한정옥","birth":"1959-08-14"},{"id":"MEM-015","familyId":"FAM-004","relation":"자녀","name":"최성우","birth":"1983-03-30"},{"id":"MEM-016","familyId":"FAM-004","relation":"손주","name":"최예준","birth":"2012-04-02"},{"id":"MEM-017","familyId":"FAM-005","relation":"본인","name":"정만수","birth":"1945-01-30"},{"id":"MEM-018","familyId":"FAM-005","relation":"배우자","name":"오복자","birth":"1947-05-06"},{"id":"MEM-019","familyId":"FAM-005","relation":"자녀","name":"정호영","birth":"1972-07-28"},{"id":"MEM-020","familyId":"FAM-005","relation":"사위","name":"윤태수","birth":"1974-02-15"},{"id":"MEM-021","familyId":"FAM-006","relation":"본인","name":"강기석","birth":"1968-04-11"},{"id":"MEM-022","familyId":"FAM-006","relation":"배우자","name":"윤혜경","birth":"1970-09-23"},{"id":"MEM-023","familyId":"FAM-006","relation":"자녀","name":"강민준","birth":"1997-01-15"},{"id":"MEM-024","familyId":"FAM-007","relation":"본인","name":"조승현","birth":"1965-08-19"},{"id":"MEM-025","familyId":"FAM-007","relation":"배우자","name":"김영림","birth":"1967-03-02"},{"id":"MEM-026","familyId":"FAM-007","relation":"자녀","name":"조은호","birth":"1992-05-27"},{"id":"MEM-027","familyId":"FAM-007","relation":"자녀","name":"조은비","birth":"1995-10-04"},{"id":"MEM-028","familyId":"FAM-008","relation":"본인","name":"임태식","birth":"1950-11-22"},{"id":"MEM-029","familyId":"FAM-008","relation":"배우자","name":"송명자","birth":"1952-06-15"},{"id":"MEM-030","familyId":"FAM-008","relation":"자녀","name":"임재현","birth":"1976-12-01"},{"id":"MEM-031","familyId":"FAM-008","relation":"손주","name":"임채원","birth":"2006-03-17"},{"id":"MEM-032","familyId":"FAM-009","relation":"본인","name":"한광수","birth":"1963-02-08"},{"id":"MEM-033","familyId":"FAM-009","relation":"배우자","name":"신옥란","birth":"1965-07-19"},{"id":"MEM-034","familyId":"FAM-009","relation":"자녀","name":"한지민","birth":"1990-01-23"},{"id":"MEM-035","familyId":"FAM-009","relation":"자녀","name":"한도현","birth":"1993-09-05"},{"id":"MEM-036","familyId":"FAM-010","relation":"본인","name":"서정웅","birth":"1971-09-14"},{"id":"MEM-037","familyId":"FAM-010","relation":"배우자","name":"이하나","birth":"1973-12-30"},{"id":"MEM-038","familyId":"FAM-010","relation":"자녀","name":"서예린","birth":"2002-04-21"},{"id":"MEM-039","familyId":"FAM-011","relation":"본인","name":"안병철","birth":"1954-05-27"},{"id":"MEM-040","familyId":"FAM-011","relation":"배우자","name":"홍경자","birth":"1956-01-12"},{"id":"MEM-041","familyId":"FAM-011","relation":"자녀","name":"안성호","birth":"1980-08-03"},{"id":"MEM-042","familyId":"FAM-011","relation":"손주","name":"안유진","birth":"2010-05-14"},{"id":"MEM-043","familyId":"FAM-012","relation":"본인","name":"신태현","birth":"1959-10-16"},{"id":"MEM-044","familyId":"FAM-012","relation":"배우자","name":"전혜숙","birth":"1961-04-28"},{"id":"MEM-045","familyId":"FAM-012","relation":"자녀","name":"신동현","birth":"1987-07-11"},{"id":"MEM-046","familyId":"FAM-013","relation":"본인","name":"송학수","birth":"1949-07-04"},{"id":"MEM-047","familyId":"FAM-013","relation":"배우자","name":"임순희","birth":"1951-03-18"},{"id":"MEM-048","familyId":"FAM-013","relation":"자녀","name":"송민석","birth":"1975-09-09"},{"id":"MEM-049","familyId":"FAM-013","relation":"손주","name":"송하린","birth":"2004-02-11"},{"id":"MEM-050","familyId":"FAM-014","relation":"본인","name":"권영식","birth":"1966-12-01"},{"id":"MEM-051","familyId":"FAM-014","relation":"배우자","name":"박현주","birth":"1968-08-06"},{"id":"MEM-052","familyId":"FAM-014","relation":"자녀","name":"권태윤","birth":"1994-06-17"},{"id":"MEM-053","familyId":"FAM-015","relation":"본인","name":"황석민","birth":"1953-03-20"},{"id":"MEM-054","familyId":"FAM-015","relation":"배우자","name":"김춘자","birth":"1955-10-25"},{"id":"MEM-055","familyId":"FAM-015","relation":"자녀","name":"황종민","birth":"1979-01-05"},{"id":"MEM-056","familyId":"FAM-015","relation":"손주","name":"유가은","birth":"2009-07-08"},{"id":"MEM-057","familyId":"FAM-016","relation":"본인","name":"오영수","birth":"1974-02-13"},{"id":"MEM-058","familyId":"FAM-016","relation":"배우자","name":"강지수","birth":"1976-06-09"},{"id":"MEM-059","familyId":"FAM-016","relation":"자녀","name":"오하람","birth":"2003-09-02"},{"id":"MEM-060","familyId":"FAM-017","relation":"본인","name":"배성호","birth":"1956-08-28"},{"id":"MEM-061","familyId":"FAM-017","relation":"배우자","name":"조정희","birth":"1958-05-11"},{"id":"MEM-062","familyId":"FAM-017","relation":"자녀","name":"배선우","birth":"1982-02-08"},{"id":"MEM-063","familyId":"FAM-017","relation":"손주","name":"배시윤","birth":"2014-03-05"},{"id":"MEM-064","familyId":"FAM-018","relation":"본인","name":"문재호","birth":"1960-11-07"},{"id":"MEM-065","familyId":"FAM-018","relation":"배우자","name":"신경애","birth":"1962-09-27"},{"id":"MEM-066","familyId":"FAM-018","relation":"자녀","name":"문하영","birth":"1989-04-14"},{"id":"MEM-067","familyId":"FAM-019","relation":"본인","name":"유재훈","birth":"1958-06-03"},{"id":"MEM-068","familyId":"FAM-019","relation":"배우자","name":"최미란","birth":"1960-02-19"},{"id":"MEM-069","familyId":"FAM-019","relation":"자녀","name":"유성민","birth":"1985-11-15"},{"id":"MEM-070","familyId":"FAM-019","relation":"손주","name":"유지우","birth":"2015-01-21"},{"id":"MEM-071","familyId":"FAM-020","relation":"본인","name":"장승우","birth":"1982-10-09"},{"id":"MEM-072","familyId":"FAM-020","relation":"배우자","name":"이수빈","birth":"1984-07-15"},{"id":"MEM-073","familyId":"FAM-020","relation":"자녀","name":"장이안","birth":"2011-03-22"}],"spirits":[{"id":"SPR-001","familyId":"FAM-001","relation":"망부","clan":"김해","title":"후인","name":"김두식","memorialDay":"음력 2월 15일"},{"id":"SPR-002","familyId":"FAM-001","relation":"망모","clan":"경주","title":"유인","name":"이말순","memorialDay":"음력 7월 8일"},{"id":"SPR-003","familyId":"FAM-002","relation":"망부","clan":"경주","title":"후인","name":"이기환","memorialDay":"음력 10월 3일"},{"id":"SPR-004","familyId":"FAM-002","relation":"망모","clan":"밀양","title":"유인","name":"박복순","memorialDay":"음력 5월 19일"},{"id":"SPR-005","familyId":"FAM-003","relation":"선고","clan":"밀양","title":"후인","name":"박만석","memorialDay":"음력 12월 4일"},{"id":"SPR-006","familyId":"FAM-003","relation":"선비","clan":"김해","title":"유인","name":"김옥선","memorialDay":"음력 3월 22일"},{"id":"SPR-007","familyId":"FAM-004","relation":"망부","clan":"전주","title":"후인","name":"최석봉","memorialDay":"음력 1월 11일"},{"id":"SPR-008","familyId":"FAM-004","relation":"망모","clan":"광산","title":"유인","name":"김순례","memorialDay":"음력 9월 6일"},{"id":"SPR-009","familyId":"FAM-005","relation":"망부","clan":"동래","title":"후인","name":"정기택","memorialDay":"음력 2월 2일"},{"id":"SPR-010","familyId":"FAM-005","relation":"망모","clan":"안동","title":"유인","name":"권정임","memorialDay":"음력 6월 24일"},{"id":"SPR-011","familyId":"FAM-005","relation":"조모","clan":"안동","title":"유인","name":"권달임","memorialDay":"음력 8월 16일"},{"id":"SPR-012","familyId":"FAM-006","relation":"망부","clan":"진주","title":"후인","name":"강병국","memorialDay":"음력 4월 9일"},{"id":"SPR-013","familyId":"FAM-006","relation":"망모","clan":"함안","title":"유인","name":"조옥희","memorialDay":"음력 11월 18일"},{"id":"SPR-014","familyId":"FAM-007","relation":"선고","clan":"창녕","title":"후인","name":"조영달","memorialDay":"음력 7월 21일"},{"id":"SPR-015","familyId":"FAM-007","relation":"선비","clan":"파평","title":"유인","name":"윤봉순","memorialDay":"음력 2월 27일"},{"id":"SPR-016","familyId":"FAM-008","relation":"망부","clan":"나주","title":"후인","name":"임환수","memorialDay":"음력 3월 8일"},{"id":"SPR-017","familyId":"FAM-008","relation":"망모","clan":"청주","title":"유인","name":"한복순","memorialDay":"음력 10월 15일"},{"id":"SPR-018","familyId":"FAM-009","relation":"망부","clan":"청주","title":"후인","name":"한석구","memorialDay":"음력 5월 5일"},{"id":"SPR-019","familyId":"FAM-009","relation":"망모","clan":"의령","title":"유인","name":"구말자","memorialDay":"음력 12월 20일"},{"id":"SPR-020","familyId":"FAM-010","relation":"선고","clan":"달성","title":"후인","name":"서동만","memorialDay":"음력 9월 12일"},{"id":"SPR-021","familyId":"FAM-010","relation":"선비","clan":"김해","title":"유인","name":"장정순","memorialDay":"음력 4월 26일"},{"id":"SPR-022","familyId":"FAM-011","relation":"망부","clan":"순흥","title":"후인","name":"안재호","memorialDay":"음력 1월 20일"},{"id":"SPR-023","familyId":"FAM-011","relation":"망모","clan":"진주","title":"유인","name":"정순임","memorialDay":"음력 7월 14일"},{"id":"SPR-024","familyId":"FAM-012","relation":"망부","clan":"평산","title":"후인","name":"신건수","memorialDay":"음력 3월 3일"},{"id":"SPR-025","familyId":"FAM-012","relation":"망모","clan":"연안","title":"유인","name":"차복례","memorialDay":"음력 6월 10일"},{"id":"SPR-026","familyId":"FAM-012","relation":"조모","clan":"연안","title":"유인","name":"차복순","memorialDay":"음력 11월 2일"},{"id":"SPR-027","familyId":"FAM-013","relation":"망부","clan":"은진","title":"후인","name":"송영수","memorialDay":"음력 2월 19일"},{"id":"SPR-028","familyId":"FAM-013","relation":"망모","clan":"전주","title":"유인","name":"이정옥","memorialDay":"음력 8월 5일"},{"id":"SPR-029","familyId":"FAM-014","relation":"선고","clan":"안동","title":"후인","name":"권상도","memorialDay":"음력 10월 22일"},{"id":"SPR-030","familyId":"FAM-014","relation":"선비","clan":"전주","title":"유인","name":"배점례","memorialDay":"음력 5월 11일"},{"id":"SPR-031","familyId":"FAM-015","relation":"망부","clan":"장수","title":"후인","name":"황태선","memorialDay":"음력 4월 14일"},{"id":"SPR-032","familyId":"FAM-015","relation":"망모","clan":"진주","title":"유인","name":"강점순","memorialDay":"음력 11월 25일"},{"id":"SPR-033","familyId":"FAM-016","relation":"망부","clan":"함양","title":"후인","name":"오명환","memorialDay":"음력 6월 7일"},{"id":"SPR-034","familyId":"FAM-016","relation":"망모","clan":"강릉","title":"유인","name":"최말연","memorialDay":"음력 1월 29일"},{"id":"SPR-035","familyId":"FAM-017","relation":"망부","clan":"분성","title":"후인","name":"배기석","memorialDay":"음력 8월 20일"},{"id":"SPR-036","familyId":"FAM-017","relation":"망모","clan":"성주","title":"유인","name":"이복남","memorialDay":"음력 3월 16일"},{"id":"SPR-037","familyId":"FAM-018","relation":"선고","clan":"남평","title":"후인","name":"문광식","memorialDay":"음력 12월 9일"},{"id":"SPR-038","familyId":"FAM-018","relation":"선비","clan":"창녕","title":"유인","name":"성복순","memorialDay":"음력 7월 3일"},{"id":"SPR-039","familyId":"FAM-019","relation":"망부","clan":"기계","title":"후인","name":"유영달","memorialDay":"음력 2월 8일"},{"id":"SPR-040","familyId":"FAM-019","relation":"망모","clan":"경주","title":"유인","name":"김복희","memorialDay":"음력 9월 18일"},{"id":"SPR-041","familyId":"FAM-020","relation":"망부","clan":"인동","title":"후인","name":"장기태","memorialDay":"음력 5월 23일"},{"id":"SPR-042","familyId":"FAM-020","relation":"망모","clan":"김해","title":"유인","name":"박정선","memorialDay":"음력 10월 7일"}],"prayers":[{"id":"PRY-001","familyId":"FAM-008","year":2025,"type":"초하루","date":"2025-01-29","amount":50000},{"id":"PRY-002","familyId":"FAM-003","year":2025,"type":"입춘기도","date":"2025-02-03","amount":100000},{"id":"PRY-003","familyId":"FAM-005","year":2025,"type":"입춘기도","date":"2025-02-03","amount":100000},{"id":"PRY-004","familyId":"FAM-008","year":2025,"type":"입춘기도","date":"2025-02-03","amount":100000},{"id":"PRY-005","familyId":"FAM-014","year":2025,"type":"입춘기도","date":"2025-02-03","amount":100000},{"id":"PRY-006","familyId":"FAM-004","year":2025,"type":"초하루","date":"2025-03-29","amount":50000},{"id":"PRY-007","familyId":"FAM-006","year":2025,"type":"초하루","date":"2025-04-28","amount":50000},{"id":"PRY-008","familyId":"FAM-003","year":2025,"type":"인등","date":"2025-05-05","amount":100000},{"id":"PRY-009","familyId":"FAM-013","year":2025,"type":"천도재","date":"2025-06-12","amount":300000},{"id":"PRY-010","familyId":"FAM-009","year":2025,"type":"초하루","date":"2025-06-25","amount":50000},{"id":"PRY-011","familyId":"FAM-012","year":2025,"type":"인등","date":"2025-07-15","amount":100000},{"id":"PRY-012","familyId":"FAM-001","year":2025,"type":"백중기도","date":"2025-08-18","amount":200000},{"id":"PRY-013","familyId":"FAM-002","year":2025,"type":"백중기도","date":"2025-08-18","amount":200000},{"id":"PRY-014","familyId":"FAM-004","year":2025,"type":"백중기도","date":"2025-08-18","amount":200000},{"id":"PRY-015","familyId":"FAM-005","year":2025,"type":"백중기도","date":"2025-08-18","amount":200000},{"id":"PRY-016","familyId":"FAM-007","year":2025,"type":"백중기도","date":"2025-08-18","amount":200000},{"id":"PRY-017","familyId":"FAM-009","year":2025,"type":"백중기도","date":"2025-08-18","amount":200000},{"id":"PRY-018","familyId":"FAM-011","year":2025,"type":"백중기도","date":"2025-08-18","amount":200000},{"id":"PRY-019","familyId":"FAM-017","year":2025,"type":"백중기도","date":"2025-08-18","amount":200000},{"id":"PRY-020","familyId":"FAM-019","year":2025,"type":"백중기도","date":"2025-08-18","amount":200000},{"id":"PRY-021","familyId":"FAM-018","year":2025,"type":"초하루","date":"2025-08-23","amount":50000},{"id":"PRY-022","familyId":"FAM-006","year":2025,"type":"인등","date":"2025-09-09","amount":100000},{"id":"PRY-023","familyId":"FAM-016","year":2025,"type":"인등","date":"2025-10-01","amount":100000},{"id":"PRY-024","familyId":"FAM-007","year":2025,"type":"천도재","date":"2025-10-10","amount":300000},{"id":"PRY-025","familyId":"FAM-002","year":2025,"type":"천도재","date":"2025-11-02","amount":300000},{"id":"PRY-026","familyId":"FAM-001","year":2025,"type":"초하루","date":"2025-11-20","amount":50000},{"id":"PRY-027","familyId":"FAM-015","year":2025,"type":"초하루","date":"2025-11-20","amount":50000},{"id":"PRY-028","familyId":"FAM-010","year":2025,"type":"인등","date":"2025-12-01","amount":100000},{"id":"PRY-029","familyId":"FAM-001","year":2026,"type":"초하루","date":"2026-01-29","amount":50000},{"id":"PRY-030","familyId":"FAM-018","year":2026,"type":"초하루","date":"2026-01-29","amount":50000},{"id":"PRY-031","familyId":"FAM-003","year":2026,"type":"입춘기도","date":"2026-02-04","amount":100000},{"id":"PRY-032","familyId":"FAM-005","year":2026,"type":"입춘기도","date":"2026-02-04","amount":100000},{"id":"PRY-033","familyId":"FAM-010","year":2026,"type":"입춘기도","date":"2026-02-04","amount":100000},{"id":"PRY-034","familyId":"FAM-014","year":2026,"type":"입춘기도","date":"2026-02-04","amount":100000},{"id":"PRY-035","familyId":"FAM-020","year":2026,"type":"입춘기도","date":"2026-02-04","amount":100000},{"id":"PRY-036","familyId":"FAM-013","year":2026,"type":"초하루","date":"2026-02-17","amount":50000},{"id":"PRY-037","familyId":"FAM-002","year":2026,"type":"인등","date":"2026-03-01","amount":100000},{"id":"PRY-038","familyId":"FAM-016","year":2026,"type":"초하루","date":"2026-03-19","amount":50000},{"id":"PRY-039","familyId":"FAM-008","year":2026,"type":"인등","date":"2026-04-08","amount":100000},{"id":"PRY-040","familyId":"FAM-003","year":2026,"type":"초하루","date":"2026-04-17","amount":50000},{"id":"PRY-041","familyId":"FAM-011","year":2026,"type":"천도재","date":"2026-05-15","amount":300000},{"id":"PRY-042","familyId":"FAM-006","year":2026,"type":"초하루","date":"2026-05-16","amount":50000},{"id":"PRY-043","familyId":"FAM-012","year":2026,"type":"인등","date":"2026-05-20","amount":100000},{"id":"PRY-044","familyId":"FAM-014","year":2026,"type":"인등","date":"2026-06-01","amount":100000},{"id":"PRY-045","familyId":"FAM-004","year":2026,"type":"초하루","date":"2026-06-15","amount":50000},{"id":"PRY-046","familyId":"FAM-006","year":2026,"type":"초하루","date":"2026-07-14","amount":50000},{"id":"PRY-047","familyId":"FAM-001","year":2026,"type":"백중기도","date":"2026-08-05","amount":200000},{"id":"PRY-048","familyId":"FAM-002","year":2026,"type":"백중기도","date":"2026-08-05","amount":200000},{"id":"PRY-049","familyId":"FAM-004","year":2026,"type":"백중기도","date":"2026-08-05","amount":200000},{"id":"PRY-050","familyId":"FAM-005","year":2026,"type":"백중기도","date":"2026-08-05","amount":200000},{"id":"PRY-051","familyId":"FAM-007","year":2026,"type":"백중기도","date":"2026-08-05","amount":200000},{"id":"PRY-052","familyId":"FAM-009","year":2026,"type":"백중기도","date":"2026-08-05","amount":200000},{"id":"PRY-053","familyId":"FAM-011","year":2026,"type":"백중기도","date":"2026-08-05","amount":200000},{"id":"PRY-054","familyId":"FAM-013","year":2026,"type":"백중기도","date":"2026-08-05","amount":200000},{"id":"PRY-055","familyId":"FAM-015","year":2026,"type":"백중기도","date":"2026-08-05","amount":200000},{"id":"PRY-056","familyId":"FAM-017","year":2026,"type":"백중기도","date":"2026-08-05","amount":200000},{"id":"PRY-057","familyId":"FAM-019","year":2026,"type":"백중기도","date":"2026-08-05","amount":200000},{"id":"PRY-058","familyId":"FAM-008","year":2026,"type":"초하루","date":"2026-08-13","amount":50000},{"id":"PRY-059","familyId":"FAM-004","year":2026,"type":"천도재","date":"2026-09-20","amount":300000},{"id":"PRY-060","familyId":"FAM-010","year":2026,"type":"초하루","date":"2026-10-10","amount":50000}]};
+/* <SEED_JSON_END> */
+
+window.TBL_INITIAL_PAGE = '__TBL_INITIAL_PAGE__';
+
+/* ==========================================================================
+   2. 공통 도우미
+   ========================================================================== */
+
+var PRAYER_TYPES = ['백중기도', '초하루', '인등', '입춘기도', '천도재'];
+var DEFAULT_FEE = { '백중기도': 200000, '초하루': 50000, '인등': 100000, '입춘기도': 100000, '천도재': 300000 };
+var RELATIONS = ['본인', '배우자', '자녀', '손주', '며느리', '사위', '기타'];
+var SPIRIT_RELATIONS = ['망부', '망모', '선고', '선비', '조부', '조모', '기타'];
+var TITLES = ['후인', '유인'];
+var CLANS = ['김해', '경주', '밀양', '전주', '동래', '진주', '창녕', '파평', '안동', '청주', '광산', '의령',
+  '달성', '순흥', '연안', '은진', '함양', '강릉', '분성', '성주', '남평', '기계', '인동', '나주', '함안',
+  '장수', '평산', '수원', '제주', '완산', '남양', '장흥', '남원', '단양', '영양', '청송', '광주'];
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function fmtNum(n) {
+  return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function won(n) { return fmtNum(n) + '원'; }
+function pad2(n) { n = Number(n) || 0; return n < 10 ? '0' + n : String(n); }
+function pad3(n) { n = Number(n) || 0; return n < 10 ? '00' + n : (n < 100 ? '0' + n : String(n)); }
+function numOfId(id, prefix) {
+  var m = new RegExp('^' + prefix + '-(\\d+)$').exec(String(id == null ? '' : id));
+  return m ? Number(m[1]) : 0;
+}
+function nextId(prefix, ids) {
+  var max = 0;
+  for (var i = 0; i < ids.length; i++) { var n = numOfId(ids[i], prefix); if (n > max) max = n; }
+  return prefix + '-' + pad3(max + 1);
+}
+function localTodayStr() {
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function localNowStr() {
+  var d = new Date();
+  return localTodayStr() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+}
+function parseDateParts(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s == null ? '' : s).trim());
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if (y < 1900 || y > 2100) return null;
+  var dt = new Date(y, mo - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+  return { y: y, m: mo, d: d };
+}
+function calcAge(birth, todayStr) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(birth == null ? '' : birth));
+  if (!m) return null;
+  var t = (todayStr || localTodayStr()).split('-');
+  var ty = Number(t[0]), tm = Number(t[1]), td = Number(t[2]);
+  var age = ty - Number(m[1]);
+  if (tm < Number(m[2]) || (tm === Number(m[2]) && td < Number(m[3]))) age -= 1;
+  return age >= 0 ? age : null;
+}
+function spiritLine(s) {
+  return String(s.relation || '') + ' ' + String(s.clan || '') + ' ' + String(s.title || '') + ' ' + String(s.name || '') + ' 영가';
+}
+function inferTitle(relation) {
+  if (relation === '망모' || relation === '조모' || relation === '선비') return '유인';
+  if (relation === '망부' || relation === '조부' || relation === '선고') return '후인';
+  return '';
+}
+function relationOrder(rel) {
+  var order = { '본인': 1, '배우자': 2, '자녀': 3, '며느리': 4, '사위': 5, '손주': 6, '기타': 9 };
+  return order[rel] || 8;
+}
+function spiritOrder(rel) {
+  var order = { '망부': 1, '망모': 2, '선고': 3, '선비': 4, '조부': 5, '조모': 6, '기타': 9 };
+  return order[rel] || 8;
+}
+function isBlank(v) { return v === '' || v === null || v === undefined || String(v).trim() === ''; }
+function numberToKoreanWon(n) {
+  n = Math.floor(Math.abs(Number(n) || 0));
+  if (n === 0) return '영 원';
+  var units = ['', '만', '억', '조'];
+  var digits = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  var small = ['', '십', '백', '천'];
+  var groups = [];
+  var temp = n;
+  while (temp > 0) { groups.push(temp % 10000); temp = Math.floor(temp / 10000); }
+  var out = [];
+  for (var gi = groups.length - 1; gi >= 0; gi--) {
+    var g = groups[gi];
+    if (!g) continue;
+    var gs = String(g);
+    var s = '';
+    for (var i = 0; i < gs.length; i++) {
+      var d = Number(gs.charAt(i));
+      var pos = gs.length - 1 - i;
+      if (d === 0) continue;
+      if (d === 1 && pos > 0) s += small[pos];
+      else s += digits[d] + small[pos];
+    }
+    out.push(s + units[gi]);
+  }
+  return out.join(' ') + ' 원';
+}
+
+function requireText(v, label, maxLen) {
+  var s = String(v == null ? '' : v).trim();
+  if (!s) throw new Error(label + '을(를) 입력해 주세요.');
+  if (maxLen && s.length > maxLen) throw new Error(label + '은(는) ' + maxLen + '자 이하로 적어 주세요.');
+  return s;
+}
+function normalizePhone(v) {
+  var s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  if (/^010-\*{4}-\d{4}$/.test(s)) return s;
+  var d = s.replace(/[^0-9]/g, '');
+  if (d.length === 11 && d.indexOf('010') === 0) return '010-' + d.slice(3, 7) + '-' + d.slice(7);
+  if (d.length === 10 && d.indexOf('010') === 0) return '010-' + d.slice(2, 6) + '-' + d.slice(6);
+  throw new Error('연락처는 010으로 시작하는 휴대전화 번호(예: 010-****-0000)로 적어 주세요.');
+}
+function requireDateStr(v, label) {
+  var s = String(v == null ? '' : v).trim();
+  if (!parseDateParts(s)) throw new Error(label + '은(는) YYYY-MM-DD 형식의 날짜로 적어 주세요.');
+  return s;
+}
+function requireAmount(v) {
+  var s = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+  var n = Number(s);
+  if (!s || !isFinite(n) || n <= 0) throw new Error('기도비는 1원 이상의 숫자로 적어 주세요.');
+  return Math.round(n);
+}
+
+function loadJson(key, fallback) {
+  try { var s = localStorage.getItem(key); return s ? JSON.parse(s) : fallback; } catch (e) { return fallback; }
+}
+function saveJson(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* 저장을 못 해도 화면은 돈다 */ }
+}
+
+/* ==========================================================================
+   3. demo-store : 브라우저에서 바로 열었을 때의 체험 모드 (20가족)
+   GAS 서버(Code.gs)와 같은 응답 모양을 돌려준다.
+   ========================================================================== */
+
+(function () {
+  var STORE_KEY = 'tbl_demo_store_v1';
+  var FEMALE_SPIRIT = { '망모': true, '조모': true, '선비': true };
+  var MALE_SPIRIT = { '망부': true, '조부': true, '선고': true };
+
+  function cloneSeed() {
+    var s = window.TBL_SEED || {};
+    return JSON.parse(JSON.stringify({
+      families: s.families || [], members: s.members || [],
+      spirits: s.spirits || [], prayers: s.prayers || []
+    }));
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && Array.isArray(d.families) && Array.isArray(d.members) && Array.isArray(d.spirits) && Array.isArray(d.prayers)) return d;
+      }
+    } catch (e) { /* 무시하고 시드로 시작 */ }
+    return cloneSeed();
+  }
+  var db = load();
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); } catch (e) {} }
+  function reset() { db = cloneSeed(); save(); }
+  function findFamily(familyId) {
+    for (var i = 0; i < db.families.length; i++) if (db.families[i].id === familyId) return db.families[i];
+    return null;
+  }
+  function groupBy(list, key) {
+    var map = {};
+    for (var i = 0; i < list.length; i++) {
+      var k = list[i][key];
+      if (!map[k]) map[k] = [];
+      map[k].push(list[i]);
+    }
+    return map;
+  }
+  function baekjungFamilies(data) {
+    var famSet = {};
+    data.families.forEach(function (f) { famSet[f.id] = true; });
+    var hit = {};
+    data.prayers.forEach(function (p) { if (p.type === '백중기도' && famSet[p.familyId]) hit[p.familyId] = true; });
+    return Object.keys(hit).length;
+  }
+
+  function apiBootstrap() {
+    var famSet = {};
+    db.families.forEach(function (f) { famSet[f.id] = true; });
+    var yearsMap = {}, typesMap = {}, baekMap = {}, baekByYearMap = {};
+    var i;
+    for (i = 0; i < db.prayers.length; i++) {
+      var p = db.prayers[i];
+      if (!famSet[p.familyId]) continue;
+      if (p.year) yearsMap[String(p.year)] = true;
+      if (p.type) typesMap[p.type] = true;
+      if (p.type === '백중기도') { baekMap[p.familyId] = true; var yk = String(p.year); if (!baekByYearMap[yk]) baekByYearMap[yk] = {}; baekByYearMap[yk][p.familyId] = true; }
+    }
+    var years = Object.keys(yearsMap).sort();
+    if (!years.length) years = [localTodayStr().slice(0, 4)];
+    var types = PRAYER_TYPES.slice();
+    Object.keys(typesMap).forEach(function (t) { if (types.indexOf(t) === -1) types.push(t); });
+    var baekByYear = {};
+    Object.keys(baekByYearMap).sort().forEach(function (y) { baekByYear[y] = Object.keys(baekByYearMap[y]).length; });
+    return {
+      ok: true,
+      counts: {
+        families: db.families.length, members: db.members.length,
+        spirits: db.spirits.length, prayers: db.prayers.length,
+        baekjungFamilies: Object.keys(baekMap).length
+      },
+      baekjungByYear: baekByYear,
+      years: years,
+      prayerTypes: types,
+      nextIds: {
+        family: nextId('FAM', db.families.map(function (f) { return f.id; })),
+        member: nextId('MEM', db.members.map(function (m) { return m.id; })),
+        spirit: nextId('SPR', db.spirits.map(function (s) { return s.id; })),
+        prayer: nextId('PRY', db.prayers.map(function (p) { return p.id; }))
+      },
+      today: localTodayStr(),
+      generatedAt: localNowStr(),
+      tz: 'Asia/Seoul'
+    };
+  }
+
+  function apiSearchBelievers(payload) {
+    payload = payload || {};
+    var q = String(payload.q == null ? '' : payload.q).trim();
+    var ql = q.toLowerCase();
+    var qd = q.replace(/[^0-9]/g, '');
+    var isPhoneQuery = /^[0-9\-\*\s]+$/.test(q) && qd.length >= 2;
+    var memByFam = groupBy(db.members, 'familyId');
+    var sprByFam = groupBy(db.spirits, 'familyId');
+    var pryByFam = groupBy(db.prayers, 'familyId');
+    var results = [];
+    for (var i = 0; i < db.families.length; i++) {
+      var f = db.families[i];
+      var members = memByFam[f.id] || [], spirits = sprByFam[f.id] || [], prayers = pryByFam[f.id] || [];
+      var matchedBy = [], matches = [], score = 0;
+      if (q !== '') {
+        if (f.id.toLowerCase().indexOf(ql) !== -1) { matchedBy.push('가족ID'); matches.push(f.id); score = Math.max(score, f.id.toLowerCase() === ql ? 100 : 60); }
+        if (f.name.indexOf(q) !== -1) { matchedBy.push('대표자'); matches.push('대표자 ' + f.name); score = Math.max(score, 80); }
+        if (f.address.indexOf(q) !== -1) { matchedBy.push('주소'); matches.push(f.address); score = Math.max(score, 40); }
+        if (f.phone.indexOf(q) !== -1 || (isPhoneQuery && f.phone.replace(/[^0-9]/g, '').indexOf(qd) !== -1)) { matchedBy.push('연락처'); matches.push('연락처 ' + f.phone); score = Math.max(score, 50); }
+        var j;
+        for (j = 0; j < members.length; j++) {
+          if (members[j].name.indexOf(q) !== -1) {
+            if (matchedBy.indexOf('구성원') === -1) matchedBy.push('구성원');
+            matches.push('구성원 ' + members[j].name + ' (' + members[j].relation + ')');
+            score = Math.max(score, 70);
+          }
+        }
+        for (j = 0; j < spirits.length; j++) {
+          if (spirits[j].name.indexOf(q) !== -1) {
+            if (matchedBy.indexOf('영가') === -1) matchedBy.push('영가');
+            matches.push('영가 ' + spirits[j].name + ' (' + spirits[j].relation + ')');
+            score = Math.max(score, 65);
+          }
+        }
+        if (!matchedBy.length) continue;
+      }
+      var totalsByYear = {}, totalsByYearType = {}, countsByYearType = {}, totalAmount = 0;
+      for (var k = 0; k < prayers.length; k++) {
+        var pr = prayers[k]; var yk = String(pr.year); var tk = yk + '|' + pr.type;
+        totalsByYear[yk] = (totalsByYear[yk] || 0) + pr.amount;
+        totalsByYearType[tk] = (totalsByYearType[tk] || 0) + pr.amount;
+        countsByYearType[tk] = (countsByYearType[tk] || 0) + 1;
+        totalAmount += pr.amount;
+      }
+      results.push({
+        familyId: f.id, name: f.name, address: f.address, phone: f.phone,
+        memberCount: members.length, spiritCount: spirits.length, prayerCount: prayers.length,
+        totalAmount: totalAmount, totalsByYear: totalsByYear,
+        totalsByYearType: totalsByYearType, countsByYearType: countsByYearType,
+        matchedBy: matchedBy, matches: matches.slice(0, 6), _score: score
+      });
+    }
+    if (q !== '') {
+      results.sort(function (a, b) { if (b._score !== a._score) return b._score - a._score; return numOfId(a.familyId, 'FAM') - numOfId(b.familyId, 'FAM'); });
+    } else {
+      results.sort(function (a, b) { return numOfId(a.familyId, 'FAM') - numOfId(b.familyId, 'FAM'); });
+    }
+    for (i = 0; i < results.length; i++) delete results[i]._score;
+    var total = results.length;
+    var limit = Number(payload.limit);
+    if (limit > 0 && results.length > limit) results = results.slice(0, limit);
+    return { ok: true, q: q, total: total, results: results };
+  }
+
+  function apiGetFamilyDetail(payload) {
+    payload = payload || {};
+    var familyId = String(payload.familyId == null ? '' : payload.familyId).trim().toUpperCase();
+    var fam = findFamily(familyId);
+    if (!fam) return { ok: false, error: '가족을 찾을 수 없습니다: ' + familyId };
+    var today = localTodayStr();
+    var members = db.members.filter(function (m) { return m.familyId === familyId; }).map(function (m) {
+      return { id: m.id, relation: m.relation, name: m.name, birth: m.birth, age: calcAge(m.birth, today) };
+    });
+    members.sort(function (a, b) {
+      var ra = relationOrder(a.relation), rb = relationOrder(b.relation);
+      if (ra !== rb) return ra - rb;
+      if (a.birth !== b.birth) return a.birth < b.birth ? -1 : 1;
+      return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+    });
+    var spirits = db.spirits.filter(function (s) { return s.familyId === familyId; }).map(function (s) {
+      return { id: s.id, relation: s.relation, clan: s.clan, title: s.title, name: s.name, memorialDay: s.memorialDay, line: spiritLine(s) };
+    });
+    spirits.sort(function (a, b) {
+      var ra = spiritOrder(a.relation), rb = spiritOrder(b.relation);
+      if (ra !== rb) return ra - rb;
+      return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+    });
+    var prayers = db.prayers.filter(function (p) { return p.familyId === familyId; }).map(function (p) {
+      return { id: p.id, year: p.year, type: p.type, date: p.date, amount: p.amount };
+    });
+    prayers.sort(function (a, b) { if (a.date !== b.date) return a.date < b.date ? 1 : -1; return a.id < b.id ? 1 : -1; });
+    var yearMap = {}, totalAmount = 0;
+    prayers.forEach(function (p) {
+      var yk = String(p.year);
+      if (!yearMap[yk]) yearMap[yk] = { year: Number(p.year), count: 0, amount: 0 };
+      yearMap[yk].count++; yearMap[yk].amount += p.amount; totalAmount += p.amount;
+    });
+    var totalsByYear = Object.keys(yearMap).sort().map(function (y) { return yearMap[y]; });
+    return {
+      ok: true, family: { id: fam.id, name: fam.name, address: fam.address, phone: fam.phone },
+      members: members, spirits: spirits, prayers: prayers,
+      totalsByYear: totalsByYear, totalAmount: totalAmount, prayerCount: prayers.length, today: today
+    };
+  }
+
+  function apiGetTaxReceipt(payload) {
+    payload = payload || {};
+    var familyId = String(payload.familyId == null ? '' : payload.familyId).trim().toUpperCase();
+    var year = Number(payload.year || 0);
+    var ptype = String(payload.prayerType == null ? '' : payload.prayerType).trim();
+    if (!familyId) return { ok: false, error: '확인서를 만들 가족을 골라 주세요.' };
+    if (!year) return { ok: false, error: '귀속 연도를 골라 주세요.' };
+    var fam = findFamily(familyId);
+    if (!fam) return { ok: false, error: '가족을 찾을 수 없습니다: ' + familyId };
+    var rows = db.prayers.filter(function (p) {
+      return p.familyId === familyId && Number(p.year) === year && (!ptype || p.type === ptype);
+    }).map(function (p) { return { id: p.id, date: p.date, type: p.type, amount: p.amount }; });
+    rows.sort(function (a, b) { if (a.date !== b.date) return a.date < b.date ? -1 : 1; return a.id < b.id ? -1 : 1; });
+    var entries = [], totalAmount = 0, byType = {}, typeCount = {};
+    rows.forEach(function (p, i) {
+      entries.push({ no: i + 1, id: p.id, date: p.date, type: p.type, amount: p.amount });
+      totalAmount += p.amount;
+      byType[p.type] = (byType[p.type] || 0) + p.amount;
+      typeCount[p.type] = (typeCount[p.type] || 0) + 1;
+    });
+    var order = PRAYER_TYPES.slice();
+    Object.keys(byType).forEach(function (t) { if (order.indexOf(t) === -1) order.push(t); });
+    var subtotalByType = [];
+    order.forEach(function (t) { if (byType[t]) subtotalByType.push({ type: t, count: typeCount[t], amount: byType[t] }); });
+    var receipt = {
+      receiptNo: year + '-' + familyId, title: '기도비 납부내역 확인서', purpose: '연말정산용',
+      year: year, period: year + '-01-01 ~ ' + year + '-12-31',
+      familyId: familyId, familyName: fam.name, address: fam.address, phone: fam.phone,
+      prayerType: ptype || '전체', count: entries.length, entries: entries, subtotalByType: subtotalByType,
+      totalAmount: totalAmount, totalAmountFormatted: fmtNum(totalAmount),
+      totalKorean: totalAmount > 0 ? ('금 ' + numberToKoreanWon(totalAmount) + '정') : '영 원',
+      totalKoreanPlain: numberToKoreanWon(totalAmount),
+      issuedAt: localTodayStr(), issuerBlank: { templeName: '', seal: '' }
+    };
+    return { ok: true, receipt: receipt };
+  }
+
+  function apiGetPrayerCards(payload) {
+    payload = payload || {};
+    var year = Number(payload.year || 0);
+    var ptype = String(payload.prayerType == null ? '' : payload.prayerType).trim() || '백중기도';
+    var cardType = String(payload.cardType == null ? '' : payload.cardType).toLowerCase() === 'spirit' ? 'spirit' : 'live';
+    if (!year) {
+      var ys = {};
+      db.prayers.forEach(function (p) { if (p.year) ys[p.year] = true; });
+      var years = Object.keys(ys).map(Number).sort(function (a, b) { return a - b; });
+      year = years.length ? years[years.length - 1] : Number(localTodayStr().slice(0, 4));
+    }
+    var famById = {};
+    db.families.forEach(function (f) { famById[f.id] = f; });
+    var hitFams = {}, dateByFam = {};
+    db.prayers.forEach(function (p) {
+      if (Number(p.year) !== year || p.type !== ptype || !famById[p.familyId]) return;
+      hitFams[p.familyId] = true;
+      if (!dateByFam[p.familyId] || p.date > dateByFam[p.familyId]) dateByFam[p.familyId] = p.date;
+    });
+    var famIds = Object.keys(hitFams).sort(function (a, b) { return numOfId(a, 'FAM') - numOfId(b, 'FAM'); });
+    var memByFam = groupBy(db.members, 'familyId');
+    var sprByFam = groupBy(db.spirits, 'familyId');
+    var today = localTodayStr();
+    var cards = famIds.map(function (fid) {
+      var f = famById[fid];
+      var card = { familyId: fid, familyName: f.name, address: f.address, phone: f.phone, year: year, prayerType: ptype, prayerDate: dateByFam[fid] || '' };
+      if (cardType === 'live') {
+        var ms = (memByFam[fid] || []).slice();
+        ms.sort(function (a, b) {
+          var ra = relationOrder(a.relation), rb = relationOrder(b.relation);
+          if (ra !== rb) return ra - rb;
+          if (a.birth !== b.birth) return a.birth < b.birth ? -1 : 1;
+          return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+        });
+        card.members = ms.map(function (m) { return { relation: m.relation, birth: m.birth, name: m.name, age: calcAge(m.birth, today) }; });
+        card.memberLines = ms.map(function (m) { return m.relation + ' · ' + m.birth + ' · ' + m.name; });
+      } else {
+        var ss = (sprByFam[fid] || []).slice();
+        ss.sort(function (a, b) {
+          var ra = spiritOrder(a.relation), rb = spiritOrder(b.relation);
+          if (ra !== rb) return ra - rb;
+          return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+        });
+        card.spirits = ss.map(function (s) {
+          return { id: s.id, relation: s.relation, clan: s.clan, title: s.title, name: s.name, memorialDay: s.memorialDay, line: spiritLine(s), memorialText: s.memorialDay ? ('제사일 ' + s.memorialDay) : '' };
+        });
+        card.lines = card.spirits.map(function (s) { return s.line; });
+      }
+      return card;
+    });
+    return { ok: true, year: year, prayerType: ptype, cardType: cardType, count: cards.length, cards: cards };
+  }
+
+  function apiAddFamily(p) {
+    p = p || {};
+    var name = requireText(p.name != null ? p.name : p.familyName, '가족대표 이름', 30);
+    var address = requireText(p.address, '주소', 120);
+    var phone = normalizePhone(p.phone);
+    var newId = nextId('FAM', db.families.map(function (f) { return f.id; }));
+    var fam = { id: newId, name: name, address: address, phone: phone };
+    db.families.push(fam); save();
+    return { ok: true, id: newId, family: fam, message: '가족을 등록했습니다: ' + newId };
+  }
+  function apiAddMember(p) {
+    p = p || {};
+    var familyId = requireText(p.familyId, '가족ID', 20).toUpperCase();
+    var relation = requireText(p.relation, '관계', 20);
+    var name = requireText(p.name, '이름', 30);
+    var birth = requireDateStr(p.birth, '생년월일');
+    if (!findFamily(familyId)) throw new Error('가족대장에 없는 가족ID입니다: ' + familyId);
+    var newId = nextId('MEM', db.members.map(function (m) { return m.id; }));
+    var member = { id: newId, familyId: familyId, relation: relation, name: name, birth: birth };
+    db.members.push(member); save();
+    return { ok: true, id: newId, member: member, message: '구성원을 등록했습니다: ' + newId };
+  }
+  function apiAddSpirit(p) {
+    p = p || {};
+    var familyId = requireText(p.familyId, '가족ID', 20).toUpperCase();
+    var relation = requireText(p.relation, '망인관계', 20);
+    var clan = requireText(p.clan, '본관', 20);
+    var name = requireText(p.name, '영가이름', 30);
+    var memorialDay = String(p.memorialDay == null ? '' : p.memorialDay).trim();
+    var title = String(p.title == null ? '' : p.title).trim();
+    var inferred = inferTitle(relation);
+    if (!title) title = inferred;
+    if (TITLES.indexOf(title) === -1) throw new Error('호칭은 후인(남성) 또는 유인(여성) 중에서 골라 주세요.');
+    if (inferred && title !== inferred) throw new Error(relation + '은(는) ' + inferred + '으로 적습니다. (남성은 후인, 여성은 유인)');
+    if (!findFamily(familyId)) throw new Error('가족대장에 없는 가족ID입니다: ' + familyId);
+    var newId = nextId('SPR', db.spirits.map(function (s) { return s.id; }));
+    var spirit = { id: newId, familyId: familyId, relation: relation, clan: clan, title: title, name: name, memorialDay: memorialDay };
+    db.spirits.push(spirit); save();
+    var line = spiritLine(spirit);
+    return { ok: true, id: newId, line: line, spirit: spirit, message: '영가를 등록했습니다: ' + newId + ' (' + line + ')' };
+  }
+  function apiAddPrayer(p) {
+    p = p || {};
+    var familyId = requireText(p.familyId, '가족ID', 20).toUpperCase();
+    var year = Number(p.year);
+    if (!(year >= 2000 && year <= 2100) || Math.floor(year) !== year) throw new Error('접수년도는 4자리 연도로 적어 주세요.');
+    var ptype = requireText(p.type != null ? p.type : p.prayerType, '기도종류', 20);
+    var dateStr = requireDateStr(p.date != null ? p.date : p.prayerDate, '기도접수일');
+    var amount = requireAmount(p.amount);
+    if (!findFamily(familyId)) throw new Error('가족대장에 없는 가족ID입니다: ' + familyId);
+    var newId = nextId('PRY', db.prayers.map(function (q) { return q.id; }));
+    var prayer = { id: newId, familyId: familyId, year: year, type: ptype, date: dateStr, amount: amount };
+    db.prayers.push(prayer); save();
+    return { ok: true, id: newId, prayer: prayer, message: '기도접수를 등록했습니다: ' + newId };
+  }
+  function apiUpdatePrayer(p) {
+    p = p || {};
+    var id = requireText(p.id != null ? p.id : p.prayerId, '접수ID', 20).toUpperCase();
+    var cur = null;
+    for (var i = 0; i < db.prayers.length; i++) if (db.prayers[i].id === id) { cur = db.prayers[i]; break; }
+    if (!cur) throw new Error('기도접수 내역을 찾을 수 없습니다: ' + id);
+    var year = (p.year === undefined || p.year === null || p.year === '') ? cur.year : Number(p.year);
+    if (!(year >= 2000 && year <= 2100) || Math.floor(year) !== year) throw new Error('접수년도는 4자리 연도로 적어 주세요.');
+    var ptype = (p.type === undefined || p.type === null || p.type === '') ? cur.type : requireText(p.type, '기도종류', 20);
+    var dateStr = (p.date === undefined || p.date === null || p.date === '') ? cur.date : requireDateStr(p.date, '기도접수일');
+    var amount = (p.amount === undefined || p.amount === null || p.amount === '') ? cur.amount : requireAmount(p.amount);
+    cur.year = year; cur.type = ptype; cur.date = dateStr; cur.amount = amount; save();
+    return { ok: true, id: id, prayer: { id: id, familyId: cur.familyId, year: year, type: ptype, date: dateStr, amount: amount }, message: '기도접수 내역을 수정했습니다: ' + id };
+  }
+  function apiDeletePrayer(p) {
+    p = p || {};
+    var id = requireText(p.id != null ? p.id : p.prayerId, '접수ID', 20).toUpperCase();
+    for (var i = 0; i < db.prayers.length; i++) {
+      if (db.prayers[i].id === id) { db.prayers.splice(i, 1); save(); return { ok: true, deletedId: id, message: '기도접수 내역을 삭제했습니다: ' + id }; }
+    }
+    throw new Error('기도접수 내역을 찾을 수 없습니다: ' + id);
+  }
+
+  var HANDLERS = {
+    bootstrap: apiBootstrap,
+    searchBelievers: apiSearchBelievers,
+    getFamilyDetail: apiGetFamilyDetail,
+    getTaxReceipt: apiGetTaxReceipt,
+    getPrayerCards: apiGetPrayerCards,
+    addFamily: apiAddFamily,
+    addMember: apiAddMember,
+    addSpirit: apiAddSpirit,
+    addPrayer: apiAddPrayer,
+    updatePrayer: apiUpdatePrayer,
+    deletePrayer: apiDeletePrayer
+  };
+
+  function api(action, payload) {
+    try {
+      var name = String(action == null ? '' : action);
+      if (!Object.prototype.hasOwnProperty.call(HANDLERS, name)) return { ok: false, error: '허용되지 않은 요청입니다: ' + name };
+      return HANDLERS[name](payload || {});
+    } catch (e) {
+      return { ok: false, error: (e && e.message) ? e.message : String(e) };
+    }
+  }
+
+  window.TBL_DEMO = {
+    api: api,
+    reset: reset,
+    getData: function () { return JSON.parse(JSON.stringify(db)); },
+    STORE_KEY: STORE_KEY
+  };
+})();
+
+/* ==========================================================================
+   4. 화면 상태와 서버 연결
+   ========================================================================== */
+
+var SETTINGS_KEY = 'tbl_tablet_settings_v1';
+var DONE_KEY = 'tbl_tablet_done_v1';
+
+var State = {
+  mode: 'loading',
+  boot: null,
+  tab: 'search',
+  allFamilies: null,
+  search: { q: '', results: [], total: 0, selectedId: null, detail: null },
+  tax: { year: '', type: '', q: '', selectedId: null, receipt: null, sub: 'pray' },
+  tablet: {
+    year: '', prayerType: '백중기도', cardType: 'live', view: 'single', index: 0,
+    fontPx: 36, night: false, cards: [], done: {}, loadedKey: '', focusFamily: null, seq: 0
+  },
+  reg: { pryYear: '', pryType: '백중기도', pryAmountAuto: true }
+};
+var searchSeq = 0;
+var searchTimer = null;
+
+function isGasMode() {
+  return !!(window.google && window.google.script && window.google.script.run
+    && typeof window.google.script.run.withSuccessHandler === 'function');
+}
+
+function callApi(action, payload, cb) {
+  if (!isGasMode()) {
+    var res = window.TBL_DEMO.api(action, payload || {});
+    setTimeout(function () { cb(res); }, 0);
+    return;
+  }
+  google.script.run
+    .withSuccessHandler(function (r) { cb(r); })
+    .withFailureHandler(function (err) {
+      cb({ ok: false, error: (err && err.message) ? err.message : '서버와 통신하지 못했습니다. 잠시 뒤 다시 시도해 주세요.' });
+    })
+    .api(action, payload || {});
+}
+
+function apiPromise(action, payload) {
+  return new Promise(function (resolve) {
+    callApi(action, payload, function (res) {
+      resolve(res || { ok: false, error: '응답이 없습니다.' });
+    });
+  });
+}
+
+function showToast(msg) {
+  var el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('is-show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function () { el.classList.remove('is-show'); }, 2800);
+}
+
+/* ==========================================================================
+   5. 부트스트랩과 공통 렌더링
+   ========================================================================== */
+
+function detectInitialPage() {
+  var map = { search: 'search', tax: 'tax', tablet: 'tablet', prayers: 'prayers', register: 'register', reg: 'register' };
+  var p = '';
+  if (window.TBL_INITIAL_PAGE && window.TBL_INITIAL_PAGE.indexOf('__TBL_') !== 0) p = window.TBL_INITIAL_PAGE;
+  else {
+    try { p = new URLSearchParams(window.location.search).get('page') || ''; } catch (e) { p = ''; }
+  }
+  p = String(p).toLowerCase().replace(/[^a-z]/g, '');
+  return map[p] || '';
+}
+
+function fillSelect(el, options, value) {
+  el.innerHTML = '';
+  options.forEach(function (o) {
+    var opt = document.createElement('option');
+    opt.value = o.value;
+    opt.textContent = o.label;
+    el.appendChild(opt);
+  });
+  if (options.length) {
+    var found = false;
+    if (value !== undefined && value !== null) {
+      for (var i = 0; i < options.length; i++) if (String(options[i].value) === String(value)) { found = true; break; }
+    }
+    el.value = found ? String(value) : String(options[0].value);
+  }
+}
+function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+
+function updateStats() {
+  var b = State.boot; if (!b) return;
+  var c = b.counts;
+  var chips = [
+    ['가족', c.families], ['구성원', c.members], ['영가', c.spirits],
+    ['기도접수', c.prayers], ['백중기도', c.baekjungFamilies + '가족']
+  ];
+  document.getElementById('statStrip').innerHTML = chips.map(function (it) {
+    return '<div class="stat-chip"><span class="sc-val">' + esc(it[1]) + '</span><span class="sc-lbl">' + esc(it[0]) + '</span></div>';
+  }).join('');
+}
+
+function updateNextIdLabels() {
+  var n = State.boot && State.boot.nextIds; if (!n) return;
+  setText('nextFamilyLabel', n.family);
+  setText('nextMemberLabel', n.member);
+  setText('nextSpiritLabel', n.spirit);
+  setText('nextPrayerLabel', n.prayer);
+  document.getElementById('nextIdStrip').innerHTML =
+    '<span class="nid">가족 <strong>' + esc(n.family) + '</strong></span>' +
+    '<span class="nid">구성원 <strong>' + esc(n.member) + '</strong></span>' +
+    '<span class="nid">영가 <strong>' + esc(n.spirit) + '</strong></span>' +
+    '<span class="nid">기도접수 <strong>' + esc(n.prayer) + '</strong></span>';
+}
+
+function buildStaticSelects() {
+  var b = State.boot; if (!b) return;
+  var years = (b.years || []).slice().sort(function (x, y) { return Number(x) - Number(y); });
+  if (!years.length) years = [String(b.today).slice(0, 4)];
+  var latest = years[years.length - 1];
+  var types = (b.prayerTypes || PRAYER_TYPES.slice());
+  if (types.indexOf('백중기도') === -1) types = ['백중기도'].concat(types);
+
+  // 연말정산
+  var taxYearSel = document.getElementById('taxYear');
+  var curTaxYear = State.tax.year || taxYearSel.value || latest;
+  fillSelect(taxYearSel, years.map(function (y) { return { value: y, label: y + '년' }; }), curTaxYear);
+  State.tax.year = taxYearSel.value;
+  var taxTypeSel = document.getElementById('taxType');
+  var curTaxType = taxTypeSel.options.length ? taxTypeSel.value : State.tax.type;
+  fillSelect(taxTypeSel, [{ value: '', label: '전체 기도종류' }].concat(types.map(function (t) { return { value: t, label: t }; })), curTaxType || '');
+  State.tax.type = taxTypeSel.value;
+
+  // 법당 태블릿
+  var tbYearSel = document.getElementById('tbYear');
+  fillSelect(tbYearSel, years.map(function (y) { return { value: y, label: y + '년' }; }), State.tablet.year || latest);
+  State.tablet.year = tbYearSel.value;
+  var tbTypeSel = document.getElementById('tbType');
+  fillSelect(tbTypeSel, types.map(function (t) { return { value: t, label: t }; }), State.tablet.prayerType || '백중기도');
+  State.tablet.prayerType = tbTypeSel.value;
+
+  // 신규 등록
+  var pryYearSel = document.getElementById('pryYear');
+  var curPryYear = pryYearSel.value || latest;
+  var pyears = years.slice();
+  var nextY = String(Math.max.apply(null, years.map(Number)) + 1);
+  if (pyears.indexOf(nextY) === -1) pyears.push(nextY);
+  fillSelect(pryYearSel, pyears.map(function (y) { return { value: y, label: y + '년' }; }), curPryYear);
+  var pryTypeSel = document.getElementById('pryType');
+  fillSelect(pryTypeSel, types.map(function (t) { return { value: t, label: t }; }), pryTypeSel.value || '백중기도');
+  State.reg.pryYear = pryYearSel.value;
+  State.reg.pryType = pryTypeSel.value;
+
+  var pryDateEl = document.getElementById('pryDate');
+  if (!pryDateEl.value) pryDateEl.value = b.today;
+  var pryAmountEl = document.getElementById('pryAmount');
+  if (State.reg.pryAmountAuto !== false) pryAmountEl.value = DEFAULT_FEE[State.reg.pryType] || '';
+  updateAmountHint();
+  updateSpiritPreview();
+
+  var dl = document.getElementById('clanList');
+  dl.innerHTML = CLANS.map(function (c) { return '<option value="' + esc(c) + '"></option>'; }).join('');
+}
+
+async function refreshAllFamilies() {
+  var res = await apiPromise('searchBelievers', { q: '' });
+  if (res && res.ok) {
+    State.allFamilies = res.results || [];
+    populateFamilySelects();
+    renderTaxList();
+  }
+}
+
+async function refreshBootstrap() {
+  var res = await apiPromise('bootstrap', {});
+  if (!res || !res.ok) {
+    showToast('불러오지 못했습니다: ' + ((res && res.error) || '알 수 없는 오류'));
+    return false;
+  }
+  State.boot = res;
+  buildStaticSelects();
+  updateStats();
+  updateNextIdLabels();
+  await refreshAllFamilies();
+  return true;
+}
+
+function activateTab(tab) {
+  State.tab = tab;
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < btns.length; i++) {
+    var on = btns[i].getAttribute('data-tab') === tab;
+    btns[i].classList.toggle('is-active', on);
+    btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  var panes = document.querySelectorAll('.tab-pane');
+  for (i = 0; i < panes.length; i++) panes[i].hidden = panes[i].id !== 'tab-' + tab;
+
+  if (tab === 'search') {
+    if (!State.search.results.length && !State.search.q) runSearch('');
+  } else if (tab === 'tax') {
+    setPraySub(State.tax.sub || 'pray');
+  } else if (tab === 'prayers') {
+    renderPrayersTab();
+  } else if (tab === 'tablet') {
+    closeTabletSettings();
+    loadTabletCards(false);
+  }
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+/* ==========================================================================
+   6. 신도 검색·조회
+   ========================================================================== */
+
+async function runSearch(q) {
+  q = String(q == null ? '' : q).trim();
+  State.search.q = q;
+  var seq = ++searchSeq;
+  var res = await apiPromise('searchBelievers', { q: q });
+  if (seq !== searchSeq) return;
+  if (!res || !res.ok) { showToast((res && res.error) || '검색하지 못했습니다.'); return; }
+  State.search.results = res.results || [];
+  State.search.total = res.total != null ? res.total : State.search.results.length;
+  if (q) {
+    if (State.search.results.length) {
+      selectFamily(State.search.results[0].familyId);
+      return;
+    }
+    State.search.selectedId = null;
+    State.search.detail = null;
+  } else if (State.search.selectedId && !State.search.results.some(function (r) { return r.familyId === State.search.selectedId; })) {
+    State.search.selectedId = null;
+    State.search.detail = null;
+  }
+  renderSearchResults();
+  renderDetail();
+}
+
+async function selectFamily(familyId) {
+  State.search.selectedId = familyId;
+  renderSearchResults();
+  var res = await apiPromise('getFamilyDetail', { familyId: familyId });
+  if (State.search.selectedId !== familyId) return;
+  if (!res || !res.ok) { showToast((res && res.error) || '가족 정보를 불러오지 못했습니다.'); return; }
+  State.search.detail = res;
+  renderDetail();
+}
+
+function renderSearchResults() {
+  var list = document.getElementById('resultList');
+  var res = State.search.results || [];
+  var q = State.search.q;
+  var total = State.search.total != null ? State.search.total : res.length;
+  document.getElementById('resultCount').innerHTML =
+    (q ? '<strong>' + esc(q) + '</strong> 검색 결과 ' : '전체 가족 ') + '<span class="cnt-num">' + total + '</span>곳';
+  if (!res.length) {
+    list.innerHTML = '<li class="empty-state">찾는 가족이 없습니다. 이름의 일부나 연락처 뒷자리, 가족ID로 다시 찾아보세요.</li>';
+    return;
+  }
+  var html = '';
+  res.forEach(function (r) {
+    var active = r.familyId === State.search.selectedId ? ' is-active' : '';
+    html += '<li><button type="button" class="result-item' + active + '" data-family-id="' + esc(r.familyId) + '">';
+    html += '<div class="ri-top"><span class="fid">' + esc(r.familyId) + '</span><strong class="ri-name">' + esc(r.name) + '</strong></div>';
+    html += '<div class="ri-addr">' + esc(r.address) + '</div>';
+    html += '<div class="ri-meta">구성원 ' + r.memberCount + ' · 영가 ' + r.spiritCount + ' · 기도 ' + r.prayerCount + '건</div>';
+    if (r.matches && r.matches.length) html += '<div class="ri-match">' + esc(r.matches.join(' / ')) + '</div>';
+    html += '</button></li>';
+  });
+  list.innerHTML = html;
+}
+
+function renderDetail() {
+  var box = document.getElementById('familyDetail');
+  var d = State.search.detail;
+  if (!d) {
+    box.innerHTML = '<div class="empty-state">검색 결과에서 가족을 선택하면 상세 카드가 표시됩니다.</div>';
+    return;
+  }
+  var f = d.family;
+  var html = '';
+  html += '<div class="family-head">';
+  html += '<div><div class="eyebrow">가족 카드</div><h2 class="family-name">' + esc(f.name) + ' <span class="family-id">' + esc(f.id) + '</span></h2>';
+  html += '<div class="family-meta">' + esc(f.address) + ' · ' + esc(f.phone || '연락처 없음') + '</div>';
+  html += '<div class="family-actions">';
+  html += '<button type="button" class="btn btn--sm" data-act="goto-tax" data-id="' + esc(f.id) + '">연말정산 확인서 보기</button>';
+  html += '<button type="button" class="btn btn--sm" data-act="goto-tablet" data-id="' + esc(f.id) + '">영가 축원카드 보기</button>';
+  html += '</div></div>';
+  html += '<div class="family-total"><div class="lbl">누적 기도비</div><div class="val">' + won(d.totalAmount) + '</div><div class="sub">' + d.prayerCount + '건</div></div>';
+  html += '</div>';
+
+  html += '<section class="detail-sec"><h3 class="sec-title">가족구성원 <span class="count-chip">' + d.members.length + '명</span></h3>';
+  if (!d.members.length) html += '<p class="muted">등록된 구성원이 없습니다.</p>';
+  else {
+    html += '<div class="table-scroll"><table class="mini-table"><thead><tr><th>관계</th><th>이름</th><th>생년월일</th><th>만 나이</th></tr></thead><tbody>';
+    d.members.forEach(function (m) {
+      html += '<tr><td>' + esc(m.relation) + '</td><td class="strong">' + esc(m.name) + '</td><td class="num">' + esc(m.birth) + '</td><td class="num">' + (m.age == null ? '-' : m.age + '세') + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+  }
+  html += '</section>';
+
+  html += '<section class="detail-sec"><h3 class="sec-title">영가명단 <span class="count-chip">' + d.spirits.length + '위</span></h3>';
+  if (!d.spirits.length) html += '<p class="muted">등록된 영가가 없습니다.</p>';
+  else {
+    html += '<ul class="spirit-list">';
+    d.spirits.forEach(function (s) {
+      html += '<li class="spirit-item"><div class="spirit-line">' + esc(s.line) + '</div><div class="spirit-sub">' + esc(s.id) + (s.memorialDay ? ' · 제사일 ' + esc(s.memorialDay) : '') + '</div></li>';
+    });
+    html += '</ul>';
+  }
+  html += '</section>';
+
+  html += '<section class="detail-sec"><h3 class="sec-title">기도접수 내역 <span class="count-chip">' + d.prayers.length + '건</span></h3>';
+  if (!d.prayers.length) html += '<p class="muted">기도접수 내역이 없습니다.</p>';
+  else {
+    html += '<div class="table-scroll"><table class="mini-table"><thead><tr><th>접수일</th><th>연도</th><th>기도종류</th><th class="right">기도비</th></tr></thead><tbody>';
+    d.prayers.forEach(function (p) {
+      html += '<tr><td class="num">' + esc(p.date) + '</td><td class="num">' + p.year + '</td><td>' + esc(p.type) + '</td><td class="num right">' + fmtNum(p.amount) + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<div class="year-chips">';
+    d.totalsByYear.forEach(function (y) {
+      html += '<div class="year-chip"><span class="yc-year">' + y.year + '년</span><span class="yc-amt">' + won(y.amount) + '</span><span class="yc-cnt">' + y.count + '건</span></div>';
+    });
+    html += '</div>';
+  }
+  html += '</section>';
+  box.innerHTML = html;
+}
+
+/* ==========================================================================
+   7. 연말정산(기도비 합계)
+   ========================================================================== */
+
+function taxAmountOf(summary, year, type) {
+  if (type) return Number((summary.totalsByYearType || {})[String(year) + '|' + type] || 0);
+  return Number((summary.totalsByYear || {})[String(year)] || 0);
+}
+function taxCountOf(summary, year, type) {
+  if (type) return Number((summary.countsByYearType || {})[String(year) + '|' + type] || 0);
+  return 0;
+}
+function getTaxRows() {
+  var year = State.tax.year, type = State.tax.type || '';
+  var q = String(State.tax.q || '').trim().toLowerCase();
+  var rows = (State.allFamilies || []).slice();
+  if (q) {
+    rows = rows.filter(function (r) {
+      return r.familyId.toLowerCase().indexOf(q) !== -1 || r.name.indexOf(q) !== -1 || r.address.indexOf(q) !== -1;
+    });
+  }
+  rows = rows.map(function (r) {
+    return { familyId: r.familyId, name: r.name, address: r.address, amount: taxAmountOf(r, year, type), count: taxCountOf(r, year, type) };
+  });
+  rows.sort(function (a, b) {
+    if (b.amount !== a.amount) return b.amount - a.amount;
+    return numOfId(a.familyId, 'FAM') - numOfId(b.familyId, 'FAM');
+  });
+  return rows;
+}
+
+function renderTaxList() {
+  if (!State.allFamilies) return;
+  var rows = getTaxRows();
+  var paid = 0;
+  rows.forEach(function (r) { if (r.amount > 0) paid++; });
+  var head = State.tax.year + '년 · ' + esc(State.tax.type || '전체 기도종류') + ' · 납부 가족 <strong>' + paid + '</strong>곳 / 목록 ' + rows.length + '곳';
+  document.getElementById('taxListHead').innerHTML = head;
+  var list = document.getElementById('taxList');
+  if (!rows.length) { list.innerHTML = '<li class="empty-state">조건에 맞는 가족이 없습니다.</li>'; return; }
+  var html = '';
+  rows.forEach(function (r) {
+    var active = r.familyId === State.tax.selectedId ? ' is-active' : '';
+    html += '<li><button type="button" class="tax-item' + active + '" data-family-id="' + esc(r.familyId) + '">';
+    html += '<div class="ti-left"><span class="fid">' + esc(r.familyId) + '</span> <strong>' + esc(r.name) + '</strong><div class="ti-addr">' + esc(r.address) + '</div></div>';
+    html += '<div class="ti-right">' + (r.amount > 0
+      ? '<span class="ti-amt">' + won(r.amount) + '</span>' + (r.count ? '<span class="ti-cnt">' + r.count + '건</span>' : '')
+      : '<span class="ti-zero">내역 없음</span>') + '</div>';
+    html += '</button></li>';
+  });
+  list.innerHTML = html;
+}
+
+async function openTaxTab() {
+  renderTaxList();
+  if (!State.tax.selectedId) {
+    var rows = getTaxRows();
+    var first = null;
+    for (var i = 0; i < rows.length; i++) if (rows[i].amount > 0) { first = rows[i]; break; }
+    if (!first && rows.length) first = rows[0];
+    if (first) { await selectTaxFamily(first.familyId); return; }
+  } else if (!State.tax.receipt) {
+    await selectTaxFamily(State.tax.selectedId);
+  }
+}
+
+async function selectTaxFamily(familyId) {
+  State.tax.selectedId = familyId;
+  renderTaxList();
+  var res = await apiPromise('getTaxReceipt', { familyId: familyId, year: Number(State.tax.year), prayerType: State.tax.type || '' });
+  if (State.tax.selectedId !== familyId) return;
+  if (!res || !res.ok) { showToast((res && res.error) || '확인서를 불러오지 못했습니다.'); return; }
+  State.tax.receipt = res.receipt;
+  renderReceipt();
+}
+
+function buildReceiptHtml(r) {
+  var d = parseDateParts(r.issuedAt) || { y: 2026, m: 12, d: 20 };
+  var dateText = d.y + '년 ' + d.m + '월 ' + d.d + '일';
+  var html = '<div class="receipt" id="receiptPrintable">';
+  html += '<div class="receipt-head"><div class="receipt-no">발급번호: ' + esc(r.receiptNo) + '</div>';
+  html += '<h2 class="receipt-title">' + esc(r.title) + '</h2><div class="receipt-purpose">' + esc(r.purpose) + '</div></div>';
+  html += '<table class="receipt-info"><tbody>';
+  html += '<tr><th>성명</th><td>' + esc(r.familyName) + '</td><th>가족ID</th><td>' + esc(r.familyId) + '</td></tr>';
+  html += '<tr><th>주소</th><td colspan="3">' + esc(r.address) + '</td></tr>';
+  html += '<tr><th>귀속연도</th><td>' + r.year + '년</td><th>기도종류</th><td>' + esc(r.prayerType) + '</td></tr>';
+  html += '</tbody></table>';
+  if (!r.count) {
+    html += '<div class="receipt-empty">' + r.year + '년에 해당하는 기도비 납부 내역이 없습니다.</div>';
+  } else {
+    html += '<table class="receipt-table"><thead><tr><th>연번</th><th>접수일</th><th>기도종류</th><th class="right">금액(원)</th></tr></thead><tbody>';
+    r.entries.forEach(function (e) {
+      html += '<tr><td class="c">' + e.no + '</td><td class="c">' + esc(e.date) + '</td><td>' + esc(e.type) + '</td><td class="right">' + fmtNum(e.amount) + '</td></tr>';
+    });
+    html += '</tbody><tfoot><tr><td colspan="3">합계 (' + r.count + '건)</td><td class="right">' + fmtNum(r.totalAmount) + '</td></tr></tfoot></table>';
+    if (r.subtotalByType && r.subtotalByType.length > 1) {
+      html += '<div class="receipt-subtotals">항목별 합계: ';
+      html += r.subtotalByType.map(function (s) { return esc(s.type) + ' ' + fmtNum(s.amount) + '원 (' + s.count + '건)'; }).join(' · ');
+      html += '</div>';
+    }
+    html += '<p class="receipt-korean">금액: <strong>' + esc(r.totalKorean) + '</strong> <span class="muted">(' + won(r.totalAmount) + ')</span></p>';
+    html += '<p class="receipt-cert">위 금액을 ' + r.year + '년 기도비로 납부하였음을 확인합니다.</p>';
+  }
+  html += '<p class="receipt-date">' + dateText + '</p>';
+  html += '<div class="receipt-issuer"><div class="issuer-name">사찰명: <span class="blank-line"></span> (인)</div><div class="stamp-box" aria-label="직인 자리">직인</div></div>';
+  html += '</div>';
+  return html;
+}
+
+function renderReceipt() {
+  var area = document.getElementById('receiptArea');
+  var r = State.tax.receipt;
+  var printBtn = document.getElementById('taxPrintBtn');
+  var csvBtn = document.getElementById('taxCsvBtn');
+  if (!r) {
+    area.innerHTML = '<div class="empty-state">왼쪽 목록에서 가족을 선택하면 확인서 미리보기가 나타납니다.</div>';
+    printBtn.disabled = true; csvBtn.disabled = true;
+    return;
+  }
+  area.innerHTML = buildReceiptHtml(r);
+  var usable = r.count > 0;
+  printBtn.disabled = !usable;
+  csvBtn.disabled = !usable;
+  document.getElementById('taxToolbarNote').textContent = usable
+    ? '사찰명과 직인 칸은 확인서에 빈칸으로 두었습니다.'
+    : '이 연도에는 납부 내역이 없습니다.';
+}
+
+function receiptToCsv(r) {
+  var rows = [['귀속연도', '가족ID', '가족대표', '접수ID', '기도종류', '기도접수일', '기도비']];
+  r.entries.forEach(function (e) { rows.push([r.year, r.familyId, r.familyName, e.id, e.type, e.date, e.amount]); });
+  rows.push(['합계', '', '', '', '', '', r.totalAmount]);
+  var body = rows.map(function (row) {
+    return row.map(function (c) {
+      var s = String(c == null ? '' : c);
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }).join(',');
+  }).join('\r\n');
+  return '\uFEFF' + body + '\r\n';
+}
+
+function downloadText(filename, text, mime) {
+  var blob = new Blob([text], { type: mime || 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+}
+
+/* ==========================================================================
+   8. 법당 태블릿 축원카드
+   ========================================================================== */
+
+function clampFont(n) {
+  n = Number(n);
+  if (!n || isNaN(n)) n = 36;
+  n = Math.round(n / 2) * 2;
+  return Math.max(20, Math.min(72, n));
+}
+function saveSettings() {
+  saveJson(SETTINGS_KEY, {
+    fontPx: State.tablet.fontPx, night: State.tablet.night,
+    view: State.tablet.view, cardType: State.tablet.cardType
+  });
+}
+function applyTabletSettings() {
+  var shell = document.getElementById('tabletShell');
+  if (!shell) return;
+  shell.style.setProperty('--card-fs', State.tablet.fontPx + 'px');
+  if (State.tablet.night) shell.setAttribute('data-night', 'true');
+  else shell.removeAttribute('data-night');
+  setText('tbFontLabel', '글자 ' + State.tablet.fontPx);
+  var nightBtn = document.getElementById('tbNightBtn');
+  nightBtn.textContent = State.tablet.night ? '야간 모드 끄기' : '야간(어두운 법당)';
+  nightBtn.setAttribute('aria-pressed', State.tablet.night ? 'true' : 'false');
+  nightBtn.classList.toggle('is-active', State.tablet.night);
+
+  var ctBtns = document.querySelectorAll('#tbCardType .seg-btn');
+  for (var i = 0; i < ctBtns.length; i++) {
+    var onCt = ctBtns[i].getAttribute('data-cardtype') === State.tablet.cardType;
+    ctBtns[i].classList.toggle('is-active', onCt);
+    ctBtns[i].setAttribute('aria-pressed', onCt ? 'true' : 'false');
+  }
+  var vwBtns = document.querySelectorAll('#tbViewMode .seg-btn');
+  for (i = 0; i < vwBtns.length; i++) {
+    var onVw = vwBtns[i].getAttribute('data-view') === State.tablet.view;
+    vwBtns[i].classList.toggle('is-active', onVw);
+    vwBtns[i].setAttribute('aria-pressed', onVw ? 'true' : 'false');
+  }
+}
+
+function cardKey(card) {
+  var t = State.tablet;
+  return t.year + '|' + t.prayerType + '|' + t.cardType + '|' + card.familyId;
+}
+function isDone(card) { return !!State.tablet.done[cardKey(card)]; }
+function toggleDoneByCard(card) {
+  if (!card) return;
+  var k = cardKey(card);
+  if (State.tablet.done[k]) delete State.tablet.done[k];
+  else State.tablet.done[k] = true;
+  saveJson(DONE_KEY, State.tablet.done);
+  renderTablet();
+  if (State.tablet.done[k]) showToast('축원 완료로 표시했습니다: ' + card.familyName + ' (' + card.familyId + ')');
+}
+
+function cardHtml(card, idx) {
+  var t = State.tablet;
+  var done = isDone(card);
+  var html = '<article class="prayer-card' + (done ? ' is-done' : '') + '" data-idx="' + idx + '" data-family-id="' + esc(card.familyId) + '">';
+  html += '<div class="card-eyebrow">' + (t.cardType === 'spirit' ? '영가 축원' : '생축 축원') + '</div>';
+  html += '<div class="card-year">' + card.year + '년 · ' + esc(card.prayerType) + '</div>';
+  html += '<div class="card-address">' + esc(card.address) + '</div>';
+  html += '<div class="card-rep">대표자 ' + esc(card.familyName) + '</div>';
+  html += '<div class="card-rule"></div>';
+  if (t.cardType === 'spirit') {
+    if (!card.spirits || !card.spirits.length) {
+      html += '<div class="card-none">등록된 영가가 없습니다.</div>';
+    } else {
+      html += '<ul class="card-spirits">';
+      card.spirits.forEach(function (s) {
+        html += '<li><div class="spirit-line">' + esc(s.line) + '</div>' + (s.memorialText ? '<div class="spirit-sub">' + esc(s.memorialText) + '</div>' : '') + '</li>';
+      });
+      html += '</ul>';
+    }
+  } else {
+    if (!card.members || !card.members.length) {
+      html += '<div class="card-none">등록된 가족구성원이 없습니다.</div>';
+    } else {
+      html += '<ul class="card-members">';
+      card.members.forEach(function (m) {
+        html += '<li><span class="m-rel">' + esc(m.relation) + '</span><span class="m-birth">' + esc(m.birth) + '</span><span class="m-name">' + esc(m.name) + '</span></li>';
+      });
+      html += '</ul>';
+    }
+  }
+  html += '<div class="card-foot"><span>' + esc(card.familyId) + '</span>' + (done ? '<span class="done-badge">축원 완료</span>' : '') + '</div>';
+  if (t.view === 'all') {
+    html += '<button type="button" class="card-done-btn btn btn--sm' + (done ? ' is-active' : '') + '" data-card-done="' + idx + '">' + (done ? '축원 완료됨 (해제)' : '축원 완료 체크') + '</button>';
+  }
+  html += '</article>';
+  return html;
+}
+
+async function loadTabletCards(force) {
+  var t = State.tablet;
+  var key = t.year + '|' + t.prayerType + '|' + t.cardType;
+  if (force || t.loadedKey !== key || !t.cards) {
+    var seq = ++t.seq;
+    var res = await apiPromise('getPrayerCards', { year: Number(t.year), prayerType: t.prayerType, cardType: t.cardType });
+    if (seq !== t.seq) return;
+    if (!res || !res.ok) { showToast((res && res.error) || '축원카드를 불러오지 못했습니다.'); return; }
+    t.cards = res.cards || [];
+    t.loadedKey = key;
+    t.index = 0;
+  }
+  if (t.focusFamily) {
+    for (var i = 0; i < (t.cards || []).length; i++) {
+      if (t.cards[i].familyId === t.focusFamily) { t.index = i; break; }
+    }
+    t.focusFamily = null;
+  }
+  applyTabletSettings();
+  renderTablet();
+}
+
+function renderTablet() {
+  applyTabletSettings();
+  renderTabletStage();
+  updateTabletStatus();
+}
+
+function renderTabletStage() {
+  var t = State.tablet;
+  var stage = document.getElementById('tbStage');
+  var cards = t.cards || [];
+  if (!cards.length) {
+    stage.innerHTML = '<div class="tb-empty"><strong>' + esc(t.year) + '년 ' + esc(t.prayerType) + '</strong> 접수 내역이 없습니다.<br>설정을 눌러 다른 연도나 기도종류를 골라 보세요.</div>';
+    return;
+  }
+  if (t.index < 0) t.index = 0;
+  if (t.index >= cards.length) t.index = cards.length - 1;
+  if (t.view === 'all') {
+    var html = '';
+    cards.forEach(function (c, i) {
+      html += '<div class="tb-all-item" data-idx="' + i + '">' + cardHtml(c, i) + '</div>';
+    });
+    stage.innerHTML = html;
+  } else {
+    stage.innerHTML = cardHtml(cards[t.index], t.index);
+  }
+}
+
+function updateTabletStatus() {
+  var t = State.tablet;
+  var cards = t.cards || [];
+  var doneCount = 0;
+  cards.forEach(function (c) { if (isDone(c)) doneCount++; });
+  setText('tbProgress', '축원 완료 ' + doneCount + ' / ' + cards.length);
+  var counter = document.getElementById('tbCounter');
+  var prev = document.getElementById('tbPrev');
+  var next = document.getElementById('tbNext');
+  var doneBtn = document.getElementById('tbDoneBtn');
+  var nav = document.getElementById('tbNav');
+
+  if (!cards.length) {
+    counter.textContent = '0 / 0';
+    prev.disabled = true; next.disabled = true; doneBtn.disabled = true;
+    doneBtn.style.display = 'none';
+    nav.style.display = 'none';
+    return;
+  }
+  nav.style.display = '';
+  doneBtn.style.display = '';
+  if (t.view === 'all') {
+    counter.textContent = '전체 ' + cards.length + '장';
+    prev.disabled = t.index <= 0;
+    next.disabled = t.index >= cards.length - 1;
+    doneBtn.style.display = 'none';
+  } else {
+    counter.textContent = (t.index + 1) + ' / ' + cards.length;
+    prev.disabled = t.index <= 0;
+    next.disabled = t.index >= cards.length - 1;
+    doneBtn.disabled = false;
+    var done = isDone(cards[t.index]);
+    doneBtn.textContent = done ? '완료됨' : '완료';
+    doneBtn.setAttribute('aria-label', done ? '축원 완료됨 (다시 누르면 해제)' : '축원 완료 체크');
+    doneBtn.classList.toggle('is-done', done);
+    doneBtn.setAttribute('aria-pressed', done ? 'true' : 'false');
+  }
+}
+
+function tabletMove(delta) {
+  var t = State.tablet;
+  var cards = t.cards || [];
+  if (!cards.length) return;
+  if (t.view === 'all') {
+    var ni = Math.max(0, Math.min(cards.length - 1, t.index + delta));
+    t.index = ni;
+    var el = document.querySelector('#tbStage .prayer-card[data-idx="' + ni + '"]');
+    if (el && el.scrollIntoView) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); } }
+    updateTabletStatus();
+    return;
+  }
+  var nextIndex = t.index + delta;
+  if (nextIndex < 0 || nextIndex >= cards.length) return;
+  t.index = nextIndex;
+  renderTabletStage();
+  updateTabletStatus();
+}
+
+function toggleNight(on) {
+  State.tablet.night = (on === undefined) ? !State.tablet.night : !!on;
+  saveSettings();
+  applyTabletSettings();
+}
+function setFontPx(px) {
+  State.tablet.fontPx = clampFont(px);
+  saveSettings();
+  applyTabletSettings();
+  setText('tbFontLabel', '글자 ' + State.tablet.fontPx);
+}
+
+function toggleFullscreen() {
+  var el = document.getElementById('tabletShell');
+  var p;
+  if (!document.fullscreenElement) {
+    if (el.requestFullscreen) {
+      try { p = el.requestFullscreen(); } catch (e) { showToast('이 브라우저에서는 전체 화면을 쓸 수 없습니다.'); return; }
+      if (p && p.catch) p.catch(function () { showToast('전체 화면으로 바꾸지 못했습니다.'); });
+    } else {
+      showToast('이 브라우저에서는 전체 화면을 쓸 수 없습니다.');
+    }
+  } else if (document.exitFullscreen) {
+    try { document.exitFullscreen(); } catch (e2) {}
+  }
+}
+
+var wakeLockSentinel = null;
+var wakeWanted = false;
+function updateWakeBtn() {
+  var btn = document.getElementById('tbWakeBtn');
+  if (!btn) return;
+  btn.textContent = wakeLockSentinel ? '화면 켜짐 유지 중' : '화면 꺼짐 방지';
+  btn.classList.toggle('is-active', !!wakeLockSentinel);
+  btn.setAttribute('aria-pressed', wakeLockSentinel ? 'true' : 'false');
+}
+async function enableWake() {
+  if (!navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') {
+    wakeWanted = false; updateWakeBtn();
+    showToast('이 브라우저는 화면 꺼짐 방지를 지원하지 않습니다. (크롬·엣지·삼성 인터넷 권장)');
+    return false;
+  }
+  try {
+    wakeLockSentinel = await navigator.wakeLock.request('screen');
+    wakeWanted = true;
+    wakeLockSentinel.addEventListener('release', function () {
+      wakeLockSentinel = null;
+      updateWakeBtn();
+    });
+    updateWakeBtn();
+    showToast('축원카드를 보는 동안 화면이 꺼지지 않습니다.');
+    return true;
+  } catch (e) {
+    wakeWanted = false; wakeLockSentinel = null; updateWakeBtn();
+    showToast('화면 꺼짐 방지를 켜지 못했습니다. 브라우저가 막았습니다.');
+    return false;
+  }
+}
+async function disableWake() {
+  wakeWanted = false;
+  if (wakeLockSentinel) {
+    try { await wakeLockSentinel.release(); } catch (e) {}
+    wakeLockSentinel = null;
+  }
+  updateWakeBtn();
+}
+function toggleWakeLock() {
+  if (wakeLockSentinel || wakeWanted) disableWake();
+  else enableWake();
+}
+
+/* ==========================================================================
+   8-2. 기도탭 · 기도접수 서브탭 · 설정 서랍 · 신규 등록 모달
+   ========================================================================== */
+
+function setPraySub(sub) {
+  sub = sub === 'tax' ? 'tax' : 'pray';
+  State.tax.sub = sub;
+  var btns = document.querySelectorAll('#praySubtabs .subtab-btn');
+  for (var i = 0; i < btns.length; i++) {
+    var on = btns[i].getAttribute('data-sub') === sub;
+    btns[i].classList.toggle('is-active', on);
+    btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  var prayPane = document.getElementById('subPray');
+  var taxPane = document.getElementById('subTax');
+  if (prayPane) prayPane.hidden = sub !== 'pray';
+  if (taxPane) taxPane.hidden = sub !== 'tax';
+  if (sub === 'tax') openTaxTab();
+}
+
+function tablePrayerTypes(types) {
+  var out = [];
+  (types || []).forEach(function (t) { if (out.indexOf(t) === -1) out.push(t); });
+  PRAYER_TYPES.forEach(function (t) { if (out.indexOf(t) === -1) out.push(t); });
+  return out;
+}
+
+function prayerTabSummary() {
+  var b = State.boot || {};
+  var years = (b.years || []).slice().sort(function (x, y) { return Number(y) - Number(x); });
+  var types = tablePrayerTypes(b.prayerTypes || PRAYER_TYPES.slice());
+  var fams = State.allFamilies || [];
+  var out = [];
+  years.forEach(function (y) {
+    var ys = String(y);
+    var famAny = {};
+    var totalPrayers = 0;
+    var cards = types.map(function (t) {
+      var key = ys + '|' + t;
+      var famCount = 0, count = 0, amount = 0;
+      fams.forEach(function (f) {
+        var c = Number((f.countsByYearType || {})[key] || 0);
+        if (c > 0) { famCount++; count += c; famAny[f.familyId] = true; totalPrayers += c; }
+        amount += Number((f.totalsByYearType || {})[key] || 0);
+      });
+      return { type: t, families: famCount, count: count, amount: amount };
+    });
+    out.push({ year: ys, totalFamilies: Object.keys(famAny).length, totalPrayers: totalPrayers, types: cards });
+  });
+  return out;
+}
+
+function renderPrayersTab() {
+  var wrap = document.getElementById('prayerTabsWrap');
+  if (!wrap) return;
+  if (!State.boot) { wrap.innerHTML = '<div class="empty-state">기도 목록을 불러오는 중입니다.</div>'; return; }
+  var groups = prayerTabSummary();
+  if (!groups.length) { wrap.innerHTML = '<div class="empty-state">생성된 기도가 없습니다.</div>'; return; }
+  var html = '';
+  groups.forEach(function (g) {
+    html += '<section class="pt-year"><div class="pt-year-head"><h2 class="pt-year-title">' + esc(g.year) + '년</h2>';
+    html += '<span class="pt-year-meta">기도 ' + g.totalPrayers + '건 · ' + g.totalFamilies + '가족</span></div><div class="pt-grid">';
+    g.types.forEach(function (c) {
+      html += '<button type="button" class="pt-card' + (c.families ? '' : ' is-empty') + '" data-year="' + esc(g.year) + '" data-type="' + esc(c.type) + '">';
+      html += '<span class="pt-name">' + esc(c.type) + ' <span class="pt-count">(' + c.families + '가족)</span></span>';
+      html += '<span class="pt-sub">' + (c.count ? (c.count + '건 · ' + won(c.amount)) : '접수 내역 없음') + '</span>';
+      html += '<span class="pt-go">축원카드 열기</span>';
+      html += '</button>';
+    });
+    html += '</div></section>';
+  });
+  wrap.innerHTML = html;
+}
+
+function openPrayerCards(year, ptype) {
+  var t = State.tablet;
+  t.year = String(year);
+  t.prayerType = ptype;
+  t.focusFamily = null;
+  t.loadedKey = '';
+  var ys = document.getElementById('tbYear');
+  var ts = document.getElementById('tbType');
+  if (ys) ys.value = t.year;
+  if (ts) ts.value = t.prayerType;
+  activateTab('tablet');
+}
+
+function setTabletSettings(open) {
+  var panel = document.getElementById('tbSettings');
+  var btn = document.getElementById('tbSettingsBtn');
+  if (!panel || !btn) return;
+  panel.hidden = !open;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function closeTabletSettings() { setTabletSettings(false); }
+function toggleTabletSettings() {
+  var panel = document.getElementById('tbSettings');
+  setTabletSettings(!panel || panel.hidden);
+}
+
+function resetDoneForCurrent() {
+  var t = State.tablet;
+  var prefix = t.year + '|' + t.prayerType + '|' + t.cardType + '|';
+  var hit = 0;
+  Object.keys(t.done || {}).forEach(function (k) { if (k.indexOf(prefix) === 0) hit++; });
+  if (!hit) { showToast('지울 축원 완료 표시가 없습니다.'); return; }
+  if (!window.confirm('이 기도의 축원 완료 표시 ' + hit + '개를 모두 지울까요?')) return;
+  Object.keys(t.done || {}).forEach(function (k) { if (k.indexOf(prefix) === 0) delete t.done[k]; });
+  saveJson(DONE_KEY, t.done);
+  renderTablet();
+  showToast('축원 완료 표시를 초기화했습니다.');
+}
+
+function openRegModal() {
+  var m = document.getElementById('regModal');
+  if (!m) return;
+  m.hidden = false;
+  document.body.classList.add('modal-open');
+  populateFamilySelects();
+  updateNextIdLabels();
+  updateSpiritPreview();
+  var closeBtn = document.getElementById('regCloseBtn');
+  if (closeBtn && closeBtn.focus) { try { closeBtn.focus(); } catch (e) {} }
+}
+function closeRegModal() {
+  var m = document.getElementById('regModal');
+  if (!m) return;
+  m.hidden = true;
+  document.body.classList.remove('modal-open');
+}
+
+/* ==========================================================================
+   9. 신규 등록
+   ========================================================================== */
+
+function populateFamilySelects() {
+  var fams = State.allFamilies || [];
+  var opts = fams.map(function (f) { return { value: f.familyId, label: f.familyId + ' · ' + f.name }; });
+  var ids = ['memFamily', 'sprFamily', 'pryFamily'];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (!el) continue;
+    var prev = el.value;
+    if (!opts.length) { el.innerHTML = ''; continue; }
+    fillSelect(el, opts, prev || fams[0].familyId);
+  }
+}
+
+function updateAmountHint() {
+  var el = document.getElementById('pryAmount');
+  var hint = document.getElementById('pryAmountHint');
+  if (!el || !hint) return;
+  var n = Number(String(el.value).replace(/[^0-9]/g, ''));
+  var type = document.getElementById('pryType').value;
+  if (n > 0) {
+    hint.textContent = '기도비 ' + fmtNum(n) + '원 · ' + (State.reg.pryAmountAuto !== false && DEFAULT_FEE[type] ? type + ' 기본 금액' : '직접 입력');
+  } else {
+    hint.textContent = DEFAULT_FEE[type] ? ('기도종류를 바꾸면 기본 금액 ' + fmtNum(DEFAULT_FEE[type]) + '원을 채워 줍니다.') : '기도비를 숫자로 입력해 주세요.';
+  }
+}
+
+function updateSpiritPreview() {
+  var relEl = document.getElementById('sprRelation');
+  var prevEl = document.getElementById('sprPreview');
+  if (!relEl || !prevEl) return;
+  var relation = relEl.value;
+  var clan = document.getElementById('sprClan').value.trim() || '본관';
+  var title = document.getElementById('sprTitle').value;
+  var name = document.getElementById('sprName').value.trim() || '영가이름';
+  prevEl.textContent = relation + ' ' + clan + ' ' + title + ' ' + name + ' 영가';
+}
+
+function showFormMsg(id, text, ok) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'form-msg ' + (ok ? 'ok' : 'err');
+}
+function clearFormMsg(id) {
+  var el = document.getElementById(id);
+  if (el) { el.textContent = ''; el.className = 'form-msg'; }
+}
+
+async function submitFamily(e) {
+  if (e) e.preventDefault();
+  clearFormMsg('famMsg');
+  try {
+    var payload = {
+      name: document.getElementById('famName').value,
+      address: document.getElementById('famAddress').value,
+      phone: document.getElementById('famPhone').value
+    };
+    if (!String(payload.name).trim()) throw new Error('가족대표 이름을 입력해 주세요.');
+    if (!String(payload.address).trim()) throw new Error('주소를 입력해 주세요.');
+    if (String(payload.phone).trim()) normalizePhone(payload.phone);
+    var res = await apiPromise('addFamily', payload);
+    if (!res || !res.ok) throw new Error((res && res.error) || '가족을 등록하지 못했습니다.');
+    showFormMsg('famMsg', res.message + ' (' + res.family.name + ' · ' + (res.family.phone || '연락처 없음') + ')', true);
+    document.getElementById('famName').value = '';
+    document.getElementById('famAddress').value = '';
+    document.getElementById('famPhone').value = '';
+    await refreshBootstrap();
+    ['memFamily', 'sprFamily', 'pryFamily'].forEach(function (id) { var s = document.getElementById(id); if (s) s.value = res.id; });
+    updateSpiritPreview();
+  } catch (err) {
+    showFormMsg('famMsg', (err && err.message) ? err.message : String(err), false);
+  }
+}
+
+async function submitMember(e) {
+  if (e) e.preventDefault();
+  clearFormMsg('memMsg');
+  try {
+    var payload = {
+      familyId: document.getElementById('memFamily').value,
+      relation: document.getElementById('memRelation').value,
+      name: document.getElementById('memName').value,
+      birth: document.getElementById('memBirth').value
+    };
+    if (!payload.familyId) throw new Error('가족을 골라 주세요.');
+    if (!String(payload.name).trim()) throw new Error('이름을 입력해 주세요.');
+    if (!parseDateParts(payload.birth)) throw new Error('생년월일은 YYYY-MM-DD 형식으로 입력해 주세요.');
+    var res = await apiPromise('addMember', payload);
+    if (!res || !res.ok) throw new Error((res && res.error) || '구성원을 등록하지 못했습니다.');
+    showFormMsg('memMsg', res.message + ' (' + res.member.name + ' · ' + res.member.relation + ' · ' + res.member.birth + ')', true);
+    document.getElementById('memName').value = '';
+    document.getElementById('memBirth').value = '';
+    await refreshBootstrap();
+    document.getElementById('memFamily').value = res.member.familyId;
+  } catch (err) {
+    showFormMsg('memMsg', (err && err.message) ? err.message : String(err), false);
+  }
+}
+
+async function submitSpirit(e) {
+  if (e) e.preventDefault();
+  clearFormMsg('sprMsg');
+  try {
+    var payload = {
+      familyId: document.getElementById('sprFamily').value,
+      relation: document.getElementById('sprRelation').value,
+      clan: document.getElementById('sprClan').value,
+      title: document.getElementById('sprTitle').value,
+      name: document.getElementById('sprName').value,
+      memorialDay: document.getElementById('sprMemorial').value
+    };
+    if (!payload.familyId) throw new Error('가족을 골라 주세요.');
+    if (!String(payload.clan).trim()) throw new Error('본관을 입력해 주세요.');
+    if (!String(payload.name).trim()) throw new Error('영가이름을 입력해 주세요.');
+    var res = await apiPromise('addSpirit', payload);
+    if (!res || !res.ok) throw new Error((res && res.error) || '영가를 등록하지 못했습니다.');
+    showFormMsg('sprMsg', res.message, true);
+    document.getElementById('sprName').value = '';
+    document.getElementById('sprMemorial').value = '';
+    await refreshBootstrap();
+    document.getElementById('sprFamily').value = res.spirit.familyId;
+    updateSpiritPreview();
+  } catch (err) {
+    showFormMsg('sprMsg', (err && err.message) ? err.message : String(err), false);
+  }
+}
+
+async function submitPrayer(e) {
+  if (e) e.preventDefault();
+  clearFormMsg('pryMsg');
+  try {
+    var amountRaw = document.getElementById('pryAmount').value;
+    var payload = {
+      familyId: document.getElementById('pryFamily').value,
+      year: Number(document.getElementById('pryYear').value),
+      type: document.getElementById('pryType').value,
+      date: document.getElementById('pryDate').value,
+      amount: Number(String(amountRaw).replace(/[^0-9]/g, ''))
+    };
+    if (!payload.familyId) throw new Error('가족을 골라 주세요.');
+    if (!payload.year) throw new Error('접수년도를 골라 주세요.');
+    if (!parseDateParts(payload.date)) throw new Error('기도접수일은 YYYY-MM-DD 형식으로 입력해 주세요.');
+    if (!payload.amount || payload.amount <= 0) throw new Error('기도비를 1원 이상 숫자로 입력해 주세요.');
+    var res = await apiPromise('addPrayer', payload);
+    if (!res || !res.ok) throw new Error((res && res.error) || '기도접수를 등록하지 못했습니다.');
+    showFormMsg('pryMsg', res.message + ' (' + res.prayer.date + ' · ' + res.prayer.type + ' · ' + fmtNum(res.prayer.amount) + '원)', true);
+    State.reg.pryAmountAuto = true;
+    document.getElementById('pryAmount').value = DEFAULT_FEE[document.getElementById('pryType').value] || '';
+    updateAmountHint();
+    await refreshBootstrap();
+    document.getElementById('pryFamily').value = res.prayer.familyId;
+    document.getElementById('pryYear').value = String(res.prayer.year);
+    document.getElementById('pryType').value = res.prayer.type;
+  } catch (err) {
+    showFormMsg('pryMsg', (err && err.message) ? err.message : String(err), false);
+  }
+}
+
+/* ==========================================================================
+   10. 이벤트 연결과 시작
+   ========================================================================== */
+
+function bindEvents() {
+  // 상단 탭
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < tabBtns.length; i++) {
+    tabBtns[i].addEventListener('click', function () { activateTab(this.getAttribute('data-tab')); });
+  }
+
+  // 기도접수 서브탭 (기도 접수 / 연말정산)
+  document.getElementById('praySubtabs').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-sub]') : null;
+    if (!btn) return;
+    setPraySub(btn.getAttribute('data-sub'));
+  });
+
+  // 기도탭 카드 → 해당 기도의 축원카드로 이동
+  document.getElementById('prayerTabsWrap').addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.pt-card') : null;
+    if (!card) return;
+    openPrayerCards(card.getAttribute('data-year'), card.getAttribute('data-type'));
+  });
+
+  // 축원카드 설정 서랍
+  document.getElementById('tbSettingsBtn').addEventListener('click', toggleTabletSettings);
+  document.getElementById('tbResetDoneBtn').addEventListener('click', resetDoneForCurrent);
+
+  // 신규 등록 모달
+  document.getElementById('openRegBtn').addEventListener('click', openRegModal);
+  document.getElementById('regCloseBtn').addEventListener('click', closeRegModal);
+  document.getElementById('regModal').addEventListener('click', function (e) {
+    if (e.target && e.target.getAttribute && e.target.getAttribute('data-reg-close') === '1') closeRegModal();
+  });
+
+  // 검색
+  var searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', function () {
+    var v = this.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () { runSearch(v); }, 200);
+  });
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); runSearch(this.value); }
+  });
+  document.getElementById('searchBtn').addEventListener('click', function () { runSearch(searchInput.value); });
+  document.getElementById('quickChips').addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('.chip') : null;
+    if (!chip) return;
+    var q = chip.getAttribute('data-q') || '';
+    searchInput.value = q;
+    runSearch(q);
+  });
+  document.getElementById('resultList').addEventListener('click', function (e) {
+    var item = e.target.closest ? e.target.closest('.result-item') : null;
+    if (!item) return;
+    selectFamily(item.getAttribute('data-family-id'));
+  });
+  document.getElementById('familyDetail').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    var id = btn.getAttribute('data-id');
+    if (act === 'goto-tax') {
+      State.tax.q = id;
+      document.getElementById('taxSearch').value = id;
+      State.tax.selectedId = id;
+      State.tax.receipt = null;
+      State.tax.sub = 'tax';
+      activateTab('tax');
+    } else if (act === 'goto-tablet') {
+      State.tablet.cardType = 'spirit';
+      saveSettings();
+      State.tablet.focusFamily = id;
+      State.tablet.loadedKey = '';
+      activateTab('tablet');
+    }
+  });
+
+  // 연말정산
+  document.getElementById('taxYear').addEventListener('change', function () {
+    State.tax.year = this.value;
+    renderTaxList();
+    if (State.tax.selectedId) selectTaxFamily(State.tax.selectedId);
+  });
+  document.getElementById('taxType').addEventListener('change', function () {
+    State.tax.type = this.value;
+    renderTaxList();
+    if (State.tax.selectedId) selectTaxFamily(State.tax.selectedId);
+  });
+  document.getElementById('taxSearch').addEventListener('input', function () {
+    State.tax.q = this.value;
+    renderTaxList();
+  });
+  document.getElementById('taxList').addEventListener('click', function (e) {
+    var item = e.target.closest ? e.target.closest('.tax-item') : null;
+    if (!item) return;
+    selectTaxFamily(item.getAttribute('data-family-id'));
+  });
+  document.getElementById('taxPrintBtn').addEventListener('click', function () { window.print(); });
+  document.getElementById('taxCsvBtn').addEventListener('click', function () {
+    var r = State.tax.receipt;
+    if (!r || !r.count) return;
+    downloadText('기도비납부내역_' + r.year + '_' + r.familyId + '.csv', receiptToCsv(r), 'text/csv;charset=utf-8');
+  });
+
+  // 법당 태블릿
+  document.getElementById('tbYear').addEventListener('change', function () {
+    State.tablet.year = this.value;
+    State.tablet.focusFamily = null;
+    loadTabletCards(true);
+  });
+  document.getElementById('tbType').addEventListener('change', function () {
+    State.tablet.prayerType = this.value;
+    State.tablet.focusFamily = null;
+    loadTabletCards(true);
+  });
+  document.getElementById('tbCardType').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-cardtype]') : null;
+    if (!btn) return;
+    var val = btn.getAttribute('data-cardtype');
+    if (State.tablet.cardType === val) return;
+    State.tablet.cardType = val;
+    State.tablet.focusFamily = null;
+    saveSettings();
+    loadTabletCards(true);
+  });
+  document.getElementById('tbViewMode').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-view]') : null;
+    if (!btn) return;
+    State.tablet.view = btn.getAttribute('data-view') === 'all' ? 'all' : 'single';
+    saveSettings();
+    applyTabletSettings();
+    renderTabletStage();
+    updateTabletStatus();
+  });
+  document.getElementById('tbFontDown').addEventListener('click', function () { setFontPx(State.tablet.fontPx - 4); });
+  document.getElementById('tbFontUp').addEventListener('click', function () { setFontPx(State.tablet.fontPx + 4); });
+  document.getElementById('tbNightBtn').addEventListener('click', function () { toggleNight(); });
+  document.getElementById('tbFullBtn').addEventListener('click', toggleFullscreen);
+  document.getElementById('tbWakeBtn').addEventListener('click', toggleWakeLock);
+  document.getElementById('tbPrev').addEventListener('click', function () { tabletMove(-1); });
+  document.getElementById('tbNext').addEventListener('click', function () { tabletMove(1); });
+  document.getElementById('tbDoneBtn').addEventListener('click', function () {
+    var t = State.tablet;
+    if (!t.cards || !t.cards.length || t.view === 'all') return;
+    toggleDoneByCard(t.cards[t.index]);
+  });
+  document.getElementById('tbStage').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-card-done]') : null;
+    if (!btn) return;
+    var idx = Number(btn.getAttribute('data-card-done'));
+    var cards = State.tablet.cards || [];
+    if (cards[idx]) toggleDoneByCard(cards[idx]);
+  });
+  document.addEventListener('fullscreenchange', function () {
+    setText('tbFullBtn', document.fullscreenElement ? '전체 화면 종료' : '전체 화면');
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && wakeWanted && !wakeLockSentinel) enableWake();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var rm = document.getElementById('regModal');
+      if (rm && !rm.hidden) { closeRegModal(); return; }
+    }
+    if (State.tab !== 'tablet') return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); tabletMove(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); tabletMove(-1); }
+  });
+
+  // 밀어넘기기 (스와이프)
+  var stage = document.getElementById('tbStage');
+  var tx = 0, ty = 0, tracking = false;
+  stage.addEventListener('touchstart', function (e) {
+    if (!e.touches || e.touches.length !== 1) return;
+    tracking = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var ct = e.changedTouches && e.changedTouches[0];
+    if (!ct) return;
+    var dx = ct.clientX - tx, dy = ct.clientY - ty;
+    if (State.tablet.view !== 'single') return;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) tabletMove(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  // 신규 등록
+  document.getElementById('famForm').addEventListener('submit', submitFamily);
+  document.getElementById('memForm').addEventListener('submit', submitMember);
+  document.getElementById('sprForm').addEventListener('submit', submitSpirit);
+  document.getElementById('pryForm').addEventListener('submit', submitPrayer);
+  document.getElementById('sprRelation').addEventListener('change', function () {
+    var inf = inferTitle(this.value);
+    if (inf) document.getElementById('sprTitle').value = inf;
+    updateSpiritPreview();
+  });
+  document.getElementById('sprClan').addEventListener('input', updateSpiritPreview);
+  document.getElementById('sprName').addEventListener('input', updateSpiritPreview);
+  document.getElementById('sprTitle').addEventListener('change', updateSpiritPreview);
+  document.getElementById('pryType').addEventListener('change', function () {
+    State.reg.pryType = this.value;
+    if (State.reg.pryAmountAuto !== false) document.getElementById('pryAmount').value = DEFAULT_FEE[this.value] || '';
+    updateAmountHint();
+  });
+  document.getElementById('pryAmount').addEventListener('input', function () {
+    State.reg.pryAmountAuto = false;
+    updateAmountHint();
+  });
+  document.getElementById('pryYear').addEventListener('change', function () { State.reg.pryYear = this.value; });
+  document.getElementById('demoResetBtn').addEventListener('click', async function () {
+    if (!window.confirm('체험 데이터를 처음 예시 20가족 상태로 되돌릴까요?')) return;
+    window.TBL_DEMO.reset();
+    State.search = { q: '', results: [], total: 0, selectedId: null, detail: null };
+    State.tax.selectedId = null; State.tax.receipt = null; State.tax.q = '';
+    State.tablet.cards = []; State.tablet.loadedKey = ''; State.tablet.index = 0;
+    document.getElementById('searchInput').value = '';
+    document.getElementById('taxSearch').value = '';
+    await refreshBootstrap();
+    activateTab('search');
+    showToast('예시 20가족으로 되돌렸습니다.');
+  });
+}
+
+async function boot() {
+  State.mode = isGasMode() ? 'gas' : 'demo';
+  document.body.setAttribute('data-mode', State.mode);
+  var badge = document.getElementById('modeBadge');
+  badge.textContent = State.mode === 'gas' ? '구글 시트 연결됨' : '체험 모드 · 예시 20가족';
+  if (State.mode === 'demo') document.getElementById('demoResetBtn').hidden = false;
+
+  // 태블릿 설정 복원
+  var ts = loadJson(SETTINGS_KEY, {}) || {};
+  State.tablet.fontPx = clampFont(Number(ts.fontPx) || 36);
+  State.tablet.night = !!ts.night;
+  State.tablet.view = ts.view === 'all' ? 'all' : 'single';
+  State.tablet.cardType = ts.cardType === 'spirit' ? 'spirit' : 'live';
+  State.tablet.done = loadJson(DONE_KEY, {}) || {};
+
+  bindEvents();
+  var initial = detectInitialPage();
+  var ok = await refreshBootstrap();
+  if (ok) {
+    activateTab(initial === 'register' ? 'search' : (initial || 'search'));
+    if (initial === 'register') openRegModal();
+  } else {
+    document.getElementById('resultCount').textContent = '데이터를 불러오지 못했습니다.';
+  }
+  document.body.setAttribute('data-ready', '1');
+}
+
+window.TBL_APP = {
+  state: State,
+  api: apiPromise,
+  activateTab: activateTab,
+  runSearch: runSearch,
+  selectFamily: selectFamily,
+  selectTaxFamily: selectTaxFamily,
+  openTaxTab: openTaxTab,
+  buildReceiptHtml: buildReceiptHtml,
+  receiptToCsv: receiptToCsv,
+  numberToKoreanWon: numberToKoreanWon,
+  loadTabletCards: loadTabletCards,
+  tabletMove: tabletMove,
+  setFontPx: setFontPx,
+  toggleNight: toggleNight,
+  toggleDoneByCard: toggleDoneByCard,
+  cardKey: cardKey,
+  renderTablet: renderTablet,
+  refreshBootstrap: refreshBootstrap,
+  setPraySub: setPraySub,
+  renderPrayersTab: renderPrayersTab,
+  openPrayerCards: openPrayerCards,
+  setTabletSettings: setTabletSettings,
+  toggleTabletSettings: toggleTabletSettings,
+  resetDoneForCurrent: resetDoneForCurrent,
+  openRegModal: openRegModal,
+  closeRegModal: closeRegModal
+};
+
+boot();
+</script>
+</body>
+</html>
