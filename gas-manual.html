@@ -281,6 +281,12 @@
   var gate = document.querySelector('[data-apps-gate]');
   var content = document.querySelector('[data-apps-content]');
   if (!gate || !content) return;
+  try {
+    if (sessionStorage.getItem('hwaeom_apps_unlocked') === '1') {
+      gate.setAttribute('hidden', '');
+      content.removeAttribute('hidden');
+    }
+  } catch (ex) {}
   var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
   var input = gate.querySelector('#appsPw');
   var err = gate.querySelector('.gate__err');
@@ -298,6 +304,7 @@
     if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
     var hex = await sha256Hex(val);
     if (hex && hex !== TARGET_HASH) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+    try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
     gate.setAttribute('hidden', '');
     content.removeAttribute('hidden');
     window.scrollTo({ top: 0, behavior: 'auto' });

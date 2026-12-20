@@ -358,6 +358,7 @@
     if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
     var hex = await sha256Hex(val);
     if (hex && hex !== TARGET_HASH) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+    try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
     gate.setAttribute('hidden', '');
     content.removeAttribute('hidden');
     window.scrollTo({ top: 0, behavior: 'auto' });
