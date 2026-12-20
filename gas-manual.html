@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>승려연수용 바이브코딩 매뉴얼 — 화엄세계</title>
 <meta name="description" content="사찰 GAS 웹앱 4종을 단계별로 따라 만드는 승려연수용 바이브코딩 매뉴얼.">
-<link rel="stylesheet" href="assets/style.css?v=20261221b">
+<link rel="stylesheet" href="assets/style.css?v=20261221d">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
       <h1 class="gate__title">승려연수용 바이브코딩 매뉴얼</h1>
       <p class="gate__desc">
         사찰 GAS 웹앱 4종을 단계별로 따라 만드는 매뉴얼입니다.
-        앱과 도구와 같은 진입 코드로 잠가 두었습니다.
+        앱과 도구와 같은 진입 코드를 사용합니다.
       </p>
       <form class="gate__form">
         <div class="field">
@@ -50,7 +50,7 @@
         <span class="gate__err" role="status"></span>
         <button class="btn btn--block" type="submit">매뉴얼 열기</button>
       </form>
-      <span class="gate__hint">앱과 도구·보관함과 같은 진입 코드를 사용합니다.</span>
+      <span class="gate__hint">앱과 도구에서 먼저 열었다면 다시 입력하지 않아도 됩니다.</span>
     </div>
   </section>
 
@@ -62,7 +62,9 @@
         <h1 class="page-head__title">승려연수용 바이브코딩 매뉴얼</h1>
       </div>
       <div class="page-head__index">
-        사찰 GAS 웹앱 4종<br><a href="apps.html" style="color:inherit;text-decoration:underline;">앱과 도구로 돌아가기</a>
+        <a href="vibecoding-monk.html" style="color:inherit;text-decoration:underline;">승려연수 수업자료 열기</a> ·
+        <a href="vibecoding-general.html" style="color:inherit;text-decoration:underline;">범용 수업자료 열기</a><br>
+        <a href="apps.html" style="color:inherit;text-decoration:underline;">앱과 도구로 돌아가기</a>
       </div>
     </div>
   </section>
@@ -106,16 +108,16 @@
 
       <div class="gl-step-nav" role="tablist" aria-label="단계 선택">
         <button class="gl-step-tab is-active" type="button" role="tab" aria-selected="true" data-gl-step="1">
-          <strong>1단계</strong>시트 준비하기
+          <strong>1단계</strong>구글 스프레드시트 준비하기
         </button>
         <button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="2">
-          <strong>2단계</strong>코드 붙여넣기
+          <strong>2단계</strong>스크립트 에디터 · 코드 붙여넣기
         </button>
         <button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="3">
-          <strong>3단계</strong>경고창 통과하기
+          <strong>3단계</strong>웹앱으로 배포하기
         </button>
         <button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="4">
-          <strong>4단계</strong>배포하기
+          <strong>4단계</strong>운영 및 관리 방법
         </button>
       </div>
 
@@ -125,9 +127,9 @@
           <h2 class="gl-step__title">구글 스프레드시트 준비하기</h2>
         </div>
         <ol class="gl-step__list">
-          <li>PC 브라우저에서 구글 드라이브(<code>drive.google.com</code>)를 열고 <strong>새로 만들기 &gt; Google 스프레드시트</strong>를 누릅니다.</li>
-          <li>왼쪽 위 파일 이름을 아래 권장 이름으로 바꿉니다. 아래쪽 탭 이름(<code>시트1</code>)은 그대로 비워 둡니다.</li>
-          <li>표와 예시 자료는 3단계에서 <code>setupAll</code>을 한 번 실행하면 자동으로 만들어집니다.</li>
+          <li><strong>구글 드라이브</strong>에서 새 구글 스프레드시트를 만듭니다.</li>
+          <li>파일 이름을 아래 권장 이름으로 수정합니다. 탭 이름(<code>시트1</code> / <code>Sheet1</code>)은 수정하지 않고 기본 상태 그대로 둡니다.</li>
+          <li>데이터는 웹앱을 열면 자동으로 쌓이므로 시트 내부 내용을 비워 둔 채로 진행합니다.</li>
         </ol>
         <div class="gl-copy-row">
           <span style="font-size:13.5px;color:var(--ink-soft);">권장 시트 이름: <strong id="glSheetName">법당연등_관리대장</strong></span>
@@ -143,14 +145,14 @@
       <article class="gl-step gl-step-panel" data-step-panel="2" hidden>
         <div class="gl-step__head">
           <span class="gl-step__num">2단계</span>
-          <h2 class="gl-step__title">Apps Script 열어 코드 붙여넣기</h2>
+          <h2 class="gl-step__title">스크립트 에디터 접속 및 코드 붙여넣기</h2>
         </div>
         <ol class="gl-step__list">
-          <li>스프레드시트 상단 메뉴에서 <strong>확장 프로그램 &gt; Apps Script</strong>를 누릅니다.</li>
-          <li>왼쪽 <code>Code.gs</code>를 열고 기존 내용을 지운 뒤(<code>Ctrl+A</code> → <code>Delete</code>), <strong>[Code.gs 복사]</strong> 버튼을 눌러 <code>Ctrl+V</code>로 붙여 넣습니다.</li>
-          <li>왼쪽 <strong>파일 추가(+) &gt; HTML</strong>을 누르고 소문자 <code>index</code>만 입력해 <code>index.html</code>을 만듭니다. (대소문자 동일하게 입력)</li>
-          <li>빈 <code>index.html</code> 내용을 지운 뒤, <strong>[index.html 복사]</strong> 버튼을 눌러 <code>Ctrl+V</code>로 붙여 넣습니다.</li>
-          <li><code>Ctrl+S</code>로 저장합니다. 파일이 큰 앱은 저장 완료까지 40~60초 걸릴 수 있으니 위쪽 상태가 ‘저장됨’이 될 때까지 기다립니다.</li>
+          <li>스프레드시트 상단 메뉴에서 <strong>[확장 프로그램] &gt; [Apps Script]</strong>를 클릭합니다.</li>
+          <li>왼쪽 메뉴에서 <code>Code.gs</code>가 열리면 기존 내용을 모두 지우고(<code>Ctrl+A</code> → <code>Delete</code>), 아래 <strong>[Code.gs 복사]</strong> 버튼을 눌러 붙여넣습니다(<code>Ctrl+V</code>).</li>
+          <li>HTML 파일 추가: 왼쪽 <strong>[서비스]</strong> 위에 있는 <strong>+(파일 추가)</strong> 버튼을 눌러 <strong>[HTML]</strong>을 선택합니다.</li>
+          <li>파일 이름에 소문자 <code>index</code>만 입력해 <code>index.html</code>을 만듭니다.</li>
+          <li>생성된 <code>index.html</code>의 기존 내용을 모두 지운 뒤(<code>Ctrl+A</code> → <code>Delete</code>), 아래 <strong>[index.html 복사]</strong> 버튼을 눌러 붙여넣고 저장(<code>Ctrl+S</code>)합니다.</li>
         </ol>
         <div class="gl-copy-row">
           <button class="gl-btn gl-btn--accent" type="button" id="glCopyCode">Code.gs 복사</button>
@@ -158,67 +160,60 @@
           <button class="gl-btn gl-btn--ghost" type="button" id="glCopyIndexName">index 복사</button>
           <span class="gl-copy-status" id="glCodeStatus" role="status"></span>
         </div>
-        <div class="gl-note">
-          <strong>자동 연결 안내</strong> 복사되는 코드는 시트 ID를 따로 고칠 필요 없이 현재 열린 시트(<code>getActiveSpreadsheet()</code>)에 바로 연결됩니다. PC 브라우저에서 진행하는 것을 권장합니다.
-        </div>
         <div class="gl-step-pager">
           <button class="gl-btn gl-btn--ghost" type="button" data-go-step="1">이전: 1단계</button>
           <span style="font-size:13px;color:var(--muted);">2 / 4</span>
-          <button class="gl-btn gl-btn--accent" type="button" data-go-step="3">다음: 3단계 경고창 통과하기</button>
+          <button class="gl-btn gl-btn--accent" type="button" data-go-step="3">다음: 3단계 웹앱으로 배포하기</button>
         </div>
       </article>
 
       <article class="gl-step gl-step-panel" data-step-panel="3" hidden>
         <div class="gl-step__head">
           <span class="gl-step__num">3단계</span>
-          <h2 class="gl-step__title">setupAll 실행과 보안 경고창 통과하기</h2>
+          <h2 class="gl-step__title">웹앱으로 배포하기 (가장 중요)</h2>
         </div>
         <ol class="gl-step__list">
-          <li><code>Code.gs</code> 화면 위쪽 실행 함수에서 <strong>setupAll</strong>을 고르고 <strong>[실행]</strong>을 누릅니다.</li>
-          <li>처음 1회만 ‘승인 필요’ 창이 뜹니다. <strong>[권한 검토]</strong>를 누르고 내 구글 계정을 선택합니다.</li>
-          <li><strong>“Google에서 확인하지 않은 앱”</strong> 경고창이 뜨면 내가 직접 만든 코드이므로 아래 사진 순서대로 눌러 통과합니다.</li>
+          <li>오른쪽 상단 파란색 <strong>[배포]</strong> 버튼을 누르고 <strong>[새 배포]</strong>를 클릭합니다.</li>
+          <li>유형 선택(톱니바퀴 아이콘)에서 <strong>[웹 앱]</strong>을 선택합니다.</li>
+          <li><strong>다음 사용자 권한으로 실행:</strong> 나 (본인 이메일 계정) / <strong>액세스 권한이 있는 사용자:</strong> 모든 사용자 (Anyone)</li>
+          <li><strong>[배포]</strong> 버튼을 누르고 팝업창이 뜨면 <strong>[권한 검토]</strong>를 눌러 본인의 구글 계정을 선택합니다.</li>
+          <li>보안 경고 팝업이 뜨면 내가 직접 만든 코드이므로 아래 사진 순서대로(최초 1회만 발생) 눌러 통과합니다.</li>
         </ol>
         <div class="gl-warn-grid">
           <figure class="gl-warn-card">
             <img src="assets/gas-lab/images/gas-warning-1.png" alt="Google에서 확인하지 않은 앱 경고창에서 고급 버튼" data-gl-zoom>
-            <figcaption><strong>화면 1 · 고급 클릭</strong>오른쪽 파란 버튼 대신 왼쪽 아래 작은 <code>고급</code>을 누릅니다.</figcaption>
+            <figcaption><strong>1. 고급 클릭</strong>여기에서 <code>고급</code>(Advanced)을 누릅니다.</figcaption>
           </figure>
           <figure class="gl-warn-card">
             <img src="assets/gas-lab/images/gas-warning-2.png" alt="프로젝트 이름으로 이동 링크" data-gl-zoom>
-            <figcaption><strong>화면 2 · 맨 아래 링크 클릭</strong><code>프로젝트 이름(으)로 이동(안전하지 않음)</code>을 누릅니다.</figcaption>
+            <figcaption><strong>2. 맨 아래줄 링크 클릭</strong><code>제목 없는 프로젝트(내가 설정한 앱 이름)(으)로 이동</code>을 선택합니다.</figcaption>
           </figure>
           <figure class="gl-warn-card">
             <img src="assets/gas-lab/images/gas-warning-3.png" alt="구글 계정 액세스 요청 화면 계속 버튼" data-gl-zoom>
-            <figcaption><strong>화면 3 · 계속 클릭</strong>오른쪽 아래 <code>계속</code>을 누르면 승인이 끝나고 시트 탭이 자동 생성됩니다.</figcaption>
+            <figcaption><strong>3. 계속 클릭</strong>오른쪽 아래 <code>계속</code>(Continue)을 선택하면 완료됩니다.</figcaption>
           </figure>
         </div>
-        <div class="gl-copy-row">
-          <button class="gl-btn gl-btn--ghost" type="button" id="glCopySetup">setupAll 복사</button>
-          <span class="gl-copy-status" id="glSetupStatus" role="status">사진을 누르면 크게 보입니다.</span>
+        <div class="gl-note">
+          <strong>왜 이런 팝업이 뜰까요?</strong> 스크립트가 내 구글 시트를 수정하는 권한을 가지기 때문에 무단 실행을 막기 위함입니다. 최초 1회만 승인해 두면 다음부터는 뜨지 않습니다. (사진을 누르면 크게 보입니다.)
         </div>
         <div class="gl-step-pager">
           <button class="gl-btn gl-btn--ghost" type="button" data-go-step="2">이전: 2단계</button>
           <span style="font-size:13px;color:var(--muted);">3 / 4</span>
-          <button class="gl-btn gl-btn--accent" type="button" data-go-step="4">다음: 4단계 배포하기</button>
+          <button class="gl-btn gl-btn--accent" type="button" data-go-step="4">다음: 4단계 운영 및 관리 방법</button>
         </div>
       </article>
 
       <article class="gl-step gl-step-panel" data-step-panel="4" hidden>
         <div class="gl-step__head">
           <span class="gl-step__num">4단계</span>
-          <h2 class="gl-step__title">웹앱으로 배포하고 주소 쓰기</h2>
+          <h2 class="gl-step__title">운영 및 관리 방법</h2>
         </div>
         <ol class="gl-step__list">
-          <li>오른쪽 위 파란 <strong>[배포] &gt; [새 배포]</strong>를 누릅니다.</li>
-          <li>유형 선택(톱니바퀴)에서 <strong>웹 앱</strong>을 고릅니다.</li>
-          <li><strong>다음 사용자 권한으로 실행: 나</strong> / <strong>액세스 권한이 있는 사용자: 모든 사용자</strong>로 맞춥니다.</li>
-          <li><strong>[배포]</strong>를 누르면 나오는 <code>.../exec</code> 주소를 복사해 스마트폰·PC에서 열어 씁니다.</li>
+          <li><strong>신청 내역 확인:</strong> 웹앱에서 입력한 내역은 구글 스프레드시트에 실시간으로 한 줄씩 추가 기록됩니다.</li>
+          <li><strong>코드 수정 시 주의사항:</strong> <code>Code.gs</code>나 <code>index.html</code>을 수정한 경우 반드시 <strong>[배포] &gt; [배포 관리] &gt; [수정(연필 아이콘)] &gt; [버전: 새 버전]</strong>으로 선택한 뒤 다시 배포해야 변경 사항이 실제 주소에 반영됩니다.</li>
         </ol>
         <div class="gl-note" id="glExtraTip">
-          <strong>관리자 화면 및 주의사항</strong> 화면 내 전환 버튼을 사용합니다. 실제 신도 연락처를 쌓을 때는 PIN 추가를 권장합니다.
-        </div>
-        <div class="gl-note">
-          <strong>코드 고친 뒤 반영하기</strong> 저장만 해서는 배포 주소가 바뀌지 않습니다. <strong>[배포] &gt; [배포 관리] &gt; 연필 아이콘 &gt; 버전: 새 버전 &gt; [배포]</strong>를 눌러 주세요.
+          <strong>참고</strong> 화면 내 전환 버튼을 사용합니다. 실제 신도 연락처를 넣기 전에 PIN 추가를 권장합니다.
         </div>
         <div class="gl-step-pager">
           <button class="gl-btn gl-btn--ghost" type="button" data-go-step="3">이전: 3단계</button>
@@ -320,7 +315,7 @@
       sub: '이름으로 연등 위치를 찾고, 공석 접수와 입금 확인을 처리하는 웹앱',
       sheetName: '법당연등_관리대장',
       liveUrl: 'https://script.google.com/macros/s/AKfycbxct7MPEgqJcjcy9zoFJqxZOQgzkd7MfzgqRFYmUrf3nNix3pdnZDnLGDcqDwzLK0mZ/exec',
-      tip: '<strong>관리자 화면 및 주의사항</strong> 화면 내 전환 버튼을 사용합니다. 별도 비밀번호가 없으므로 실제 신도 연락처를 넣기 전에 PIN 추가를 권장합니다.',
+      tip: '<strong>참고</strong> 화면 내 전환 버튼을 사용합니다. 실제 신도 연락처를 넣기 전에 PIN 추가를 권장합니다.',
       base: 'assets/gas-lab/lantern-finder/'
     },
     'believer-ledger': {
@@ -328,7 +323,7 @@
       sub: '가족 · 영가 · 기도 접수 · 연말정산 영수증 · 법당 태블릿 축원카드 웹앱',
       sheetName: '신도대장_통합',
       liveUrl: 'https://script.google.com/macros/s/AKfycbxOa2uKze4FqqUbDOUaitauVVOcv0S_vcY85ydDzCtMRdVr6yQSTXntykwJMY5h9hgc/exec',
-      tip: '<strong>저장 및 운영 안내</strong> <code>index.html</code>이 커서 저장에 40~60초 정도 걸립니다. 구글 시트 공유 설정은 반드시 비공개로 유지하세요.',
+      tip: '<strong>참고</strong> 구글 시트 공유 설정은 반드시 비공개로 유지하세요.',
       base: 'assets/gas-lab/believer-ledger/'
     },
     'practice-tracker': {
@@ -336,7 +331,7 @@
       sub: '108배 한 배씩 읽기와 사경 · 독경 · 좌선 기록을 모으는 웹앱',
       sheetName: '불교수행_챌린지트래커',
       liveUrl: 'https://script.google.com/macros/s/AKfycbyclccgH6vlR8IopR2W6ZHl4iXqeflZUp_0u6MnVxOL-Izx_9BO6J8MMMUJ1dMm1mvL/exec',
-      tip: '<strong>운영 안내</strong> 기기 안(<code>localStorage</code>)과 구글 시트 3개 탭에 함께 기록됩니다. <code>setupAll</code> 실행 시 기본 챌린지 4종이 자동 생성됩니다.',
+      tip: '<strong>참고</strong> 기기 안과 구글 시트 3개 탭에 함께 기록됩니다.',
       base: 'assets/gas-lab/practice-tracker/'
     },
     'temple-event-hub': {
@@ -344,7 +339,7 @@
       sub: '신청서 4종과 관리자 화면(입금 · 출석 · 보관 · 주민번호 파기) 통합 웹앱',
       sheetName: '사찰행사_범용판',
       liveUrl: 'https://script.google.com/macros/s/AKfycbzZXuCFAhRpYthPxav23nCVm9OModcle948fu__mT9ByPnkfsQ_7QEwDf39U5m1cIU/exec',
-      tip: '<strong>관리자 주소 및 초기 비밀번호</strong> 배포 주소 뒤에 <code>?page=admin</code>을 붙여 여세요. 초기 계정(<code>admin / temple1234</code>, 직원1~10 동일)은 실사용 전 반드시 변경하세요.',
+      tip: '<strong>참고</strong> 관리자 화면은 배포 주소 뒤에 <code>?page=admin</code>을 붙여 여세요. 초기 비밀번호(<code>admin / temple1234</code>)는 실사용 전 변경하세요.',
       base: 'assets/gas-lab/temple-event-hub/'
     }
   };
@@ -352,14 +347,12 @@
   var currentKey = 'lantern-finder';
   var cache = {};
   function el(id) { return document.getElementById(id); }
-
   function setStatus(id, msg, cls) {
     var node = el(id);
     if (!node) return;
     node.textContent = msg;
     node.className = 'gl-copy-status' + (cls ? ' ' + cls : '');
   }
-
   function flashBtn(btn, label, restore) {
     btn.classList.add('is-copied');
     btn.textContent = label;
@@ -368,7 +361,6 @@
       btn.textContent = restore;
     }, 1600);
   }
-
   async function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
@@ -383,7 +375,6 @@
       return ok;
     } catch (e) { return false; }
   }
-
   async function fetchAsset(path) {
     if (cache[path]) return cache[path];
     var res = await fetch(path);
@@ -392,7 +383,6 @@
     cache[path] = txt;
     return txt;
   }
-
   function showStep(step) {
     document.querySelectorAll('.gl-step-tab').forEach(function (t) {
       var active = t.getAttribute('data-gl-step') === String(step);
@@ -404,7 +394,6 @@
       else p.setAttribute('hidden', '');
     });
   }
-
   function selectApp(key) {
     if (!APPS[key]) return;
     currentKey = key;
@@ -422,7 +411,6 @@
     setStatus('glPromptStatus', '', '');
     setStatus('glSheetStatus', '', '');
     setStatus('glCodeStatus', '', '');
-    setStatus('glSetupStatus', '사진을 누르면 크게 보입니다.', '');
   }
 
   document.querySelectorAll('.gl-tab').forEach(function (t) {
@@ -440,24 +428,21 @@
 
   el('glCopyPrompt').addEventListener('click', async function () {
     var btn = this;
-    var app = APPS[currentKey];
     setStatus('glPromptStatus', '불러오는 중...', '');
     try {
-      var txt = await fetchAsset(app.base + 'prompt.txt');
+      var txt = await fetchAsset(APPS[currentKey].base + 'prompt.txt');
       if (await copyText(txt)) {
         flashBtn(btn, '복사됨', '프롬프트 복사');
         setStatus('glPromptStatus', '복사 완료', 'is-ok');
       } else setStatus('glPromptStatus', '복사 권한이 필요합니다.', 'is-err');
     } catch (e) { setStatus('glPromptStatus', e.message, 'is-err'); }
   });
-
   el('glCopySheet').addEventListener('click', async function () {
     if (await copyText(APPS[currentKey].sheetName)) {
       flashBtn(this, '복사됨', '시트 이름 복사');
       setStatus('glSheetStatus', '복사 완료', 'is-ok');
     }
   });
-
   el('glCopyCode').addEventListener('click', async function () {
     var btn = this;
     setStatus('glCodeStatus', '불러오는 중...', '');
@@ -469,7 +454,6 @@
       } else setStatus('glCodeStatus', '복사 권한이 필요합니다.', 'is-err');
     } catch (e) { setStatus('glCodeStatus', e.message, 'is-err'); }
   });
-
   el('glCopyHtml').addEventListener('click', async function () {
     var btn = this;
     setStatus('glCodeStatus', '불러오는 중...', '');
@@ -481,18 +465,10 @@
       } else setStatus('glCodeStatus', '복사 권한이 필요합니다.', 'is-err');
     } catch (e) { setStatus('glCodeStatus', e.message, 'is-err'); }
   });
-
   el('glCopyIndexName').addEventListener('click', async function () {
     if (await copyText('index')) {
       flashBtn(this, '복사됨', 'index 복사');
       setStatus('glCodeStatus', 'index 복사 완료', 'is-ok');
-    }
-  });
-
-  el('glCopySetup').addEventListener('click', async function () {
-    if (await copyText('setupAll')) {
-      flashBtn(this, '복사됨', 'setupAll 복사');
-      setStatus('glSetupStatus', 'setupAll 복사 완료', 'is-ok');
     }
   });
 
