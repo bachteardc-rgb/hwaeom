@@ -136,6 +136,12 @@
           <button class="gl-btn gl-btn--ghost" type="button" id="glCopySheet">시트 이름 복사</button>
           <span class="gl-copy-status" id="glSheetStatus" role="status"></span>
         </div>
+        <figure class="gl-video-box" style="margin:20px 0 6px;">
+          <video controls playsinline preload="metadata" style="width:100%;max-width:760px;border-radius:12px;border:1px solid rgba(30,41,59,0.14);background:#162134;display:block;box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+            <source src="assets/gas-lab/videos/step1_sheets.mp4?v=20261221" type="video/mp4">
+          </video>
+          <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;">따라하기 영상 (확대 편집 · 어떤 앱을 만들어도 구글 시트 준비 과정은 동일합니다)</figcaption>
+        </figure>
         <div class="gl-step-pager">
           <span style="font-size:13px;color:var(--muted);">1 / 4</span>
           <button class="gl-btn gl-btn--accent" type="button" data-go-step="2">다음: 2단계 코드 붙여넣기</button>
@@ -159,6 +165,12 @@
           <button class="gl-btn gl-btn--accent" type="button" id="glCopyHtml">index.html 복사</button>
           <span class="gl-copy-status" id="glCodeStatus" role="status"></span>
         </div>
+        <figure class="gl-video-box" style="margin:20px 0 6px;">
+          <video controls playsinline preload="metadata" style="width:100%;max-width:760px;border-radius:12px;border:1px solid rgba(30,41,59,0.14);background:#162134;display:block;box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+            <source src="assets/gas-lab/videos/step2_code.mp4?v=20261221" type="video/mp4">
+          </video>
+          <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;">따라하기 영상 (확대 편집 · 예시 코드는 다르지만 붙여넣기 과정은 모든 앱이 동일합니다)</figcaption>
+        </figure>
         <div class="gl-step-pager">
           <button class="gl-btn gl-btn--ghost" type="button" data-go-step="1">이전: 1단계</button>
           <span style="font-size:13px;color:var(--muted);">2 / 4</span>
@@ -195,6 +207,12 @@
         <div class="gl-note">
           <strong>왜 이런 팝업이 뜰까요?</strong> 스크립트가 내 구글 시트를 수정하는 권한을 가지기 때문에 무단 실행을 막기 위함입니다. 최초 1회만 승인해 두면 다음부터는 뜨지 않습니다. (사진을 누르면 크게 보입니다.)
         </div>
+        <figure class="gl-video-box" style="margin:20px 0 6px;">
+          <video controls playsinline preload="metadata" style="width:100%;max-width:760px;border-radius:12px;border:1px solid rgba(30,41,59,0.14);background:#162134;display:block;box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+            <source src="assets/gas-lab/videos/step3_deploy.mp4?v=20261221" type="video/mp4">
+          </video>
+          <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;">따라하기 영상 (확대 편집 · 이메일은 가림 처리됨 · 배포 과정은 모든 앱이 동일합니다)</figcaption>
+        </figure>
         <div class="gl-step-pager">
           <button class="gl-btn gl-btn--ghost" type="button" data-go-step="2">이전: 2단계</button>
           <span style="font-size:13px;color:var(--muted);">3 / 4</span>
@@ -389,6 +407,7 @@
       t.setAttribute('aria-selected', active ? 'true' : 'false');
     });
     document.querySelectorAll('.gl-step-panel').forEach(function (p) {
+      p.querySelectorAll('video').forEach(function (v) { v.pause(); });
       if (p.getAttribute('data-step-panel') === String(step)) p.removeAttribute('hidden');
       else p.setAttribute('hidden', '');
     });
