@@ -2,5 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /apps.html
+Disallow: /gas-manual.html
+Disallow: /vibecoding-monk.html
+Disallow: /vibecoding-general.html
 
 Sitemap: https://bachteardc-rgb.github.io/hwaeom/sitemap.xml
