@@ -157,7 +157,6 @@
         <div class="gl-copy-row">
           <button class="gl-btn gl-btn--accent" type="button" id="glCopyCode">Code.gs 복사</button>
           <button class="gl-btn gl-btn--accent" type="button" id="glCopyHtml">index.html 복사</button>
-          <button class="gl-btn gl-btn--ghost" type="button" id="glCopyIndexName">index 복사</button>
           <span class="gl-copy-status" id="glCodeStatus" role="status"></span>
         </div>
         <div class="gl-step-pager">
@@ -464,12 +463,6 @@
         setStatus('glCodeStatus', 'index.html 복사 완료', 'is-ok');
       } else setStatus('glCodeStatus', '복사 권한이 필요합니다.', 'is-err');
     } catch (e) { setStatus('glCodeStatus', e.message, 'is-err'); }
-  });
-  el('glCopyIndexName').addEventListener('click', async function () {
-    if (await copyText('index')) {
-      flashBtn(this, '복사됨', 'index 복사');
-      setStatus('glCodeStatus', 'index 복사 완료', 'is-ok');
-    }
   });
 
   var modal = el('glZoomModal');
