@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>바이브코딩 초보 특강 — 화엄세계</title>
+<meta name="description" content="바이브코딩 초보 특강 0~5교시 전체화면 발표 슬라이드. 역질문(그릴미)·하네스 엔지니어링·복사해서 쓰는 프롬프트 5종·체크리스트·핵심 용어 사전.">
+<link rel="stylesheet" href="assets/style.css?v=20261221d">
+<style>
+/* =====================================================================
+   바이브코딩 초보 특강 · 전체화면 발표 슬라이드 (화엄세계 톤)
+   배경 미색·먹색·딥 로즈 / 그라데이션 없음 / 이모지 없음
+   ===================================================================== */
+:root {
+  --vd-pad-x: clamp(22px, 4.4vw, 76px);
+  --vd-pad-top: clamp(46px, 5.4vh, 66px);
+  --vd-pad-bottom: clamp(72px, 9.4vh, 100px);
+}
+body.vd-deck-on { overflow: hidden; height: 100vh; height: 100svh; }
+body.vd-deck-on .nav, body.vd-deck-on .footer { display: none; }
+
+.vd-deck { position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--ink); overflow: hidden; }
+.vd-progress { position: absolute; left: 0; top: 0; right: 0; height: 4px; background: rgba(31, 26, 27, 0.08); z-index: 30; }
+.vd-progress__bar { display: block; width: 100%; height: 100%; background: var(--rose); transform-origin: 0 50%; transform: scaleX(0); transition: transform .35s var(--ease); }
+.vd-topbar { position: absolute; top: clamp(12px, 2vh, 20px); left: var(--vd-pad-x); right: var(--vd-pad-x); z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.vd-back { color: var(--muted); border-bottom: 1px solid transparent; padding-bottom: 1px; transition: color .15s, border-color .15s; }
+.vd-back:hover { color: var(--rose); border-color: var(--rose); }
+.vd-hint { white-space: nowrap; }
+.vd-deck kbd { font-family: inherit; font-size: .88em; border: 1px solid var(--line); background: var(--cream); padding: 1px 6px; border-radius: 3px; margin: 0 1px; color: var(--ink-soft); }
+
+.vd-slide { position: absolute; inset: 0; height: 100vh; height: 100svh; padding: var(--vd-pad-top) var(--vd-pad-x) var(--vd-pad-bottom); overflow-y: auto; overflow-x: hidden; display: flex; align-items: center; justify-content: center; }
+.vd-inner { width: 100%; max-width: 1460px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 1.5vh, 20px); word-break: keep-all; }
+.vd-slide.is-active .vd-inner { animation: vdIn .32s var(--ease) both; }
+@keyframes vdIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .vd-slide.is-active .vd-inner { animation: none; }
+  .vd-progress__bar { transition: none; }
+}
+
+/* ---------- 타이포 ---------- */
+.vd-kicker { margin: 0; display: flex; align-items: center; gap: 12px; font-size: clamp(12.5px, 1.05vw, 15px); letter-spacing: .14em; font-weight: 600; color: var(--rose); }
+.vd-kicker::before { content: ""; width: 26px; height: 1px; background: var(--rose); flex: 0 0 auto; }
+.vd-title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(29px, 3.4vw, 48px); line-height: 1.24; letter-spacing: -0.025em; text-wrap: balance; word-break: keep-all; }
+.vd-lead { margin: 0; font-size: clamp(16.5px, 1.58vw, 23px); line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-lead strong { color: var(--ink); }
+.vd-punch { margin: 0; font-family: var(--serif); font-size: clamp(29px, 3.4vw, 50px); line-height: 1.3; letter-spacing: -0.02em; font-weight: 500; word-break: keep-all; }
+.vd-punch__sub { display: block; margin-top: .3em; font-size: .5em; color: var(--muted); letter-spacing: -0.01em; }
+.vd-sub { margin: 0; font-size: clamp(12.5px, 1.05vw, 15.5px); line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.vd-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: rgba(31, 26, 27, 0.06); border: 1px solid var(--line-soft); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+
+/* ---------- 표지 ---------- */
+.vd-slide--cover .vd-inner { align-items: flex-start; gap: clamp(12px, 2vh, 26px); }
+.vd-cover-title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 6.4vw, 100px); line-height: 1.1; letter-spacing: -0.035em; }
+.vd-cover-quote { margin: 0; font-family: var(--serif); font-size: clamp(20px, 2.15vw, 34px); color: var(--rose-deep); line-height: 1.45; word-break: keep-all; }
+.vd-cover-meta { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 4px; }
+.vd-cover-meta span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: clamp(12px, 1vw, 15px); color: var(--ink-soft); background: var(--cream); }
+
+/* ---------- 공통 그리드·카드 ---------- */
+.vd-grid { display: grid; gap: clamp(9px, 1.1vw, 18px); }
+.vd-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vd-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vd-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vd-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.vd-grid--5 .vd-card h3 { font-size: clamp(15px, 1.28vw, 19px); }
+.vd-grid--5 .vd-card p { font-size: clamp(13px, 1.06vw, 15.5px); }
+
+.vd-card { background: var(--cream); border: 1px solid var(--line); padding: clamp(12px, 1.4vw, 22px) clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; gap: 6px; min-width: 0; word-break: keep-all; }
+.vd-card__label { font-size: clamp(11.5px, .95vw, 14px); letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.vd-card h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(18px, 1.62vw, 25px); line-height: 1.3; letter-spacing: -0.02em; word-break: keep-all; }
+.vd-card p { margin: 0; font-size: clamp(14.5px, 1.24vw, 19px); line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-card p strong { color: var(--ink); }
+.vd-card__note { margin: 0; font-size: clamp(13px, 1.05vw, 15.5px); line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.vd-card--accent { border-color: rgba(143, 74, 84, 0.42); background: #fdf4f6; }
+.vd-card--ink { background: var(--ink); border-color: var(--ink); }
+.vd-card--ink h3 { color: #fbf5f4; }
+.vd-card--ink p { color: #e8d9da; }
+.vd-tag { display: inline-block; align-self: flex-start; border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px; font-size: clamp(11px, .92vw, 13.5px); letter-spacing: .06em; color: var(--muted); }
+.vd-tag--rose { color: var(--rose); border-color: rgba(143, 74, 84, 0.38); }
+.vd-before { border-top: 3px solid #b9adaf; }
+.vd-after { border-top: 3px solid var(--rose); background: var(--pink-1); }
+
+.vd-ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-ul li { position: relative; padding-left: 1.25em; font-size: clamp(15px, 1.32vw, 20px); line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+.vd-ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); }
+
+.vd-quote { margin: 0; border-left: 3px solid var(--rose); background: #fdf4f6; padding: clamp(9px, 1vw, 15px) clamp(13px, 1.4vw, 22px); font-size: clamp(15px, 1.28vw, 19px); line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-quote strong { color: var(--ink); }
+.vd-bigquote { border-left: 3px solid var(--rose); padding-left: clamp(14px, 1.6vw, 24px); display: flex; flex-direction: column; gap: 5px; }
+.vd-bigquote p { margin: 0; font-family: var(--serif); font-size: clamp(21px, 2.05vw, 32px); line-height: 1.42; color: var(--ink); word-break: keep-all; }
+.vd-bigquote strong { color: var(--rose-deep); }
+.vd-bigquote span { font-size: clamp(12px, 1vw, 14.5px); color: var(--muted); }
+
+.vd-chips { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.vd-chip { display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid var(--line); background: var(--cream); padding: 6px 16px; font-size: clamp(14px, 1.2vw, 18px); color: var(--ink-soft); border-radius: 999px; word-break: keep-all; }
+.vd-chip strong { color: var(--rose-deep); font-weight: 600; }
+.vd-chips--4 .vd-chip { flex: 1 1 0; justify-content: center; border-radius: 0; border-color: rgba(143, 74, 84, 0.35); background: #fdf4f6; }
+.vd-chips--4 .vd-chip strong { display: block; text-align: center; }
+.vd-chips--4 .vd-chip { flex-direction: column; align-items: center; gap: 2px; }
+
+/* ---------- 표 ---------- */
+.vd-tblwrap { overflow-x: auto; }
+.vd-tbl { width: 100%; border-collapse: collapse; font-size: clamp(14px, 1.2vw, 18.5px); line-height: 1.46; word-break: keep-all; }
+.vd-tbl th, .vd-tbl td { border: 1px solid var(--line); padding: clamp(7px, .85vw, 13px) clamp(9px, 1.05vw, 18px); text-align: left; vertical-align: top; }
+.vd-tbl thead th { background: #f7edf0; color: var(--ink); font-weight: 600; }
+.vd-tbl tbody th { background: var(--cream); font-weight: 600; color: var(--ink); }
+.vd-tbl strong { color: var(--ink); }
+
+/* ---------- Before / After vs ---------- */
+.vd-vs { display: flex; align-items: stretch; gap: clamp(8px, 1.2vw, 20px); margin-top: 4px; }
+.vd-vs__item { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); background: var(--cream); padding: clamp(11px, 1.3vw, 20px) clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; gap: 4px; word-break: keep-all; }
+.vd-vs__item--old { border-left: 3px solid #b9adaf; }
+.vd-vs__item--new { border-left: 3px solid var(--rose); background: #fdf4f6; }
+.vd-vs__label { font-size: clamp(12px, 1vw, 15px); color: var(--muted); letter-spacing: .02em; }
+.vd-vs__item strong { font-family: var(--serif); font-weight: 600; font-size: clamp(19px, 1.95vw, 30px); line-height: 1.3; }
+.vd-vs__item--old strong { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--muted); }
+.vd-vs__arrow { align-self: center; flex: 0 0 auto; font-family: var(--serif); font-size: clamp(26px, 2.8vw, 46px); color: var(--rose); }
+
+/* ---------- 흐름 ---------- */
+.vd-flow { display: flex; align-items: stretch; gap: clamp(5px, .7vw, 12px); }
+.vd-flow__step { flex: 1 1 0; min-width: 0; background: var(--cream); border: 1px solid var(--line); padding: clamp(10px, 1.25vw, 20px); display: flex; flex-direction: column; gap: 5px; word-break: keep-all; }
+.vd-flow__num { font-family: var(--serif); font-size: clamp(20px, 1.9vw, 30px); line-height: 1; color: var(--rose); }
+.vd-flow__step h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(15.5px, 1.34vw, 20px); line-height: 1.3; letter-spacing: -0.01em; }
+.vd-flow__step p { margin: 0; font-size: clamp(13px, 1.08vw, 16.5px); line-height: 1.45; color: var(--ink-soft); }
+.vd-flow__arrow { flex: 0 0 auto; align-self: center; font-family: var(--serif); font-size: clamp(20px, 2.1vw, 34px); color: var(--rose); }
+
+/* ---------- 번호 목록 ---------- */
+.vd-numlist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-numlist li { display: flex; gap: 12px; align-items: flex-start; }
+.vd-numlist__n { flex: 0 0 auto; width: 1.7em; height: 1.7em; border: 1px solid var(--rose); border-radius: 50%; color: var(--rose); font-family: var(--serif); display: inline-flex; align-items: center; justify-content: center; font-size: clamp(14px, 1.2vw, 18px); margin-top: 1px; }
+.vd-numlist strong { display: block; font-size: clamp(15.5px, 1.36vw, 20px); line-height: 1.35; color: var(--ink); font-weight: 600; word-break: keep-all; }
+.vd-numlist p { margin: 2px 0 0; font-size: clamp(13px, 1.1vw, 16.5px); line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+
+/* ---------- 규칙 목록 (보안 5계명) ---------- */
+.vd-rules { display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-rule { display: flex; gap: 14px; align-items: flex-start; background: var(--cream); border: 1px solid var(--line); padding: clamp(7px, .85vw, 13px) clamp(11px, 1.3vw, 20px); word-break: keep-all; }
+.vd-rule__n { flex: 0 0 auto; min-width: 1.15em; font-family: var(--serif); font-size: clamp(21px, 1.95vw, 30px); line-height: 1.05; color: var(--rose); }
+.vd-rule h3 { margin: 0; font-size: clamp(15.5px, 1.34vw, 20px); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.vd-rule p { margin: 2px 0 0; font-size: clamp(13px, 1.08vw, 16.5px); line-height: 1.45; color: var(--ink-soft); }
+
+/* ---------- 체크리스트 ---------- */
+.vd-check { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: clamp(5px, .65vw, 10px); }
+.vd-check--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vd-check li { display: flex; gap: 11px; align-items: flex-start; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+.vd-check__n { flex: 0 0 auto; width: 1.75em; height: 1.75em; border: 1px solid var(--rose); border-radius: 50%; color: var(--rose); font-family: var(--serif); display: inline-flex; align-items: center; justify-content: center; font-size: .9em; margin-top: 1px; }
+.vd-check strong { color: var(--ink); }
+
+/* ---------- 프롬프트 박스 · 복사 버튼 ---------- */
+.vd-promptwrap { background: var(--ink); color: #fdf6f4; border: 1px solid var(--ink); padding: clamp(13px, 1.55vw, 24px) clamp(16px, 1.9vw, 30px); }
+.vd-promptwrap__head { margin-bottom: 6px; }
+.vd-promptwrap__head .vd-card__label { color: #e6c3c9; }
+.vd-prompt { margin: 0; font-family: var(--sans); font-size: clamp(15px, 1.4vw, 21px); line-height: 1.58; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; letter-spacing: -0.005em; color: #fdf6f4; }
+.vd-promptwrap--light { background: var(--cream); color: var(--ink); border: 1px solid var(--line); padding: clamp(11px, 1.25vw, 18px) clamp(14px, 1.6vw, 24px); }
+.vd-promptwrap--light .vd-card__label { color: var(--muted); }
+.vd-promptwrap--light .vd-prompt { color: var(--ink); font-size: clamp(14.5px, 1.28vw, 19px); line-height: 1.55; }
+.vd-promptwrap--light .vd-copy-row { margin-top: 10px; }
+
+.vd-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.vd-copybtn { appearance: none; border: 1px solid #8e3b46; background: #8e3b46; color: #fff; padding: clamp(8px, .95vw, 13px) clamp(18px, 1.8vw, 28px); font: inherit; font-size: clamp(14.5px, 1.22vw, 18.5px); font-weight: 600; letter-spacing: .01em; cursor: pointer; transition: opacity .15s, background .15s, border-color .15s; }
+.vd-copybtn:hover { opacity: .9; }
+.vd-copybtn:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.vd-copybtn.is-copied { background: #2f5e4e; border-color: #2f5e4e; }
+.vd-copybtn--ghost { background: var(--cream); color: var(--ink); border-color: var(--line); }
+.vd-copybtn--ghost:hover { border-color: var(--ink); opacity: 1; }
+.vd-feedback { font-size: clamp(12.5px, 1.05vw, 15.5px); font-weight: 600; color: #2f5e4e; min-height: 1.2em; }
+
+/* ---------- 공식 칩 ---------- */
+.vd-formula { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.vd-formula span { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 34px); padding: 5px 16px; border: 1px solid rgba(143, 74, 84, 0.4); background: #fdf4f6; color: var(--rose-deep); }
+
+/* ---------- 하네스 도식 ---------- */
+.vd-diagram { display: flex; align-items: stretch; gap: clamp(6px, 1vw, 18px); }
+.vd-diagram__box { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); background: var(--cream); padding: clamp(12px, 1.7vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 5px; word-break: keep-all; }
+.vd-diagram__box--harness { border: 2px solid var(--rose); background: #fdf4f6; }
+.vd-diagram__box--target { background: var(--ink); border-color: var(--ink); color: #fbf5f4; }
+.vd-diagram__eyebrow { font-size: clamp(11.5px, .98vw, 15px); letter-spacing: .1em; font-weight: 600; color: var(--rose); }
+.vd-diagram__box--target .vd-diagram__eyebrow { color: #e2b9c0; }
+.vd-diagram__big { font-family: var(--serif); font-size: clamp(26px, 2.9vw, 46px); line-height: 1.12; letter-spacing: -0.02em; }
+.vd-diagram__box p { margin: 0; font-size: clamp(13px, 1.15vw, 18px); line-height: 1.45; color: var(--ink-soft); }
+.vd-diagram__box--target p { color: #e8d9da; }
+.vd-diagram__chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.vd-diagram__chips span { font-size: clamp(11.5px, .95vw, 14.5px); border: 1px solid rgba(143, 74, 84, 0.35); color: var(--rose-deep); padding: 2px 10px; border-radius: 999px; background: #fff; }
+.vd-diagram__op { flex: 0 0 auto; align-self: center; font-family: var(--serif); font-size: clamp(28px, 3.1vw, 52px); color: var(--rose); }
+
+/* ---------- 보안 경고창 3컷 ---------- */
+.vd-warn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 18px); }
+.vd-warn figure { margin: 0; border: 1px solid var(--line); background: var(--cream); padding: 10px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.vd-warn img { width: 100%; height: clamp(118px, 21vh, 205px); object-fit: contain; background: #fff; cursor: zoom-in; border: 1px solid var(--line-soft); }
+.vd-warn figcaption { font-size: clamp(12.5px, 1.04vw, 15.5px); line-height: 1.42; color: var(--ink-soft); word-break: keep-all; }
+.vd-warn figcaption strong { display: block; color: var(--ink); font-size: clamp(13.5px, 1.12vw, 17px); }
+
+/* ---------- 용어 사전 ---------- */
+.vd-gloss { display: flex; flex-direction: column; }
+.vd-gloss__row { display: grid; grid-template-columns: minmax(170px, .85fr) 1.5fr auto; gap: clamp(10px, 1.2vw, 22px); align-items: baseline; padding: clamp(7px, .85vw, 13px) 0; border-bottom: 1px solid var(--line-soft); }
+.vd-gloss__row:first-child { border-top: 1px solid var(--line); }
+.vd-gloss__term { font-family: var(--serif); font-weight: 600; font-size: clamp(16.5px, 1.45vw, 22px); line-height: 1.3; color: var(--ink); word-break: keep-all; }
+.vd-gloss__desc { font-size: clamp(14px, 1.22vw, 18.5px); line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+.vd-gloss__ch { font-size: clamp(11px, .92vw, 13.5px); color: var(--muted); white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+
+/* ---------- 링크 버튼 ---------- */
+.vd-linkrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.vd-linkbtn { display: inline-flex; align-items: center; gap: 8px; background: #8e3b46; color: #fff; text-decoration: none; font-weight: 600; font-size: clamp(15px, 1.4vw, 20px); padding: clamp(9px, 1.05vw, 15px) clamp(17px, 1.8vw, 28px); border: 1px solid #8e3b46; transition: opacity .15s; word-break: keep-all; }
+.vd-linkbtn:hover { opacity: .88; }
+.vd-linkbtn--ghost { background: var(--cream); color: var(--ink); border-color: var(--line); }
+.vd-linkbtn--ghost:hover { border-color: var(--ink); opacity: 1; }
+
+/* ---------- 목차 슬라이드 ---------- */
+.vd-toc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, .7vw, 12px); }
+.vd-toc-card { appearance: none; text-align: left; font: inherit; color: var(--ink); background: var(--cream); border: 1px solid var(--line); padding: clamp(7px, .85vw, 15px) clamp(13px, 1.5vw, 22px); display: flex; flex-direction: column; gap: 2px; cursor: pointer; transition: background .16s, border-color .16s; word-break: keep-all; }
+.vd-toc-card:hover { background: #fdf4f6; border-color: rgba(143, 74, 84, 0.45); }
+.vd-toc-card:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.vd-toc-card__num { font-family: var(--serif); font-size: clamp(12.5px, 1.02vw, 15.5px); color: var(--rose); }
+.vd-toc-card strong { font-family: var(--serif); font-weight: 600; font-size: clamp(17px, 1.52vw, 23px); line-height: 1.3; letter-spacing: -0.015em; }
+.vd-toc-card > span:last-child { font-size: clamp(12px, .98vw, 14.5px); color: var(--muted); }
+
+/* ---------- 하단 컨트롤 · 진행 막대 · 크레딧 ---------- */
+.vd-bar { position: absolute; left: 50%; bottom: clamp(10px, 1.7vh, 18px); transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 3px; background: rgba(255, 252, 253, 0.94); border: 1px solid var(--line); padding: 5px 6px; box-shadow: 0 8px 24px -16px rgba(31, 26, 27, 0.45); }
+.vd-bar__btn { appearance: none; border: 1px solid transparent; background: transparent; color: var(--ink); font: inherit; font-size: clamp(12.5px, 1vw, 15px); font-weight: 500; padding: 8px 13px; min-height: 38px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+.vd-bar__btn:hover { background: var(--pink-1); color: var(--rose-deep); }
+.vd-bar__btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+.vd-bar__btn:disabled { opacity: .3; cursor: default; }
+.vd-bar__btn--accent { background: #8e3b46; color: #fff; }
+.vd-bar__btn--accent:hover { background: #7a303b; color: #fff; }
+.vd-bar__sep { width: 1px; height: 20px; background: var(--line); margin: 0 3px; }
+.vd-credit { position: absolute; left: var(--vd-pad-x); bottom: clamp(16px, 2.1vh, 22px); z-index: 40; font-size: clamp(11px, .88vw, 13px); color: var(--muted); white-space: nowrap; border-bottom: 1px solid transparent; }
+.vd-credit:hover { color: var(--rose); border-color: var(--rose); }
+
+/* ---------- 토스트 · 목차 오버레이 · 사진 확대 ---------- */
+.vd-toast { position: absolute; left: 50%; bottom: clamp(62px, 8.6vh, 82px); transform: translate(-50%, 10px); z-index: 45; background: var(--ink); color: #fdf6f4; padding: 9px 18px; font-size: clamp(12.5px, 1.02vw, 15.5px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100% - 40px); text-align: center; }
+.vd-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+.vd-overlay { position: absolute; inset: 0; z-index: 60; background: rgba(31, 26, 27, 0.45); display: none; align-items: center; justify-content: center; padding: 22px; }
+.vd-overlay.is-open { display: flex; }
+.vd-toc-panel { width: min(760px, 100%); max-height: min(84vh, 720px); background: var(--cream); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.vd-toc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.vd-toc-head strong { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+.vd-toc-list { overflow-y: auto; padding: 8px 12px 16px; display: flex; flex-direction: column; }
+.vd-toc-group { font-size: 11.5px; letter-spacing: .1em; color: var(--rose); font-weight: 600; padding: 13px 10px 3px; }
+.vd-toc-item { appearance: none; background: transparent; border: 0; text-align: left; font: inherit; font-size: 14.5px; line-height: 1.4; padding: 7px 10px; cursor: pointer; color: var(--ink); display: flex; align-items: baseline; gap: 8px; word-break: keep-all; }
+.vd-toc-item:hover { background: var(--pink-1); color: var(--rose-deep); }
+.vd-toc-item.is-current { color: var(--rose); font-weight: 600; }
+.vd-tocclose { appearance: none; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font: inherit; font-size: 13px; padding: 6px 14px; cursor: pointer; }
+.vd-tocclose:hover { border-color: var(--ink); }
+
+.vd-zoom { position: absolute; inset: 0; z-index: 70; background: rgba(20, 16, 17, 0.84); display: none; align-items: center; justify-content: center; padding: 22px; }
+.vd-zoom.is-open { display: flex; }
+.vd-zoom__inner { width: min(1100px, 100%); background: var(--cream); border: 1px solid var(--line); padding: 14px; }
+.vd-zoom__inner img { width: 100%; max-height: 78vh; object-fit: contain; background: #fff; display: block; }
+.vd-zoom__bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+
+.vd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 960px) {
+  .vd-grid--4, .vd-grid--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vd-diagram { flex-wrap: wrap; }
+  .vd-diagram__box { flex: 1 1 40%; }
+}
+@media (max-width: 720px) {
+  :root { --vd-pad-x: 17px; --vd-pad-top: 52px; --vd-pad-bottom: 100px; }
+  .vd-slide { align-items: flex-start; }
+  .vd-inner { justify-content: flex-start; gap: 12px; }
+  .vd-kicker { font-size: 11.5px; letter-spacing: .1em; }
+  .vd-title { font-size: clamp(24px, 6.6vw, 34px); }
+  .vd-punch { font-size: clamp(24px, 6.4vw, 34px); }
+  .vd-lead { font-size: clamp(15px, 4.1vw, 18.5px); }
+  .vd-cover-title { font-size: clamp(40px, 12vw, 60px); }
+  .vd-cover-quote { font-size: clamp(17px, 4.6vw, 23px); }
+  .vd-grid--2, .vd-grid--3, .vd-grid--4, .vd-grid--5 { grid-template-columns: 1fr; }
+  .vd-card { padding: 12px 14px; }
+  .vd-card h3 { font-size: clamp(17px, 4.5vw, 21px); }
+  .vd-card p { font-size: clamp(14px, 3.8vw, 17px); }
+  .vd-tbl { font-size: clamp(12px, 3.3vw, 14.5px); }
+  .vd-tbl th, .vd-tbl td { padding: 6px 8px; }
+  .vd-flow { flex-direction: column; }
+  .vd-flow__arrow { transform: rotate(90deg); align-self: center; font-size: 20px; }
+  .vd-flow__step h3 { font-size: clamp(15px, 4vw, 18px); }
+  .vd-flow__step p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-diagram { flex-direction: column; }
+  .vd-diagram__op { align-self: center; }
+  .vd-diagram__big { font-size: clamp(24px, 7vw, 34px); }
+  .vd-vs { flex-direction: column; }
+  .vd-vs__arrow { transform: rotate(90deg); align-self: center; }
+  .vd-vs__item strong { font-size: clamp(18px, 5vw, 24px); }
+  .vd-warn { grid-template-columns: 1fr; }
+  .vd-warn img { height: auto; max-height: 180px; }
+  .vd-toc-grid { grid-template-columns: 1fr; }
+  .vd-check--2 { grid-template-columns: 1fr; }
+  .vd-gloss__row { grid-template-columns: 1fr auto; gap: 2px 10px; }
+  .vd-gloss__desc { grid-column: 1 / -1; font-size: clamp(13.5px, 3.7vw, 16px); }
+  .vd-gloss__term { font-size: clamp(15.5px, 4.2vw, 19px); }
+  .vd-prompt { font-size: clamp(13.5px, 3.7vw, 16.5px); line-height: 1.55; }
+  .vd-promptwrap--light .vd-prompt { font-size: clamp(13px, 3.6vw, 16px); }
+  .vd-copybtn { font-size: 14px; padding: 8px 16px; }
+  .vd-hint { display: none; }
+  .vd-numlist strong { font-size: clamp(14.5px, 3.9vw, 17.5px); }
+  .vd-numlist p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-rule h3 { font-size: clamp(14.5px, 3.9vw, 17.5px); }
+  .vd-rule p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-quote { font-size: clamp(13.5px, 3.7vw, 16px); }
+  .vd-bigquote p { font-size: clamp(19px, 5.2vw, 24px); }
+  .vd-bar { bottom: 26px; padding: 4px; gap: 1px; max-width: calc(100% - 16px); }
+  .vd-bar__btn { padding: 7px 9px; font-size: 12.5px; min-height: 36px; }
+  .vd-credit { left: 0; right: 0; bottom: 6px; text-align: center; font-size: 10.5px; }
+  .vd-toast { bottom: 78px; }
+  .vd-chips--4 { flex-wrap: wrap; }
+  .vd-chips--4 .vd-chip { flex: 1 1 42%; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">화엄세계</span>
+      <span class="brand__sub">복지계 DX·AX 경험 공유</span>
+    </a>
+    <nav class="nav__links" aria-label="주요 메뉴">
+      <a class="nav__link" href="temple.html"><span>01</span>조용한 산사</a>
+      <a class="nav__link" href="index.html"><span>02</span>걸어온 길</a>
+      <a class="nav__link" href="media.html"><span>03</span>대치노인복지관</a>
+      <a class="nav__link" href="journey.html"><span>04</span>DX 여정</a>
+      <a class="nav__link" href="dalmuri.html"><span>05</span>달무리</a>
+      <a class="nav__link" href="apps.html" aria-current="page"><span>06</span>앱과 도구</a>
+      <a class="nav__link" href="guestbook.html"><span>07</span>방문록</a>
+      <a class="nav__link" href="admin.html"><span>08</span>보관함</a>
+    </nav>
+    <button class="nav__toggle" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+  <section class="gate" data-apps-gate>
+    <div class="gate__card">
+      <span class="gate__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      <span class="eyebrow">06 — Vibe Coding Slides</span>
+      <h1 class="gate__title">바이브코딩 초보 특강 슬라이드</h1>
+      <p class="gate__desc">전체화면 발표용 슬라이드입니다. 앱과 도구와 같은 진입 코드를 사용합니다.</p>
+      <form class="gate__form">
+        <div class="field">
+          <label class="field__label" for="appsPw">진입 코드</label>
+          <input id="appsPw" type="password" autocomplete="off" placeholder="진입 코드를 입력해 주세요">
+        </div>
+        <span class="gate__err" role="status"></span>
+        <button class="btn btn--block" type="submit">발표자료 열기</button>
+      </form>
+      <span class="gate__hint">앱과 도구에서 먼저 열었다면 다시 입력하지 않아도 됩니다.</span>
+    </div>
+  </section>
+
+  <div data-apps-content hidden>
+
+    <div class="vd-deck" id="vdDeck" role="region" aria-label="바이브코딩 초보 특강 발표 슬라이드">
+      <div class="vd-progress" aria-hidden="true"><span class="vd-progress__bar" id="vdProgressBar"></span></div>
+
+      <div class="vd-topbar">
+        <a class="vd-back" href="apps.html">← 앱과 도구</a>
+        <span class="vd-hint"><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>F</kbd> 전체화면 · <kbd>Home</kbd> 처음 · <kbd>End</kbd> 끝</span>
+      </div>
+
+      <!-- 01 표지 -->
+      <section class="vd-slide vd-slide--cover is-active" id="cover" data-group="표지 · 목차" data-title="바이브코딩 초보 특강">
+        <div class="vd-inner">
+          <p class="vd-kicker">VIBECODING · 초보 특강</p>
+          <h1 class="vd-cover-title">바이브코딩<br>초보 특강</h1>
+          <p class="vd-cover-quote">“코딩 몰라도 됩니다, 단 주도권은 놓지 마세요”</p>
+          <div class="vd-cover-meta">
+            <span>0~5교시</span>
+            <span>복사해서 쓰는 프롬프트 5종</span>
+            <span>전체화면 발표</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 목차 -->
+      <section class="vd-slide" id="toc" data-group="표지 · 목차" data-title="목차 — 오늘의 지도" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">목차</p>
+          <h2 class="vd-title">오늘의 지도</h2>
+          <div class="vd-toc-grid">
+            <button class="vd-toc-card" type="button" data-vd-go="s0"><span class="vd-toc-card__num">0교시 · 20분</span><strong>파일 보내지 말고 링크 보내세요</strong><span>파일 vs 링크 · 요리 비유 · 내 불편 한 줄</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="s1"><span class="vd-toc-card__num">1교시 · 30분</span><strong>‘딸깍’ 말고 ‘계획의 계획’부터</strong><span>생성 비용·검증 비용 · 메타인지 · 60~70%</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="s2"><span class="vd-toc-card__num">2교시 · 35분</span><strong>식당 주문처럼 시키고, 새 창으로 비우세요</strong><span>주문 공식 · 역질문(그릴미) · 프롬프트 5종</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="s3"><span class="vd-toc-card__num">3교시 · 40분</span><strong>내 첫 웹앱: 시트 · 코드 · 배포</strong><span>실습 매뉴얼 · 경고창 3컷 · 기본기 4종</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="s4"><span class="vd-toc-card__num">4교시 · 30분</span><strong>야생말에 마구 씌우기 (검증·하네스)</strong><span>하네스 도식 · 프롬프트 vs 하네스 · 5분 검증</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="s5"><span class="vd-toc-card__num">5교시 · 15분</span><strong>10초 만에 털리지 않는 보안 5계명</strong><span>보안 5계명 · 정식 용어 · 10초 점검 질문</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="checklist"><span class="vd-toc-card__num">마무리</span><strong>체크리스트 7가지 · 핵심 용어 사전 24</strong><span>혼자 만들 때 그대로 펴 보는 점검표</span></button>
+          </div>
+          <p class="vd-sub">한 곳을 누르면 그 교시 첫 장으로 바로 갑니다. 발표 중에도 아래 <kbd>목차</kbd> 버튼으로 언제든 열 수 있습니다.</p>
+        </div>
+      </section>
+
+      <!-- 0교시 -->
+      <section class="vd-slide" id="s0" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="0교시 — 파일 보내지 말고 링크 보내세요" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">0교시 · 20분</p>
+          <h2 class="vd-punch">파일 보내지 말고,<br>링크 보내세요.</h2>
+          <p class="vd-lead">“신청명단_최종_진짜최종.xlsx”는 이제 그만. 주소 하나로 끝내는 하루를 먼저 봅니다.</p>
+          <div class="vd-vs">
+            <div class="vd-vs__item vd-vs__item--old"><span class="vd-vs__label">파일 · 버전 섞임</span><strong>신청명단_최종_진짜최종.xlsx</strong></div>
+            <span class="vd-vs__arrow" aria-hidden="true">→</span>
+            <div class="vd-vs__item vd-vs__item--new"><span class="vd-vs__label">설치 없음 · 항상 최신</span><strong>웹앱 링크 하나</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s0-table" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="같은 일, 하루가 이렇게 다릅니다" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">0교시 · 핵심 장면</p>
+          <h2 class="vd-title">같은 일, 하루가 이렇게 다릅니다</h2>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl">
+              <thead><tr><th style="width:12%">시간</th><th>종이 · 카톡 단톡방 · 엑셀 파일</th><th style="width:42%">웹앱 링크 하나</th></tr></thead>
+              <tbody>
+                <tr><th>아침</th><td>단톡방에 “이름·연락처·참석 날짜를 적어 주세요” 공지. 답이 대화 사이사이 섞임</td><td>링크 한 줄만 공지. 설치도 로그인도 필요 없음</td></tr>
+                <tr><th>낮</th><td>누가 신청했는지 세다가 두 번 적은 사람 발견. 빠뜨린 사람에게 다시 물어보기</td><td>신청하는 즉시 구글 시트에 한 줄씩 자동으로 쌓임. 명단을 따로 옮겨 적지 않음</td></tr>
+                <tr><th>저녁</th><td>엑셀로 옮겨 적고 “신청 명단 최종본(진짜).xlsx” 재전송. 누군가는 예전 파일을 보고 있음</td><td>시트를 열면 최신 명단이 한눈에. 고친 내용도 같은 주소에 바로 반영</td></tr>
+                <tr><th>하루 종일</th><td>“내 거 맞아요?” 확인 메시지에 일일이 답하기</td><td>“내 거 맞아요?” 질문이 줄어듦</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-sub">동네 모임 신청 20명 받기를 기준으로 비교했습니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s0-cook" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="바이브코딩은 AI 요리사와 맛 봐 가며 차리기" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">0교시 · 비유</p>
+          <h2 class="vd-title">바이브코딩은 ‘AI 요리사와 맛 봐 가며 차리기’</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card">
+              <span class="vd-card__label">코딩 (Coding)</span>
+              <h3>레시피와 칼질을 몇 년씩</h3>
+              <p>복잡한 영어 코딩 문법을 외우고 직접 글자를 치는 일.</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">바이브코딩 (Vibe Coding)</span>
+              <h3>“이런 맛, 이런 재료로 차려 줘”</h3>
+              <p>평소 말하듯 우리말로 AI와 대화하며 내가 원하는 도구(화면·웹앱·자동화)를 만드는 방법.</p>
+            </div>
+          </div>
+          <p class="vd-quote">단, 말만 하면 끝은 아닙니다. 맛을 보고 “더 싱겁게”, “이 재료는 빼고”라고 고쳐 가는 <strong>주도권은 여전히 나에게</strong> 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s0-webapp" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="주소 하나면 설치 없이, 폰에서도 PC에서도" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">0교시 · 웹앱</p>
+          <h2 class="vd-title">주소 하나면, 설치 없이, 폰에서도 PC에서도</h2>
+          <div class="vd-grid vd-grid--3">
+            <div class="vd-card">
+              <span class="vd-card__label">문서 · 엑셀 파일</span>
+              <h3>파일을 보내고 또 보내고</h3>
+              <p>파일을 여는 프로그램이 필요하고, 고친 파일을 다시 보내야 버전이 안 섞입니다. 자료는 파일마다 따로 쌓입니다.</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">앱스토어 일반 앱</span>
+              <h3>내려받아 설치</h3>
+              <p>설치와 업데이트가 필요하고, 자료는 앱 안에 따로 저장됩니다.</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">웹앱 (링크)</span>
+              <h3>주소 하나면 끝</h3>
+              <p>설치 없음. 한 번 고치면 보는 사람 화면도 바로 최신. 입력한 내용은 구글 시트 한 곳에 실시간으로 쌓입니다.</p>
+            </div>
+          </div>
+          <div class="vd-chips">
+            <span class="vd-chip">행사·모임 신청 · 참가 명단</span>
+            <span class="vd-chip">준비물 체크리스트 · 출석 관리</span>
+            <span class="vd-chip">일정·공지 한눈에 모아 보기</span>
+            <span class="vd-chip">기록 모아 정리하기</span>
+            <span class="vd-chip">안내 페이지 · 간단한 계산기</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s0-activity" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="참여 활동 — 내 불편 한 줄 적기" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">0교시 · 참여 활동 (3분)</p>
+          <h2 class="vd-title">내 불편을 한 줄로 적어 보세요</h2>
+          <div class="vd-formula" aria-label="불편 한 줄 공식">
+            <span>[누가]</span><span>[무엇을]</span><span>[어디서]</span><span>불편하다</span>
+          </div>
+          <ul class="vd-ul">
+            <li>“매달 회비 내역을 엑셀에 옮겨 적느라 30분이 걸린다.”</li>
+            <li>“행사 신청을 카톡으로 받으면 누가 했는지 세다가 빠뜨린다.”</li>
+            <li>“준비물 목록을 파일로 주고받을 때마다 어느 게 최신인지 헷갈린다.”</li>
+          </ul>
+          <p class="vd-quote">그 한 줄이 첫 웹앱의 씨앗입니다. 잠시 뒤 1교시 손 실습에 그대로 씁니다.</p>
+        </div>
+      </section>
+
+      <!-- 1교시 -->
+      <section class="vd-slide" id="s1" data-group="1교시 · 30분 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="1교시 — ‘딸깍’ 말고 ‘계획의 계획’부터" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">1교시 · 30분</p>
+          <h2 class="vd-punch">‘딸깍’ 말고,<br>‘계획의 계획’부터</h2>
+          <div class="vd-bigquote">
+            <p>만드는 비용(<strong>생성 비용</strong>)은 줄고,<br>확인하는 비용(<strong>검증 비용</strong>)은 커졌습니다.</p>
+            <span>— 서울대 박현우 교수 강연 인용</span>
+          </div>
+          <p class="vd-lead">AI가 뚝딱 만들어 주는 시대일수록, 내 목적에 맞는지 확인하고 고치는 눈이 더 중요해집니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s1-ba" data-group="1교시 · 30분 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="Before vs After — 단계부터 같이 짜 줘" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">1교시 · 말 걸기 바꾸기</p>
+          <h2 class="vd-title">“만들어 줘” → “단계부터 같이 짜 줘”</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card vd-before">
+              <span class="vd-tag">Before · 한 번에 완성 기대</span>
+              <p>“독서모임 신청 페이지 만들어 줘.”</p>
+              <p class="vd-card__note">바로 결과물을 요구하면 엉뚱한 화면이 나오기 쉽습니다.</p>
+            </div>
+            <div class="vd-card vd-after">
+              <span class="vd-tag vd-tag--rose">After · 같이 설계하기</span>
+              <p>“독서모임 신청 페이지를 만들려고 해. 바로 만들지 말고, 이걸 잘 만들려면 어떤 순서로 준비하면 좋을지 단계부터 같이 짜 줘.”</p>
+            </div>
+          </div>
+          <div class="vd-promptwrap vd-promptwrap--light">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">그대로 복사해 쓰는 문장 · 단계 먼저 묻기</span></div>
+            <pre class="vd-prompt" id="promptStep">○○을 만들려고 해. 바로 만들지 말고, 이걸 잘 만들려면 어떤 순서로 준비하면 좋을지 단계부터 같이 짜 줘.</pre>
+          </div>
+          <div class="vd-copy-row">
+            <button class="vd-copybtn" type="button" data-vd-copy="#promptStep">복사</button>
+            <span class="vd-feedback" role="status"></span>
+            <span class="vd-sub">○○만 내 것으로 바꿔서 붙여 넣으세요. 계획 단계에서 고치는 것이 결과물을 고치는 것보다 훨씬 쉽습니다.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s1-meta" data-group="1교시 · 30분 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="메타인지 · 정보의 체화" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">1교시 · 핵심 용어</p>
+          <h2 class="vd-title">메타인지(Metacognition) · 정보의 체화</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">메타인지 · Metacognition</span>
+              <h3>“내가 무엇을 알고 무엇을 모르는지 스스로 아는 힘”</h3>
+              <p>바로 결과물을 달라고 하지 말고, “이 일을 AI를 활용해 더 잘하려면 어떤 단계로 하면 좋을까?”를 먼저 묻습니다. <strong>계획의 계획</strong>을 두는 것만으로 결과물의 수준이 달라집니다.</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">정보의 체화</span>
+              <h3>설명할 수 있어야 진짜 아는 것</h3>
+              <p>“왜 이렇게 했어? 다른 방법은 없어?”라고 되묻고, “나한테 거꾸로 질문해서 점검해 줘”라고 해 보세요. 내 입으로 설명할 수 있을 때까지 질문을 주고받습니다.</p>
+            </div>
+          </div>
+          <div class="vd-promptwrap vd-promptwrap--light">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">내 것으로 이해하기 · 그대로 복사</span></div>
+            <pre class="vd-prompt" id="promptCheck">방금 설명한 흐름을 초보 눈높이로 3줄로 다시 말해 줘. 그리고 내가 맞게 이해했는지 질문 2개만 해 줘.</pre>
+            <div class="vd-copy-row">
+              <button class="vd-copybtn" type="button" data-vd-copy="#promptCheck">복사</button>
+              <span class="vd-feedback" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s1-60" data-group="1교시 · 30분 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="첫 결과물은 60~70% — 먼저 확인할 3가지" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">1교시 · 유의점</p>
+          <h2 class="vd-title">AI는 내 눈높이만큼만 만들어 줍니다</h2>
+          <p class="vd-lead">‘딸깍’ 한 번에 끝나지 않습니다. <strong>첫 결과물은 보통 60~70% 수준</strong>, 직접 보고 고치는 시간을 반드시 남겨 둡니다.</p>
+          <div class="vd-grid vd-grid--3">
+            <div class="vd-card">
+              <span class="vd-card__label">흔히 빠지는 것 1</span>
+              <h3>휴대폰 글씨 크기</h3>
+              <p>PC에서는 잘 보이는데 휴대폰에서는 글씨가 작거나 화면 옆으로 넘칩니다.</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">흔히 빠지는 것 2</span>
+              <h3>빈칸 제출 안내</h3>
+              <p>아무것도 적지 않고 제출해도 “이름을 꼭 적어 주세요” 같은 안내가 없습니다.</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">흔히 빠지는 것 3</span>
+              <h3>저장 확인 문구</h3>
+              <p>제출해도 “잘 저장되었습니다”가 없어 잘 됐는지 안 됐는지 알 수 없습니다.</p>
+            </div>
+          </div>
+          <p class="vd-quote">첫 결과물을 받으면 이 3가지부터 직접 눌러 확인하세요. 여기서 나온 고칠 점을 뒤에서 하나씩 부탁합니다.</p>
+        </div>
+      </section>
+
+      <!-- 2교시 -->
+      <section class="vd-slide" id="s2" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="2교시 — 식당 주문처럼 시키고, 새 창으로 비우세요" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">2교시 · 35분</p>
+          <h2 class="vd-punch">식당 주문처럼 시키고,<br>새 창으로 비우세요</h2>
+          <div class="vd-bigquote"><p>“잘하는 사람은 프롬프트를 길게 안 씁니다.<br>검증된 틀을 씁니다.”</p></div>
+          <p class="vd-lead">오늘의 핵심입니다 — 네 가지 주문 공식 · 역질문(그릴미) · 복사해서 쓰는 프롬프트 5종 · 토큰 아끼기.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s2-order" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="4가지 주문 공식" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">2교시 · 주문 공식</p>
+          <h2 class="vd-title">“음식 주세요” 대신, 네 가지를 말합니다</h2>
+          <div class="vd-chips vd-chips--4">
+            <span class="vd-chip"><strong>누가</strong>대상</span>
+            <span class="vd-chip"><strong>무엇을</strong>기능</span>
+            <span class="vd-chip"><strong>어떤 느낌으로</strong>화면</span>
+            <span class="vd-chip"><strong>뺄 것</strong>제외</span>
+          </div>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card vd-before">
+              <span class="vd-tag">Before · 막연함</span>
+              <p>“모임 신청 페이지 만들어 줘.”</p>
+            </div>
+            <div class="vd-card vd-after">
+              <span class="vd-tag vd-tag--rose">After · 구체적</span>
+              <p>“동네 독서모임 신청 화면을 만들어 줘. 이름·연락처·참여 날짜를 입력받고, 제출하면 확인 문구가 뜨게 해 줘. 글씨는 크게, 버튼은 휴대폰에서도 누르기 쉽게 만들어 줘. 결제 기능은 빼 줘.”</p>
+            </div>
+          </div>
+          <p class="vd-sub">누가: 동네 독서모임 · 무엇을: 이름·연락처·참여 날짜, 확인 문구 · 어떤 느낌으로: 글씨 크게, 누르기 쉽게 · 뺄 것: 결제</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s2-grelm" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="역질문(그릴미 · grelm) — 왜 강력한가" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">2교시 · 역질문 (그릴미 · grelm)</p>
+          <h2 class="vd-title">막막할 때는, AI가 나를 인터뷰하게 하세요</h2>
+          <p class="vd-lead">빈 종이를 붙들고 씨름하지 말고, <strong>“나한테 먼저 거꾸로 질문해 줘”</strong>라고 시킵니다.</p>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card">
+              <span class="vd-card__label">평소 · 순방향</span>
+              <h3>내가 묻고, AI가 답한다</h3>
+              <p>내가 질문을 잘 못하면 결과도 빈약합니다. 뭐부터 정해야 할지 모를 때는 시작 자체가 막힙니다.</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">역질문 · 거꾸로</span>
+              <h3>AI가 묻고, 내가 답한다</h3>
+              <p>AI가 인터뷰하듯 거꾸로 질문해 주면, 답하다 보며 내가 원하는 것이 구체가 되고 기획서가 저절로 완성됩니다.</p>
+            </div>
+          </div>
+          <ul class="vd-ul">
+            <li>“뭐부터 정해야 할지 막막해” → “내가 먼저 정해야 할 걸 거꾸로 5가지만 질문해 줘.”</li>
+            <li>질문이 길어지면 한 줄만: “지금까지 답한 내용으로 요청 문장을 정리해 줘.”</li>
+          </ul>
+          <p class="vd-sub">그릴미(grelm · 역질문) — AI가 나를 인터뷰하듯 거꾸로 질문해 기획을 끌어내는 검증된 스킬</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s2-grelm-flow" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="역질문 흐름 4단계" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">2교시 · 역질문 흐름</p>
+          <h2 class="vd-title">막연한 주제 → 질문 5개 → 기획서 → 한 줄 정리</h2>
+          <div class="vd-flow">
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">1</span>
+              <h3>막연한 주제</h3>
+              <p>“행사 신청 페이지를 만들고 싶어” 한 줄만 있는 상태</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">2</span>
+              <h3>AI의 거꾸로 질문 5개</h3>
+              <p>“누가 신청하나요? 몇 명까지? 꼭 받을 항목은?”</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">3</span>
+              <h3>답하면 기획서 자동 완성</h3>
+              <p>내 답을 바탕으로 목적·대상·기능·제외 조건을 정리</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">4</span>
+              <h3>길어지면 정리 한 줄</h3>
+              <p>“지금까지 답한 내용으로 요청 문장을 정리해 줘.”</p>
+            </div>
+          </div>
+          <p class="vd-quote">질문이 계속 이어질 때는 한 줄만 보내면 정리해서 내놓습니다. 답을 쌓는 동안 내 기획이 저절로 구체가 됩니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s2-skills" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="검증된 스킬 4종" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">2교시 · 검증된 스킬(Skill) 4종</p>
+          <h2 class="vd-title">매번 새로 쓰지 말고, 검증된 틀을 가져다 씁니다</h2>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl">
+              <thead><tr><th style="width:24%">스킬 이름</th><th>쉬운 말</th><th style="width:30%">언제 쓰나요?</th></tr></thead>
+              <tbody>
+                <tr><td><strong>그릴미 (grelm / 역질문)</strong></td><td>AI가 나를 인터뷰하듯 거꾸로 질문해 기획을 끌어내는 방법</td><td>만들고 싶은데 뭐부터 정할지 막막할 때</td></tr>
+                <tr><td><strong>PRD (제품 요구사항 문서)</strong></td><td>만들기 전에 목적·기능·조건을 적어 두는 기획서</td><td>만드는 동안 방향이 흔들리지 않게 기준을 적어 둘 때</td></tr>
+                <tr><td><strong>투이슈스 (작업 단위 분할)</strong></td><td>큰 일을 작은 할 일 조각으로 쪼개기</td><td>한 번에 다 시키면 꼬일 것 같을 때</td></tr>
+                <tr><td><strong>핸드오프 (세션 인수인계)</strong></td><td>다음 대화창으로 핵심 내용만 깔끔히 넘기기</td><td>대화가 길어져 새 창을 열 때</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-sub">잘하는 사람은 직접 쓰는 프롬프트가 적습니다. 잘 맞는 문장 틀은 복사해 두고 계속 씁니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s2-token" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="토큰(사용량) 절약 5계명" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">2교시 · 토큰(사용량) 절약 5계명</p>
+          <h2 class="vd-title">대화가 길어지면, 앞의 실수도 사용량도 함께 불어납니다</h2>
+          <ol class="vd-numlist">
+            <li><span class="vd-numlist__n">1</span><div><strong>작업이 끝나면 새 대화 열기 (<span class="vd-code">/clear</span>)</strong><p>주제가 바뀌면 새 대화창. 대화가 길어질수록 같은 내용이 계속 오가 토큰이 기하급수적으로 늘어납니다.</p></div></li>
+            <li><span class="vd-numlist__n">2</span><div><strong>모델은 작업 난이도에 맞춰 고정</strong><p>어려운 작업은 성능 좋은 모델(소넷 고정), 가벼운 작업은 가벼운 모델. 결과가 안정적이고 사용량도 아낍니다.</p></div></li>
+            <li><span class="vd-numlist__n">3</span><div><strong>범위를 콕 집어 요청</strong><p>“문서 10번째 줄 수정”처럼 어디를 어떻게 바꿀지 분명히 말하면 읽어야 할 양도, 실수도 줄어듭니다.</p></div></li>
+            <li><span class="vd-numlist__n">4</span><div><strong>한 세션 = 한 작업, 복잡한 건 계획 모드(플랜 모드) 먼저</strong><p>한 대화에 여러 일을 섞지 말고, 큰 작업은 설계부터 확인합니다.</p></div></li>
+            <li><span class="vd-numlist__n">5</span><div><strong>도구·하네스의 함정도 조심</strong><p>안 쓰는 외부 연결 도구(<span class="vd-code">MCP 서버</span>)는 끄기 · 보조 에이전트(<span class="vd-code">서브에이전트</span>) 남발 주의 — 최대 10배 · 규칙 문서(<span class="vd-code">CLAUDE.md</span>)는 <strong>200줄 이하</strong>.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s2-prompts" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="복사해서 쓰는 프롬프트 5종 지도" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">2교시 · 복사해서 쓰는 프롬프트 5종</p>
+          <h2 class="vd-title">한 바퀴를 도는 프롬프트 틀 5종</h2>
+          <p class="vd-lead">대괄호 <strong>[ ]</strong> 안만 내 상황으로 바꾸고, 다음 장부터 한 장에 하나씩 <strong>[복사]</strong> 버튼으로 쓰세요.</p>
+          <div class="vd-grid vd-grid--5">
+            <div class="vd-card">
+              <span class="vd-card__label">① 새 대화 첫 줄</span>
+              <h3>나의 AI 기본 문장틀</h3>
+              <p>대화를 열 때마다 · 규칙 5줄 포함</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">② 막막할 때</span>
+              <h3>그릴미 (역질문) 틀</h3>
+              <p>뭐부터 정할지 모를 때</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">③ 아이디어가 있을 때</span>
+              <h3>3단계 주문 + PRD 정리 틀</h3>
+              <p>만들기 전에 정리할 때</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">④ 고칠 때</span>
+              <h3>딱 한 곳 수정 틀</h3>
+              <p>수정할 때마다 안 망가지게</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">⑤ 대화가 길어졌을 때</span>
+              <h3>핸드오프 (5줄 요약) 틀</h3>
+              <p>새 창으로 옮길 때</p>
+            </div>
+          </div>
+          <p class="vd-quote">처음 열 때 → 기획 → 제작 → 수정 → 새 창. 이 다섯 개면 한 바퀴가 다 돕니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="p1" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ① 새 대화 첫 줄 · 나의 AI 기본 문장틀" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">복사해서 쓰는 프롬프트 ①</p>
+          <h2 class="vd-title">새 대화 첫 줄용 · 나의 AI 기본 문장틀</h2>
+          <p class="vd-lead">[ ] 안 두 곳만 내 상황으로 바꾸고, 규칙 5줄은 그대로 둡니다.</p>
+          <div class="vd-promptwrap">
+            <pre class="vd-prompt" id="prompt1">역할: 너는 초보 눈높이로 설명하고 작은 웹앱을 같이 만드는 도우미야.
+목표: [만들려는 도구 이름과 한 줄 목적]
+쓰는 사람: [주로 쓸 사람] (휴대폰과 PC 둘 다 보기 쉽게)
+꼭 지킬 규칙:
+1) 어려운 영어 개발 용어 대신 쉬운 우리말로 설명해 줘.
+2) 바로 코드를 만들지 말고, 계획과 바꿀 부분을 먼저 3~5줄로 보여 준 뒤 내가 OK하면 실행해 줘.
+3) 한 번에 한 가지 기능만 바꾸고, 내가 시키지 않은 기존 부분은 절대 건드리지 마.
+4) 내 실제 이메일·전화번호·비밀번호는 절대 쓰지 말고, 가짜 예시 데이터로만 작성해 줘.
+5) 작업이 끝나면 내가 직접 확인해 볼 항목 3가지를 체크리스트로 알려 줘.</pre>
+          </div>
+          <div class="vd-copy-row">
+            <button class="vd-copybtn" type="button" data-vd-copy="#prompt1">복사</button>
+            <span class="vd-feedback" role="status"></span>
+            <span class="vd-sub">붙여 넣을 곳: 새 대화창의 첫 입력칸. 대화를 새로 열 때마다 다시 붙여 넣습니다.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="p2" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ② 막막할 때 · 그릴미(역질문) 틀" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">복사해서 쓰는 프롬프트 ②</p>
+          <h2 class="vd-title">막막할 때 · 그릴미(grelm · 역질문) 틀</h2>
+          <p class="vd-lead">[ ] 안에 만들고 싶은 주제만 넣고 붙여 넣으세요. 질문 5개에 답하다 보면 기획서가 저절로 완성됩니다.</p>
+          <div class="vd-promptwrap">
+            <pre class="vd-prompt" id="prompt2">[만들고 싶은 주제]를 하나 만들고 싶은데 뭐부터 정해야 할지 막막해.
+내가 먼저 정해야 할 걸 거꾸로 5가지만 질문해 줘.
+내가 답하면 그걸 바탕으로 요청 문장을 정리해 줘.
+(질문이 길어지면 "지금까지 답한 내용으로 정리해 줘"라고 할게.)</pre>
+          </div>
+          <div class="vd-copy-row">
+            <button class="vd-copybtn" type="button" data-vd-copy="#prompt2">복사</button>
+            <span class="vd-feedback" role="status"></span>
+            <span class="vd-sub">대괄호 안만 바꿔서 새 대화 첫 줄에 붙여 넣으면 됩니다.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="p3" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ③ 3단계 주문 + PRD 정리 틀" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">복사해서 쓰는 프롬프트 ③</p>
+          <h2 class="vd-title">아이디어가 있을 때 · 3단계 주문 + PRD 정리 틀</h2>
+          <p class="vd-lead">내 생각을 말하고 → AI가 다듬고 → 내가 OK하면 그때 만듭니다.</p>
+          <div class="vd-promptwrap">
+            <pre class="vd-prompt" id="prompt3">내가 만들려는 건 [이름/목적]이야.
+주로 쓸 사람은 [대상]이고, 꼭 필요한 기능 3가지는 [기능1], [기능2], [기능3]이야.
+화면은 [원하는 느낌: 예) 글씨 크게, 휴대폰 버튼 크게]으로 하고, [뺄 것: 예) 결제·로그인]은 빼 줘.
+
+바로 만들지 말고 아래 순서대로만 해 줘.
+1) 빠진 부분이나 쓰기 불편할 점을 보완해서 더 좋은 요청 문장으로 고쳐 줘.
+2) 목적·대상·기능·제외 조건이 담긴 짧은 기획서(PRD)로 정리해서 보여 줘.
+3) 내가 좋다고 하면 그때 만들어 줘.</pre>
+          </div>
+          <div class="vd-copy-row">
+            <button class="vd-copybtn" type="button" data-vd-copy="#prompt3">복사</button>
+            <span class="vd-feedback" role="status"></span>
+            <span class="vd-sub">3단계 공식: ① 내 생각 말하기 → ② AI가 다듬기 → ③ 내가 OK.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="p4" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ④ 고칠 때 안 망가지는 · 딱 한 곳 수정 틀" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">복사해서 쓰는 프롬프트 ④</p>
+          <h2 class="vd-title">고칠 때 안 망가지는 · 딱 한 곳 수정 틀</h2>
+          <p class="vd-lead">“디자인 예쁘게”처럼 범위가 넓으면 AI가 엉뚱한 부분까지 손댑니다. 한 번에 한 가지만.</p>
+          <div class="vd-promptwrap">
+            <pre class="vd-prompt" id="prompt4">다른 건 절대 건드리지 말고, [고칠 위치/버튼 이름]만 [원하는 모습]으로 바꿔 줘.
+바꾸기 전에 어디를 어떻게 고칠지 한 줄로 먼저 알려 주고, 내가 OK하면 고쳐 줘.</pre>
+          </div>
+          <div class="vd-copy-row">
+            <button class="vd-copybtn" type="button" data-vd-copy="#prompt4">복사</button>
+            <span class="vd-feedback" role="status"></span>
+            <span class="vd-sub">고친 뒤에는 반드시 다시 저장 → 새 버전으로 배포 → 새로고침해 확인합니다.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="p5" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ⑤ 대화가 길어졌을 때 · 핸드오프 틀" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">복사해서 쓰는 프롬프트 ⑤</p>
+          <h2 class="vd-title">대화가 길어졌을 때 · 핸드오프(새 창 인수인계) 틀</h2>
+          <p class="vd-lead">5줄 요약을 받아 새 대화창에 붙여 넣으면, 앞의 실수까지 끌고 오지 않고 깔끔하게 이어서 작업합니다.</p>
+          <div class="vd-promptwrap">
+            <pre class="vd-prompt" id="prompt5">지금까지 정한 핵심 내용만 5줄로 요약해 줘.
+새 대화창에 이 5줄만 붙여 넣어도 바로 이어서 작업할 수 있게 적어 줘.</pre>
+          </div>
+          <div class="vd-copy-row">
+            <button class="vd-copybtn" type="button" data-vd-copy="#prompt5">복사</button>
+            <span class="vd-feedback" role="status"></span>
+            <span class="vd-sub">순서: 요약 받기 → 새 대화창 열기 → 5줄 붙여 넣기 → 다음 작업.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3교시 -->
+      <section class="vd-slide" id="s3" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="3교시 — 내 첫 웹앱: 시트 · 코드 · 배포" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">3교시 · 40분</p>
+          <h2 class="vd-punch">내 첫 웹앱:<br>시트 · 코드 · 배포</h2>
+          <p class="vd-lead">오늘 집에 갈 때는 <strong>휴대폰에서 열리는 내 앱 주소</strong> 하나를 들고 갑니다. 설치 없음, 링크 하나.</p>
+          <div class="vd-linkrow">
+            <a class="vd-linkbtn" href="gas-manual.html" target="_blank" rel="noopener">실습 매뉴얼 바로 열기 →</a>
+            <span class="vd-sub">화엄세계 · 06 앱과 도구 · 승려연수용 바이브코딩 매뉴얼</span>
+          </div>
+          <p class="vd-quote">실습 매뉴얼의 편집 영상 3편(<strong>1단계 0:46 · 2단계 1:23 · 3단계 1:11</strong>)을 보며 그대로 따라 합니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s3-steps" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="1단계 시트 → 2단계 코드 → 3단계 배포" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">3교시 · 따라 하기</p>
+          <h2 class="vd-title">1단계 시트 → 2단계 코드 → 3단계 배포</h2>
+          <div class="vd-grid vd-grid--3">
+            <div class="vd-card">
+              <span class="vd-card__label">1단계 · 구글 시트 준비 (영상 0:46)</span>
+              <h3>구글 드라이브 → 새 스프레드시트</h3>
+              <p>상단에 원하는 앱 이름 적기 → [확장 프로그램] → [Apps Script] 열기.</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">2단계 · 코드 2개 붙여넣기 (영상 1:23)</span>
+              <h3><span class="vd-code">Code.gs</span> · 소문자 <span class="vd-code">index</span></h3>
+              <p>매뉴얼에서 Code.gs 복사 → 붙여넣기. 왼쪽 + → HTML → 이름을 <strong>소문자 index</strong>로 입력 → index.html 복사 → 붙여넣기 → 저장 후 완료 표시까지 <strong>40~60초</strong> 대기.</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">3단계 · 웹앱으로 배포 (영상 1:11)</span>
+              <h3>[배포] → [새 배포] → 웹 앱</h3>
+              <p>액세스 권한 <strong>모든 사용자</strong> → 배포 → 보안 경고창 3컷 통과 → 발급된 주소를 복사해 휴대폰으로 열어 보기.</p>
+            </div>
+          </div>
+          <p class="vd-quote">파일 이름은 반드시 소문자 <strong>index</strong>. 대문자 I는 안 됩니다. 저장 직후 창을 닫지 말고 40~60초 기다리세요.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s3-warning" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="보안 경고창 3컷 — 고급 → 안전하지 않음으로 이동 → 계속" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">3교시 · 보안 경고창 3컷 (최초 1회)</p>
+          <h2 class="vd-title">고급 → 안전하지 않음으로 이동 → 계속</h2>
+          <div class="vd-warn">
+            <figure>
+              <img src="assets/gas-lab/images/gas-warning-1.png" alt="보안 경고창에서 고급 버튼 위치" data-vd-zoom>
+              <figcaption><strong>1. 고급 클릭</strong>왼쪽 아래 ‘고급’을 누릅니다.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/gas-lab/images/gas-warning-2.png" alt="안전하지 않음으로 이동 링크 위치" data-vd-zoom>
+              <figcaption><strong>2. 안전하지 않음으로 이동</strong>맨 아래 줄 ‘제목 없는 프로젝트(으)로 이동(안전하지 않음)’을 선택합니다.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/gas-lab/images/gas-warning-3.png" alt="계속 버튼 위치" data-vd-zoom>
+              <figcaption><strong>3. 계속 클릭</strong>‘계속’을 누르면 승인이 끝납니다.</figcaption>
+            </figure>
+          </div>
+          <p class="vd-quote">내가 방금 만든 내 코드를 내 시트에서 돌리는 것이라 처음 한 번만 뜨는 정상 확인 절차입니다. 고장 난 창이 아니니 창을 닫지 말고 순서대로 누르세요. 사진을 누르면 크게 볼 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s3-success" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="이 화면이 보이면 성공 — 단계별 성공 확인" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">3교시 · 여기서 성공 확인</p>
+          <h2 class="vd-title">단계마다 “이 화면이 보이면 성공”</h2>
+          <div class="vd-grid vd-grid--3">
+            <div class="vd-card">
+              <span class="vd-card__label">1단계 성공</span>
+              <h3>편집 화면이 열렸다</h3>
+              <p>스프레드시트 위쪽에 내가 정한 앱 이름이 보이고, [확장 프로그램] → [Apps Script]를 눌렀을 때 왼쪽에 <span class="vd-code">Code.gs</span>가 있는 편집 화면이 나옵니다.</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">2단계 성공</span>
+              <h3>파일 2개가 저장됐다</h3>
+              <p>왼쪽 파일 목록에 <span class="vd-code">Code.gs</span>와 <span class="vd-code">index.html</span> 두 개가 보이고, 저장 버튼을 누른 뒤 오류 표시 없이 저장이 끝납니다. (40~60초 걸릴 수 있음)</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">3단계 성공</span>
+              <h3>휴대폰에서 내 앱이 열렸다</h3>
+              <p>“웹 앱 URL” 주소가 나오고, 그 주소를 휴대폰에서 열었을 때 내 앱 화면이 보입니다.</p>
+            </div>
+          </div>
+          <p class="vd-quote">고친 뒤에는 [배포] → [배포 관리] → [수정(연필)] → [버전: 새 버전]으로 다시 배포해야 바뀐 내용이 주소에 반영됩니다. 브라우저 오른쪽 위 프로필 사진이 실습할 구글 계정인지 먼저 확인하세요.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s3-abstraction" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="추상화 도구의 함정 — 편리함 ≠ 이해함" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">3교시 · 함정 짚기</p>
+          <h2 class="vd-title">편리함 ≠ 이해함 — 추상화 도구의 함정</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card">
+              <span class="vd-card__label">알아서 다 해 주는 도구</span>
+              <h3>파이어베이스 · 수파베이스 · 버셀</h3>
+              <p>추상화 도구는 편합니다. 하지만 동작 원리를 모르면 문제가 터졌을 때 고치지 못합니다. <strong>편리함과 이해는 별개</strong>입니다.</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">꼭 눈으로 확인할 두 가지</span>
+              <h3>어디에 저장되고, 어디서 열리나?</h3>
+              <p>자료가 어디에 저장되는지(시트), 화면이 어디서 열리는지(배포 주소)를 꼭 눈으로 확인해 둡니다.</p>
+            </div>
+          </div>
+          <p class="vd-quote">계산기가 빨라도 곱셈 원리를 알아야 쓰듯, “지금 이 앱은 어디서 입력받고 어디에 저장하는지” 내 말로 두 줄 설명할 수 있으면 성공입니다. <span class="vd-sub">— 스탠퍼드 크리스 피치 교수</span></p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s3-basics" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="막힐 때 쓰는 기본기 4종" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">3교시 · 막혔을 때 검색·질문용</p>
+          <h2 class="vd-title">막힐 때 쓰는 기본기 4종</h2>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl">
+              <thead><tr><th style="width:23%">막혔을 때</th><th>이렇게 말해 보세요</th><th style="width:26%">정식 용어(검색·질문용)</th></tr></thead>
+              <tbody>
+                <tr><td>버튼 색이 안 바뀔 때</td><td>“버튼 색이 다른 꾸밈 규칙에 덮인 건 아닌지 확인해 줘.”</td><td><strong>CSS 우선순위</strong></td></tr>
+                <tr><td>새로고침하면 내용이 초기화될 때</td><td>“새로고침하면 입력한 내용이 사라져. 화면 기억이 풀린 건 아닌지 확인해 줘.”</td><td><strong>리액트 상태(State) 보존</strong></td></tr>
+                <tr><td>예전 화면으로 되돌리고 싶을 때</td><td>“직전에 저장해 둔 상태로 되돌려 줘.”</td><td><strong>버전 관리(깃허브 커밋·푸시)</strong></td></tr>
+                <tr><td>고친 내용이 주소에 안 보일 때</td><td>“푸시하면 자동으로 배포되는지 확인해 줘.”</td><td><strong>자동 배포(버셀 등)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-quote">기본 원리를 한 줄만 알아도 지시가 달라집니다. 중간 저장(커밋)으로 이력을 남기고, 버셀 같은 서비스와 연결하면 <strong>푸시만으로 자동 배포</strong>됩니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s3-stuck" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="막혔을 때 묻는 법 — 오류 문구·빈 화면" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">3교시 · 막혔을 때</p>
+          <h2 class="vd-title">“안 돼요” 대신, 단계와 문구를 알려 주세요</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card vd-before">
+              <span class="vd-tag">Before</span>
+              <p>“안 돼요, 고쳐 주세요.”</p>
+            </div>
+            <div class="vd-card vd-after">
+              <span class="vd-tag vd-tag--rose">After</span>
+              <p>“2단계에서 index.html 저장 뒤 이런 문구가 떴어: [문구 붙여넣기]. 몇 단계에서 무엇이 막혔는지 짚어 주고, 지금 눌러야 할 버튼을 순서대로 알려 줘.”</p>
+            </div>
+          </div>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-promptwrap vd-promptwrap--light">
+              <div class="vd-promptwrap__head"><span class="vd-card__label">오류 문구가 떴을 때 · 그대로 복사</span></div>
+              <pre class="vd-prompt" id="promptErr">방금 단계에서 이런 문구가 떴어: [문구 붙여넣기]. 초보도 알 수 있게 원인 1개와 지금 누를 버튼 순서만 알려 줘.</pre>
+              <div class="vd-copy-row">
+                <button class="vd-copybtn" type="button" data-vd-copy="#promptErr">복사</button>
+                <span class="vd-feedback" role="status"></span>
+              </div>
+            </div>
+            <div class="vd-promptwrap vd-promptwrap--light">
+              <div class="vd-promptwrap__head"><span class="vd-card__label">배포 주소가 빈 화면일 때 · 그대로 복사</span></div>
+              <pre class="vd-prompt" id="promptBlank">배포 주소를 열었는데 빈 화면만 나와. 액세스 권한이 ‘모든 사용자’인지, HTML 파일 이름이 소문자 index인지부터 차례로 확인할 수 있게 점검 목록 3개로 알려 줘.</pre>
+              <div class="vd-copy-row">
+                <button class="vd-copybtn" type="button" data-vd-copy="#promptBlank">복사</button>
+                <span class="vd-feedback" role="status"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4교시 -->
+      <section class="vd-slide" id="s4" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="4교시 — 야생말에 마구 씌우기 (검증·하네스)" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">4교시 · 30분</p>
+          <h2 class="vd-punch">야생말에 마구 씌우기<span class="vd-punch__sub">검증 · 하네스</span></h2>
+          <div class="vd-bigquote"><p>“실수가 나면 프롬프트를 고치지 말고,<br>재발 못 하게 <strong>하네스</strong>를 고칩니다.”</p></div>
+          <p class="vd-lead">AI 말만 믿지 않고 직접 검증하는 5분, 그리고 실수를 구조로 막는 하네스 엔지니어링.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s4-harness" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="하네스 도식 — 야생말 + 마구 → 경주마" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">4교시 · 하네스 엔지니어링 (Harness Engineering)</p>
+          <h2 class="vd-title">야생말 + 마구 = 경주마</h2>
+          <div class="vd-diagram">
+            <div class="vd-diagram__box">
+              <span class="vd-diagram__eyebrow">AI 모델</span>
+              <span class="vd-diagram__big">야생말</span>
+              <p>힘은 세지만 통제되지 않는 존재</p>
+            </div>
+            <span class="vd-diagram__op" aria-hidden="true">+</span>
+            <div class="vd-diagram__box vd-diagram__box--harness">
+              <span class="vd-diagram__eyebrow">하네스 (Harness)</span>
+              <span class="vd-diagram__big">마구</span>
+              <p>규칙 · 자동 검사 · 온보딩 문서</p>
+              <div class="vd-diagram__chips"><span>규칙 문서</span><span>자동 검사</span><span>온보딩 문서</span></div>
+            </div>
+            <span class="vd-diagram__op" aria-hidden="true">→</span>
+            <div class="vd-diagram__box vd-diagram__box--target">
+              <span class="vd-diagram__eyebrow">에이전트</span>
+              <span class="vd-diagram__big">경주마</span>
+              <p>신뢰할 수 있는 비서 에이전트</p>
+            </div>
+          </div>
+          <p class="vd-quote">AI를 <strong>야생말</strong>로 두지 않고, <strong>마구</strong>를 씌워 믿고 맡길 수 있는 <strong>경주마</strong>로 만드는 방법. 앞의 ‘우리만의 규칙 메모(고삐)’가 하네스의 가장 쉬운 첫걸음입니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s4-vs" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="프롬프트 vs 하네스 — 결정적 차이" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">4교시 · 프롬프트 vs 하네스</p>
+          <h2 class="vd-title">말로 부탁 vs 구조로 강제</h2>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl">
+              <thead><tr><th style="width:13%">구분</th><th style="width:40%">프롬프트 (Prompt)</th><th>하네스 (Harness)</th></tr></thead>
+              <tbody>
+                <tr><th>방법</th><td>말로 부탁 — “실수하지 마”, “코드 깔끔하게 짜 줘”</td><td>구조로 강제 — 실수를 저지를 수 없게 시스템으로 묶음</td></tr>
+                <tr><th>강제성</th><td>없음 (다음 대화에서 또 잊음)</td><td>있음 (어기면 자동 검사에서 걸림)</td></tr>
+                <tr><th>비유</th><td>“조심히 가”라고 말로 당부하기</td><td>안전벨트·제한속도를 장치로 달기</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="vd-bigquote">
+            <p>실수가 발생하면 프롬프트를 고치는 것이 아니라, 그 실수가 <strong>구조적으로 재발 불가능하도록 하네스를 고친다.</strong></p>
+            <span>하네스 엔지니어링의 핵심 철학</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s4-examples" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="하네스 대표 예시 — CLAUDE.md · 프리커밋 훅" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">4교시 · 하네스의 대표 예시 2가지</p>
+          <h2 class="vd-title">매 대화마다 읽는 규칙 · 저장 직전에 돌리는 자동 검사</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">대표 예시 1 · 규칙 문서</span>
+              <h3><span class="vd-code">CLAUDE.md</span></h3>
+              <p>매 대화마다 AI가 가장 먼저 읽는 규칙 문서입니다. 꼭 지킬 규칙을 이 안에 적어 두면 매번 말로 부탁하지 않아도 됩니다. 단, <strong>200줄 이하로 짧게</strong> 유지하세요. 길면 매 대화마다 통째로 읽혀 토큰만 잡아먹습니다.</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">대표 예시 2 · 자동 검사</span>
+              <h3>프리커밋 훅 (Pre-commit Hook)</h3>
+              <p>저장(커밋) 직전에 자동으로 문법·타입 검사를 돌려, 오류가 있으면 저장을 막고 다시 고치게 하는 장치입니다. “실수하지 마”라고 부탁하는 대신, 문제 있는 코드는 아예 저장되지 않게 구조로 막습니다.</p>
+            </div>
+          </div>
+          <p class="vd-quote">하네스 = <strong>규칙 · 자동 검사 · 온보딩 문서</strong>. 사람이 매번 말로 단속하지 않아도 되는 구조가 하네스입니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s4-verify" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="5분 직접 검증 4단계" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">4교시 · 5분 직접 검증 4단계</p>
+          <h2 class="vd-title">AI의 “완료했습니다”를 100% 믿지 마세요</h2>
+          <p class="vd-lead">반드시 내 눈과 손으로 눌러 검증합니다. 5분이면 끝납니다.</p>
+          <div class="vd-flow">
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">1</span>
+              <h3>PC에서 값 입력·제출</h3>
+              <p>이름·날짜 등을 넣고 제출 버튼을 눌러 봅니다.</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">2</span>
+              <h3>구글 시트에 줄이 실제로 쌓였는지 확인</h3>
+              <p>시트 탭을 열어 방금 넣은 내용이 새 줄로 들어갔는지 눈으로 봅니다.</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">3</span>
+              <h3>휴대폰으로 링크 열어 확인</h3>
+              <p>글씨가 작거나 버튼이 화면 밖으로 밀리지 않았는지 봅니다.</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">4</span>
+              <h3>새로고침 후 정상 동작 확인</h3>
+              <p>화면을 다시 열어도 그대로 보이고, 다시 제출해도 잘 되는지 봅니다.</p>
+            </div>
+          </div>
+          <p class="vd-quote">AI는 확률로 답하기 때문에, 실제로는 저장이 안 됐는데도 “다 고쳤습니다!”라고 자신 있게 말할 때가 많습니다. <strong>반드시 내 눈과 손으로 눌러 검증하세요.</strong></p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s4-reins" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="규칙 메모(고삐) 관리 요령" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">4교시 · 우리만의 규칙 메모(고삐)</p>
+          <h2 class="vd-title">실수 1번 → 규칙 1줄 추가</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card">
+              <span class="vd-card__label">시작</span>
+              <h3>새 대화 첫 줄에 붙여 넣기</h3>
+              <p>2교시의 ‘나의 AI 기본 문장틀’을 새 대화 첫 줄에 붙여 넣어 시작합니다.</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">분량</span>
+              <h3>핵심 규칙 5~7줄만</h3>
+              <p>길어지지 않게 핵심 규칙 5~7줄만 유지합니다.</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">실수 1번 → 규칙 1줄</span>
+              <h3>그 실수를 막는 규칙 1줄만 추가</h3>
+              <p>예: “날짜는 오늘 이후만 고르게 해 줘.” 실수가 한 번 나면 그 실수를 막는 규칙 1줄만 더합니다.</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">10줄이 넘으면</span>
+              <h3>자주 쓰는 것만 남기고 정리</h3>
+              <p>규칙이 10줄을 넘으면 서로 부딪히기 쉬우니, 자주 쓰는 것만 남기고 정리합니다.</p>
+            </div>
+          </div>
+          <p class="vd-quote">고삐 → 하네스 엔지니어링의 첫걸음. “실수하지 마” 대신, 실수를 막는 규칙을 남깁니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s4-human" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="개발자 주도권 (Human Control)" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">4교시 · 개발자 주도권 (Human Control)</p>
+          <h2 class="vd-title">주도권을 끝까지 내 손에 쥐고 갑니다</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card vd-before">
+              <span class="vd-tag">Before · 망가짐</span>
+              <p>“디자인 예쁘게 고쳐 줘.”</p>
+            </div>
+            <div class="vd-card vd-after">
+              <span class="vd-tag vd-tag--rose">After · 한 곳만 콕 집기</span>
+              <p>“상단 제목 글자 크기만 키우고 배경색은 연한 아이보리색으로 바꿔 줘. 다른 기능은 건드리지 마.”</p>
+            </div>
+          </div>
+          <ul class="vd-ul">
+            <li><strong>진짜 결과물은 자연어 요약이 아니라 코드</strong> — 내 앱의 메인 흐름을 내 입으로 설명할 수 있어야 합니다. 버그가 나도 “AI가 고쳐 주겠지” 하고 맡겨 두면 안 됩니다.</li>
+            <li><strong>복구가 거의 불가능해지기 전에</strong> — 처음부터 주도권을 내 손에 잡으세요.</li>
+          </ul>
+          <div class="vd-promptwrap vd-promptwrap--light">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">꼬였을 때 복구 문장 · 그대로 복사</span></div>
+            <pre class="vd-prompt" id="promptRecover">방금 수정 뒤로 버튼이 안 눌려. 새로 덧붙이지 말고, 직전에 잘 되던 상태로 되돌리는 방법부터 알려 줘.</pre>
+            <div class="vd-copy-row">
+              <button class="vd-copybtn" type="button" data-vd-copy="#promptRecover">복사</button>
+              <span class="vd-feedback" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s4-garbage" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="쓰레기 코드는 쓰레기 코드를 낳는다 · Garbage in, Garbage out" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">4교시 · 유의점</p>
+          <h2 class="vd-title">나쁜 결과 위에 계속 쌓지 마세요</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card">
+              <span class="vd-card__label">아웃풋 → 인풋</span>
+              <h3>쓰레기 코드는 쓰레기 코드를 낳는다</h3>
+              <p>AI는 기존 코드(아웃풋)를 참고해 다음 코드(인풋)를 짭니다. 한 번 망가지면 기하급수적으로 번지고, 커지면 복구가 거의 불가능합니다. 꼬이기 시작하면 <strong>아까 잘 되던 시점으로 돌아가는 게</strong> 훨씬 빠릅니다.</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">Garbage in, Garbage out</span>
+              <h3>기획이 나쁘면 아무것도 소용없다</h3>
+              <p>문제 정의나 기획 자체가 부실하면 아무리 좋은 프롬프트·도구·하네스를 써도 좋은 결과가 나오지 않습니다. 만들려는 것 자체가 괜찮은지부터 점검하세요.</p>
+            </div>
+          </div>
+          <p class="vd-quote">꼬이기 시작하면 앞 장의 복구 문장으로 “직전에 잘 되던 상태”로 돌아가세요. 엉망인 결과 위에 “고쳐 줘”만 반복하지 않습니다.</p>
+        </div>
+      </section>
+
+      <!-- 5교시 -->
+      <section class="vd-slide" id="s5" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="5교시 — 10초 만에 털리지 않는 보안 5계명" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">5교시 · 15분</p>
+          <h2 class="vd-punch">10초 만에 털리지 않는<br>보안 5계명</h2>
+          <div class="vd-bigquote"><p>“잠깐 올렸다 지우는 건 안 통합니다.<br>올라간 열쇠는 이미 샌 겁니다.”</p></div>
+          <p class="vd-lead">보안을 모르고 바이브코딩하면 순식간에 털릴 수 있습니다. 초보가 가장 많이 하는 실수 5가지와 정식 용어를 함께 봅니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s5-rules" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="보안 5계명" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">5교시 · 보안 체크 5가지 (초보 말 + 정식 용어)</p>
+          <h2 class="vd-title">바로 지키는 보안 5계명</h2>
+          <div class="vd-rules">
+            <div class="vd-rule"><span class="vd-rule__n">1</span><div><h3>비밀번호 · 인증번호 · 결제용 열쇠(API 키)</h3><p>AI 채팅창에 절대 붙여 넣지 않기 — AI 채팅창에도 키·개인정보를 붙여 넣지 마세요.</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">2</span><div><h3>실제 이름 · 전화번호 · 계좌 · 주민번호</h3><p>개인정보도 샘플 가짜 정보로 바꿔서 테스트하기.</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">3</span><div><h3>열쇠 파일(비밀 설정 파일, .env)</h3><p>공개 저장소(깃허브 등)에 절대 올리지 않기 — .gitignore에 등록해 두고, 실수로 올렸으면 지우는 걸로 끝내지 말고 그 열쇠(API 키)를 바로 폐기·재발급하기.</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">4</span><div><h3>남의 자료가 보이면 안 되는 앱</h3><p>화면 숨기기로 끝내지 말고 실제 저장소 쪽 권한 검사로 막기 — 권한 검사는 화면(프론트엔드)이 아니라 서버(백엔드/저장소 쪽)에서 합니다. (인가 · Authorization)</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">5</span><div><h3>여러 사람에게 여는 웹앱</h3><p>간단한 개인정보 안내 문구와 비밀번호 암호화·잠금을 꼭 확인하기 — HTTPS 적용, 비밀번호는 해시(bcrypt)로 암호화 저장, 로그인 시도 횟수 제한, 개인정보 처리방침·위탁 항목 명시(의무)까지 확인하세요.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s5-terms1" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="보안 정식 용어 ① .env · API 키 · Supabase RLS" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">5교시 · 보안 용어 한 줄 정리 ①</p>
+          <h2 class="vd-title">정식 용어로 바꿔 말하기 — 열쇠와 저장소</h2>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl">
+              <thead><tr><th style="width:20%">초보 말로 하면</th><th style="width:24%">정식 용어(검색·질문용)</th><th>꼭 이렇게 하세요</th></tr></thead>
+              <tbody>
+                <tr><td>비밀 열쇠 파일을 깃허브에 안 올리기</td><td><strong>.env 파일 · .gitignore</strong></td><td>비밀 열쇠는 .env 파일에만 넣고, .gitignore에 등록해 깃허브에 올라가지 않게 합니다. 실수로 올렸으면 삭제만 하지 말고 키를 즉시 폐기·재발급합니다.</td></tr>
+                <tr><td>열쇠를 화면 소스에 넣지 않기</td><td><strong>API 키 노출 금지 (프론트엔드)</strong></td><td>사용자가 보는 브라우저 화면 소스(프론트엔드)에는 API 키를 절대 넣지 않습니다. AI 채팅창에도 키·개인정보를 붙여 넣지 않습니다.</td></tr>
+                <tr><td>남의 자료 못 보게 하기</td><td><strong>행 수준 보안(Supabase RLS) · 서비스롤 키 · 스토리지 버킷 비공개</strong></td><td>Supabase를 쓴다면 행 수준 보안(Supabase RLS)을 켜고, 관리자 키(서비스롤 키)는 잘 숨기고, 저장소(스토리지 버킷)는 비공개로 둡니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s5-terms2" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="보안 정식 용어 ② 인가 · HTTPS·bcrypt · 개인정보 처리방침" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">5교시 · 보안 용어 한 줄 정리 ②</p>
+          <h2 class="vd-title">정식 용어로 바꿔 말하기 — 권한과 개인정보</h2>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl">
+              <thead><tr><th style="width:20%">초보 말로 하면</th><th style="width:24%">정식 용어(검색·질문용)</th><th>꼭 이렇게 하세요</th></tr></thead>
+              <tbody>
+                <tr><td>주소만 바꿔도 남의 것이 안 보이게</td><td><strong>인가(Authorization) 처리</strong></td><td>권한 검사는 화면(프론트)이 아니라 서버(백엔드/저장소 쪽)에서 합니다.</td></tr>
+                <tr><td>비밀번호·로그인 안전하게</td><td><strong>HTTPS · bcrypt 해시 · 로그인 시도 횟수 제한</strong></td><td>웹앱은 HTTPS로 열고, 비밀번호는 해시(bcrypt)로 암호화해 저장하며, 로그인 시도 횟수를 제한합니다.</td></tr>
+                <tr><td>개인정보 안내 문구</td><td><strong>개인정보 처리방침 · 위탁 항목 명시(의무)</strong></td><td>개인정보를 받는 웹앱은 개인정보 처리방침과 위탁 항목을 반드시 적어 둡니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s5-unsafe" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="안전함 vs 위험함 · 가짜 예시 데이터 규칙" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">5교시 · 안전함 vs 위험함</p>
+          <h2 class="vd-title">같은 일, 다른 결과 — 가짜 예시 데이터 규칙</h2>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl">
+              <thead><tr><th style="width:20%">상황</th><th>위험한 방법</th><th style="width:38%">안전한 방법</th></tr></thead>
+              <tbody>
+                <tr><td>AI에게 명단·열쇠를 보여 줄 때</td><td>AI 채팅창에 진짜 명단 엑셀·비밀 열쇠 붙여 넣기</td><td>가짜 예시 3줄(‘홍길동 / 010–0000–0000’)로만 질문하기</td></tr>
+                <tr><td>남의 자료를 막을 때</td><td>“화면에서 버튼만 안 보이게 숨겼으니 안전하겠지”</td><td>실제 저장소 권한으로 남의 자료 접근 차단하기</td></tr>
+                <tr><td>열쇠를 실수로 올렸을 때</td><td>공개 저장소에 실수로 올린 열쇠를 “파일만 삭제했으니 끝”</td><td>즉시 그 열쇠 폐기·재발급하기</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-quote">가짜 예시 데이터 규칙 — <strong>홍길동 / 010–0000–0000</strong>처럼 가짜로 먼저 돌려 보고, 실제 배포 후에만 진짜 정보를 넣습니다. 비밀번호 일부만 가려도 붙여 넣지 마세요.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s5-check" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="배포 전 10초 보안 점검 질문" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">5교시 · 배포 전 10초 보안 점검</p>
+          <h2 class="vd-title">이 한 문장을 AI에게 그대로 보내 점검받으세요</h2>
+          <p class="vd-lead">공개하기 전에 열쇠·개인정보·허점을 먼저 확인합니다.</p>
+          <div class="vd-promptwrap">
+            <pre class="vd-prompt" id="promptSecurity">이 코드나 화면을 다른 사람에게 공개하기 전에 점검해 줘. ① 밖으로 보이면 안 되는 열쇠나 비밀번호, ② 실제 이름·연락처 같은 개인정보, ③ 주소만 바꿔 남의 자료를 볼 수 있는 허점이 있는지 쉬운 말로 짚어 줘.</pre>
+          </div>
+          <div class="vd-copy-row">
+            <button class="vd-copybtn" type="button" data-vd-copy="#promptSecurity">복사</button>
+            <span class="vd-feedback" role="status"></span>
+            <span class="vd-sub">작업 전 10초 검사: “이 안에 내 이메일, 전화번호, 비밀 열쇠가 섞여 있지 않나?”</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 마무리 -->
+      <section class="vd-slide" id="checklist" data-group="마무리 · 체크리스트 · 핵심 용어 사전" data-title="한 장 마무리 체크리스트 7가지" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">마무리 · 한 장 체크리스트</p>
+          <h2 class="vd-title">다음에도 혼자 만들 때 확인하는 7가지</h2>
+          <ul class="vd-check vd-check--2">
+            <li><span class="vd-check__n">1</span><span><strong>계획</strong> — “만들어 줘” 전에 “어떤 단계로 할까?”부터 물었는가? (메타인지)</span></li>
+            <li><span class="vd-check__n">2</span><span><strong>요청</strong> — 목적·대상·기능·제외 조건을 구체적으로 적었는가?</span></li>
+            <li><span class="vd-check__n">3</span><span><strong>대화 관리(토큰 절약)</strong> — 한 작업이 끝나면 새 대화창(/clear)을 열었는가? 안 쓰는 외부 연결 도구(MCP 서버)는 꺼 두었는가?</span></li>
+            <li><span class="vd-check__n">4</span><span><strong>검증</strong> — AI의 “완료” 말만 믿지 않고 휴대폰·PC에서 직접 눌러 봤는가?</span></li>
+            <li><span class="vd-check__n">5</span><span><strong>주도권</strong> — 내 앱의 흐름을 내 입으로 두 줄 이상 설명할 수 있는가? (개발자 주도권 · Human Control)</span></li>
+            <li><span class="vd-check__n">6</span><span><strong>보안</strong> — 비밀 열쇠(.env · API 키)와 실제 개인정보를 채팅창·공개 화면에 넣지 않았는가? (인가 · HTTPS · bcrypt)</span></li>
+            <li><span class="vd-check__n">7</span><span><strong>하네스</strong> — 같은 실수가 반복되면 말로만 부탁하지 않고, 규칙 문서(CLAUDE.md)나 자동 검사(프리커밋 훅)로 구조적으로 막았는가?</span></li>
+          </ul>
+          <p class="vd-quote">소리 내어 한 번 훑고 오늘 수업을 마칩니다. 다음 장부터 핵심 용어 사전 24개.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="gloss1" data-group="마무리 · 체크리스트 · 핵심 용어 사전" data-title="핵심 용어 사전 — 1교시·2교시 ①" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">부록 · 핵심 용어 사전 (24개)</p>
+          <h2 class="vd-title">1교시 · 2교시 용어 ①</h2>
+          <div class="vd-gloss">
+            <div class="vd-gloss__row"><span class="vd-gloss__term">메타인지(Metacognition)</span><span class="vd-gloss__desc">내가 무엇을 알고 무엇을 모르는지 스스로 아는 힘 — “계획의 계획”부터 묻기</span><span class="vd-gloss__ch">1교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">생성 비용 vs 검증 비용</span><span class="vd-gloss__desc">만드는 비용은 줄고 확인하는 비용은 커졌다 (서울대 박현우 교수 강연)</span><span class="vd-gloss__ch">1교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">정보의 체화</span><span class="vd-gloss__desc">설명할 수 있어야 진짜 아는 것</span><span class="vd-gloss__ch">1교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">그릴미(grelm / 역질문)</span><span class="vd-gloss__desc">AI가 나를 인터뷰하듯 거꾸로 질문해 기획을 끌어내는 방법</span><span class="vd-gloss__ch">2교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">PRD(제품 요구사항 문서)</span><span class="vd-gloss__desc">만들기 전에 목적·기능·조건을 적어 두는 기획서</span><span class="vd-gloss__ch">2교시</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="gloss2" data-group="마무리 · 체크리스트 · 핵심 용어 사전" data-title="핵심 용어 사전 — 2교시 ②" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">부록 · 핵심 용어 사전 (24개)</p>
+          <h2 class="vd-title">2교시 용어 ②</h2>
+          <div class="vd-gloss">
+            <div class="vd-gloss__row"><span class="vd-gloss__term">투이슈스(작업 단위 분할)</span><span class="vd-gloss__desc">큰 일을 작은 할 일 조각으로 쪼개기</span><span class="vd-gloss__ch">2교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">핸드오프(세션 인수인계)</span><span class="vd-gloss__desc">다음 대화창으로 핵심 내용만 깔끔히 넘기기</span><span class="vd-gloss__ch">2교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">토큰(사용량) · /clear</span><span class="vd-gloss__desc">AI가 읽고 쓰는 사용량. 작업이 끝나면 새 대화(/clear)로 비우기</span><span class="vd-gloss__ch">2교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">MCP 서버 · 서브에이전트</span><span class="vd-gloss__desc">안 쓰는 외부 연결 도구는 끄고, 보조 에이전트 남발 주의(최대 10배)</span><span class="vd-gloss__ch">2교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">CLAUDE.md</span><span class="vd-gloss__desc">매 대화마다 AI가 가장 먼저 읽는 규칙 문서, 200줄 이하 유지</span><span class="vd-gloss__ch">2교시 · 4교시</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="gloss3" data-group="마무리 · 체크리스트 · 핵심 용어 사전" data-title="핵심 용어 사전 — 3교시" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">부록 · 핵심 용어 사전 (24개)</p>
+          <h2 class="vd-title">3교시 용어</h2>
+          <div class="vd-gloss">
+            <div class="vd-gloss__row"><span class="vd-gloss__term">CSS 우선순위</span><span class="vd-gloss__desc">버튼 색이 안 바뀔 때 다른 꾸밈 규칙에 덮였는지 확인</span><span class="vd-gloss__ch">3교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">리액트 상태(State)</span><span class="vd-gloss__desc">새로고침하면 내용이 초기화되는지 확인</span><span class="vd-gloss__ch">3교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">버전 관리(깃허브 커밋·푸시) · 자동 배포</span><span class="vd-gloss__desc">중간 저장(커밋)으로 되돌리기, 푸시하면 자동 배포(버셀 등)</span><span class="vd-gloss__ch">3교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">추상화 도구의 함정</span><span class="vd-gloss__desc">알아서 해 주는 도구일수록 동작 원리를 모르면 문제 터졌을 때 못 고침</span><span class="vd-gloss__ch">3교시</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="gloss4" data-group="마무리 · 체크리스트 · 핵심 용어 사전" data-title="핵심 용어 사전 — 4교시" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">부록 · 핵심 용어 사전 (24개)</p>
+          <h2 class="vd-title">4교시 용어</h2>
+          <div class="vd-gloss">
+            <div class="vd-gloss__row"><span class="vd-gloss__term">하네스 엔지니어링(Harness Engineering)</span><span class="vd-gloss__desc">말로 부탁(프롬프트)이 아니라 구조로 강제해 실수를 막는 방법</span><span class="vd-gloss__ch">4교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">프롬프트(Prompt) vs 하네스(Harness)</span><span class="vd-gloss__desc">말로 부탁 vs 구조로 강제</span><span class="vd-gloss__ch">4교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">프리커밋 훅(Pre-commit Hook)</span><span class="vd-gloss__desc">저장 직전에 자동으로 문법·타입 검사를 돌려 오류면 다시 고치게 함</span><span class="vd-gloss__ch">4교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">개발자 주도권(Human Control)</span><span class="vd-gloss__desc">내 앱의 흐름을 내가 설명하고 되돌릴 수 있는 힘</span><span class="vd-gloss__ch">4교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">Garbage in, Garbage out</span><span class="vd-gloss__desc">기획이 나쁘면 아무것도 소용없다</span><span class="vd-gloss__ch">4교시</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="gloss5" data-group="마무리 · 체크리스트 · 핵심 용어 사전" data-title="핵심 용어 사전 — 5교시" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">부록 · 핵심 용어 사전 (24개)</p>
+          <h2 class="vd-title">5교시 용어</h2>
+          <div class="vd-gloss">
+            <div class="vd-gloss__row"><span class="vd-gloss__term">.env · .gitignore</span><span class="vd-gloss__desc">비밀 열쇠 파일(.env)을 깃허브에 안 올리게(.gitignore)</span><span class="vd-gloss__ch">5교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">API 키</span><span class="vd-gloss__desc">결제·서비스 비밀 열쇠. 공개 화면·AI 채팅창에 넣지 않기</span><span class="vd-gloss__ch">5교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">행 수준 보안(Supabase RLS)</span><span class="vd-gloss__desc">줄(행)마다 내 것만 보이게 저장소 권한 켜기</span><span class="vd-gloss__ch">5교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">인가(Authorization)</span><span class="vd-gloss__desc">권한 검사는 화면이 아니라 서버(백엔드/저장소)에서</span><span class="vd-gloss__ch">5교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">bcrypt 해시 · HTTPS</span><span class="vd-gloss__desc">비밀번호는 해시(bcrypt)로 암호화 저장, HTTPS로 열기</span><span class="vd-gloss__ch">5교시</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="end" data-group="마무리 · 체크리스트 · 핵심 용어 사전" data-title="마무리 — 코딩 몰라도 됩니다, 단 주도권은 놓지 마세요" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">바이브코딩 초보 특강</p>
+          <p class="vd-punch">코딩 몰라도 됩니다.<br>단, 주도권은 놓지 마세요.</p>
+          <div class="vd-linkrow">
+            <a class="vd-linkbtn" href="gas-manual.html" target="_blank" rel="noopener">실습 매뉴얼 열기 →</a>
+            <a class="vd-linkbtn vd-linkbtn--ghost" href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
+          </div>
+          <div class="vd-linkrow">
+            <button class="vd-copybtn vd-copybtn--ghost" type="button" data-vd-go="checklist">체크리스트 7가지 보기</button>
+            <button class="vd-copybtn vd-copybtn--ghost" type="button" data-vd-go="gloss1">핵심 용어 24개 보기</button>
+            <button class="vd-copybtn vd-copybtn--ghost" type="button" data-vd-go="toc">목차로 돌아가기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 하단 컨트롤 바 -->
+      <div class="vd-bar" role="group" aria-label="슬라이드 조작">
+        <button class="vd-bar__btn" type="button" data-vd-nav="prev" aria-label="이전 슬라이드">← 이전</button>
+        <button class="vd-bar__btn vd-bar__btn--accent" type="button" data-vd-nav="next" aria-label="다음 슬라이드">다음 →</button>
+        <span class="vd-bar__sep" aria-hidden="true"></span>
+        <button class="vd-bar__btn" type="button" data-vd-nav="toc" aria-haspopup="dialog" aria-controls="vdTocOverlay">목차</button>
+        <button class="vd-bar__btn" type="button" data-vd-nav="fs" aria-pressed="false">전체화면</button>
+      </div>
+
+      <a class="vd-credit" href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
+
+      <div class="vd-toast" id="vdToast" role="status" aria-live="polite"></div>
+
+      <div class="vd-overlay" id="vdTocOverlay" role="dialog" aria-modal="true" aria-label="목차">
+        <div class="vd-toc-panel">
+          <div class="vd-toc-head">
+            <strong>목차</strong>
+            <button class="vd-tocclose" type="button" id="vdTocClose">닫기</button>
+          </div>
+          <div class="vd-toc-list" id="vdTocList"></div>
+        </div>
+      </div>
+
+      <div class="vd-zoom" id="vdZoom" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+        <div class="vd-zoom__inner">
+          <img id="vdZoomImg" src="" alt="">
+          <div class="vd-zoom__bar">
+            <span id="vdZoomCap"></span>
+            <button class="vd-tocclose" type="button" id="vdZoomClose">닫기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vd-sr" id="vdLive" aria-live="polite"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__wordmark">화엄세계</span>
+        <p class="footer__desc">복지계 DX·AX 경험 공유. 반복되는 일은 도구에 맡기고, 사람과 사람을 잇고 눈 맞출 시간을 지키는 기록입니다.</p>
+      </div>
+      <div class="footer__col">
+        <h4>사이트</h4>
+        <a href="temple.html">조용한 산사</a>
+        <a href="index.html">걸어온 길</a>
+        <a href="media.html">대치노인복지관</a>
+        <a href="journey.html">DX 여정</a>
+      </div>
+      <div class="footer__col">
+        <h4>더 보기</h4>
+        <a href="dalmuri.html">달무리</a>
+        <a href="apps.html">앱과 도구</a>
+        <a href="guestbook.html">방문록</a>
+      </div>
+      <div class="footer__col">
+        <h4>안내</h4>
+        <span>대치노인복지관 선주</span>
+        <a href="admin.html">관리자 보관함</a>
+        <span>2026</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>화엄세계 · 복지계 DX·AX 경험 공유 · 대치노인복지관 선주</span>
+      <span>제작일 2026.12.22 · 피클(Pickle)로 만듦</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var gate = document.querySelector('[data-apps-gate]');
+  var content = document.querySelector('[data-apps-content]');
+  var deck = document.getElementById('vdDeck');
+  var started = false;
+
+  function initDeck() {
+    if (started || !deck) return;
+    started = true;
+    var slides = Array.prototype.slice.call(deck.querySelectorAll('.vd-slide'));
+    var total = slides.length;
+    var bar = document.getElementById('vdProgressBar');
+    var prevBtn = deck.querySelector('[data-vd-nav="prev"]');
+    var nextBtn = deck.querySelector('[data-vd-nav="next"]');
+    var fsBtn = deck.querySelector('[data-vd-nav="fs"]');
+    var tocBtn = deck.querySelector('[data-vd-nav="toc"]');
+    var overlay = document.getElementById('vdTocOverlay');
+    var tocList = document.getElementById('vdTocList');
+    var tocClose = document.getElementById('vdTocClose');
+    var live = document.getElementById('vdLive');
+    var toast = document.getElementById('vdToast');
+    var zoom = document.getElementById('vdZoom');
+    var zoomImg = document.getElementById('vdZoomImg');
+    var zoomCap = document.getElementById('vdZoomCap');
+    var zoomClose = document.getElementById('vdZoomClose');
+    var cur = 0;
+    var toastTimer = null;
+
+    /* 목차 오버레이 자동 생성 (data-group / data-title 기준) */
+    var groups = [];
+    slides.forEach(function (s, i) {
+      var g = s.getAttribute('data-group') || '바이브코딩 초보 특강';
+      var found = null;
+      for (var k = 0; k < groups.length; k++) { if (groups[k].name === g) { found = groups[k]; break; } }
+      if (!found) { found = { name: g, items: [] }; groups.push(found); }
+      found.items.push({ idx: i, title: s.getAttribute('data-title') || ('슬라이드 ' + (i + 1)) });
+    });
+    if (tocList) {
+      groups.forEach(function (g) {
+        var gh = document.createElement('div');
+        gh.className = 'vd-toc-group';
+        gh.textContent = g.name;
+        tocList.appendChild(gh);
+        g.items.forEach(function (it) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'vd-toc-item';
+          b.setAttribute('data-vd-go', String(it.idx));
+          b.textContent = it.title;
+          tocList.appendChild(b);
+        });
+      });
+    }
+
+    function slideLabel(s) { return s ? (s.getAttribute('data-title') || '') : ''; }
+
+    function show(idx) {
+      idx = Math.max(0, Math.min(total - 1, idx));
+      cur = idx;
+      slides.forEach(function (s, i) {
+        if (i === idx) { s.removeAttribute('hidden'); s.classList.add('is-active'); }
+        else { s.setAttribute('hidden', ''); s.classList.remove('is-active'); }
+      });
+      if (bar) bar.style.transform = 'scaleX(' + ((idx + 1) / total) + ')';
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) nextBtn.disabled = (idx === total - 1);
+      var slideEl = slides[idx];
+      slideEl.scrollTop = 0;
+      if (live) live.textContent = slideLabel(slideEl);
+      try { if (slideEl.id) history.replaceState(null, '', '#' + slideEl.id); } catch (e) {}
+      var items = tocList ? tocList.querySelectorAll('.vd-toc-item') : [];
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.toggle('is-current', items[i].getAttribute('data-vd-go') === String(idx));
+      }
+    }
+    function next() { if (cur < total - 1) show(cur + 1); }
+    function prev() { if (cur > 0) show(cur - 1); }
+    function indexOfId(id) {
+      for (var i = 0; i < slides.length; i++) if (slides[i].id === id) return i;
+      return -1;
+    }
+    function goValue(v) {
+      if (v === null || v === undefined) return;
+      if (/^\d+$/.test(String(v))) { show(parseInt(v, 10)); return; }
+      var i = indexOfId(String(v));
+      if (i >= 0) show(i);
+    }
+    function openToc() {
+      if (!overlay) return;
+      overlay.classList.add('is-open');
+      var curItem = tocList ? tocList.querySelector('.vd-toc-item.is-current') : null;
+      if (curItem && curItem.scrollIntoView) curItem.scrollIntoView({ block: 'center' });
+      if (tocClose) tocClose.focus();
+    }
+    function closeToc() { if (overlay) overlay.classList.remove('is-open'); }
+
+    /* 전체화면 */
+    function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    function toggleFs() {
+      var el = document.documentElement;
+      if (!isFs()) {
+        var req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) { try { var p = req.call(el); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+      } else {
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) { try { ex.call(document); } catch (e) {} }
+      }
+    }
+    function syncFsBtn() {
+      if (!fsBtn) return;
+      fsBtn.textContent = isFs() ? '전체화면 끄기' : '전체화면';
+      fsBtn.setAttribute('aria-pressed', isFs() ? 'true' : 'false');
+    }
+    document.addEventListener('fullscreenchange', syncFsBtn);
+    document.addEventListener('webkitfullscreenchange', syncFsBtn);
+    if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) && fsBtn) {
+      fsBtn.style.display = 'none';
+    }
+
+    /* 복사 */
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('is-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2200);
+    }
+    function handleCopy(btn) {
+      var sel = btn.getAttribute('data-vd-copy');
+      var target = sel ? document.querySelector(sel) : null;
+      if (!target) return;
+      var text = target.textContent.replace(/^\s+|\s+$/g, '');
+      if (!text) return;
+      copyText(text).then(function (ok) {
+        if (!ok) { showToast('복사가 막혔습니다. 직접 선택해서 복사해 주세요.'); return; }
+        if (!btn.getAttribute('data-vd-label')) btn.setAttribute('data-vd-label', btn.textContent);
+        btn.classList.add('is-copied');
+        btn.textContent = '복사됨';
+        var fb = btn.parentElement ? btn.parentElement.querySelector('.vd-feedback') : null;
+        if (fb) fb.textContent = '복사 완료 — 새 대화창에 붙여 넣으세요.';
+        showToast('복사됐습니다. 이제 붙여 넣기만 하면 됩니다.');
+        setTimeout(function () {
+          btn.classList.remove('is-copied');
+          btn.textContent = btn.getAttribute('data-vd-label') || '복사';
+          if (fb) fb.textContent = '';
+        }, 1800);
+      });
+    }
+
+    /* 사진 확대 */
+    function openZoom(img) {
+      if (!zoom || !zoomImg) return;
+      zoomImg.src = img.src;
+      zoomImg.alt = img.alt || '';
+      if (zoomCap) {
+        var fig = img.closest ? img.closest('figure') : null;
+        var cap = fig ? fig.querySelector('figcaption') : null;
+        zoomCap.textContent = cap ? cap.textContent : (img.alt || '');
+      }
+      zoom.classList.add('is-open');
+    }
+    function closeZoom() { if (zoom) zoom.classList.remove('is-open'); }
+
+    /* 클릭 위임 */
+    deck.addEventListener('click', function (e) {
+      var navBtn = e.target.closest ? e.target.closest('[data-vd-nav]') : null;
+      if (navBtn) {
+        var act = navBtn.getAttribute('data-vd-nav');
+        if (act === 'prev') prev();
+        else if (act === 'next') next();
+        else if (act === 'toc') { if (overlay && overlay.classList.contains('is-open')) closeToc(); else openToc(); }
+        else if (act === 'fs') toggleFs();
+        return;
+      }
+      var goBtn = e.target.closest ? e.target.closest('[data-vd-go]') : null;
+      if (goBtn) {
+        goValue(goBtn.getAttribute('data-vd-go'));
+        closeToc();
+        return;
+      }
+      var copyBtn = e.target.closest ? e.target.closest('[data-vd-copy]') : null;
+      if (copyBtn) { handleCopy(copyBtn); return; }
+      var zoomEl = e.target.closest ? e.target.closest('[data-vd-zoom]') : null;
+      if (zoomEl) { openZoom(zoomEl); return; }
+      if (e.target === overlay) closeToc();
+      if (e.target === zoom) closeZoom();
+    });
+    if (tocClose) tocClose.addEventListener('click', closeToc);
+    if (zoomClose) zoomClose.addEventListener('click', closeZoom);
+
+    /* 키보드 */
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target || {};
+      var tag = (t.tagName || '').toLowerCase();
+      var editable = (tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable);
+      var interactive = (tag === 'button' || tag === 'a' || editable);
+      if (e.key === 'Escape') {
+        if (zoom && zoom.classList.contains('is-open')) { closeZoom(); return; }
+        if (overlay && overlay.classList.contains('is-open')) { closeToc(); return; }
+        return;
+      }
+      if (zoom && zoom.classList.contains('is-open')) return;
+      if (overlay && overlay.classList.contains('is-open')) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') return;
+        return;
+      }
+      if (editable) return;
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); next(); }
+      else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
+      else if (k === 'Home') { e.preventDefault(); show(0); }
+      else if (k === 'End') { e.preventDefault(); show(total - 1); }
+      else if (k === ' ' || k === 'Spacebar') {
+        if (interactive) return;
+        e.preventDefault();
+        if (e.shiftKey) prev(); else next();
+      } else if (k === 'f' || k === 'F') {
+        if (editable) return;
+        e.preventDefault(); toggleFs();
+      }
+    });
+
+    /* 모바일 좌우 스와이프 */
+    var tx = 0, ty = 0, tt = 0, tracking = false;
+    deck.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      var t = e.touches[0];
+      tx = t.clientX; ty = t.clientY; tt = Date.now(); tracking = true;
+    }, { passive: true });
+    deck.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      if (Date.now() - tt > 900) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if (e.target && e.target.closest && e.target.closest('a, button, input, textarea, select, .vd-tblwrap')) return;
+      if (dx < 0) next(); else prev();
+    }, { passive: true });
+
+    /* 해시로 열기 */
+    var startIdx = 0;
+    if (location.hash && location.hash.length > 1) {
+      var h = decodeURIComponent(location.hash.slice(1));
+      var hi = indexOfId(h);
+      if (hi >= 0) startIdx = hi;
+    }
+    show(startIdx);
+    syncFsBtn();
+  }
+
+  function unlock() {
+    if (gate) gate.setAttribute('hidden', '');
+    if (content) content.removeAttribute('hidden');
+    document.body.classList.add('vd-deck-on');
+    initDeck();
+  }
+
+  if (gate && content) {
+    try { if (sessionStorage.getItem('hwaeom_apps_unlocked') === '1') unlock(); } catch (ex) {}
+    var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+    var input = gate.querySelector('#appsPw');
+    var err = gate.querySelector('.gate__err');
+    function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        var buf = new TextEncoder().encode(str);
+        return window.crypto.subtle.digest('SHA-256', buf).then(function (hashBuf) {
+          return Array.prototype.map.call(new Uint8Array(hashBuf), function (b) { return ('00' + b.toString(16)).slice(-2); }).join('');
+        });
+      }
+      return Promise.resolve('');
+    }
+    gate.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = (input.value || '').trim();
+      if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
+      sha256Hex(val).then(function (hex) {
+        if (hex && hex !== TARGET_HASH) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+        try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
+        unlock();
+      });
+    });
+    input.addEventListener('input', function () { err.textContent = ''; });
+  } else if (deck) {
+    unlock();
+  }
+})();
+</script>
+</body>
+</html>
