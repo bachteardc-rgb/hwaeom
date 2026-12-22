@@ -82,170 +82,32 @@
         </div>
       </div>
 
+      <!-- ── 정렬 규칙 ─────────────────────────────────────────────────────────
+           앱과 도구 카드는 최신 자료가 항상 상단 왼쪽(첫 번째)에 오도록 정렬한다.
+           우선순위: ① data-added(YYYY-MM-DD) 내림차순 → ② 같은 날이면 data-order(정수) 내림차순.
+           카드 번호(.app-card__num)는 그대로 두고 위치만 바꾼다.
+           새 카드는 그리드 안 어디에 넣어도 data-added·data-order만 적으면 하단 스크립트가 자동 정렬한다. -->
       <div class="app-grid">
-        <a class="app-card" href="https://bachteardc-rgb.github.io/ai-ethics-pledge-2026/" target="_blank" rel="noopener">
+
+        <a class="app-card" data-added="2026-12-22" data-order="11" href="vibecoding-slides.html">
           <div class="app-card__top">
-            <span class="app-card__num">01</span>
-            <span class="tag">공개</span>
+            <span class="app-card__num">11</span>
+            <span class="tag">발표자료</span>
           </div>
-          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">사회복지사 AI 실천윤리<br>가이드라인 · 동참 서명</div>
-          <h3 class="app-card__title">AI 실천윤리 동참 페이지</h3>
-          <p class="app-card__desc">AI 실천윤리 7대 기준과 30쪽 자료집을 함께 읽고, 현장에서 실천하겠다는 한 줄 다짐을 남기는 공유 페이지입니다.</p>
+          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">바이브코딩 초보 특강<br>전체화면 발표 슬라이드</div>
+          <h3 class="app-card__title">바이브코딩 초보 특강 슬라이드</h3>
+          <p class="app-card__desc">3시간 특강을 0~5교시로 담은 전체화면 발표자료입니다. 역질문(그릴미)·하네스 엔지니어링 도식과 그대로 복사해 쓰는 프롬프트 5종, 체크리스트와 핵심 용어 사전 24개를 담았습니다.</p>
           <div class="app-card__tags">
-            <span class="tag">윤리 기준</span>
-            <span class="tag">자료집</span>
+            <span class="tag">초보 특강</span>
+            <span class="tag">발표 슬라이드</span>
           </div>
           <div class="app-card__go">
-            <span>페이지 열기</span>
+            <span>발표자료 열기</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </div>
         </a>
 
-        <a class="app-card" href="https://monk-ai-training-hub.vercel.app/" target="_blank" rel="noopener">
-          <div class="app-card__top">
-            <span class="app-card__num">02</span>
-            <span class="tag">공개</span>
-          </div>
-          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">전법에 바로 쓰는<br>AI 사용 설명서 (6강)</div>
-          <h3 class="app-card__title">승려연수 AI 실습 사이트</h3>
-          <p class="app-card__desc">연수 현장에서 QR 코드 하나로 바로 접속해 6강 15시간 커리큘럼과 실습 예제를 따라 해 보는 교육용 웹앱입니다.</p>
-          <div class="app-card__tags">
-            <span class="tag">승려연수</span>
-            <span class="tag">실습</span>
-          </div>
-          <div class="app-card__go">
-            <span>페이지 열기</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
-
-        <a class="app-card" href="https://dc-companion-demo.vercel.app/" target="_blank" rel="noopener">
-          <div class="app-card__top">
-            <span class="app-card__num">03</span>
-            <span class="tag">공개</span>
-          </div>
-          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">청년-어르신<br>디지털 동행 짝꿍</div>
-          <h3 class="app-card__title">디지털 동행 짝꿍</h3>
-          <p class="app-card__desc">대학 특강 시연용으로 만든 1:1 매칭·타임라인·아카이빙 도구입니다. 세대 간 디지털 동행 기록을 정리합니다.</p>
-          <div class="app-card__tags">
-            <span class="tag">특강 시연</span>
-            <span class="tag">아카이빙</span>
-          </div>
-          <div class="app-card__go">
-            <span>페이지 열기</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
-
-        <a class="app-card" href="https://work-attendance-eight.vercel.app/" target="_blank" rel="noopener">
-          <div class="app-card__top">
-            <span class="app-card__num">04</span>
-            <span class="tag">공개</span>
-          </div>
-          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">소규모 기관<br>직원 근태관리 앱</div>
-          <h3 class="app-card__title">work-attendance · 근태관리 앱</h3>
-          <p class="app-card__desc">소규모 기관 실무에 맞춰 연차·시간외근무·출장·교육·근무조정을 간편하게 신청하고 관리하는 근태관리 웹앱입니다.</p>
-          <div class="app-card__tags">
-            <span class="tag">근태관리 앱</span>
-            <span class="tag">실무 도구</span>
-          </div>
-          <div class="app-card__go">
-            <span>페이지 열기</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
-
-        <a class="app-card" href="https://dharma-maker.vercel.app/" target="_blank" rel="noopener">
-          <div class="app-card__top">
-            <span class="app-card__num">05</span>
-            <span class="tag">공개</span>
-          </div>
-          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">연분홍 파스텔<br>오늘의 법문 제작기</div>
-          <h3 class="app-card__title">오늘의 법문 제작기</h3>
-          <p class="app-card__desc">경전 구절과 배경을 골라 법문 카드 PNG, 낭독 HTML, 문자 3줄을 바로 만드는 웹앱입니다. 신청·승인 관리와 중앙/개인 구글 시트 분리를 지원합니다.</p>
-          <div class="app-card__tags">
-            <span class="tag">법문 제작</span>
-            <span class="tag">구글 시트 연동</span>
-          </div>
-          <div class="app-card__go">
-            <span>페이지 열기</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
-
-        <a class="app-card" href="https://temple-summer-school.vercel.app/" target="_blank" rel="noopener">
-          <div class="app-card__top">
-            <span class="app-card__num">06</span>
-            <span class="tag">공개</span>
-          </div>
-          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">여름불교학교<br>신청·관리 웹앱</div>
-          <h3 class="app-card__title">여름불교학교 신청·관리</h3>
-          <p class="app-card__desc">보호자 신청, 입금 확인, 정원 마감·대기자 전환, 통계·인쇄까지 한 번에 처리하는 구글 시트 연동 웹앱입니다. 직원 화면은 주민등록번호를 서버에서 제외합니다.</p>
-          <div class="app-card__tags">
-            <span class="tag">행사 접수</span>
-            <span class="tag">구글 시트 연동</span>
-          </div>
-          <div class="app-card__go">
-            <span>페이지 열기</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
-
-        <a class="app-card" href="https://temple-event-hub.vercel.app/" target="_blank" rel="noopener">
-          <div class="app-card__top">
-            <span class="app-card__num">07</span>
-            <span class="tag">공개</span>
-          </div>
-          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">사찰 행사 신청·관리<br>(범용판)</div>
-          <h3 class="app-card__title">사찰 행사 신청·관리 (범용판)</h3>
-          <p class="app-card__desc">1년 사찰 행사를 한곳에서 운영하는 구글 시트 연동 웹앱입니다. 공지·포스터 등록, 신청서 4종(가족·아동/개인·성인/기도/버스), 내 신청 조회, 입금·출석 토글, 보관·주민번호 파기를 지원합니다.</p>
-          <div class="app-card__tags">
-            <span class="tag">범용 행사</span>
-            <span class="tag">구글 시트 연동</span>
-          </div>
-          <div class="app-card__go">
-            <span>페이지 열기</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
-
-        <a class="app-card" href="gas-manual.html">
-          <div class="app-card__top">
-            <span class="app-card__num">08</span>
-            <span class="tag">매뉴얼</span>
-          </div>
-          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">승려연수용<br>바이브코딩 매뉴얼</div>
-          <h3 class="app-card__title">승려연수용 바이브코딩 매뉴얼</h3>
-          <p class="app-card__desc">사찰 GAS 웹앱 4종을 단계별로 따라 만드는 실습 매뉴얼입니다. 스텝별 코드·프롬프트 복사 버튼과 보안 경고창 통과 화면을 담았습니다.</p>
-          <div class="app-card__tags">
-            <span class="tag">승려연수</span>
-            <span class="tag">단계별 매뉴얼</span>
-          </div>
-          <div class="app-card__go">
-            <span>매뉴얼 열기</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
-
-        <a class="app-card" href="vibecoding-monk.html">
-          <div class="app-card__top">
-            <span class="app-card__num">09</span>
-            <span class="tag">수업자료</span>
-          </div>
-          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">승려연수<br>바이브코딩 수업자료</div>
-          <h3 class="app-card__title">승려연수 바이브코딩 수업자료</h3>
-          <p class="app-card__desc">승려연수 강의안과 4단계 GAS 실습 매뉴얼(코드·프롬프트 복사, 경고창 3컷)을 한 장씩 넘겨 보는 HTML 수업자료입니다.</p>
-          <div class="app-card__tags">
-            <span class="tag">승려연수</span>
-            <span class="tag">수업 완성본</span>
-          </div>
-          <div class="app-card__go">
-            <span>수업자료 열기</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </div>
-        </a>
-
-        <a class="app-card" href="vibecoding-general.html">
+        <a class="app-card" data-added="2026-12-21" data-order="10" href="vibecoding-general.html">
           <div class="app-card__top">
             <span class="app-card__num">10</span>
             <span class="tag">수업자료</span>
@@ -263,23 +125,168 @@
           </div>
         </a>
 
-        <a class="app-card" href="vibecoding-slides.html">
+        <a class="app-card" data-added="2026-12-21" data-order="9" href="vibecoding-monk.html">
           <div class="app-card__top">
-            <span class="app-card__num">11</span>
-            <span class="tag">발표자료</span>
+            <span class="app-card__num">09</span>
+            <span class="tag">수업자료</span>
           </div>
-          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">바이브코딩 초보 특강<br>전체화면 발표 슬라이드</div>
-          <h3 class="app-card__title">바이브코딩 초보 특강 슬라이드</h3>
-          <p class="app-card__desc">3시간 특강을 0~5교시로 담은 전체화면 발표자료입니다. 역질문(그릴미)·하네스 엔지니어링 도식과 그대로 복사해 쓰는 프롬프트 5종, 체크리스트와 핵심 용어 사전 24개를 담았습니다.</p>
+          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">승려연수<br>바이브코딩 수업자료</div>
+          <h3 class="app-card__title">승려연수 바이브코딩 수업자료</h3>
+          <p class="app-card__desc">승려연수 강의안과 4단계 GAS 실습 매뉴얼(코드·프롬프트 복사, 경고창 3컷)을 한 장씩 넘겨 보는 HTML 수업자료입니다.</p>
           <div class="app-card__tags">
-            <span class="tag">초보 특강</span>
-            <span class="tag">발표 슬라이드</span>
+            <span class="tag">승려연수</span>
+            <span class="tag">수업 완성본</span>
           </div>
           <div class="app-card__go">
-            <span>발표자료 열기</span>
+            <span>수업자료 열기</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </div>
         </a>
+
+        <a class="app-card" data-added="2026-12-21" data-order="8" href="gas-manual.html">
+          <div class="app-card__top">
+            <span class="app-card__num">08</span>
+            <span class="tag">매뉴얼</span>
+          </div>
+          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">승려연수용<br>바이브코딩 매뉴얼</div>
+          <h3 class="app-card__title">승려연수용 바이브코딩 매뉴얼</h3>
+          <p class="app-card__desc">사찰 GAS 웹앱 4종을 단계별로 따라 만드는 실습 매뉴얼입니다. 스텝별 코드·프롬프트 복사 버튼과 보안 경고창 통과 화면을 담았습니다.</p>
+          <div class="app-card__tags">
+            <span class="tag">승려연수</span>
+            <span class="tag">단계별 매뉴얼</span>
+          </div>
+          <div class="app-card__go">
+            <span>매뉴얼 열기</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </div>
+        </a>
+
+        <a class="app-card" data-added="2026-12-19" data-order="7" href="https://temple-event-hub.vercel.app/" target="_blank" rel="noopener">
+          <div class="app-card__top">
+            <span class="app-card__num">07</span>
+            <span class="tag">공개</span>
+          </div>
+          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">사찰 행사 신청·관리<br>(범용판)</div>
+          <h3 class="app-card__title">사찰 행사 신청·관리 (범용판)</h3>
+          <p class="app-card__desc">1년 사찰 행사를 한곳에서 운영하는 구글 시트 연동 웹앱입니다. 공지·포스터 등록, 신청서 4종(가족·아동/개인·성인/기도/버스), 내 신청 조회, 입금·출석 토글, 보관·주민번호 파기를 지원합니다.</p>
+          <div class="app-card__tags">
+            <span class="tag">범용 행사</span>
+            <span class="tag">구글 시트 연동</span>
+          </div>
+          <div class="app-card__go">
+            <span>페이지 열기</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </div>
+        </a>
+
+        <a class="app-card" data-added="2026-12-19" data-order="6" href="https://temple-summer-school.vercel.app/" target="_blank" rel="noopener">
+          <div class="app-card__top">
+            <span class="app-card__num">06</span>
+            <span class="tag">공개</span>
+          </div>
+          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">여름불교학교<br>신청·관리 웹앱</div>
+          <h3 class="app-card__title">여름불교학교 신청·관리</h3>
+          <p class="app-card__desc">보호자 신청, 입금 확인, 정원 마감·대기자 전환, 통계·인쇄까지 한 번에 처리하는 구글 시트 연동 웹앱입니다. 직원 화면은 주민등록번호를 서버에서 제외합니다.</p>
+          <div class="app-card__tags">
+            <span class="tag">행사 접수</span>
+            <span class="tag">구글 시트 연동</span>
+          </div>
+          <div class="app-card__go">
+            <span>페이지 열기</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </div>
+        </a>
+
+        <a class="app-card" data-added="2026-12-19" data-order="5" href="https://dharma-maker.vercel.app/" target="_blank" rel="noopener">
+          <div class="app-card__top">
+            <span class="app-card__num">05</span>
+            <span class="tag">공개</span>
+          </div>
+          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">연분홍 파스텔<br>오늘의 법문 제작기</div>
+          <h3 class="app-card__title">오늘의 법문 제작기</h3>
+          <p class="app-card__desc">경전 구절과 배경을 골라 법문 카드 PNG, 낭독 HTML, 문자 3줄을 바로 만드는 웹앱입니다. 신청·승인 관리와 중앙/개인 구글 시트 분리를 지원합니다.</p>
+          <div class="app-card__tags">
+            <span class="tag">법문 제작</span>
+            <span class="tag">구글 시트 연동</span>
+          </div>
+          <div class="app-card__go">
+            <span>페이지 열기</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </div>
+        </a>
+
+        <a class="app-card" data-added="2026-12-17" data-order="4" href="https://work-attendance-eight.vercel.app/" target="_blank" rel="noopener">
+          <div class="app-card__top">
+            <span class="app-card__num">04</span>
+            <span class="tag">공개</span>
+          </div>
+          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">소규모 기관<br>직원 근태관리 앱</div>
+          <h3 class="app-card__title">work-attendance · 근태관리 앱</h3>
+          <p class="app-card__desc">소규모 기관 실무에 맞춰 연차·시간외근무·출장·교육·근무조정을 간편하게 신청하고 관리하는 근태관리 웹앱입니다.</p>
+          <div class="app-card__tags">
+            <span class="tag">근태관리 앱</span>
+            <span class="tag">실무 도구</span>
+          </div>
+          <div class="app-card__go">
+            <span>페이지 열기</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </div>
+        </a>
+
+        <a class="app-card" data-added="2026-12-17" data-order="3" href="https://dc-companion-demo.vercel.app/" target="_blank" rel="noopener">
+          <div class="app-card__top">
+            <span class="app-card__num">03</span>
+            <span class="tag">공개</span>
+          </div>
+          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">청년-어르신<br>디지털 동행 짝꿍</div>
+          <h3 class="app-card__title">디지털 동행 짝꿍</h3>
+          <p class="app-card__desc">대학 특강 시연용으로 만든 1:1 매칭·타임라인·아카이빙 도구입니다. 세대 간 디지털 동행 기록을 정리합니다.</p>
+          <div class="app-card__tags">
+            <span class="tag">특강 시연</span>
+            <span class="tag">아카이빙</span>
+          </div>
+          <div class="app-card__go">
+            <span>페이지 열기</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </div>
+        </a>
+
+        <a class="app-card" data-added="2026-12-17" data-order="2" href="https://monk-ai-training-hub.vercel.app/" target="_blank" rel="noopener">
+          <div class="app-card__top">
+            <span class="app-card__num">02</span>
+            <span class="tag">공개</span>
+          </div>
+          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">전법에 바로 쓰는<br>AI 사용 설명서 (6강)</div>
+          <h3 class="app-card__title">승려연수 AI 실습 사이트</h3>
+          <p class="app-card__desc">연수 현장에서 QR 코드 하나로 바로 접속해 6강 15시간 커리큘럼과 실습 예제를 따라 해 보는 교육용 웹앱입니다.</p>
+          <div class="app-card__tags">
+            <span class="tag">승려연수</span>
+            <span class="tag">실습</span>
+          </div>
+          <div class="app-card__go">
+            <span>페이지 열기</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </div>
+        </a>
+
+        <a class="app-card" data-added="2026-12-17" data-order="1" href="https://bachteardc-rgb.github.io/ai-ethics-pledge-2026/" target="_blank" rel="noopener">
+          <div class="app-card__top">
+            <span class="app-card__num">01</span>
+            <span class="tag">공개</span>
+          </div>
+          <div class="app-card__visual" style="font-family:var(--serif);font-size:15px;color:var(--ink);">사회복지사 AI 실천윤리<br>가이드라인 · 동참 서명</div>
+          <h3 class="app-card__title">AI 실천윤리 동참 페이지</h3>
+          <p class="app-card__desc">AI 실천윤리 7대 기준과 30쪽 자료집을 함께 읽고, 현장에서 실천하겠다는 한 줄 다짐을 남기는 공유 페이지입니다.</p>
+          <div class="app-card__tags">
+            <span class="tag">윤리 기준</span>
+            <span class="tag">자료집</span>
+          </div>
+          <div class="app-card__go">
+            <span>페이지 열기</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </div>
+        </a>
+
       </div>
     </div>
   </section>
@@ -418,6 +425,23 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
   input.addEventListener('input', function () { err.textContent = ''; });
+})();
+</script>
+<script>
+/* 앱과 도구 정렬 규칙: data-added 내림차순 → data-order 내림차순 (최신 자료가 상단 왼쪽 첫 번째) */
+(function () {
+  var grid = document.querySelector('.app-grid');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.app-card'));
+  cards.sort(function (a, b) {
+    var addedA = a.getAttribute('data-added') || '';
+    var addedB = b.getAttribute('data-added') || '';
+    if (addedA !== addedB) return addedA < addedB ? 1 : -1;
+    var orderA = parseInt(a.getAttribute('data-order'), 10) || 0;
+    var orderB = parseInt(b.getAttribute('data-order'), 10) || 0;
+    return orderB - orderA;
+  });
+  cards.forEach(function (card) { grid.appendChild(card); });
 })();
 </script>
 </body>
