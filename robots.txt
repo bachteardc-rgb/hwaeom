@@ -8,5 +8,6 @@ Disallow: /gas-manual.html
 Disallow: /vibecoding-monk.html
 Disallow: /vibecoding-general.html
 Disallow: /vibecoding-slides.html
+Disallow: /vibecoding-pickle-slides.html
 
 Sitemap: https://bachteardc-rgb.github.io/hwaeom/sitemap.xml

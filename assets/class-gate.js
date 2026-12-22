@@ -184,7 +184,7 @@
     /* 그날 수업 중에는 화엄세계 잠긴 페이지로 가는 링크에도 날짜·비밀번호 해시를 붙여 준다.
        (슬라이드에서 매뉴얼처럼 새 탭으로 여는 링크도 그날 비밀번호가 통하도록) */
     if (status === 'today' && !api.blocked()) {
-      var GATED = ['apps.html', 'gas-manual.html', 'vibecoding-general.html', 'vibecoding-monk.html', 'vibecoding-slides.html', 'class-kit.html'];
+      var GATED = ['apps.html', 'gas-manual.html', 'vibecoding-general.html', 'vibecoding-monk.html', 'vibecoding-pickle-slides.html', 'vibecoding-slides.html', 'class-kit.html'];
       var q = '?d=' + encodeURIComponent(day) + '&k=' + encodeURIComponent(hash) +
         (name ? '&n=' + encodeURIComponent(name) : '') + (items ? '&i=' + encodeURIComponent(items) : '') +
         (qid ? '&q=' + encodeURIComponent(qid) : '');
