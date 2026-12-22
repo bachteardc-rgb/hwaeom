@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 </head>
-<body>
+<body data-page-id="manual">
 
 <header class="nav">
   <div class="nav__inner">
@@ -309,15 +309,16 @@
   </div>
 </div>
 
-<script src="assets/site.js"></script>
-<script src="assets/class-gate.js"></script>
+<script src="assets/site.js?v=20261222a"></script>
+<script src="assets/control.js?v=20261222a"></script>
+<script src="assets/class-gate.js?v=20261222a"></script>
 <script>
 (function () {
   var gate = document.querySelector('[data-apps-gate]');
   var content = document.querySelector('[data-apps-content]');
   if (!gate || !content) return;
   try {
-    if (sessionStorage.getItem('hwaeom_apps_unlocked') === '1') {
+    if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('manual') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') {
       gate.setAttribute('hidden', '');
       content.removeAttribute('hidden');
     }
@@ -326,6 +327,7 @@
   function allowedHash(hex) {
     if (!hex) return false;
     if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+    if (window.HWAEOM_CTRL) return window.HWAEOM_CTRL.acceptCode(hex);
     return hex === TARGET_HASH;
   }
   var input = gate.querySelector('#appsPw');

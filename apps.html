@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 </head>
-<body>
+<body data-page-id="apps">
 
 <header class="nav">
   <div class="nav__inner">
@@ -400,8 +400,9 @@
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
-<script src="assets/class-gate.js"></script>
+<script src="assets/site.js?v=20261222a"></script>
+<script src="assets/control.js?v=20261222a"></script>
+<script src="assets/class-gate.js?v=20261222a"></script>
 <script>
 (function () {
   var gate = document.querySelector('[data-apps-gate]');
@@ -411,6 +412,7 @@
   function allowedHash(hex) {
     if (!hex) return false;
     if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+    if (window.HWAEOM_CTRL) return window.HWAEOM_CTRL.acceptCode(hex);
     return hex === TARGET_HASH;
   }
   function escHtml(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -439,7 +441,7 @@
     content.removeAttribute('hidden');
     applyClassFilter();
   }
-  try { if (sessionStorage.getItem('hwaeom_apps_unlocked') === '1') reveal(); } catch (ex) {}
+  try { if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('apps') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') reveal(); } catch (ex) {}
   var input = gate.querySelector('#appsPw');
   var err = gate.querySelector('.gate__err');
   async function sha256Hex(str) {

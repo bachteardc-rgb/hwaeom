@@ -318,6 +318,18 @@
       return '';
     }
 
+    function revealAdmin() {
+      gate.setAttribute('hidden', '');
+      var vault = document.querySelector('[data-vault]');
+      if (vault) {
+        vault.removeAttribute('hidden');
+        renderVault();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      try { window.dispatchEvent(new CustomEvent('hwaeom:adminok')); } catch (ex) {}
+    }
+    try { if (sessionStorage.getItem('hwaeom_admin_ok') === '1') revealAdmin(); } catch (ex) {}
+
     gate.querySelector('form').addEventListener('submit', async function (e) {
       e.preventDefault();
       var val = (input.value || '').trim();
@@ -327,18 +339,25 @@
         return;
       }
       var hex = await sha256Hex(val);
-      if (hex && hex !== TARGET_HASH) {
-        err.textContent = '진입 코드가 맞지 않습니다.';
+      if (!hex) {
+        err.textContent = '이 브라우저에서는 보안 해시를 쓸 수 없어요. https 주소로 열어 주세요.';
+        return;
+      }
+      if (err) { err.textContent = '확인하고 있습니다...'; }
+      var ok = false;
+      if (window.HWAEOM_CTRL && window.HWAEOM_CTRL.verifyAdmin) {
+        ok = await window.HWAEOM_CTRL.verifyAdmin(hex);
+      } else {
+        ok = hex === TARGET_HASH;
+      }
+      if (!ok) {
+        err.textContent = '관리자 비밀번호가 맞지 않습니다.';
         input.focus();
         return;
       }
-      gate.setAttribute('hidden', '');
-      var vault = document.querySelector('[data-vault]');
-      if (vault) {
-        vault.removeAttribute('hidden');
-        renderVault();
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }
+      err.textContent = '';
+      try { sessionStorage.setItem('hwaeom_admin_ok', '1'); } catch (ex) {}
+      revealAdmin();
     });
     input.addEventListener('input', function () { err.textContent = ''; });
   }

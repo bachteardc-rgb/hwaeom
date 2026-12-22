@@ -354,7 +354,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 </head>
-<body>
+<body data-page-id="slides">
 
 <header class="nav">
   <div class="nav__inner">
@@ -1778,8 +1778,9 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
-<script src="assets/class-gate.js"></script>
+<script src="assets/site.js?v=20261222a"></script>
+<script src="assets/control.js?v=20261222a"></script>
+<script src="assets/class-gate.js?v=20261222a"></script>
 <script>
 (function () {
   var gate = document.querySelector('[data-apps-gate]');
@@ -2062,11 +2063,12 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
   }
 
   if (gate && content) {
-    try { if (sessionStorage.getItem('hwaeom_apps_unlocked') === '1') unlock(); } catch (ex) {}
+    try { if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('slides') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') unlock(); } catch (ex) {}
     var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
     function allowedHash(hex) {
       if (!hex) return false;
       if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+      if (window.HWAEOM_CTRL) return window.HWAEOM_CTRL.acceptCode(hex);
       return hex === TARGET_HASH;
     }
     var input = gate.querySelector('#appsPw');
