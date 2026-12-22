@@ -115,5 +115,25 @@
           (name ? '<strong>' + esc(name) + '</strong> · ' : '') + fmtDay(day) + '에 열립니다.';
       }
     }
+
+    /* 그날 수업 중에는 화엄세계 잠긴 페이지로 가는 링크에도 날짜·비밀번호 해시를 붙여 준다.
+       (슬라이드에서 매뉴얼처럼 새 탭으로 여는 링크도 그날 비밀번호가 통하도록) */
+    if (status === 'today') {
+      var GATED = ['apps.html', 'gas-manual.html', 'vibecoding-general.html', 'vibecoding-monk.html', 'vibecoding-slides.html', 'class-kit.html'];
+      var q = '?d=' + encodeURIComponent(day) + '&k=' + encodeURIComponent(hash) +
+        (name ? '&n=' + encodeURIComponent(name) : '') + (items ? '&i=' + encodeURIComponent(items) : '');
+      Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+        var href = a.getAttribute('href') || '';
+        if (!href || /^[a-z][a-z0-9+.-]*:/i.test(href) || href.charAt(0) === '#') return;
+        var hashPart = '';
+        var hi = href.indexOf('#');
+        if (hi !== -1) { hashPart = href.slice(hi); href = href.slice(0, hi); }
+        var qi = href.indexOf('?');
+        var pathOnly = qi === -1 ? href : href.slice(0, qi);
+        if (GATED.indexOf(pathOnly) === -1) return;
+        if (/[?&](d|k)=/.test(href)) return;
+        a.setAttribute('href', pathOnly + q + hashPart);
+      });
+    }
   });
 })();
