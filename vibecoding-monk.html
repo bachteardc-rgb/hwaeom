@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>승려연수 바이브코딩 수업자료 — 화엄세계</title>
 <link rel="stylesheet" href="assets/style.css?v=20261221d">
+<link rel="stylesheet" href="assets/vc-deck.css?v=20261222a">
 <style>
 .ls-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
 .ls-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
@@ -85,6 +86,23 @@
 
     <section class="section section--cream">
       <div class="wrap">
+        <div class="vc-bar" role="group" aria-label="수업자료 조작">
+          <div class="vc-progress" aria-hidden="true"><span class="vc-progress__bar" id="vcProgressBar"></span></div>
+          <div class="vc-bar__row">
+            <a class="vc-back" href="apps.html">← 앱과 도구</a>
+            <span class="vc-sep" aria-hidden="true"></span>
+            <span class="vc-title">승려연수 바이브코딩 수업자료</span>
+            <span class="vc-step-label" id="vcStepLabel" aria-live="polite"><span id="vcStepNum">01 / 08</span><span class="vc-step-sub" id="vcStepSub"></span></span>
+            <span class="vc-grow"></span>
+            <span class="vc-links"><a href="gas-manual.html">실습 매뉴얼</a></span>
+            <span class="vc-hint"><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>F</kbd> 전체화면</span>
+            <span class="vc-nav">
+              <button class="vc-btn" type="button" data-vc-nav="prev" aria-label="이전 단계">← 이전</button>
+              <button class="vc-btn vc-btn--accent" type="button" data-vc-nav="next" aria-label="다음 단계">다음 →</button>
+              <button class="vc-btn" type="button" data-vc-nav="fs" aria-pressed="false">전체화면</button>
+            </span>
+          </div>
+        </div>
         <div class="ls-nav" role="tablist" aria-label="수업 장 선택">
           <button class="gl-step-tab is-active" type="button" role="tab" aria-selected="true" data-gl-step="1"><strong>01</strong>오늘 만드는 것</button><button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="2"><strong>02</strong>왜 GAS인가</button><button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="3"><strong>03</strong>1단계 시트</button><button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="4"><strong>04</strong>2단계 코드</button><button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="5"><strong>05</strong>3단계 배포</button><button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="6"><strong>06</strong>4단계 관리</button><button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="7"><strong>07</strong>말로 고치기</button><button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="8"><strong>08</strong>실습 매뉴얼</button>
         </div>
@@ -165,6 +183,7 @@
     <div class="gl-step-pager"><button class="gl-btn gl-btn--ghost" type="button" data-go-step="7">이전</button><span style="font-size:13px;color:var(--muted);">8 / 8</span><a class="gl-btn gl-btn--accent" href="gas-manual.html">실습 매뉴얼 열기</a></div></article>
       </div>
     </section>
+    <a class="vc-credit" href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
   </div>
 </main>
 
@@ -196,12 +215,13 @@
 <script src="assets/site.js?v=20261222a"></script>
 <script src="assets/control.js?v=20261222a"></script>
 <script src="assets/class-gate.js?v=20261222a"></script>
+<script src="assets/vc-deck.js?v=20261222a"></script>
 <script>
 (function () {
   var gate = document.querySelector('[data-apps-gate]');
   var content = document.querySelector('[data-apps-content]');
   if (!gate || !content) return;
-  try { if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('monk') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') { gate.setAttribute('hidden', ''); content.removeAttribute('hidden'); } } catch (ex) {}
+  try { if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('monk') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') { gate.setAttribute('hidden', ''); content.removeAttribute('hidden'); if (window.VCDECK) window.VCDECK.enter(); } } catch (ex) {}
   var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
   function allowedHash(hex) {
     if (!hex) return false;
@@ -224,7 +244,7 @@
     var hex = await sha256Hex(val);
     if (!allowedHash(hex)) { err.textContent = '진입 코드가 맞지 않습니다.'; return; }
     try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
-    gate.setAttribute('hidden', ''); content.removeAttribute('hidden'); window.scrollTo({ top: 0, behavior: 'auto' });
+    gate.setAttribute('hidden', ''); content.removeAttribute('hidden'); if (window.VCDECK) window.VCDECK.enter(); window.scrollTo({ top: 0, behavior: 'auto' });
   });
   input.addEventListener('input', function () { err.textContent = ''; });
 })();

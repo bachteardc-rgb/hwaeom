@@ -7,6 +7,7 @@
 <title>승려연수용 바이브코딩 매뉴얼 — 화엄세계</title>
 <meta name="description" content="사찰 GAS 웹앱 4종을 단계별로 따라 만드는 승려연수용 바이브코딩 매뉴얼.">
 <link rel="stylesheet" href="assets/style.css?v=20261221d">
+<link rel="stylesheet" href="assets/vc-deck.css?v=20261222a">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -75,6 +76,23 @@
 
   <section class="section section--cream">
     <div class="wrap">
+      <div class="vc-bar" role="group" aria-label="매뉴얼 조작">
+        <div class="vc-progress" aria-hidden="true"><span class="vc-progress__bar" id="vcProgressBar"></span></div>
+        <div class="vc-bar__row">
+          <a class="vc-back" href="apps.html">← 앱과 도구</a>
+          <span class="vc-sep" aria-hidden="true"></span>
+          <span class="vc-title">승려연수용 바이브코딩 매뉴얼</span>
+          <span class="vc-step-label" id="vcStepLabel" aria-live="polite"><span id="vcStepNum">1단계 / 4</span><span class="vc-step-sub" id="vcStepSub"></span></span>
+          <span class="vc-grow"></span>
+          <span class="vc-links"><a href="vibecoding-monk.html">승려연수 수업자료</a> · <a href="vibecoding-general.html">범용 수업자료</a></span>
+          <span class="vc-hint"><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>F</kbd> 전체화면</span>
+          <span class="vc-nav">
+            <button class="vc-btn" type="button" data-vc-nav="prev" aria-label="이전 단계">← 이전</button>
+            <button class="vc-btn vc-btn--accent" type="button" data-vc-nav="next" aria-label="다음 단계">다음 →</button>
+            <button class="vc-btn" type="button" data-vc-nav="fs" aria-pressed="false">전체화면</button>
+          </span>
+        </div>
+      </div>
       <div class="gl-tabs" role="tablist" aria-label="실습할 앱 선택">
         <button class="gl-tab is-active" type="button" role="tab" aria-selected="true" data-gl-app="lantern-finder">
           <span class="gl-tab__num">01</span>
@@ -262,6 +280,7 @@
       </article>
     </div>
   </section>
+  <a class="vc-credit" href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
   </div>
 </main>
 
@@ -312,6 +331,7 @@
 <script src="assets/site.js?v=20261222a"></script>
 <script src="assets/control.js?v=20261222a"></script>
 <script src="assets/class-gate.js?v=20261222a"></script>
+<script src="assets/vc-deck.js?v=20261222a"></script>
 <script>
 (function () {
   var gate = document.querySelector('[data-apps-gate]');
@@ -321,6 +341,7 @@
     if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('manual') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') {
       gate.setAttribute('hidden', '');
       content.removeAttribute('hidden');
+      if (window.VCDECK) window.VCDECK.enter();
     }
   } catch (ex) {}
   var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
@@ -349,6 +370,7 @@
     try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
     gate.setAttribute('hidden', '');
     content.removeAttribute('hidden');
+    if (window.VCDECK) window.VCDECK.enter();
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
   input.addEventListener('input', function () { err.textContent = ''; });
