@@ -169,7 +169,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--muted);
   white-space: nowrap;
 }
-.nav__links { display: flex; align-items: center; gap: 24px; }
+.nav__links { display: flex; align-items: center; gap: 24px; flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: nowrap; white-space: nowrap; }
 .nav__link {
   font-size: 16.5px;
   font-weight: 500;
@@ -177,6 +177,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: #1F1A1B;
   position: relative;
   padding: 5px 0;
+  flex: 0 0 auto;
+  white-space: nowrap;
   transition: color 0.25s var(--ease);
 }
 .nav__link span {
@@ -1058,7 +1060,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .vault { padding: calc(var(--nav-h) + 56px) 0 120px; }
 .vault__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
 .vault__title { font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.04em; margin: 12px 0 0; font-weight: 400; }
-.vault__tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 34px; }
+.vault__tabs { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 34px; }
+.vault__cat { display: flex; gap: 8px; flex-wrap: nowrap; align-items: center; max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; padding: 2px 0; }
+.vault__cat::-webkit-scrollbar { display: none; }
+.vault__cat .tab { flex: 0 0 auto; white-space: nowrap; }
+.vault__tabs .field { margin-left: auto; min-width: 220px; flex: 0 0 auto; }
 .tab { font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; background: transparent; cursor: pointer; color: var(--ink-soft); transition: all 0.25s var(--ease); }
 .tab:hover { border-color: var(--rose); color: var(--rose); }
 .tab.is-on { background: var(--rose); border-color: var(--rose); color: var(--cream); }
@@ -1113,33 +1119,47 @@ table.idx td.t-date { font-variant-numeric: tabular-nums; white-space: nowrap; c
   .org-head { grid-template-columns: 1fr; gap: 32px; }
 }
 
+@media (max-width: 1440px) {
+  .nav__links { gap: 16px; }
+  .nav__link { font-size: 15.5px; }
+  .nav__link span { margin-right: 5px; }
+}
+
+@media (max-width: 1280px) {
+  .nav__inner { width: min(1440px, calc(100% - 48px)); gap: 16px; }
+  .nav__links { gap: 12px; }
+  .nav__link { font-size: 14.5px; }
+  .nav__link span { font-size: 9.5px; margin-right: 4px; }
+  .brand__sub { font-size: 9px; letter-spacing: 0.08em; }
+}
+
 @media (max-width: 1080px) {
-  .nav__links { display: none; }
-  .nav__toggle { display: flex; margin-left: auto; }
-  .nav__inner { gap: 14px; }
-  .nav.is-open .nav__links {
-    display: flex;
-    position: absolute;
-    top: var(--nav-h);
-    left: 0; right: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    padding: 10px 28px 26px;
+  /* 상단 메뉴는 모바일·태블릿에서도 한 줄 — 여러 줄로 꿼지 않고 가로로 스크롤한다 */
+  .nav__toggle { display: none !important; }
+  .nav__inner { width: calc(100% - 24px); gap: 12px; }
+  .brand__sub { display: none; }
+  .nav__links {
+    justify-content: flex-start;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 6px 0;
   }
-  .nav.is-open .nav__link { width: 100%; padding: 16px 0; border-bottom: 1px solid var(--line-soft); font-size: 16.5px; }
-  .nav.is-open .nav__link:last-child { border-bottom: 0; }
-  .nav.is-open .nav__toggle i:first-child { transform: translateY(3px) rotate(45deg); }
-  .nav.is-open .nav__toggle i:last-child { transform: translateY(-3px) rotate(-45deg); }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav__link { font-size: 14px; padding: 4px 0; }
+  .nav__link span { font-size: 9.5px; margin-right: 3px; }
 }
 
 @media (max-width: 860px) {
   :root { --nav-h: 64px; }
-  .nav__inner { width: calc(100% - 40px); gap: 10px; }
+  .nav__inner { width: calc(100% - 24px); gap: 10px; }
+  .brand__mark { font-size: 18px; }
   .brand__sub { display: none; }
-  .nav.is-open .nav__links { padding: 8px 20px 22px; }
+  .nav__links { gap: 12px; }
+  .nav__link { font-size: 13.5px; }
 
   .section { padding: 84px 0; }
   .section-head { flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 36px; }
@@ -1204,7 +1224,9 @@ table.idx td.t-date { font-variant-numeric: tabular-nums; white-space: nowrap; c
   .ethic, .ethic--span2 { grid-column: auto; min-height: 0; padding: 20px 18px 22px; gap: 6px; }
   .ethic__name { font-size: 17px; }
   .ethic__desc { font-size: 13px; }
-  .vault__tabs .field { margin-left: 0; min-width: 100%; }
+  .vault__tabs { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 24px; }
+  .vault__cat { margin: 0 -28px; padding: 2px 28px; }
+  .vault__tabs .field { margin-left: 0; min-width: 0; width: 100%; }
 }
 
 /* -------------------------------------------------------------- 03 DX 여정 연표 */

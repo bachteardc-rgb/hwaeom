@@ -1,6 +1,6 @@
 /* 화엄세계 · 그날 수업 전용 잠금 도우미
  *
- * 수업 도구(class-kit.html)나 관리자 컨트롤 타워(admin.html)가 만든 수업 링크의 꼬리표를 읽는다.
+ * 수업 도구(class-kit.html)나 관리자 모드(control.html)·보관함(admin.html)이 만든 수업 링크의 꼬리표를 읽는다.
  *   ?d=YYYYMMDD   그날만 유효한 날짜 (한국 시간 기준)
  *   &k=<12자리>   그날 비밀번호의 SHA-256 해시 앞 12자리
  *   &n=<이름>     수업 이름 (안내문에 표시)
@@ -67,13 +67,19 @@
   }
 
   function ctrl() { return window.HWAEOM_CTRL || null; }
+  function isAdminMode() {
+    var C = ctrl();
+    if (C && C.isAdmin) return !!C.isAdmin();
+    try { return sessionStorage.getItem('hwaeom_admin_ok') === '1'; } catch (e) { return false; }
+  }
   function qrState() {
     if (!qid) return 'none';
     var C = ctrl();
     if (C && C.qrState) return C.qrState(qid);
     return 'pending';
   }
-  function blocked() { return !!qid && qrState() === 'revoked'; }
+  /* 관리자 모드에서는 삭제된 수업 QR 링크로 열어도 막지 않는다 */
+  function blocked() { return !isAdminMode() && !!qid && qrState() === 'revoked'; }
 
   var api = {
     today: today,
@@ -124,7 +130,7 @@
     if (desc) {
       desc.innerHTML = '<strong>' + esc(REVOKED_MSG) + '</strong><br>새 수업 링크를 받거나, 화엄세계 진입 코드로 들어와 주세요.';
     }
-    if (hint) hint.textContent = '관리자 컨트롤 타워에서 삭제한 수업 QR 링크는 열리지 않습니다.';
+    if (hint) hint.textContent = '관리자 모드에서 삭제한 수업 QR 링크는 열리지 않습니다.';
   }
 
   /* 잠금 화면 안내문 손질: 폐기된 QR / 그날 수업 / 종료 / 예정 안내 */
@@ -134,7 +140,7 @@
     var desc = gate.querySelector('.gate__desc');
     var title = gate.querySelector('.gate__title');
 
-    if (api.blocked()) {
+    if (blocked()) {
       applyRevokedNotice(gate);
       /* 이미 열려 있던 콘텐츠가 있으면 다시 가린다 */
       var content = document.querySelector('[data-apps-content], [data-vault]');

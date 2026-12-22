@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;600;700;800&family=Noto+Serif+KR:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -84,6 +84,7 @@
       <a class="nav__link" href="apps.html"><span>06</span>앱과 도구</a>
       <a class="nav__link" href="guestbook.html"><span>07</span>방문록</a>
       <a class="nav__link" href="admin.html"><span>08</span>보관함</a>
+      <a class="nav__link" href="control.html"><span>09</span>관리자</a>
     </nav>
     <button class="nav__toggle" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
   </div>
@@ -110,7 +111,7 @@
         <span class="gate__err" role="status"></span>
         <button class="btn btn--block" type="submit">수업 도구 열기</button>
       </form>
-      <span class="gate__hint">보관함과 같은 진입 코드를 사용합니다.</span>
+      <span class="gate__hint">공통 진입 코드를 사용합니다. 관리자 모드에서는 다시 묻지 않습니다.</span>
     </div>
   </section>
 
@@ -130,8 +131,8 @@
 
     <div class="ck-wrap" style="margin-top:16px;">
       <p class="ck-note" style="margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);">
-        이 화면은 <a href="admin.html" style="color:var(--rose-deep);font-weight:700;">관리자 컨트롤 타워(admin.html)</a>에서 중앙 관리됩니다.
-        여기서 만든 수업 QR도 서버(수업QR 시트)에 등록되어 컨트롤 타워의 '수업 QR 관리' 목록에서 삭제(폐기)할 수 있습니다.
+        이 화면은 <a href="control.html" style="color:var(--rose-deep);font-weight:700;">관리자 모드(control.html) — 비밀번호·탭 잠금·수업 QR</a>에서 중앙 관리됩니다.
+        여기서 만든 수업 QR도 서버(수업QR 시트)에 등록되어 관리자 모드의 '수업 QR' 목록에서 삭제(폐기)할 수 있습니다.
       </p>
     </div>
 
@@ -233,9 +234,9 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261222a"></script>
-<script src="assets/control.js?v=20261222a"></script>
-<script src="assets/class-gate.js?v=20261222a"></script>
+<script src="assets/site.js?v=20261222b"></script>
+<script src="assets/control.js?v=20261222b"></script>
+<script src="assets/class-gate.js?v=20261222b"></script>
 <script src="assets/qrcode.js"></script>
 <script>
 /* ── 잠금 (기본 진입 코드 또는 그날 수업 링크) ─────────────────────────── */
@@ -592,7 +593,7 @@
           else { serverNote = (res && res.message) || '서버에 등록하지 못했습니다.'; }
         } catch (e) { serverNote = '서버에 연결하지 못했습니다.'; }
       } else {
-        serverNote = '관리자 인증이 없어 서버에는 등록하지 못했습니다. 컨트롤 타워(admin.html)에서 QR을 만들면 삭제(폐기)까지 관리할 수 있습니다.';
+        serverNote = '관리자 인증이 없어 서버에는 등록하지 못했습니다. 관리자 모드(control.html)에서 QR을 만들면 삭제(폐기)까지 관리할 수 있습니다.';
       }
     } else {
       serverNote = '서버에 연결하지 못해 이 브라우저에서만 쓰는 링크로 만들었습니다.';
@@ -600,7 +601,7 @@
     if (!serverOk) { qid = ''; qHub = qHubNoQ; hubUrl = hubUrlNoQ; }
     if (el.serverMsg) {
       el.serverMsg.textContent = serverOk
-        ? '서버(수업QR 시트)에 등록했습니다. 컨트롤 타워의 수업 QR 목록에서 이 링크를 삭제(폐기)할 수 있습니다.'
+        ? '서버(수업QR 시트)에 등록했습니다. 관리자 모드의 수업 QR 목록에서 이 링크를 삭제(폐기)할 수 있습니다.'
         : (serverNote || '서버에 등록하지 못했습니다.');
     }
     var qBase = qBaseNoQ + (qid ? '&q=' + qid : '');

@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /control.html
 Disallow: /apps.html
 Disallow: /class-kit.html
 Disallow: /gas-manual.html

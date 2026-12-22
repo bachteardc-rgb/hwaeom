@@ -1,14 +1,19 @@
-/* 화엄세계 · 관리자 컨트롤 타워 — 중앙 설정·잠금 가드
+/* 화엄세계 · 관리자 모드(control.html) 중앙 설정·잠금 가드
  *
  * 서버: GB_GAS_URL?action=config  (공개 설정: masterHash · locks · activeQrs · revokedIds)
  * 캐시: localStorage 'hwaeom_ctrl_cache_v1'
  * 폴백: 네트워크 오류 시 캐시 → 기본값(자료 5종 잠금, 상단 01~07 열림) 순.
  *
- * 잠긴 페이지(관리자 설정에서 ON):
- *   - 자료 페이지(앱과 도구·슬라이드·매뉴얼·수업자료): 각 페이지의 기존 잠금 화면이
+ * 잠긴 페이지(관리자 모드에서 ON):
+ *   - 자료 페이지(앱과 도구·슬라이드·매뉴얼·수업자료·수업 도구·보관함): 각 페이지의 기존 잠금 화면이
  *     window.HWAEOM_CTRL.acceptCode(hex) 로 서버의 현재 masterHash·오늘의 수업 QR을 대조한다.
  *   - 상단 메뉴 페이지(01~07): 이 스크립트가 화엄세계 스타일 잠금 화면을 덮는다.
  *   - 수업 QR 링크(&q=<id>)가 삭제(폐기)된 QR이면 잠금을 유지하고 폐기 안내를 띄운다.
+ *
+ * 관리자 모드(1회 인증): control.html 에서 관리자 비밀번호로 들어오면 sessionStorage 'hwaeom_admin_ok'='1'.
+ *   - 이 탭에서는 모든 잠긴 페이지를 비밀번호 없이 바로 연다(autoUnlocked → true, 잠금 덮개 없음).
+ *   - 화면 아래 얇은 표시바(관리자 모드 · 전체 잠금 해제됨 · 관리자 설정 · 나가기)를 띄운다.
+ *   - 나가기를 누르면 관리자 모드·잠금 해제 세션을 지우고 현재 페이지를 새로 고쳐 다시 잠근다.
  */
 (function () {
   'use strict';
@@ -17,6 +22,8 @@
   var CACHE_KEY = 'hwaeom_ctrl_cache_v1';
   var ADMIN_HASH_KEY = 'hwaeom_admin_hash_v1';
   var ADMIN_OK_KEY = 'hwaeom_admin_ok';
+  var VAULT_OK_KEY = 'hwaeom_vault_ok';
+  var ADMIN_BAR_ID = 'hwaeomAdminBar';
   var UNLOCK_PREFIX = 'hwaeom_ctrl_unlocked_';
   var RELOAD_GUARD_KEY = 'hwaeom_ctrl_reload_guard';
   var DEFAULT_MASTER_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
@@ -34,7 +41,8 @@
     dalmuri: { num: '05', label: '달무리', file: 'dalmuri.html', group: 'menu' },
     apps: { num: '06', label: '앱과 도구', file: 'apps.html', group: 'menu' },
     guestbook: { num: '07', label: '방문록', file: 'guestbook.html', group: 'menu' },
-    admin: { num: '08', label: '보관함 · 컨트롤 타워', file: 'admin.html', group: 'always' },
+    admin: { num: '08', label: '보관함', file: 'admin.html', group: 'always' },
+    control: { num: '09', label: '관리자 모드', file: 'control.html', group: 'always' },
     slides: { num: '자료', label: '바이브코딩 슬라이드', file: 'vibecoding-slides.html', group: 'resource' },
     manual: { num: '자료', label: '실습 매뉴얼 (바이브코딩 매뉴얼)', file: 'gas-manual.html', group: 'resource' },
     monk: { num: '자료', label: '승려연수 바이브코딩 수업자료', file: 'vibecoding-monk.html', group: 'resource' },
@@ -169,7 +177,12 @@
     if (state.source === 'default') return 'pending';
     return 'revoked';
   }
+  function isAdmin() {
+    try { return sessionStorage.getItem(ADMIN_OK_KEY) === '1'; } catch (e) { return false; }
+  }
   function blockedByRevokedQr() {
+    /* 관리자 모드에서는 삭제된 수업 QR 링크로 열어도 바로 열어 준다 */
+    if (isAdmin()) return false;
     var qid = getQid();
     if (!qid) return false;
     return qrState(qid) === 'revoked';
@@ -304,7 +317,7 @@
     var descHtml = revoked
       ? '<strong>' + esc(REVOKED_MSG) + '</strong><br>새 수업 링크를 받거나, 화엄세계 진입 코드로 들어와 주세요.'
       : '이 페이지는 관리자가 잠가 두었습니다.<br>화엄세계 진입 코드를 입력해 주세요.';
-    var hint = revoked ? '관리자 컨트롤 타워에서 삭제한 수업 QR 링크는 열리지 않습니다.' : '관리자 컨트롤 타워에서 이 페이지의 잠금을 켜고 끌 수 있습니다.';
+    var hint = revoked ? '관리자 모드에서 삭제한 수업 QR 링크는 열리지 않습니다.' : '관리자 모드(control.html)에서 이 페이지의 잠금을 켜고 끌 수 있습니다.';
     var eyebrow = revoked ? '폐기된 수업 QR' : '잠긴 페이지 — Locked';
 
     var sec = document.querySelector('[data-ctrl-lock]');
@@ -359,6 +372,7 @@
   function applyOverlay() {
     if (HAS_BUILTIN_GATE || !PAGE_ID) return;
     if (!(PAGE_ID in DEFAULT_LOCKS)) return;
+    if (isAdmin()) { removeOverlay(); return; }
     if (blockedByRevokedQr()) { showOverlay(); return; }
     if (!isPageLocked(PAGE_ID)) { removeOverlay(); return; }
     var sessOk = false;
@@ -377,6 +391,7 @@
   }
   function enforceAfterConfig(wasLocked, wasBlocked) {
     applyOverlay();
+    if (isAdmin()) return;
     if (!HAS_BUILTIN_GATE) return;
     if (PAGE_ID === 'admin') return; /* 관리자 화면은 자체 흐름 */
     if (!(PAGE_ID in DEFAULT_LOCKS)) return; /* class-kit: 항상 잠금, 세션 열림 유지 */
@@ -393,8 +408,81 @@
     location.reload();
   }
 
+  /* ───────── 관리자 모드 표시바 ───────── */
+  function ensureAdminBarStyle() {
+    if (document.getElementById('hwaeomAdminBarStyle')) return;
+    var st = document.createElement('style');
+    st.id = 'hwaeomAdminBarStyle';
+    st.textContent = [
+      'body .hw-adminbar{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;align-items:center;gap:10px;height:38px;padding:0 14px;background:#1F1A1B;color:#FCF5F6;font:500 12.5px/1 "Noto Sans KR",system-ui,-apple-system,sans-serif;letter-spacing:-0.01em;box-shadow:0 -6px 18px -12px rgba(31,26,27,.5)}',
+      'body .hw-adminbar__dot{flex:none;width:7px;height:7px;border-radius:50%;background:#7FC79A}',
+      'body .hw-adminbar__label{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      'body .hw-adminbar a, body .hw-adminbar button{flex:none;white-space:nowrap;font:inherit;font-weight:700;color:#FCF5F6;text-decoration:none;border:0;background:transparent;padding:5px 8px;border-radius:6px;cursor:pointer}',
+      'body .hw-adminbar a:hover, body .hw-adminbar button:hover{background:rgba(252,245,246,.14)}',
+      'body .hw-adminbar__sep{flex:none;width:1px;height:14px;background:rgba(252,245,246,.28)}',
+      'body.hw-admin-on{padding-bottom:38px}',
+      'body.hw-admin-on.vc-deck-on [data-apps-content]{bottom:38px}',
+      'body.hw-admin-on.vc-deck-on .vc-credit{bottom:42px}',
+      'body.hw-admin-on.vd-deck-on .vd-deck{bottom:38px}',
+      '@media(max-width:640px){body .hw-adminbar{padding:0 10px;gap:6px;font-size:11.5px}body .hw-adminbar a, body .hw-adminbar button{padding:5px 6px}}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function removeAdminBar() {
+    var el = document.getElementById(ADMIN_BAR_ID);
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+    try { document.body && document.body.classList.remove('hw-admin-on'); } catch (e) {}
+  }
+  function renderAdminBar() {
+    if (!document.body) return;
+    if (!isAdmin() || PAGE_ID === 'control') { removeAdminBar(); return; }
+    ensureAdminBarStyle();
+    document.body.classList.add('hw-admin-on');
+    var el = document.getElementById(ADMIN_BAR_ID);
+    if (!el) {
+      el = document.createElement('div');
+      el.id = ADMIN_BAR_ID;
+      el.className = 'hw-adminbar';
+      el.setAttribute('role', 'status');
+      el.setAttribute('data-hw-adminbar', '');
+      el.innerHTML =
+        '<span class="hw-adminbar__dot" aria-hidden="true"></span>' +
+        '<span class="hw-adminbar__label">관리자 모드 · 전체 잠금 해제됨</span>' +
+        '<a href="control.html">관리자 설정</a>' +
+        '<span class="hw-adminbar__sep" aria-hidden="true"></span>' +
+        '<button type="button" data-hw-admin-exit>나가기</button>';
+      var btn = el.querySelector('[data-hw-admin-exit]');
+      if (btn) btn.addEventListener('click', function () { CTRL.logoutAdmin(true); });
+      document.body.appendChild(el);
+    }
+  }
+  function grantAdmin(hex) {
+    try {
+      sessionStorage.setItem(ADMIN_OK_KEY, '1');
+      sessionStorage.setItem('hwaeom_apps_unlocked', '1');
+    } catch (e) {}
+    if (hex) { try { sessionStorage.setItem(ADMIN_HASH_KEY, String(hex).toLowerCase()); } catch (e) {} }
+    renderAdminBar();
+  }
+  function logoutAdmin(reload) {
+    try {
+      sessionStorage.removeItem(ADMIN_OK_KEY);
+      sessionStorage.removeItem(ADMIN_HASH_KEY);
+      sessionStorage.removeItem('hwaeom_apps_unlocked');
+      sessionStorage.removeItem(RELOAD_GUARD_KEY);
+      for (var i = 0; i < LOCK_KEYS.length; i++) sessionStorage.removeItem(UNLOCK_PREFIX + LOCK_KEYS[i]);
+    } catch (e) {}
+    removeAdminBar();
+    if (reload) { try { location.reload(); } catch (e) {} }
+  }
+
   /* ───────── 공개 API ───────── */
   var CTRL = {
+    isAdmin: isAdmin,
+    grantAdmin: grantAdmin,
+    logoutAdmin: logoutAdmin,
+    syncAdminBar: renderAdminBar,
+    VAULT_OK_KEY: VAULT_OK_KEY,
     GAS_URL: GAS_URL,
     PAGES: PAGES,
     LOCK_KEYS: LOCK_KEYS,
@@ -410,8 +498,9 @@
     isPageLocked: isPageLocked,
     canOpenPage: canOpenPage,
     /* 페이지의 기존 잠금 스크립트가 처음에 바로 열지 판단할 때 쓴다:
-       폐기된 QR 링크면 항상 막고, 관리자 설정에서 잠금이 꺼진 페이지거나 이 탭에서 이미 코드를 넣었으면 연다. */
+       관리자 모드면 전부 바로 열고, 폐기된 QR 링크면 막고, 관리자 설정에서 잠금이 꺼진 페이지거나 이 탭에서 이미 코드를 넣었으면 연다. */
     autoUnlocked: function (id) {
+      if (isAdmin()) return true;
       if (blockedByRevokedQr()) return false;
       var sess = false;
       try { sess = sessionStorage.getItem('hwaeom_apps_unlocked') === '1'; } catch (e) {}
@@ -440,11 +529,12 @@
   };
   window.HWAEOM_CTRL = CTRL;
 
-  /* 초기: 캐시 기준으로 바로 잠금 화면 적용, 이어서 서버 최신 설정 확인 */
+  /* 초기: 캐시 기준으로 바로 잠금 화면 적용, 관리자 모드 표시바, 이어서 서버 최신 설정 확인 */
   if (document.body) {
     applyOverlay();
+    renderAdminBar();
     fetchConfig();
   } else {
-    document.addEventListener('DOMContentLoaded', function () { applyOverlay(); fetchConfig(); });
+    document.addEventListener('DOMContentLoaded', function () { applyOverlay(); renderAdminBar(); fetchConfig(); });
   }
 })();

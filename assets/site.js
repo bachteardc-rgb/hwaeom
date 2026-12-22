@@ -328,7 +328,15 @@
       }
       try { window.dispatchEvent(new CustomEvent('hwaeom:adminok')); } catch (ex) {}
     }
-    try { if (sessionStorage.getItem('hwaeom_admin_ok') === '1') revealAdmin(); } catch (ex) {}
+    function vaultAlreadyOk() {
+      try {
+        if (sessionStorage.getItem('hwaeom_admin_ok') === '1') return true;
+        if (sessionStorage.getItem('hwaeom_vault_ok') === '1') return true;
+        if (sessionStorage.getItem('hwaeom_apps_unlocked') === '1') return true;
+      } catch (ex) {}
+      return false;
+    }
+    try { if (vaultAlreadyOk()) revealAdmin(); } catch (ex) {}
 
     gate.querySelector('form').addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -344,19 +352,31 @@
         return;
       }
       if (err) { err.textContent = '확인하고 있습니다...'; }
-      var ok = false;
-      if (window.HWAEOM_CTRL && window.HWAEOM_CTRL.verifyAdmin) {
-        ok = await window.HWAEOM_CTRL.verifyAdmin(hex);
-      } else {
-        ok = hex === TARGET_HASH;
+      var C = window.HWAEOM_CTRL;
+      if (C && C.ready) {
+        /* 서버 설정(공통 진입 코드 해시·잠금)을 받은 뒤 대조한다 (오래 걸리면 4초까지만 기다림) */
+        try { await Promise.race([C.ready, new Promise(function (r) { setTimeout(r, 4000); })]); } catch (ex) {}
       }
+      var ok = false;
+      var adminCode = false;
+      if (C && C.acceptCode) ok = !!C.acceptCode(hex);
+      if (!ok && C && C.verifyAdmin) {
+        ok = await C.verifyAdmin(hex);
+        if (ok) adminCode = true;
+      }
+      if (!ok && !C) ok = hex === TARGET_HASH;
       if (!ok) {
-        err.textContent = '관리자 비밀번호가 맞지 않습니다.';
+        err.textContent = '진입 코드가 맞지 않습니다.';
         input.focus();
         return;
       }
       err.textContent = '';
-      try { sessionStorage.setItem('hwaeom_admin_ok', '1'); } catch (ex) {}
+      if (adminCode && C && C.grantAdmin) {
+        /* 관리자 비밀번호로 들어오면 관리자 모드(전 페이지 잠금 해제 + 아래 표시바) */
+        C.grantAdmin(hex);
+      } else {
+        try { sessionStorage.setItem('hwaeom_vault_ok', '1'); } catch (ex) {}
+      }
       revealAdmin();
     });
     input.addEventListener('input', function () { err.textContent = ''; });
