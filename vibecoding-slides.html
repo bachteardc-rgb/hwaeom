@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>바이브코딩 초보 특강 — 화엄세계</title>
-<meta name="description" content="바이브코딩 초보 특강 0~5교시 전체화면 발표 슬라이드 61장. DX·AX 정의와 3층 구조·역질문(그릴미)·하네스 엔지니어링·복사해서 쓰는 프롬프트 6종·체크리스트·핵심 용어 사전 31개.">
+<meta name="description" content="바이브코딩 초보 특강 전체화면 발표 슬라이드 61장. DX·AX 정의와 3층 구조·역질문(그릴미)·하네스 엔지니어링·복사해서 쓰는 프롬프트 6종·체크리스트·핵심 용어 사전 31개.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
@@ -230,12 +230,6 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
 .vd-toc-card__num { font-family: var(--serif); font-size: clamp(12.5px, 1.02vw, 15.5px); color: var(--rose); }
 .vd-toc-card strong { font-family: var(--serif); font-weight: 600; font-size: clamp(17px, 1.52vw, 23px); line-height: 1.3; letter-spacing: -0.015em; }
 .vd-toc-card > span:last-child { font-size: clamp(12px, .98vw, 14.5px); color: var(--muted); }
-.vd-toc-new { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-.vd-toc-new__label { font-size: clamp(12.5px, 1vw, 15px); font-weight: 700; color: var(--rose); letter-spacing: .04em; margin-right: 4px; white-space: nowrap; }
-.vd-toc-chip { appearance: none; font: inherit; font-size: clamp(13px, 1.05vw, 16px); font-weight: 500; line-height: 1.25; color: var(--ink); background: var(--cream); border: 1px solid var(--line); border-radius: 999px; padding: clamp(4px, .45vw, 7px) clamp(10px, 1vw, 15px); cursor: pointer; transition: background .16s, border-color .16s; word-break: keep-all; }
-.vd-toc-chip:hover { background: #fdf4f6; border-color: rgba(143, 74, 84, 0.45); }
-.vd-toc-chip:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
-.vd-toc-chip strong { color: var(--rose-deep); font-weight: 800; }
 
 /* ---------- 하단 컨트롤 · 진행 막대 · 크레딧 ---------- */
 .vd-bar { position: absolute; left: 50%; bottom: clamp(10px, 1.7vh, 18px); transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 3px; background: rgba(255, 252, 253, 0.94); border: 1px solid var(--line); padding: 5px 6px; box-shadow: 0 8px 24px -16px rgba(31, 26, 27, 0.45); }
@@ -282,9 +276,6 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
 #toc .vd-toc-card__num { font-size: clamp(11.5px, .95vw, 14px); }
 #toc .vd-toc-card strong { font-size: clamp(16px, 1.4vw, 21px); }
 #toc .vd-toc-card > span:last-child { font-size: clamp(11.5px, .9vw, 13.5px); }
-#toc .vd-toc-new { gap: 4px 6px; }
-#toc .vd-toc-new__label { font-size: clamp(12px, .95vw, 14px); }
-#toc .vd-toc-chip { font-size: clamp(12px, .98vw, 14.5px); padding: 3px 10px; }
 #toc .vd-sub { font-size: clamp(14px, 1.1vw, 16px); }
 #s2-3parts .vd-inner { gap: clamp(8px, 1.3vh, 14px); }
 #s2-3parts .vd-title { margin-bottom: 4px; }
@@ -419,7 +410,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
           <h1 class="vd-cover-title">바이브코딩<br>초보 특강</h1>
           <p class="vd-cover-quote">“코딩 몰라도 됩니다, 단 주도권은 놓지 마세요”</p>
           <div class="vd-cover-meta">
-            <span>0~5교시 · 61장</span>
+            <span>61장</span>
             <span>복사해서 쓰는 프롬프트 6종</span>
             <span>핵심 용어 31개</span>
             <span>전체화면 발표</span>
@@ -433,35 +424,22 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
           <p class="vd-kicker">목차</p>
           <h2 class="vd-title">오늘의 지도</h2>
           <div class="vd-toc-grid">
-            <button class="vd-toc-card" type="button" data-vd-go="s0"><span class="vd-toc-card__num">0교시 · 20분</span><strong>파일 보내지 말고 링크 보내세요</strong><span>DX·AX · 데이터 축적 · 요리 비유 · 3층 구조 · 내 불편 한 줄</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="s1"><span class="vd-toc-card__num">1교시 · 30분</span><strong>‘딸깍’ 말고 ‘계획의 계획’부터</strong><span>생성 비용·검증 비용 · 메타인지 · 60~70%</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="s2"><span class="vd-toc-card__num">2교시 · 35분</span><strong>식당 주문처럼 시키고, 새 창으로 비우세요</strong><span>주문 공식 · 3층→프롬프트 3가지 · 역질문(그릴미) · 프롬프트 6종</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="s3"><span class="vd-toc-card__num">3교시 · 40분</span><strong>내 첫 웹앱: 시트 · 코드 · 배포</strong><span>실습 매뉴얼 · 3층 구조 이름표 · 경고창 3컷 · 기본기 4종</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="s4"><span class="vd-toc-card__num">4교시 · 30분</span><strong>야생말에 마구 씌우기 (검증·하네스)</strong><span>하네스가 중요한 이유 · 하네스 도식 · 프롬프트 vs 하네스 · 5분 검증</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="s5"><span class="vd-toc-card__num">5교시 · 15분</span><strong>10초 만에 털리지 않는 보안 5계명</strong><span>보안 5계명 · 정식 용어 · 10초 점검 질문</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="s0"><span class="vd-toc-card__num">01</span><strong>파일 보내지 말고 링크 보내세요</strong><span>DX·AX 정의 · AX 전에 DX · 데이터 축적 · 바이브코딩 정의 · 요리 비유 · 3층 구조 · 내 불편 한 줄</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="s1"><span class="vd-toc-card__num">02</span><strong>‘딸깍’ 말고 ‘계획의 계획’부터</strong><span>생성 비용·검증 비용 · 메타인지 · 60~70%</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="s2"><span class="vd-toc-card__num">03</span><strong>식당 주문처럼 시키고, 새 창으로 비우세요</strong><span>주문 공식 · 3층→프롬프트 3가지 · 역질문(그릴미) · 프롬프트 6종(최종 제작 포함)</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="s3"><span class="vd-toc-card__num">04</span><strong>내 첫 웹앱: 시트 · 코드 · 배포</strong><span>실습 매뉴얼 · 3층 구조 이름표 · 경고창 3컷 · 기본기 4종</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="s4"><span class="vd-toc-card__num">05</span><strong>야생말에 마구 씌우기 (검증·하네스)</strong><span>하네스가 중요한 이유 · 하네스 도식 · 프롬프트 vs 하네스 · 5분 검증</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="s5"><span class="vd-toc-card__num">06</span><strong>10초 만에 털리지 않는 보안 5계명</strong><span>보안 5계명 · 정식 용어 · 10초 점검 질문</span></button>
             <button class="vd-toc-card" type="button" data-vd-go="checklist"><span class="vd-toc-card__num">마무리</span><strong>체크리스트 7가지 · 핵심 용어 사전 31</strong><span>혼자 만들 때 그대로 펴 보는 점검표</span></button>
           </div>
-          <div class="vd-toc-new" aria-label="새로 추가된 10장 바로 가기">
-            <span class="vd-toc-new__label">새로 추가된 10장</span>
-            <button class="vd-toc-chip" type="button" data-vd-go="s0-dxax">DX · AX 정의</button>
-            <button class="vd-toc-chip" type="button" data-vd-go="s0-dx-first">왜 AX 전에 DX</button>
-            <button class="vd-toc-chip" type="button" data-vd-go="s0-data">데이터 축적</button>
-            <button class="vd-toc-chip" type="button" data-vd-go="s0-vibe-def">바이브코딩 정의</button>
-            <button class="vd-toc-chip" type="button" data-vd-go="s0-arch">웹앱 3층 구조</button>
-            <button class="vd-toc-chip" type="button" data-vd-go="s2-3parts">3층 → 프롬프트 3가지</button>
-            <button class="vd-toc-chip" type="button" data-vd-go="p6">최종 제작 프롬프트</button>
-            <button class="vd-toc-chip" type="button" data-vd-go="s3-map">3층 구조 이름표</button>
-            <button class="vd-toc-chip" type="button" data-vd-go="s4-harness-why">하네스가 중요한 이유</button>
-            <button class="vd-toc-chip" type="button" data-vd-go="gloss0">0교시 구조 용어</button>
-          </div>
-          <p class="vd-sub">한 곳을 누르면 그 교시 첫 장으로 바로 갑니다. 새 10장은 위 칩에서, 전체 61장 목록은 아래 <kbd>목차</kbd> 버튼에서 언제든 열 수 있습니다.</p>
+          <p class="vd-sub">한 곳을 누르면 그 교시 첫 장으로 바로 갑니다. 전체 61장 목록은 아래 <kbd>목차</kbd> 버튼에서 언제든 열 수 있습니다.</p>
         </div>
       </section>
 
       <!-- 0교시 -->
-      <section class="vd-slide" id="s0" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="0교시 — 파일 보내지 말고 링크 보내세요" hidden>
+      <section class="vd-slide" id="s0" data-group="01 · 파일 보내지 말고 링크 보내세요" data-title="01 — 파일 보내지 말고 링크 보내세요" hidden>
         <div class="vd-inner">
-          <p class="vd-kicker">0교시 · 20분</p>
+          <p class="vd-kicker">01</p>
           <h2 class="vd-punch">파일 보내지 말고,<br>링크 보내세요.</h2>
           <p class="vd-lead">“신청명단_최종_진짜최종.xlsx”는 이제 그만. 주소 하나로 끝내는 하루를 먼저 봅니다.</p>
           <div class="vd-vs">
@@ -472,7 +450,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s0-table" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="같은 일, 하루가 이렇게 다릅니다" hidden>
+      <section class="vd-slide" id="s0-table" data-group="01 · 파일 보내지 말고 링크 보내세요" data-title="같은 일, 하루가 이렇게 다릅니다" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">0교시 · 핵심 장면</p>
           <h2 class="vd-title">같은 일, 하루가 이렇게 다릅니다</h2>
@@ -491,7 +469,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s0-dxax" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="DX · AX 정의 — 디지털 전환과 AI 전환" hidden>
+      <section class="vd-slide" id="s0-dxax" data-group="01 · 파일 보내지 말고 링크 보내세요" data-title="DX · AX 정의 — 디지털 전환과 AI 전환" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">0교시 · DX · AX</p>
           <h2 class="vd-title">DX(디지털 전환) vs AX(AI 전환)</h2>
@@ -513,7 +491,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s0-dx-first" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="왜 ‘AX 전에 DX’인가 — 재료 없는 주방에 AI 셰프를 부르지 않는다" hidden>
+      <section class="vd-slide" id="s0-dx-first" data-group="01 · 파일 보내지 말고 링크 보내세요" data-title="왜 ‘AX 전에 DX’인가 — 재료 없는 주방에 AI 셰프를 부르지 않는다" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">0교시 · 왜 AX 전에 DX인가?</p>
           <h2 class="vd-title">왜 “AX 전에 DX”인가?</h2>
@@ -541,7 +519,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s0-data" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="왜 웹앱으로 데이터를 쌓고 활용해야 하나?" hidden>
+      <section class="vd-slide" id="s0-data" data-group="01 · 파일 보내지 말고 링크 보내세요" data-title="왜 웹앱으로 데이터를 쌓고 활용해야 하나?" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">0교시 · 데이터 축적</p>
           <h2 class="vd-title">왜 웹앱으로 데이터를 쌓고 활용해야 하나?</h2>
@@ -562,7 +540,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s0-vibe-def" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="바이브코딩(Vibecoding) 정의 — 말로 설명하고 함께 만들고 직접 고치기" hidden>
+      <section class="vd-slide" id="s0-vibe-def" data-group="01 · 파일 보내지 말고 링크 보내세요" data-title="바이브코딩(Vibecoding) 정의 — 말로 설명하고 함께 만들고 직접 고치기" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">0교시 · 정의</p>
           <h2 class="vd-title">바이브코딩(Vibecoding)이란?</h2>
@@ -589,7 +567,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s0-cook" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="바이브코딩은 AI 요리사와 맛 봐 가며 차리기" hidden>
+      <section class="vd-slide" id="s0-cook" data-group="01 · 파일 보내지 말고 링크 보내세요" data-title="바이브코딩은 AI 요리사와 맛 봐 가며 차리기" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">0교시 · 비유</p>
           <h2 class="vd-title">바이브코딩은 ‘AI 요리사와 맛 봐 가며 차리기’</h2>
@@ -609,7 +587,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s0-webapp" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="주소 하나면 설치 없이, 폰에서도 PC에서도" hidden>
+      <section class="vd-slide" id="s0-webapp" data-group="01 · 파일 보내지 말고 링크 보내세요" data-title="주소 하나면 설치 없이, 폰에서도 PC에서도" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">0교시 · 웹앱</p>
           <h2 class="vd-title">주소 하나면, 설치 없이, 폰에서도 PC에서도</h2>
@@ -640,7 +618,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s0-arch" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="웹앱의 3층 구조 — 프론트엔드 · 백엔드 · 데이터베이스" hidden>
+      <section class="vd-slide" id="s0-arch" data-group="01 · 파일 보내지 말고 링크 보내세요" data-title="웹앱의 3층 구조 — 프론트엔드 · 백엔드 · 데이터베이스" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">0교시 · 웹앱의 3층 구조</p>
           <h2 class="vd-title">웹앱의 3층 구조: 프론트엔드 · 백엔드 · 데이터베이스</h2>
@@ -671,7 +649,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s0-activity" data-group="0교시 · 20분 · 파일 보내지 말고 링크 보내세요" data-title="참여 활동 — 내 불편 한 줄 적기" hidden>
+      <section class="vd-slide" id="s0-activity" data-group="01 · 파일 보내지 말고 링크 보내세요" data-title="참여 활동 — 내 불편 한 줄 적기" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">0교시 · 참여 활동 (3분)</p>
           <h2 class="vd-title">내 불편을 한 줄로 적어 보세요</h2>
@@ -688,9 +666,9 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
       </section>
 
       <!-- 1교시 -->
-      <section class="vd-slide" id="s1" data-group="1교시 · 30분 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="1교시 — ‘딸깍’ 말고 ‘계획의 계획’부터" hidden>
+      <section class="vd-slide" id="s1" data-group="02 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="02 — ‘딸깍’ 말고 ‘계획의 계획’부터" hidden>
         <div class="vd-inner">
-          <p class="vd-kicker">1교시 · 30분</p>
+          <p class="vd-kicker">02</p>
           <h2 class="vd-punch">‘딸깍’ 말고,<br>‘계획의 계획’부터</h2>
           <div class="vd-bigquote">
             <p>만드는 비용(<strong>생성 비용</strong>)은 줄고,<br>확인하는 비용(<strong>검증 비용</strong>)은 커졌습니다.</p>
@@ -700,7 +678,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s1-ba" data-group="1교시 · 30분 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="Before vs After — 단계부터 같이 짜 줘" hidden>
+      <section class="vd-slide" id="s1-ba" data-group="02 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="Before vs After — 단계부터 같이 짜 줘" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">1교시 · 말 걸기 바꾸기</p>
           <h2 class="vd-title">“만들어 줘” → “단계부터 같이 짜 줘”</h2>
@@ -727,7 +705,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s1-meta" data-group="1교시 · 30분 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="메타인지 · 정보의 체화" hidden>
+      <section class="vd-slide" id="s1-meta" data-group="02 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="메타인지 · 정보의 체화" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">1교시 · 핵심 용어</p>
           <h2 class="vd-title">메타인지(Metacognition) · 정보의 체화</h2>
@@ -754,7 +732,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s1-60" data-group="1교시 · 30분 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="첫 결과물은 60~70% — 먼저 확인할 3가지" hidden>
+      <section class="vd-slide" id="s1-60" data-group="02 · ‘딸깍’ 말고 ‘계획의 계획’부터" data-title="첫 결과물은 60~70% — 먼저 확인할 3가지" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">1교시 · 유의점</p>
           <h2 class="vd-title">AI는 내 눈높이만큼만 만들어 줍니다</h2>
@@ -781,16 +759,16 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
       </section>
 
       <!-- 2교시 -->
-      <section class="vd-slide" id="s2" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="2교시 — 식당 주문처럼 시키고, 새 창으로 비우세요" hidden>
+      <section class="vd-slide" id="s2" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="03 — 식당 주문처럼 시키고, 새 창으로 비우세요" hidden>
         <div class="vd-inner">
-          <p class="vd-kicker">2교시 · 35분</p>
+          <p class="vd-kicker">03</p>
           <h2 class="vd-punch">식당 주문처럼 시키고,<br>새 창으로 비우세요</h2>
           <div class="vd-bigquote"><p>“잘하는 사람은 프롬프트를 길게 안 씁니다.<br>검증된 틀을 씁니다.”</p></div>
           <p class="vd-lead">오늘의 핵심입니다 — 네 가지 주문 공식 · 역질문(그릴미) · 복사해서 쓰는 프롬프트 6종 · 토큰 아끼기.</p>
         </div>
       </section>
 
-      <section class="vd-slide" id="s2-order" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="4가지 주문 공식" hidden>
+      <section class="vd-slide" id="s2-order" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="4가지 주문 공식" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">2교시 · 주문 공식</p>
           <h2 class="vd-title">“음식 주세요” 대신, 네 가지를 말합니다</h2>
@@ -814,7 +792,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s2-3parts" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="웹앱 3층 → 프롬프트에 꼭 넣을 3가지" hidden>
+      <section class="vd-slide" id="s2-3parts" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="웹앱 3층 → 프롬프트에 꼭 넣을 3가지" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">2교시 · 3층 구조 → 프롬프트 3가지</p>
           <h2 class="vd-title">웹앱 3층 → 프롬프트에 꼭 넣을 3가지</h2>
@@ -842,7 +820,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s2-grelm" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="역질문(그릴미 · grelm) — 왜 강력한가" hidden>
+      <section class="vd-slide" id="s2-grelm" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="역질문(그릴미 · grelm) — 왜 강력한가" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">2교시 · 역질문 (그릴미 · grelm)</p>
           <h2 class="vd-title">막막할 때는, AI가 나를 인터뷰하게 하세요</h2>
@@ -867,7 +845,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s2-grelm-flow" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="역질문 흐름 4단계" hidden>
+      <section class="vd-slide" id="s2-grelm-flow" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="역질문 흐름 4단계" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">2교시 · 역질문 흐름</p>
           <h2 class="vd-title">막연한 주제 → 질문 5개 → 기획서 → 한 줄 정리</h2>
@@ -900,7 +878,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s2-skills" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="검증된 스킬 4종" hidden>
+      <section class="vd-slide" id="s2-skills" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="검증된 스킬 4종" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">2교시 · 검증된 스킬(Skill) 4종</p>
           <h2 class="vd-title">매번 새로 쓰지 말고, 검증된 틀을 가져다 씁니다</h2>
@@ -919,7 +897,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s2-token" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="토큰(사용량) 절약 5계명" hidden>
+      <section class="vd-slide" id="s2-token" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="토큰(사용량) 절약 5계명" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">2교시 · 토큰(사용량) 절약 5계명</p>
           <h2 class="vd-title">대화가 길어지면, 앞의 실수도 사용량도 함께 불어납니다</h2>
@@ -933,7 +911,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s2-prompts" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="복사해서 쓰는 프롬프트 6종 지도" hidden>
+      <section class="vd-slide" id="s2-prompts" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="복사해서 쓰는 프롬프트 6종 지도" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">2교시 · 복사해서 쓰는 프롬프트 6종</p>
           <h2 class="vd-title">한 바퀴를 도는 프롬프트 틀 6종</h2>
@@ -974,7 +952,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="p1" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ① 새 대화 첫 줄 · 나의 AI 기본 문장틀" hidden>
+      <section class="vd-slide" id="p1" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ① 새 대화 첫 줄 · 나의 AI 기본 문장틀" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">복사해서 쓰는 프롬프트 ①</p>
           <h2 class="vd-title">새 대화 첫 줄용 · 나의 AI 기본 문장틀</h2>
@@ -998,7 +976,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="p2" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ② 막막할 때 · 그릴미(역질문) 틀" hidden>
+      <section class="vd-slide" id="p2" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ② 막막할 때 · 그릴미(역질문) 틀" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">복사해서 쓰는 프롬프트 ②</p>
           <h2 class="vd-title">막막할 때 · 그릴미(grelm · 역질문) 틀</h2>
@@ -1017,7 +995,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="p3" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ③ 3단계 주문 + PRD 정리 틀" hidden>
+      <section class="vd-slide" id="p3" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ③ 3단계 주문 + PRD 정리 틀" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">복사해서 쓰는 프롬프트 ③</p>
           <h2 class="vd-title">아이디어가 있을 때 · 3단계 주문 + PRD 정리 틀</h2>
@@ -1040,7 +1018,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="p6" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ④ 기획 대화가 끝났을 때 · 무난한 웹앱 제작 최종 프롬프트 틀" hidden>
+      <section class="vd-slide" id="p6" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ④ 기획 대화가 끝났을 때 · 무난한 웹앱 제작 최종 프롬프트 틀" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">복사해서 쓰는 프롬프트 ④ · 최종 제작</p>
           <h2 class="vd-title">기획 대화가 끝났을 때 · 무난한 웹앱 제작 최종 프롬프트 틀</h2>
@@ -1066,7 +1044,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="p4" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ⑤ 고칠 때 안 망가지는 · 딱 한 곳 수정 틀" hidden>
+      <section class="vd-slide" id="p4" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ⑤ 고칠 때 안 망가지는 · 딱 한 곳 수정 틀" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">복사해서 쓰는 프롬프트 ⑤</p>
           <h2 class="vd-title">고칠 때 안 망가지는 · 딱 한 곳 수정 틀</h2>
@@ -1078,12 +1056,12 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
           <div class="vd-copy-row">
             <button class="vd-copybtn" type="button" data-vd-copy="#prompt4">복사</button>
             <span class="vd-feedback" role="status"></span>
-            <span class="vd-sub">고친 뒤에는 반드시 다시 저장 → 새 버전으로 배포 → 새로고침해 확인합니다.</span>
+            <span class="vd-sub">고친 뒤에는 반드시 다시 저장 → 새 버전으로 배포 → 새로고침해 확인합니다. 오류가 났다면 문구를 직접 쓰지 말고 오류 화면을 캡처해 그대로 붙여넣어도 됩니다.</span>
           </div>
         </div>
       </section>
 
-      <section class="vd-slide" id="p5" data-group="2교시 · 35분 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ⑥ 대화가 길어졌을 때 · 핸드오프 틀" hidden>
+      <section class="vd-slide" id="p5" data-group="03 · 식당 주문처럼 시키고, 새 창으로 비우세요" data-title="프롬프트 ⑥ 대화가 길어졌을 때 · 핸드오프 틀" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">복사해서 쓰는 프롬프트 ⑥</p>
           <h2 class="vd-title">대화가 길어졌을 때 · 핸드오프(새 창 인수인계) 틀</h2>
@@ -1101,9 +1079,9 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
       </section>
 
       <!-- 3교시 -->
-      <section class="vd-slide" id="s3" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="3교시 — 내 첫 웹앱: 시트 · 코드 · 배포" hidden>
+      <section class="vd-slide" id="s3" data-group="04 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="04 — 내 첫 웹앱: 시트 · 코드 · 배포" hidden>
         <div class="vd-inner">
-          <p class="vd-kicker">3교시 · 40분</p>
+          <p class="vd-kicker">04</p>
           <h2 class="vd-punch">내 첫 웹앱:<br>시트 · 코드 · 배포</h2>
           <p class="vd-lead">오늘 집에 갈 때는 <strong>휴대폰에서 열리는 내 앱 주소</strong> 하나를 들고 갑니다. 설치 없음, 링크 하나.</p>
           <div class="vd-linkrow">
@@ -1114,7 +1092,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s3-map" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="실습 화면에 3층 구조 이름표 붙이기 — HTML · Apps Script · 구글 시트" hidden>
+      <section class="vd-slide" id="s3-map" data-group="04 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="실습 화면에 3층 구조 이름표 붙이기 — HTML · Apps Script · 구글 시트" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">3교시 · 3층 구조 이름표</p>
           <h2 class="vd-title">실습 화면에 3층 구조 이름표 붙이기</h2>
@@ -1145,7 +1123,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s3-steps" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="1단계 시트 → 2단계 코드 → 3단계 배포" hidden>
+      <section class="vd-slide" id="s3-steps" data-group="04 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="1단계 시트 → 2단계 코드 → 3단계 배포" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">3교시 · 따라 하기</p>
           <h2 class="vd-title">1단계 시트 → 2단계 코드 → 3단계 배포</h2>
@@ -1170,7 +1148,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s3-warning" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="보안 경고창 3컷 — 고급 → 안전하지 않음으로 이동 → 계속" hidden>
+      <section class="vd-slide" id="s3-warning" data-group="04 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="보안 경고창 3컷 — 고급 → 안전하지 않음으로 이동 → 계속" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">3교시 · 보안 경고창 3컷 (최초 1회)</p>
           <h2 class="vd-title">고급 → 안전하지 않음으로 이동 → 계속</h2>
@@ -1192,7 +1170,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s3-success" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="이 화면이 보이면 성공 — 단계별 성공 확인" hidden>
+      <section class="vd-slide" id="s3-success" data-group="04 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="이 화면이 보이면 성공 — 단계별 성공 확인" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">3교시 · 여기서 성공 확인</p>
           <h2 class="vd-title">단계마다 “이 화면이 보이면 성공”</h2>
@@ -1217,7 +1195,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s3-abstraction" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="추상화 도구의 함정 — 편리함 ≠ 이해함" hidden>
+      <section class="vd-slide" id="s3-abstraction" data-group="04 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="추상화 도구의 함정 — 편리함 ≠ 이해함" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">3교시 · 함정 짚기</p>
           <h2 class="vd-title">편리함 ≠ 이해함 — 추상화 도구의 함정</h2>
@@ -1237,7 +1215,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s3-basics" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="막힐 때 쓰는 기본기 4종" hidden>
+      <section class="vd-slide" id="s3-basics" data-group="04 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="막힐 때 쓰는 기본기 4종" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">3교시 · 막혔을 때 검색·질문용</p>
           <h2 class="vd-title">막힐 때 쓰는 기본기 4종</h2>
@@ -1256,7 +1234,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s3-stuck" data-group="3교시 · 40분 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="막혔을 때 묻는 법 — 오류 문구·빈 화면" hidden>
+      <section class="vd-slide" id="s3-stuck" data-group="04 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="막혔을 때 묻는 법 — 오류 문구·빈 화면" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">3교시 · 막혔을 때</p>
           <h2 class="vd-title">“안 돼요” 대신, 단계와 문구를 알려 주세요</h2>
@@ -1267,17 +1245,18 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             </div>
             <div class="vd-card vd-after">
               <span class="vd-tag vd-tag--rose">After</span>
-              <p>“2단계에서 index.html 저장 뒤 이런 문구가 떴어: [문구 붙여넣기]. 몇 단계에서 무엇이 막혔는지 짚어 주고, 지금 눌러야 할 버튼을 순서대로 알려 줘.”</p>
+              <p>“2단계에서 index.html 저장 뒤 이런 문구가 떴어: [문구 붙여넣기] (오류 화면을 캡처해 붙여넣어도 됩니다). 몇 단계에서 무엇이 막혔는지 짚어 주고, 지금 눌러야 할 버튼을 순서대로 알려 줘.”</p>
             </div>
           </div>
           <div class="vd-grid vd-grid--2">
             <div class="vd-promptwrap vd-promptwrap--light">
               <div class="vd-promptwrap__head"><span class="vd-card__label">오류 문구가 떴을 때 · 그대로 복사</span></div>
-              <pre class="vd-prompt" id="promptErr">방금 단계에서 이런 문구가 떴어: <span class="vd-var">[문구 붙여넣기]</span>. 초보도 알 수 있게 원인 1개와 지금 누를 버튼 순서만 알려 줘.</pre>
+              <pre class="vd-prompt" id="promptErr">방금 단계에서 이런 문구가 떴어: <span class="vd-var">[오류 화면 캡처 또는 문구 붙여넣기]</span>. 초보도 알 수 있게 원인 1개와 지금 누를 버튼 순서만 알려 줘.</pre>
               <div class="vd-copy-row">
                 <button class="vd-copybtn" type="button" data-vd-copy="#promptErr">복사</button>
                 <span class="vd-feedback" role="status"></span>
               </div>
+              <p class="vd-sub">문구를 일일이 타이핑하지 말고 오류 화면을 캡처(Ctrl+V)해 그대로 붙여넣어도 됩니다.</p>
             </div>
             <div class="vd-promptwrap vd-promptwrap--light">
               <div class="vd-promptwrap__head"><span class="vd-card__label">배포 주소가 빈 화면일 때 · 그대로 복사</span></div>
@@ -1292,16 +1271,16 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
       </section>
 
       <!-- 4교시 -->
-      <section class="vd-slide" id="s4" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="4교시 — 야생말에 마구 씌우기 (검증·하네스)" hidden>
+      <section class="vd-slide" id="s4" data-group="05 · 야생말에 마구 씌우기 (검증·하네스)" data-title="05 — 야생말에 마구 씌우기 (검증·하네스)" hidden>
         <div class="vd-inner">
-          <p class="vd-kicker">4교시 · 30분</p>
+          <p class="vd-kicker">05</p>
           <h2 class="vd-punch">야생말에 마구 씌우기<span class="vd-punch__sub">검증 · 하네스</span></h2>
           <div class="vd-bigquote"><p>“실수가 나면 프롬프트를 고치지 말고,<br>재발 못 하게 <strong>하네스</strong>를 고칩니다.”</p></div>
           <p class="vd-lead">AI 말만 믿지 않고 직접 검증하는 5분, 그리고 실수를 구조로 막는 하네스 엔지니어링.</p>
         </div>
       </section>
 
-      <section class="vd-slide" id="s4-harness" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="하네스 도식 — 야생말 + 마구 → 경주마" hidden>
+      <section class="vd-slide" id="s4-harness" data-group="05 · 야생말에 마구 씌우기 (검증·하네스)" data-title="하네스 도식 — 야생말 + 마구 → 경주마" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">4교시 · 하네스 엔지니어링 (Harness Engineering)</p>
           <h2 class="vd-title">야생말 + 마구 = 경주마</h2>
@@ -1329,7 +1308,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s4-harness-why" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="왜 ‘하네스 엔지니어링(Harness Engineering)’이 중요한가?" hidden>
+      <section class="vd-slide" id="s4-harness-why" data-group="05 · 야생말에 마구 씌우기 (검증·하네스)" data-title="왜 ‘하네스 엔지니어링(Harness Engineering)’이 중요한가?" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">4교시 · 왜 하네스 엔지니어링인가</p>
           <h2 class="vd-title">왜 ‘하네스 엔지니어링(Harness Engineering)’이 중요한가?</h2>
@@ -1356,7 +1335,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s4-vs" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="프롬프트 vs 하네스 — 결정적 차이" hidden>
+      <section class="vd-slide" id="s4-vs" data-group="05 · 야생말에 마구 씌우기 (검증·하네스)" data-title="프롬프트 vs 하네스 — 결정적 차이" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">4교시 · 프롬프트 vs 하네스</p>
           <h2 class="vd-title">말로 부탁 vs 구조로 강제</h2>
@@ -1377,7 +1356,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s4-examples" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="하네스 대표 예시 — CLAUDE.md · 프리커밋 훅" hidden>
+      <section class="vd-slide" id="s4-examples" data-group="05 · 야생말에 마구 씌우기 (검증·하네스)" data-title="하네스 대표 예시 — CLAUDE.md · 프리커밋 훅" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">4교시 · 하네스의 대표 예시 2가지</p>
           <h2 class="vd-title">매 대화마다 읽는 규칙 · 저장 직전에 돌리는 자동 검사</h2>
@@ -1397,7 +1376,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s4-verify" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="5분 직접 검증 4단계" hidden>
+      <section class="vd-slide" id="s4-verify" data-group="05 · 야생말에 마구 씌우기 (검증·하네스)" data-title="5분 직접 검증 4단계" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">4교시 · 5분 직접 검증 4단계</p>
           <h2 class="vd-title">AI의 “완료했습니다”를 100% 믿지 마세요</h2>
@@ -1431,7 +1410,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s4-reins" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="규칙 메모(고삐) 관리 요령" hidden>
+      <section class="vd-slide" id="s4-reins" data-group="05 · 야생말에 마구 씌우기 (검증·하네스)" data-title="규칙 메모(고삐) 관리 요령" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">4교시 · 우리만의 규칙 메모(고삐)</p>
           <h2 class="vd-title">실수 1번 → 규칙 1줄 추가</h2>
@@ -1461,7 +1440,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s4-human" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="개발자 주도권 (Human Control)" hidden>
+      <section class="vd-slide" id="s4-human" data-group="05 · 야생말에 마구 씌우기 (검증·하네스)" data-title="개발자 주도권 (Human Control)" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">4교시 · 개발자 주도권 (Human Control)</p>
           <h2 class="vd-title">주도권을 끝까지 내 손에 쥐고 갑니다</h2>
@@ -1490,7 +1469,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s4-garbage" data-group="4교시 · 30분 · 야생말에 마구 씌우기 (검증·하네스)" data-title="쓰레기 코드는 쓰레기 코드를 낳는다 · Garbage in, Garbage out" hidden>
+      <section class="vd-slide" id="s4-garbage" data-group="05 · 야생말에 마구 씌우기 (검증·하네스)" data-title="쓰레기 코드는 쓰레기 코드를 낳는다 · Garbage in, Garbage out" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">4교시 · 유의점</p>
           <h2 class="vd-title">나쁜 결과 위에 계속 쌓지 마세요</h2>
@@ -1511,16 +1490,16 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
       </section>
 
       <!-- 5교시 -->
-      <section class="vd-slide" id="s5" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="5교시 — 10초 만에 털리지 않는 보안 5계명" hidden>
+      <section class="vd-slide" id="s5" data-group="06 · 10초 만에 털리지 않는 보안 5계명" data-title="06 — 10초 만에 털리지 않는 보안 5계명" hidden>
         <div class="vd-inner">
-          <p class="vd-kicker">5교시 · 15분</p>
+          <p class="vd-kicker">06</p>
           <h2 class="vd-punch">10초 만에 털리지 않는<br>보안 5계명</h2>
           <div class="vd-bigquote"><p>“잠깐 올렸다 지우는 건 안 통합니다.<br>올라간 열쇠는 이미 샌 겁니다.”</p></div>
           <p class="vd-lead">보안을 모르고 바이브코딩하면 순식간에 털릴 수 있습니다. 초보가 가장 많이 하는 실수 5가지와 정식 용어를 함께 봅니다.</p>
         </div>
       </section>
 
-      <section class="vd-slide" id="s5-rules" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="보안 5계명" hidden>
+      <section class="vd-slide" id="s5-rules" data-group="06 · 10초 만에 털리지 않는 보안 5계명" data-title="보안 5계명" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">5교시 · 보안 체크 5가지 (초보 말 + 정식 용어)</p>
           <h2 class="vd-title">바로 지키는 보안 5계명</h2>
@@ -1534,7 +1513,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s5-terms1" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="보안 정식 용어 ① .env · API 키 · Supabase RLS" hidden>
+      <section class="vd-slide" id="s5-terms1" data-group="06 · 10초 만에 털리지 않는 보안 5계명" data-title="보안 정식 용어 ① .env · API 키 · Supabase RLS" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">5교시 · 보안 용어 한 줄 정리 ①</p>
           <h2 class="vd-title">정식 용어로 바꿔 말하기 — 열쇠와 저장소</h2>
@@ -1551,7 +1530,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s5-terms2" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="보안 정식 용어 ② 인가 · HTTPS·bcrypt · 개인정보 처리방침" hidden>
+      <section class="vd-slide" id="s5-terms2" data-group="06 · 10초 만에 털리지 않는 보안 5계명" data-title="보안 정식 용어 ② 인가 · HTTPS·bcrypt · 개인정보 처리방침" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">5교시 · 보안 용어 한 줄 정리 ②</p>
           <h2 class="vd-title">정식 용어로 바꿔 말하기 — 권한과 개인정보</h2>
@@ -1568,7 +1547,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s5-unsafe" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="안전함 vs 위험함 · 가짜 예시 데이터 규칙" hidden>
+      <section class="vd-slide" id="s5-unsafe" data-group="06 · 10초 만에 털리지 않는 보안 5계명" data-title="안전함 vs 위험함 · 가짜 예시 데이터 규칙" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">5교시 · 안전함 vs 위험함</p>
           <h2 class="vd-title">같은 일, 다른 결과 — 가짜 예시 데이터 규칙</h2>
@@ -1586,7 +1565,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s5-check" data-group="5교시 · 15분 · 10초 만에 털리지 않는 보안 5계명" data-title="배포 전 10초 보안 점검 질문" hidden>
+      <section class="vd-slide" id="s5-check" data-group="06 · 10초 만에 털리지 않는 보안 5계명" data-title="배포 전 10초 보안 점검 질문" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">5교시 · 배포 전 10초 보안 점검</p>
           <h2 class="vd-title">이 한 문장을 AI에게 그대로 보내 점검받으세요</h2>
