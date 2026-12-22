@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수업 도구 — 화엄세계</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="그날 수업에만 통하는 QR과 당일 비밀번호를 직접 만드는 화엄세계 수업 도구.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;600;700;800&family=Noto+Serif+KR:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+  .ck-wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .ck-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 30px; margin: 26px 0; }
+  .ck-card h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 26px; letter-spacing: -0.02em; }
+  .ck-card h3 { margin: 30px 0 10px; font-family: var(--serif); font-size: 20px; }
+  .ck-desc { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .ck-row { display: grid; grid-template-columns: 1.4fr 0.8fr 1fr; gap: 12px; }
+  .ck-row .field { display: flex; flex-direction: column; gap: 6px; }
+  .ck-row label, .ck-label { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+  .ck-row input { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; background: #fff; color: var(--ink); }
+  .ck-row input:focus { outline: 2px solid var(--pink-3); border-color: var(--rose); }
+  .ck-code { display: flex; gap: 8px; }
+  .ck-code input { flex: 1; min-width: 0; }
+  .ck-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 16px; border: 1px solid var(--rose); border-radius: 8px; background: var(--rose); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; }
+  .ck-btn:hover { background: var(--rose-deep); }
+  .ck-btn--ghost { background: #fff; color: var(--rose-deep); border-color: var(--line); }
+  .ck-btn--ghost:hover { background: var(--bg-alt); }
+  .ck-btn--sm { padding: 8px 12px; font-size: 14px; }
+  .ck-btn--wide { width: 100%; padding: 14px; font-size: 17px; }
+  .ck-items-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 22px 0 10px; }
+  .ck-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ck-chip { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-soft); font: inherit; font-size: 13px; cursor: pointer; }
+  .ck-chip:hover { border-color: var(--rose); color: var(--rose-deep); }
+  .ck-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ck-item { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; font-size: 14.5px; line-height: 1.4; }
+  .ck-item input { margin-top: 3px; accent-color: var(--rose); }
+  .ck-num { font-weight: 800; color: var(--rose-deep); min-width: 22px; }
+  .ck-kind { margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--bg-alt); color: var(--muted); font-size: 11.5px; font-weight: 600; }
+  .ck-item.is-on { border-color: var(--rose); background: #fff; }
+  .ck-msg { margin: 10px 0 0; font-size: 14px; color: var(--rose-deep); min-height: 20px; }
+  .ck-note { margin: 14px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+  .ck-summary { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-end; margin: 14px 0 12px; }
+  .ck-summary > div { display: flex; flex-direction: column; gap: 2px; }
+  .ck-bigcode { font-size: 34px; letter-spacing: 0.08em; color: var(--rose-deep); }
+  .ck-linkrow { display: flex; align-items: stretch; gap: 8px; margin: 10px 0 14px; }
+  .ck-linkrow code { flex: 1; min-width: 0; padding: 10px 12px; background: var(--bg-alt); border-radius: 8px; font-size: 13px; overflow-wrap: anywhere; line-height: 1.5; }
+  .ck-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+  .ck-preview { display: grid; grid-template-columns: 1.8fr 1fr; gap: 14px; align-items: start; }
+  .ck-preview canvas { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .ck-itemgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ck-qrcard { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+  .ck-qrcard canvas { width: 100%; height: auto; }
+  .ck-qrcard__t { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+  .ck-qrcard__s { font-size: 12px; color: var(--muted); }
+  .ck-sep { border: 0; border-top: 1px solid var(--line-soft); margin: 26px 0; }
+  @media (max-width: 820px) {
+    .ck-row { grid-template-columns: 1fr; }
+    .ck-items { grid-template-columns: 1fr; }
+    .ck-preview { grid-template-columns: 1fr; }
+    .ck-itemgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">화엄세계</span>
+      <span class="brand__sub">복지계 DX·AX 경험 공유</span>
+    </a>
+    <nav class="nav__links" aria-label="주요 메뉴">
+      <a class="nav__link" href="temple.html"><span>01</span>조용한 산사</a>
+      <a class="nav__link" href="index.html"><span>02</span>걸어온 길</a>
+      <a class="nav__link" href="media.html"><span>03</span>대치노인복지관</a>
+      <a class="nav__link" href="journey.html"><span>04</span>DX 여정</a>
+      <a class="nav__link" href="dalmuri.html"><span>05</span>달무리</a>
+      <a class="nav__link" href="apps.html"><span>06</span>앱과 도구</a>
+      <a class="nav__link" href="guestbook.html"><span>07</span>방문록</a>
+      <a class="nav__link" href="admin.html"><span>08</span>보관함</a>
+    </nav>
+    <button class="nav__toggle" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+
+  <section class="gate" data-apps-gate>
+    <div class="gate__card">
+      <span class="gate__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      <span class="eyebrow">선생님용 — Class Kit</span>
+      <h1 class="gate__title">수업 도구</h1>
+      <p class="gate__desc">
+        그날 수업에만 통하는 QR과 당일 비밀번호를 만드는 선생님용 도구입니다.
+        진입 코드를 입력해 주세요.
+      </p>
+      <form class="gate__form">
+        <div class="field">
+          <label class="field__label" for="appsPw">진입 코드</label>
+          <input id="appsPw" type="password" autocomplete="off" placeholder="진입 코드를 입력해 주세요">
+        </div>
+        <span class="gate__err" role="status"></span>
+        <button class="btn btn--block" type="submit">수업 도구 열기</button>
+      </form>
+      <span class="gate__hint">보관함과 같은 진입 코드를 사용합니다.</span>
+    </div>
+  </section>
+
+  <div data-apps-content hidden>
+
+    <section class="page-head">
+      <div class="wrap page-head__inner">
+        <div>
+          <span class="eyebrow">Class Kit — 수업 도구</span>
+          <h1 class="page-head__title">오늘의 수업 QR · 당일 비밀번호</h1>
+        </div>
+        <div class="page-head__index">
+          그날 하루만<br>열리는 수업 링크
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream">
+      <div class="ck-wrap">
+
+        <div class="ck-card">
+          <h2>오늘의 수업 만들기</h2>
+          <p class="ck-desc">
+            수업 이름·날짜·오늘의 비밀번호를 정하고, 오늘 쓸 항목을 고른 뒤 아래 버튼을 누르면
+            그날 하루만 열리는 <strong>수업 링크와 QR</strong>이 만들어집니다.
+          </p>
+
+          <div class="ck-row">
+            <div class="field">
+              <label for="ckName">수업 이름</label>
+              <input id="ckName" type="text" maxlength="40" placeholder="예: 12/29 바이브코딩 특강">
+            </div>
+            <div class="field">
+              <label for="ckDate">수업 날짜</label>
+              <input id="ckDate" type="date">
+            </div>
+            <div class="field">
+              <label for="ckCode">오늘의 비밀번호</label>
+              <div class="ck-code">
+                <input id="ckCode" type="text" maxlength="12" inputmode="text" placeholder="예: 1229" autocomplete="off">
+                <button type="button" id="ckReroll" class="ck-btn ck-btn--ghost ck-btn--sm">새 번호</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ck-items-head">
+            <span class="ck-label">오늘 쓸 항목 (앱과 도구 11개)</span>
+            <div class="ck-chips">
+              <button type="button" class="ck-chip" data-pick="all">전체</button>
+              <button type="button" class="ck-chip" data-pick="page">화엄세계 자료만</button>
+              <button type="button" class="ck-chip" data-pick="app">외부 앱만</button>
+            </div>
+          </div>
+          <div id="ckItems" class="ck-items"></div>
+
+          <p class="ck-msg" id="ckMsg" role="status"></p>
+          <button type="button" class="ck-btn ck-btn--wide" id="ckMake">수업 링크 · QR 만들기</button>
+
+          <p class="ck-note">
+            화엄세계 안 자료 4종은 그날 비밀번호로 잠금이 풀리고, 다음 날이면 종료 안내로 닫힙니다.
+            외부 앱 7개는 별도 잠금이 없어 링크만 걸립니다.
+          </p>
+        </div>
+
+        <div class="ck-card" id="ckResult" hidden>
+          <h2>오늘의 수업이 준비됐어요</h2>
+          <div class="ck-summary">
+            <div><span class="ck-label">수업</span><strong id="ckRName"></strong></div>
+            <div><span class="ck-label">날짜</span><span id="ckRDate"></span></div>
+            <div><span class="ck-label">오늘의 비밀번호</span><strong class="ck-bigcode" id="ckRCode"></strong></div>
+            <div><span class="ck-label">항목</span><span id="ckRCount"></span></div>
+          </div>
+
+          <div class="ck-linkrow">
+            <code id="ckRLink"></code>
+            <button type="button" id="ckCopy" class="ck-btn ck-btn--ghost ck-btn--sm">복사</button>
+          </div>
+
+          <div class="ck-btns">
+            <button type="button" id="ckDlSlide" class="ck-btn">수업 화면(16:9) PNG</button>
+            <button type="button" id="ckDlCard" class="ck-btn">정사각 카드 PNG</button>
+            <button type="button" id="ckDlQr" class="ck-btn ck-btn--ghost">QR만 PNG</button>
+          </div>
+
+          <div class="ck-preview">
+            <canvas id="ckSlideCanvas" aria-label="수업 화면 미리보기"></canvas>
+            <canvas id="ckCardCanvas" aria-label="정사각 카드 미리보기"></canvas>
+          </div>
+
+          <h3>항목별 QR <span class="ck-label">— 오늘 쓴 항목마다 저장할 수 있어요</span></h3>
+          <div id="ckItemCards" class="ck-itemgrid"></div>
+
+          <p class="ck-note">
+            수업 링크에는 날짜와 비밀번호의 해시(앞 12자리)만 담깁니다. 링크를 밖으로 돌려도 비밀번호 원문은 보이지 않아요.
+            수업이 끝난 다음 날에 링크를 열면 '종료되었습니다' 안내가 뜨고, 화엄세계 기본 진입 코드로는 그대로 들어갈 수 있어요.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__bottom">
+      <span>화엄세계 — 복지계 DX·AX 경험 공유</span>
+      <span><a href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계</a> · 피클(Pickle)로 만듦</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/class-gate.js"></script>
+<script src="assets/qrcode.js"></script>
+<script>
+/* ── 잠금 (기본 진입 코드 또는 그날 수업 링크) ─────────────────────────── */
+(function () {
+  var gate = document.querySelector('[data-apps-gate]');
+  var content = document.querySelector('[data-apps-content]');
+  if (!gate || !content) return;
+  var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+  function allowedHash(hex) {
+    if (!hex) return false;
+    if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+    return hex === TARGET_HASH;
+  }
+  function reveal() {
+    gate.setAttribute('hidden', '');
+    content.removeAttribute('hidden');
+    window.dispatchEvent(new Event('ck:reveal'));
+  }
+  try { if (sessionStorage.getItem('hwaeom_apps_unlocked') === '1') reveal(); } catch (ex) {}
+  var input = gate.querySelector('#appsPw');
+  var err = gate.querySelector('.gate__err');
+  async function sha256Hex(str) {
+    if (window.crypto && window.crypto.subtle) {
+      var buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('00' + b.toString(16)).slice(-2); }).join('');
+    }
+    return '';
+  }
+  gate.querySelector('form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var val = (input.value || '').trim();
+    if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
+    var hex = await sha256Hex(val);
+    if (!allowedHash(hex)) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+    try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
+    reveal();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+  input.addEventListener('input', function () { err.textContent = ''; });
+})();
+
+/* ── 수업 도구 ─────────────────────────────────────────────────────────── */
+(function () {
+  'use strict';
+  var LS_KEY = 'hwaeom_class_kit_v1';
+  var ITEMS = [
+    { num: '11', title: '바이브코딩 초보 특강 슬라이드', href: 'vibecoding-slides.html', kind: 'page' },
+    { num: '10', title: '범용 왕초보 바이브코딩 수업자료', href: 'vibecoding-general.html', kind: 'page' },
+    { num: '09', title: '승려연수 바이브코딩 수업자료', href: 'vibecoding-monk.html', kind: 'page' },
+    { num: '08', title: '승려연수용 바이브코딩 매뉴얼', href: 'gas-manual.html', kind: 'page' },
+    { num: '07', title: '사찰 행사 신청·관리 (범용판)', href: 'https://temple-event-hub.vercel.app/', kind: 'app' },
+    { num: '06', title: '여름불교학교 신청·관리', href: 'https://temple-summer-school.vercel.app/', kind: 'app' },
+    { num: '05', title: '오늘의 법문 제작기', href: 'https://dharma-maker.vercel.app/', kind: 'app' },
+    { num: '04', title: 'work-attendance · 근태관리 앱', href: 'https://work-attendance-eight.vercel.app/', kind: 'app' },
+    { num: '03', title: '디지털 동행 짝꿍', href: 'https://dc-companion-demo.vercel.app/', kind: 'app' },
+    { num: '02', title: '승려연수 AI 실습 사이트', href: 'https://monk-ai-training-hub.vercel.app/', kind: 'app' },
+    { num: '01', title: 'AI 실천윤리 동참 페이지', href: 'https://bachteardc-rgb.github.io/ai-ethics-pledge-2026/', kind: 'app' }
+  ];
+
+  var el = {
+    name: document.getElementById('ckName'),
+    date: document.getElementById('ckDate'),
+    code: document.getElementById('ckCode'),
+    reroll: document.getElementById('ckReroll'),
+    items: document.getElementById('ckItems'),
+    msg: document.getElementById('ckMsg'),
+    make: document.getElementById('ckMake'),
+    result: document.getElementById('ckResult'),
+    rName: document.getElementById('ckRName'),
+    rDate: document.getElementById('ckRDate'),
+    rCode: document.getElementById('ckRCode'),
+    rCount: document.getElementById('ckRCount'),
+    rLink: document.getElementById('ckRLink'),
+    copy: document.getElementById('ckCopy'),
+    dlSlide: document.getElementById('ckDlSlide'),
+    dlCard: document.getElementById('ckDlCard'),
+    dlQr: document.getElementById('ckDlQr'),
+    slide: document.getElementById('ckSlideCanvas'),
+    card: document.getElementById('ckCardCanvas'),
+    itemCards: document.getElementById('ckItemCards')
+  };
+  if (!el.make) return;
+
+  var current = null; /* 마지막으로 만든 수업 { name, dateStr, dateText, code, hubUrl, baseText, picked:[{num,title,href,kind,url}] } */
+
+  function kstToday() {
+    var n = new Date(Date.now() + 9 * 3600 * 1000);
+    return n.toISOString().slice(0, 10);
+  }
+  function dateText(iso) {
+    var p = iso.split('-');
+    var dt = new Date(+p[0], +p[1] - 1, +p[2]);
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][dt.getDay()];
+    return p[0] + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일 (' + wd + ')';
+  }
+  function escHtml(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pickedNums() {
+    var out = [];
+    Array.prototype.forEach.call(el.items.querySelectorAll('input[type=checkbox]'), function (cb) {
+      if (cb.checked) out.push(cb.getAttribute('data-num'));
+    });
+    return out;
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        name: el.name.value, date: el.date.value, code: el.code.value, nums: pickedNums()
+      }));
+    } catch (e) {}
+  }
+
+  /* ── 항목 목록 ── */
+  function renderItems(checked) {
+    var html = '';
+    ITEMS.forEach(function (it) {
+      var on = checked ? checked.indexOf(it.num) !== -1 : true;
+      html += '<label class="ck-item' + (on ? ' is-on' : '') + '">' +
+        '<input type="checkbox" data-num="' + it.num + '" data-kind="' + it.kind + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="ck-num">' + it.num + '</span>' +
+        '<span>' + escHtml(it.title) + '<span class="ck-kind">' + (it.kind === 'page' ? '화엄세계 자료' : '외부 앱') + '</span></span>' +
+        '</label>';
+    });
+    el.items.innerHTML = html;
+    Array.prototype.forEach.call(el.items.querySelectorAll('input[type=checkbox]'), function (cb) {
+      cb.addEventListener('change', function () {
+        cb.closest('.ck-item').classList.toggle('is-on', cb.checked);
+        saveState();
+      });
+    });
+  }
+
+  /* ── 초기화 ── */
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { saved = null; }
+  var todayIso = kstToday();
+  el.date.value = (saved && /^\d{4}-\d{2}-\d{2}$/.test(saved.date || '')) ? saved.date : todayIso;
+  el.name.value = saved && saved.name ? saved.name : '';
+  el.code.value = saved && saved.code ? saved.code : el.date.value.slice(5, 7) + el.date.value.slice(8, 10);
+  renderItems(saved && saved.nums && saved.nums.length ? saved.nums : null);
+
+  el.date.addEventListener('change', function () {
+    if (!el.date.value) el.date.value = todayIso;
+    /* 비밀번호가 '날짜 4자리'거나 비어 있으면 새 날짜에 맞춰 바꿔 준다 */
+    var oldAuto = el.code.getAttribute('data-auto');
+    if (!el.code.value || (oldAuto && el.code.value === oldAuto)) {
+      var nd = el.date.value.slice(5, 7) + el.date.value.slice(8, 10);
+      el.code.value = nd;
+      el.code.setAttribute('data-auto', nd);
+    }
+    saveState();
+  });
+  el.code.addEventListener('input', function () { el.code.removeAttribute('data-auto'); saveState(); });
+  el.name.addEventListener('input', saveState);
+  if (!el.code.getAttribute('data-auto')) el.code.setAttribute('data-auto', el.code.value === (el.date.value.slice(5, 7) + el.date.value.slice(8, 10)) ? el.code.value : '');
+
+  el.reroll.addEventListener('click', function () {
+    var n = String(Math.floor(1000 + Math.random() * 9000));
+    el.code.value = n;
+    el.code.removeAttribute('data-auto');
+    el.code.focus();
+    saveState();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.ck-chip'), function (chip) {
+    chip.addEventListener('click', function () {
+      var pick = chip.getAttribute('data-pick');
+      Array.prototype.forEach.call(el.items.querySelectorAll('input[type=checkbox]'), function (cb) {
+        var kind = cb.getAttribute('data-kind');
+        cb.checked = pick === 'all' ? true : (pick === kind);
+        cb.closest('.ck-item').classList.toggle('is-on', cb.checked);
+      });
+      saveState();
+    });
+  });
+
+  /* ── SHA-256 ── */
+  async function sha256Hex(str) {
+    if (window.crypto && window.crypto.subtle) {
+      var buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('00' + b.toString(16)).slice(-2); }).join('');
+    }
+    return '';
+  }
+
+  /* ── 캔버스 그리기 도우미 ── */
+  var SANS = '"Noto Sans KR", sans-serif';
+  var SERIF = '"Noto Serif KR", serif';
+  function rr(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function fitSize(c, text, maxW, weight, startSize, family, minSize) {
+    var s = startSize;
+    while (s > (minSize || 22)) {
+      c.font = weight + ' ' + s + 'px ' + family;
+      if (c.measureText(text).width <= maxW) break;
+      s -= 2;
+    }
+    return s;
+  }
+  function drawQR(c, text, x, y, size, color) {
+    var qr = qrcode(0, 'H');
+    qr.addData(text);
+    qr.make();
+    var n = qr.getModuleCount();
+    var quiet = 2;
+    var cell = Math.max(1, Math.floor(size / (n + quiet * 2)));
+    var total = cell * (n + quiet * 2);
+    var ox = x + Math.floor((size - total) / 2) + cell * quiet;
+    var oy = y + Math.floor((size - total) / 2) + cell * quiet;
+    c.fillStyle = color || '#1F1A1B';
+    for (var r = 0; r < n; r++) {
+      for (var q = 0; q < n; q++) {
+        if (qr.isDark(r, q)) c.fillRect(ox + q * cell, oy + r * cell, cell, cell);
+      }
+    }
+    return { x: ox, y: oy, size: cell * n };
+  }
+
+  function drawSlide(canvas, d) {
+    var W = 1920, H = 1080;
+    canvas.width = W; canvas.height = H;
+    var c = canvas.getContext('2d');
+    c.fillStyle = '#FCF5F6'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#8F4A54'; c.fillRect(0, 0, W, 12);
+    c.textBaseline = 'alphabetic';
+    c.textAlign = 'left';
+    c.fillStyle = '#8F4A54'; c.font = '700 34px ' + SANS; c.fillText('화엄세계 · 오늘의 수업', 110, 140);
+    var ts = fitSize(c, d.name, 960, '800', 108, SERIF, 46);
+    c.font = '800 ' + ts + 'px ' + SERIF; c.fillStyle = '#1F1A1B'; c.fillText(d.name, 110, 250);
+    c.font = '500 44px ' + SANS; c.fillStyle = '#4A4143'; c.fillText(d.dateText, 110, 330);
+    rr(c, 110, 390, 960, 300, 28); c.fillStyle = '#FFFFFF'; c.fill(); c.strokeStyle = '#F2D6DC'; c.lineWidth = 2; c.stroke();
+    c.font = '700 38px ' + SANS; c.fillStyle = '#7C6F72'; c.fillText('오늘의 비밀번호', 160, 468);
+    c.font = '800 150px ' + SANS; c.fillStyle = '#6E3540';
+    var cs = fitSize(c, d.code, 860, '800', 150, SANS, 60);
+    c.font = '800 ' + cs + 'px ' + SANS; c.fillText(d.code, 160, 630);
+    c.font = '500 40px ' + SANS; c.fillStyle = '#4A4143';
+    c.fillText('① QR을 찍고   ② 오늘의 비밀번호를 입력하세요', 110, 800);
+    c.font = '500 30px ' + SANS; c.fillStyle = '#7C6F72'; c.fillText(d.baseText, 110, 890);
+    c.font = '500 26px ' + SANS; c.fillText('화엄세계 — 복지계 DX·AX 경험 공유', 110, 1005);
+
+    rr(c, 1140, 110, 680, 850, 32); c.fillStyle = '#FFFFFF'; c.fill(); c.strokeStyle = '#F2D6DC'; c.lineWidth = 2; c.stroke();
+    drawQR(c, d.url, 1210, 175, 540);
+    c.font = '500 30px ' + SANS; c.fillStyle = '#7C6F72'; c.textAlign = 'center';
+    c.fillText('QR을 찍어 수업에 들어오세요', 1480, 820);
+    c.textAlign = 'left';
+  }
+
+  function drawCard(canvas, d) {
+    var W = 1080, H = 1080;
+    canvas.width = W; canvas.height = H;
+    var c = canvas.getContext('2d');
+    c.fillStyle = '#FCF5F6'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#8F4A54'; c.fillRect(0, 0, W, 10);
+    c.textBaseline = 'alphabetic'; c.textAlign = 'center';
+    c.fillStyle = '#8F4A54'; c.font = '700 27px ' + SANS; c.fillText('화엄세계 · 오늘의 수업', 540, 92);
+    var ts = fitSize(c, d.name, 920, '800', 56, SERIF, 30);
+    c.font = '800 ' + ts + 'px ' + SERIF; c.fillStyle = '#1F1A1B'; c.fillText(d.name, 540, 162);
+    c.font = '500 28px ' + SANS; c.fillStyle = '#4A4143'; c.fillText(d.dateText, 540, 210);
+
+    rr(c, 290, 244, 500, 500, 26); c.fillStyle = '#FFFFFF'; c.fill(); c.strokeStyle = '#F2D6DC'; c.lineWidth = 2; c.stroke();
+    drawQR(c, d.url, 320, 274, 440);
+
+    c.fillStyle = '#7C6F72'; c.font = '700 26px ' + SANS; c.fillText('오늘의 비밀번호', 540, 800);
+    var cs = fitSize(c, d.code, 860, '800', 72, SANS, 42);
+    c.font = '800 ' + cs + 'px ' + SANS; c.fillStyle = '#6E3540'; c.fillText(d.code, 540, 872);
+    c.font = '500 26px ' + SANS; c.fillStyle = '#4A4143'; c.fillText('① QR 찍기   ② 비밀번호 입력', 540, 928);
+    c.font = '500 22px ' + SANS; c.fillStyle = '#7C6F72'; c.fillText('화엄세계 — 복지계 DX·AX 경험 공유', 540, 1016);
+    c.textAlign = 'left';
+  }
+
+  function drawItemCard(canvas, it, d) {
+    var W = 720, H = 860;
+    canvas.width = W; canvas.height = H;
+    var c = canvas.getContext('2d');
+    c.fillStyle = '#FFFCFD'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#8F4A54'; c.fillRect(0, 0, W, 8);
+    c.textBaseline = 'alphabetic'; c.textAlign = 'center';
+    c.fillStyle = '#1F1A1B';
+    var ts = fitSize(c, it.title, 640, '800', 40, SERIF, 24);
+    c.font = '800 ' + ts + 'px ' + SERIF; c.fillText(it.title, 360, 96);
+    c.fillStyle = '#7C6F72'; c.font = '600 23px ' + SANS;
+    c.fillText(it.kind === 'page' ? ('오늘의 수업 · 비밀번호 ' + d.code) : '외부 앱 · 잠금 없음', 360, 148);
+    rr(c, 110, 190, 500, 500, 20); c.fillStyle = '#FFFFFF'; c.fill(); c.strokeStyle = '#F2D6DC'; c.lineWidth = 2; c.stroke();
+    drawQR(c, it.url, 140, 220, 440);
+    var bs = fitSize(c, d.baseText, 640, '500', 22, SANS, 14);
+    c.font = '500 ' + bs + 'px ' + SANS; c.fillStyle = '#7C6F72'; c.fillText(d.baseText, 360, 752);
+    c.font = '500 20px ' + SANS; c.fillText('화엄세계 — 복지계 DX·AX 경험 공유', 360, 812);
+    c.textAlign = 'left';
+  }
+
+  function waitFonts() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all([
+      document.fonts.load('800 100px "Noto Serif KR"'),
+      document.fonts.load('700 40px "Noto Sans KR"'),
+      document.fonts.load('500 40px "Noto Sans KR"')
+    ]).then(function () { return document.fonts.ready; }).catch(function () {});
+  }
+  function safeName(s) { return String(s).replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 30); }
+  function download(canvas, filename) {
+    var a = document.createElement('a');
+    a.download = filename;
+    a.href = canvas.toDataURL('image/png');
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.remove(); }, 100);
+  }
+
+  /* ── 수업 만들기 ── */
+  async function makeClass() {
+    el.msg.textContent = '';
+    var name = el.name.value.trim() || '오늘의 수업';
+    var iso = el.date.value;
+    var code = el.code.value.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) { el.msg.textContent = '수업 날짜를 정해 주세요.'; el.date.focus(); return; }
+    if (!code) { el.msg.textContent = '오늘의 비밀번호를 입력해 주세요.'; el.code.focus(); return; }
+    var hex = await sha256Hex(code);
+    if (!hex) { el.msg.textContent = '이 브라우저에서는 보안 해시를 쓸 수 없어요. https 주소로 열어 주세요.'; return; }
+    var k = hex.slice(0, 12);
+    var d = iso.replace(/-/g, '');
+    var nums = pickedNums();
+    var picked = ITEMS.filter(function (it) { return nums.indexOf(it.num) !== -1; });
+    if (!picked.length) { el.msg.textContent = '오늘 쓸 항목을 하나 이상 골라 주세요.'; return; }
+
+    var qBase = '?d=' + d + '&k=' + k + (name ? '&n=' + encodeURIComponent(name) : '');
+    var qHub = qBase + '&i=' + nums.join(',');
+    var hubUrl = new URL('apps.html', location.href).href + qHub;
+    picked.forEach(function (it) {
+      it.url = it.kind === 'page' ? (new URL(it.href, location.href).href + qBase) : it.href;
+    });
+
+    current = {
+      name: name, dateStr: d, dateText: dateText(iso), code: code, k: k,
+      url: hubUrl, hubUrl: hubUrl, baseText: hubUrl.replace(/^https?:\/\//, '').split('?')[0], picked: picked
+    };
+
+    await waitFonts();
+    drawSlide(el.slide, current);
+    drawCard(el.card, current);
+
+    /* 요약 */
+    el.rName.textContent = name;
+    el.rDate.textContent = current.dateText;
+    el.rCode.textContent = code;
+    el.rCount.textContent = picked.length + '개';
+    el.rLink.textContent = hubUrl;
+
+    /* 항목별 QR */
+    el.itemCards.innerHTML = '';
+    picked.forEach(function (it) {
+      var card = document.createElement('div');
+      card.className = 'ck-qrcard';
+      card.innerHTML = '<span class="ck-qrcard__t">' + it.num + ' · ' + escHtml(it.title) + '</span>' +
+        '<span class="ck-qrcard__s">' + (it.kind === 'page' ? '오늘의 비밀번호로 열림' : '외부 앱 · 잠금 없음') + '</span>' +
+        '<canvas></canvas>';
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'ck-btn ck-btn--ghost ck-btn--sm'; btn.textContent = '이 항목 QR 저장';
+      btn.addEventListener('click', function () {
+        var off = document.createElement('canvas');
+        drawItemCard(off, it, current);
+        download(off, '수업QR_' + d + '_' + it.num + '_' + safeName(it.title) + '.png');
+      });
+      card.appendChild(btn);
+      el.itemCards.appendChild(card);
+      drawItemCard(card.querySelector('canvas'), it, current);
+    });
+
+    el.result.hidden = false;
+    el.result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    saveState();
+  }
+
+  el.make.addEventListener('click', function () { makeClass().catch(function (e) { el.msg.textContent = '만드는 중 문제가 났어요: ' + e; }); });
+
+  el.copy.addEventListener('click', function () {
+    if (!current) return;
+    function done() { el.copy.textContent = '복사됨'; setTimeout(function () { el.copy.textContent = '복사'; }, 1400); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(current.hubUrl).then(done).catch(function () { fallbackCopy(); });
+    } else { fallbackCopy(); }
+    function fallbackCopy() {
+      var ta = document.createElement('textarea'); ta.value = current.hubUrl; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      ta.remove();
+    }
+  });
+
+  el.dlSlide.addEventListener('click', function () {
+    if (!current) return;
+    download(el.slide, '수업화면_' + current.dateStr + '_' + safeName(current.name) + '.png');
+  });
+  el.dlCard.addEventListener('click', function () {
+    if (!current) return;
+    download(el.card, '수업카드_' + current.dateStr + '_' + safeName(current.name) + '.png');
+  });
+  el.dlQr.addEventListener('click', function () {
+    if (!current) return;
+    var off = document.createElement('canvas'); off.width = 720; off.height = 720;
+    var c = off.getContext('2d'); c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, 720, 720);
+    drawQR(c, current.hubUrl, 40, 40, 640);
+    download(off, '수업QR_' + current.dateStr + '_' + safeName(current.name) + '.png');
+  });
+})();
+</script>
+</body>
+</html>

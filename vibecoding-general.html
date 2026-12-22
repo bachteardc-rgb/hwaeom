@@ -191,6 +191,7 @@
 </div>
 
 <script src="assets/site.js"></script>
+<script src="assets/class-gate.js"></script>
 <script>
 (function () {
   var gate = document.querySelector('[data-apps-gate]');
@@ -198,6 +199,11 @@
   if (!gate || !content) return;
   try { if (sessionStorage.getItem('hwaeom_apps_unlocked') === '1') { gate.setAttribute('hidden', ''); content.removeAttribute('hidden'); } } catch (ex) {}
   var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+  function allowedHash(hex) {
+    if (!hex) return false;
+    if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+    return hex === TARGET_HASH;
+  }
   var input = gate.querySelector('#appsPw'), err = gate.querySelector('.gate__err');
   async function sha256Hex(str) {
     if (window.crypto && window.crypto.subtle) {
@@ -211,7 +217,7 @@
     var val = (input.value || '').trim();
     if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; return; }
     var hex = await sha256Hex(val);
-    if (hex && hex !== TARGET_HASH) { err.textContent = '진입 코드가 맞지 않습니다.'; return; }
+    if (!allowedHash(hex)) { err.textContent = '진입 코드가 맞지 않습니다.'; return; }
     try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
     gate.setAttribute('hidden', ''); content.removeAttribute('hidden'); window.scrollTo({ top: 0, behavior: 'auto' });
   });

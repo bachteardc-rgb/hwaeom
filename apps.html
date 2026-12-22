@@ -401,12 +401,45 @@
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/class-gate.js"></script>
 <script>
 (function () {
   var gate = document.querySelector('[data-apps-gate]');
   var content = document.querySelector('[data-apps-content]');
   if (!gate || !content) return;
   var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+  function allowedHash(hex) {
+    if (!hex) return false;
+    if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+    return hex === TARGET_HASH;
+  }
+  function escHtml(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function applyClassFilter() {
+    var C = window.HWAEOM_CLASS;
+    if (!C || !C.active) return;
+    var nums = C.itemList();
+    if (nums.length) {
+      Array.prototype.forEach.call(document.querySelectorAll('.app-grid .app-card'), function (card) {
+        var numEl = card.querySelector('.app-card__num');
+        var num = numEl ? numEl.textContent.trim() : '';
+        if (nums.indexOf(num) === -1) card.style.display = 'none';
+      });
+    }
+    var head = content.querySelector('.page-head');
+    if (head && !document.getElementById('ckClassBanner')) {
+      var b = document.createElement('div');
+      b.id = 'ckClassBanner';
+      b.style.cssText = 'max-width:1140px;margin:18px auto 0;padding:14px 20px;border:1px solid #F2D6DC;background:#FFFCFD;border-radius:12px;font-size:15px;line-height:1.55;color:#4A4143;';
+      b.innerHTML = '<strong style="color:#6E3540;">오늘의 수업' + (C.name ? ' — ' + escHtml(C.name) : '') + '</strong> · ' + escHtml(C.dayText()) + '<br>오늘 쓸 항목만 보입니다. 이 링크는 수업이 끝나는 날까지만 열립니다.';
+      head.parentNode.insertBefore(b, head.nextSibling);
+    }
+  }
+  function reveal() {
+    gate.setAttribute('hidden', '');
+    content.removeAttribute('hidden');
+    applyClassFilter();
+  }
+  try { if (sessionStorage.getItem('hwaeom_apps_unlocked') === '1') reveal(); } catch (ex) {}
   var input = gate.querySelector('#appsPw');
   var err = gate.querySelector('.gate__err');
   async function sha256Hex(str) {
@@ -422,10 +455,9 @@
     var val = (input.value || '').trim();
     if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
     var hex = await sha256Hex(val);
-    if (hex && hex !== TARGET_HASH) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+    if (!allowedHash(hex)) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
     try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
-    gate.setAttribute('hidden', '');
-    content.removeAttribute('hidden');
+    reveal();
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
   input.addEventListener('input', function () { err.textContent = ''; });
