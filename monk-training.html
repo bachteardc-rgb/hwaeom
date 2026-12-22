@@ -33,7 +33,24 @@
 <style>
 /* ==========================================================================
    10 승려연수교육 — 화엄세계 연분홍·딥 로즈 통일 (그라데이션 없음, 이모지 없음)
+   승려연수교육 전용 독립 상단 메뉴
    ========================================================================== */
+
+.mt-nav__brand { flex: 0 0 auto; }
+.mt-nav__cta {
+  background: var(--rose);
+  color: var(--cream) !important;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: background 0.22s var(--ease), color 0.22s var(--ease);
+}
+.mt-nav__cta:hover { background: var(--rose-deep); color: var(--cream) !important; }
+.mt-nav__cta::after { display: none; }
+@media (min-width: 1081px) {
+  .mt-nav__inner { width: min(1240px, calc(100% - 96px)); }
+}
 
 /* ---------- 히어로 ---------- */
 .mt-hero {
@@ -62,11 +79,14 @@
   word-break: keep-all;
 }
 .mt-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.mt-hero__apps {
-  margin: 30px 0 0;
-  font-size: 12.5px;
-  line-height: 1.8;
-  letter-spacing: 0.01em;
+.mt-hero__eyebrows { display: flex; flex-direction: column; gap: 5px; }
+.mt-hero__kicker { font-size: 11px; letter-spacing: 0.18em; color: var(--muted); }
+.mt-hero__title em { font-style: normal; color: var(--rose); }
+.mt-hero__note {
+  margin: 26px 0 0;
+  max-width: 640px;
+  font-size: 13px;
+  line-height: 1.85;
   color: var(--muted);
   word-break: keep-all;
 }
@@ -272,6 +292,208 @@
 .mt-apply__note a { color: var(--rose); border-bottom: 1px solid rgba(143, 74, 84, 0.5); padding-bottom: 1px; }
 .mt-apply__note a:hover { color: var(--rose-deep); border-color: var(--rose-deep); }
 
+/* ---------- 현장 공감 · 진행 과정 · 강사 · Q&A ---------- */
+.mt-sec { padding: 96px 0 100px; }
+.mt-sec__title {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.35;
+  margin: 14px 0 14px;
+  word-break: keep-all;
+}
+.mt-sec__lead {
+  margin: 0;
+  max-width: 680px;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.mt-sec__note {
+  margin: 18px 0 0;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.mt-why {
+  background: var(--rose-deep);
+  color: var(--cream);
+  padding: 96px 0 100px;
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+.mt-why .eyebrow { color: var(--pink-3); }
+.mt-why__title {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 42px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.35;
+  margin: 14px 0 14px;
+  word-break: keep-all;
+}
+.mt-why__lead {
+  margin: 0;
+  max-width: 680px;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: rgba(255, 252, 253, 0.82);
+  word-break: keep-all;
+}
+.mt-why__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 34px;
+}
+.mt-why__card {
+  border: 1px solid rgba(255, 252, 253, 0.26);
+  background: rgba(255, 252, 253, 0.06);
+  padding: 24px 22px;
+}
+.mt-why__card b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  color: var(--cream);
+}
+.mt-why__card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255, 252, 253, 0.8);
+  word-break: keep-all;
+}
+
+.mt-journey {
+  scroll-margin-top: calc(var(--nav-h) + 12px);
+  background: var(--bg-alt);
+}
+.mt-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+.mt-step {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 22px 20px;
+}
+.mt-step__num {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: var(--rose);
+}
+.mt-step b {
+  display: block;
+  margin: 8px 0 6px;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.mt-step p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.mt-instructor { scroll-margin-top: calc(var(--nav-h) + 12px); }
+.mt-instructor-box {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 28px;
+  padding: 30px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.mt-instructor__avatar {
+  flex: 0 0 auto;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 30px;
+  letter-spacing: 0.02em;
+  color: var(--rose);
+}
+.mt-instructor__body h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.mt-instructor__body p {
+  margin: 8px 0 16px;
+  max-width: 640px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.mt-faq-sec {
+  scroll-margin-top: calc(var(--nav-h) + 12px);
+  background: var(--bg-alt);
+}
+.mt-faq {
+  max-width: 860px;
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.mt-faq details { border-bottom: 1px solid var(--line); }
+.mt-faq summary {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 2px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.65;
+  cursor: pointer;
+  word-break: keep-all;
+}
+.mt-faq summary::-webkit-details-marker { display: none; }
+.mt-faq summary::after {
+  content: "\FF0B";
+  flex: 0 0 auto;
+  color: var(--rose);
+  font-weight: 400;
+  line-height: 1.55;
+}
+.mt-faq details[open] summary::after { content: "\FF0D"; }
+.mt-faq summary:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.mt-faq details p {
+  margin: -4px 0 0;
+  padding: 0 2px 18px;
+  max-width: 760px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
 /* ---------- 확대 라이트박스 ---------- */
 body.mt-lb-open { overflow: hidden; }
 .mt-lightbox {
@@ -327,6 +549,11 @@ body.mt-lb-open { overflow: hidden; }
   .mt-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .mt-apply { padding: 76px 0 84px; }
   .mt-apply__frame { height: 680px; }
+  .mt-sec { padding: 72px 0 76px; }
+  .mt-why { padding: 72px 0 76px; }
+  .mt-why__grid { grid-template-columns: 1fr; }
+  .mt-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mt-instructor-box { flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px 20px; }
 }
 @media (max-width: 560px) {
   .mt-shots { grid-template-columns: 1fr; }
@@ -336,30 +563,27 @@ body.mt-lb-open { overflow: hidden; }
   .mt-lightbox__panel { max-height: calc(100vh - 20px); }
   .mt-lightbox__head { padding: 12px 14px; }
   .mt-lightbox__img { max-height: calc(100vh - 140px); }
+  .mt-steps { grid-template-columns: 1fr; }
+  .mt-instructor__avatar { width: 84px; height: 84px; font-size: 25px; }
+  .mt-faq summary { font-size: 14.5px; padding: 16px 0; }
 }
 </style>
 </head>
 <body data-page-id="monk-training">
 
-<header class="nav">
-  <div class="nav__inner">
-    <a class="brand" href="index.html">
-      <span class="brand__mark">화엄세계</span>
-      <span class="brand__sub">복지계 DX·AX 경험 공유</span>
+<header class="nav mt-nav">
+  <div class="nav__inner mt-nav__inner">
+    <a class="brand mt-nav__brand" href="#top">
+      <span class="brand__mark">2027년 승려연수교육</span>
     </a>
-    <nav class="nav__links" aria-label="주요 메뉴">
-      <a class="nav__link" href="temple.html"><span>01</span>조용한 산사</a>
-      <a class="nav__link" href="index.html"><span>02</span>걸어온 길</a>
-      <a class="nav__link" href="media.html"><span>03</span>대치노인복지관</a>
-      <a class="nav__link" href="journey.html"><span>04</span>DX 여정</a>
-      <a class="nav__link" href="dalmuri.html"><span>05</span>달무리</a>
-      <a class="nav__link" href="apps.html"><span>06</span>앱과 도구</a>
-      <a class="nav__link" href="guestbook.html"><span>07</span>방문록</a>
-      <a class="nav__link" href="admin.html"><span>08</span>보관함</a>
-      <a class="nav__link" href="control.html"><span>09</span>관리자</a>
-      <a class="nav__link" href="monk-training.html" aria-current="page"><span>10</span>승려연수교육</a>
+    <nav class="nav__links mt-nav__links" aria-label="승려연수교육 메뉴">
+      <a class="nav__link mt-nav__link" href="#why">교육 안내</a>
+      <a class="nav__link mt-nav__link" href="#showcase">앱 시연 보기</a>
+      <a class="nav__link mt-nav__link" href="#journey">진행 과정</a>
+      <a class="nav__link mt-nav__link" href="#instructor">강사 소개</a>
+      <a class="nav__link mt-nav__link" href="#faq">자주 묻는 질문</a>
+      <a class="nav__link mt-nav__link mt-nav__cta" href="#apply">참가 신청</a>
     </nav>
-    <button class="nav__toggle" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
@@ -369,16 +593,33 @@ body.mt-lb-open { overflow: hidden; }
   <section class="mt-hero" id="top">
     <div class="wrap">
       <div class="mt-hero__inner">
-        <span class="eyebrow">10 — 승려연수교육 · 2027</span>
-        <h1 class="mt-hero__title">2027년 승려연수교육</h1>
-        <p class="mt-hero__sub">사찰에서 바로 쓰는 5가지 디지털서비스, 영상으로 미리 살펴보고 바로 신청하세요</p>
+        <div class="mt-hero__eyebrows">
+          <span class="eyebrow">10 — 승려연수교육 · 2027</span>
+          <span class="eyebrow mt-hero__kicker">AI · VIBE CODING · TEMPLE DIGITAL</span>
+        </div>
+        <h1 class="mt-hero__title">우리 절에도<br><em>이런 앱이 생긴다면?</em></h1>
+        <p class="mt-hero__sub">코딩을 몰라도 괜찮습니다. AI와 대화하며 사찰 업무와 포교에 필요한 디지털 서비스를 직접 만들어 봅니다.</p>
         <div class="mt-hero__actions">
-          <a class="btn" href="#showcase">5개 앱 시연 보기</a>
+          <a class="btn" href="#showcase">무엇을 만들 수 있을까요?</a>
           <a class="btn btn--ghost" href="#apply">참가 신청하기</a>
         </div>
-        <p class="mt-hero__apps">법당 연등 찾기 · 사찰 행사 신청·관리 · 신도대장·축원카드 · 오늘의 법문 제작기 · 불교 수행 트래커</p>
+        <p class="mt-hero__note">3일 연수 과정 중 진행되는 AI 활용·웹앱 제작 실습 강의 · 반복되는 사찰 업무는 줄이고, 사람과 사람을 잇는 일에 집중하세요.</p>
       </div>
       <span class="mt-hero__seal" aria-hidden="true"><b>2027</b><span>승려연수교육</span></span>
+    </div>
+  </section>
+
+  <!-- ============================ 현장 공감 3카드 ============================ -->
+  <section class="mt-why" id="why">
+    <div class="wrap">
+      <span class="eyebrow">START WITH REAL WORK</span>
+      <h2 class="mt-why__title">아직도 이런 일을 손으로 하고 계신가요?</h2>
+      <p class="mt-why__lead">사찰에서 매년 반복되는 접수와 명단 정리, 자리 확인, 미납 확인과 결산. 익숙하지만 손이 많이 가는 일을 우리 손으로 바꿔볼 수 있습니다.</p>
+      <div class="mt-why__grid">
+        <div class="mt-why__card"><b>“우리 등이 없어요!”</b><p>초파일, 신도 한 분의 연등 자리를 찾느라 법당을 몇 번씩 오가지는 않나요?</p></div>
+        <div class="mt-why__card"><b>신청 명단은 어디 있지?</b><p>행사 신청서와 참가자 명단, 입금 내역을 여러 파일에서 따로 확인하지 않나요?</p></div>
+        <div class="mt-why__card"><b>결산 자료 다시 만들기</b><p>행사가 끝난 뒤 수입·지출을 정리하고 보고용 문서를 다시 작성하지 않나요?</p></div>
+      </div>
     </div>
   </section>
 
@@ -598,13 +839,65 @@ body.mt-lb-open { overflow: hidden; }
     </div>
   </section>
 
+  <!-- ============================ 진행 과정 STEP 01~04 ============================ -->
+  <section class="mt-sec mt-journey" id="journey">
+    <div class="wrap">
+      <span class="eyebrow">LEARNING JOURNEY</span>
+      <h2 class="mt-sec__title">AI와 함께 만드는 과정은 이렇게 진행됩니다.</h2>
+      <p class="mt-sec__lead">3일 연수 전체 중 해당 실습 강의의 주요 흐름입니다. Google Workspace, Gemini, GAS, 웹앱 기획·제작·배포 내용을 바탕으로 구성했습니다.</p>
+      <div class="mt-steps">
+        <div class="mt-step"><div class="mt-step__num">STEP 01</div><b>구글 업무환경 이해</b><p>Drive, Sheets, Docs 등 기본 도구와 자료 관리</p></div>
+        <div class="mt-step"><div class="mt-step__num">STEP 02</div><b>AI와 바이브코딩</b><p>Gemini 활용, 웹사이트·웹앱 이해, GAS 기초</p></div>
+        <div class="mt-step"><div class="mt-step__num">STEP 03</div><b>우리 절의 앱 기획·제작</b><p>업무 분석, 화면 구성, 신청·관리 기능 구현</p></div>
+        <div class="mt-step"><div class="mt-step__num">STEP 04</div><b>배포하고 공유하기</b><p>모바일 최적화, 웹앱 배포, QR 공유와 발표</p></div>
+      </div>
+      <p class="mt-sec__note">세부 차시와 시간은 최종 연수 일정에 맞춰 확정합니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================ 강사 소개 ============================ -->
+  <section class="mt-sec mt-instructor" id="instructor">
+    <div class="wrap">
+      <span class="eyebrow">INSTRUCTOR</span>
+      <h2 class="mt-sec__title">강사 소개</h2>
+      <div class="mt-instructor-box">
+        <div class="mt-instructor__avatar" aria-hidden="true">선주</div>
+        <div class="mt-instructor__body">
+          <h3>선주스님</h3>
+          <p>현장의 문제를 발견하고, AI와 디지털 도구로 직접 해결 방법을 만들어가는 실천형 강사입니다.</p>
+          <a class="btn btn--ghost" href="index.html">강사 소개와 활동 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 자주 묻는 질문 Q&A 9문항 ============================ -->
+  <section class="mt-sec mt-faq-sec" id="faq">
+    <div class="wrap">
+      <span class="eyebrow">Q &amp; A</span>
+      <h2 class="mt-sec__title">자주 묻는 질문</h2>
+      <p class="mt-sec__lead">신청 전에 궁금한 점을 확인해 보세요.</p>
+      <div class="mt-faq">
+        <details><summary>유료 AI 서비스를 구독해야 하나요?</summary><p>기본 실습은 구글 아이디만 있으면 시작할 수 있도록 구성합니다. 무료로 이용 가능한 구글 도구를 중심으로 진행합니다. 일부 고급 기능은 계정이나 서비스 정책에 따라 제한될 수 있습니다.</p></details>
+        <details><summary>코딩을 전혀 몰라도 가능한가요?</summary><p>네. 코드를 외워서 작성하는 수업이 아닙니다. 만들고 싶은 기능을 자연어로 설명하고, AI가 작성한 코드를 확인하며 수정하는 방식으로 진행합니다.</p></details>
+        <details><summary>말만 하면 된다고 하는데, AI에게 어떻게 지시해야 할지 모르겠어요.</summary><p>걱정하지 않으셔도 됩니다. AI에게 원하는 것을 구체적으로 설명하는 방법부터 차근차근 배웁니다. 초보자도 바로 따라 할 수 있도록 상황별로 완성된 프롬프트를 제공하고, 복사해서 붙여넣은 뒤 우리 절에 맞게 조금씩 바꿔보는 눈높이 실습으로 진행합니다.</p></details>
+        <details><summary>컴퓨터를 잘 다루지 못해도 되나요?</summary><p>기본적인 인터넷 사용과 파일 관리가 가능하면 참여할 수 있습니다. 실습은 단계별로 따라오도록 진행합니다.</p></details>
+        <details><summary>노트북과 구글 계정이 필요한가요?</summary><p>실습을 위해 개인 노트북과 로그인 가능한 구글 계정을 준비해 주세요. 교육장 인터넷 환경과 기기 지참 여부는 최종 안내를 확인해 주세요.</p></details>
+        <details><summary>우리 절에 필요한 앱도 만들 수 있나요?</summary><p>네. 연등 관리, 행사 신청, 교육 접수 등 사찰 업무 중 하나를 주제로 정해 웹앱을 기획하고 제작하는 경험을 합니다.</p></details>
+        <details><summary>수업이 끝나면 바로 실제 운영할 수 있나요?</summary><p>수업에서는 제작과 배포의 기본 과정을 익힙니다. 실제 신도 정보와 연결해 운영하려면 개인정보 보호, 사용자 권한, 데이터 백업과 기능 점검이 추가로 필요합니다.</p></details>
+        <details><summary>실습에 실제 신도 정보를 사용하나요?</summary><p>개인정보 보호를 위해 가상의 예시 데이터를 사용하는 것을 원칙으로 합니다.</p></details>
+        <details><summary>3일 내내 웹앱만 배우나요?</summary><p>아닙니다. 3일 연수 과정 중 일부 시간에 진행되는 강의이며, 해당 시간에는 Google Workspace와 AI 활용, 바이브코딩 및 웹앱 제작을 집중적으로 다룹니다.</p></details>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================ 참가 신청 ============================ -->
   <section class="mt-apply" id="apply">
     <div class="wrap">
       <div class="mt-apply__head">
-        <span class="eyebrow">참가 신청</span>
-        <h2 class="h2">2027년 승려연수교육 <em>참가 신청</em></h2>
-        <p class="lead">아래 화면에서 바로 둘러보시고, 참여 탭에서 이름과 연락처를 적어 참가 신청하실 수 있습니다.</p>
+        <span class="eyebrow">참가 신청 · MAKE IT YOUR TEMPLE</span>
+        <h2 class="h2">이제, 우리 절에 필요한 것을<br>직접 만들어 보세요.</h2>
+        <p class="lead">AI를 배우는 데서 그치지 않고, 우리 절의 일하는 방식을 바꾸는 첫걸음.</p>
       </div>
 
       <iframe class="mt-apply__frame" src="https://event-app-zeta-eight.vercel.app/e/LU6YT9" title="2027년 승려연수교육 참가 신청" loading="lazy"></iframe>
@@ -644,6 +937,7 @@ body.mt-lb-open { overflow: hidden; }
       </div>
     </div>
     <div class="footer__bottom">
+      <a href="index.html">← 화엄세계</a>
       <a href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
       <span>제작일 2026.12.16 · 최근 수정 2026.12.23 · 피클(Pickle)로 만듦</span>
     </div>
