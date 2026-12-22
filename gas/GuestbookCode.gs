@@ -278,7 +278,7 @@ function writeSettings_(sh, s) {
     ['master_hash', textCell_(s.master_hash), now],
     ['admin_hash', textCell_(s.admin_hash), now],
     ['locks_json', textCell_(JSON.stringify(s.locks)), now],
-    ['updated_at', now, now]
+    ['updated_at', "'" + now, now]
   ];
   sh.clear();
   sh.getRange(1, 1, rows.length, 3).setValues(rows);
