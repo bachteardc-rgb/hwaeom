@@ -178,7 +178,7 @@ function handleAction_(d) {
     if (!/^\d{8}$/.test(day)) { return json_({ ok: false, message: '수업 날짜 형식이 올바르지 않습니다.' }); }
     if (!HEX64.test(passHash)) { return json_({ ok: false, message: '비밀번호 해시 형식이 올바르지 않습니다.' }); }
     if (!/^[0-9]{2}(,[0-9]{2}){0,10}$/.test(items)) { return json_({ ok: false, message: '항목 목록 형식이 올바르지 않습니다.' }); }
-    if (!/^https:\/\/[^\s]{1,480}$/.test(url)) { return json_({ ok: false, message: '링크 주소 형식이 올바르지 않습니다.' }); }
+    if (!/^https?:\/\/[^\s]{1,480}$/.test(url)) { return json_({ ok: false, message: '링크 주소 형식이 올바르지 않습니다.' }); }
 
     var qr = ensureSheets_(ss).qr;
     var qrows = qr.getDataRange().getValues();
