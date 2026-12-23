@@ -84,7 +84,7 @@
           <a class="vc-back" href="apps.html">← 앱과 도구</a>
           <span class="vc-sep" aria-hidden="true"></span>
           <span class="vc-title">승려연수용 바이브코딩 매뉴얼</span>
-          <span class="vc-step-label" id="vcStepLabel" aria-live="polite"><span id="vcStepNum">1단계 / 4</span><span class="vc-step-sub" id="vcStepSub"></span></span>
+          <span class="vc-step-label" id="vcStepLabel" aria-live="polite"><span id="vcStepNum">1단계 / 5</span><span class="vc-step-sub" id="vcStepSub"></span></span>
           <span class="vc-grow"></span>
           <span class="vc-links"><a href="vibecoding-monk.html">승려연수 수업자료</a> · <a href="vibecoding-general.html">범용 수업자료</a></span>
           <span class="vc-hint"><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>F</kbd> 전체화면</span>
@@ -142,6 +142,9 @@
         </button>
         <button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="4">
           <strong>4단계</strong>운영 및 관리 방법
+        </button>
+        <button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="5">
+          <strong>5단계</strong>확인 메일 보내기
         </button>
       </div>
 
@@ -276,7 +279,33 @@
         </div>
         <div class="gl-step-pager">
           <button class="gl-btn gl-btn--ghost" type="button" data-go-step="3">이전: 3단계</button>
-          <span style="font-size:13px;color:var(--muted);">4 / 4</span>
+          <span style="font-size:13px;color:var(--muted);">4 / 5</span>
+          <button class="gl-btn gl-btn--accent" type="button" data-go-step="5">다음: 5단계 확인 메일</button>
+        </div>
+      </article>
+
+      <article class="gl-step gl-step-panel" data-step-panel="5" hidden>
+        <div class="gl-step__head">
+          <span class="gl-step__num">5단계</span>
+          <h2 class="gl-step__title">신청하면 확인 메일이 자동으로 가게 하기</h2>
+        </div>
+        <ol class="gl-step__list">
+          <li><strong>메일 함수 붙여넣기:</strong> <code>Code.gs</code> 맨 아래에 <code>sendConfirm(d)</code> 함수를 붙여넣습니다. <code>MailApp.sendEmail</code>로 신청자 이메일 주소에 접수 확인 메일을 보냅니다.</li>
+          <li><strong>신청 저장 직후 호출:</strong> 신청을 시트에 저장하는 곳에서 <code>sendConfirm({ email: …, name: …, id: … })</code>를 부릅니다. AI에게는 아래 프롬프트를 그대로 붙여넣으면 됩니다.</li>
+          <li><strong>다시 배포:</strong> 4단계에서 배운 대로 <strong>[배포] &gt; [배포 관리] &gt; 수정 &gt; [새 버전]</strong>으로 다시 배포합니다.</li>
+          <li><strong>테스트:</strong> 내 이메일로 신청 1번 → 받은편지함에서 제목·접수번호를 확인합니다. 오지 않으면 스팸함도 봅니다.</li>
+        </ol>
+        <div class="gl-copy-row" style="flex-wrap:wrap;gap:8px;">
+          <button class="gl-btn gl-btn--accent" type="button" data-copy-url="assets/gas-lab/mail-confirm/prompt.txt">확인 메일 프롬프트 복사</button>
+          <button class="gl-btn gl-btn--ghost" type="button" data-copy-url="assets/gas-lab/mail-confirm/code.gs">sendConfirm 코드 복사</button>
+          <span class="gl-copy-status"></span>
+        </div>
+        <div class="gl-note">
+          <strong>주의</strong> 메일 주소가 비어 있으면 보내지 않고, 발송이 실패해도 신청은 저장되게 합니다. 구글 개인 계정은 하루 100통, Workspace는 1,500통까지 보낼 수 있습니다.
+        </div>
+        <div class="gl-step-pager">
+          <button class="gl-btn gl-btn--ghost" type="button" data-go-step="4">이전: 4단계</button>
+          <span style="font-size:13px;color:var(--muted);">5 / 5</span>
           <a class="gl-btn gl-btn--ghost" href="apps.html">앱과 도구로 돌아가기</a>
         </div>
       </article>
