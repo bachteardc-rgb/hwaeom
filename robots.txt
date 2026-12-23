@@ -10,6 +10,7 @@ Disallow: /dongguk.html
 Disallow: /dongguk-lecture.html
 Disallow: /dongguk-github.html
 Disallow: /dongguk-vercel.html
+Disallow: /dongguk-supabase.html
 Disallow: /vibecoding-monk.html
 Disallow: /vibecoding-general.html
 Disallow: /vibecoding-slides.html

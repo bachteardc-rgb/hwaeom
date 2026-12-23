@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>동국대 강의 · Supabase 가입 · DB 만들기 — 화엄세계</title>
+<meta name="description" content="동국대학교 사회복지학과 실습 준비 — Supabase 가입, 조직·프로젝트 만들기, 서울 리전, API 키 구분, 첫 표와 RLS, Vercel 환경변수와 Redeploy까지 영어 화면을 쉬운 말로 풀어 놓은 슬라이드 18장.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;600;700;800&family=Noto+Serif+KR:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
+<style>
+/* =====================================================================
+   바이브코딩 초보 특강 · 전체화면 발표 슬라이드 (화엄세계 톤)
+   배경 미색·먹색·딥 로즈 / 그라데이션 없음 / 이모지 없음
+   ===================================================================== */
+:root {
+  --vd-pad-x: clamp(20px, 2.6vw, 44px);
+  --vd-pad-top: clamp(30px, 4.2vh, 46px);
+  --vd-pad-bottom: clamp(64px, 8.8vh, 84px);
+  /* 상·하단 고정 바를 피한 슬라이드 스크롤 영역: 상단 바(위 여백+높이 24px+여유 8px) · 하단 바(아래 여백+높이 52px+여유 10px) */
+  --vd-safe-top: calc(clamp(12px, 2vh, 20px) + 32px);
+  --vd-safe-bottom: calc(clamp(10px, 1.7vh, 18px) + 62px);
+}
+body.vd-deck-on { overflow: hidden; height: 100vh; height: 100svh; }
+body.vd-deck-on .nav, body.vd-deck-on .footer { display: none; }
+
+.vd-deck { position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--ink); overflow: hidden; }
+.vd-progress { position: absolute; left: 0; top: 0; right: 0; height: 4px; background: rgba(31, 26, 27, 0.08); z-index: 30; }
+.vd-progress__bar { display: block; width: 100%; height: 100%; background: var(--rose); transform-origin: 0 50%; transform: scaleX(0); transition: transform .35s var(--ease); }
+.vd-topbar { position: absolute; top: clamp(12px, 2vh, 20px); left: var(--vd-pad-x); right: var(--vd-pad-x); z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.vd-back { color: var(--muted); border-bottom: 1px solid transparent; padding-bottom: 1px; transition: color .15s, border-color .15s; }
+.vd-back:hover { color: var(--rose); border-color: var(--rose); }
+.vd-hint { white-space: nowrap; }
+.vd-deck kbd { font-family: inherit; font-size: .88em; border: 1px solid var(--line); background: var(--cream); padding: 1px 6px; border-radius: 3px; margin: 0 1px; color: var(--ink-soft); }
+
+.vd-slide { position: absolute; top: var(--vd-safe-top); right: 0; bottom: var(--vd-safe-bottom); left: 0; padding: clamp(12px, 2.2vh, 20px) var(--vd-pad-x); overflow-y: auto; overflow-x: hidden; display: flex; align-items: flex-start; justify-content: center; }
+.vd-slide:focus { outline: none; }
+/* 표지·마무리·각 교시 간지는 중앙 정렬 유지 (내용이 넘치면 위가 잘리지 않고 위에서부터 스크롤되도록 margin auto 사용) */
+.vd-slide--cover .vd-inner, #s0 .vd-inner, #s1 .vd-inner, #s2 .vd-inner, #s3 .vd-inner, #s4 .vd-inner, #s5 .vd-inner, #end .vd-inner { margin-top: auto; margin-bottom: auto; }
+.vd-inner { width: 100%; max-width: 1640px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2vh, 24px); word-break: keep-all; }
+/* 시안 B2 — 본문 서체(굵기 500) */
+body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 500; }
+.vd-slide.is-active .vd-inner { animation: vdIn .32s var(--ease) both; }
+@keyframes vdIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .vd-slide.is-active .vd-inner { animation: none; }
+  .vd-progress__bar { transition: none; }
+}
+
+/* ---------- 타이포 ---------- */
+.vd-kicker { margin: 0; display: flex; align-items: center; gap: 12px; font-size: clamp(12.5px, 1.05vw, 15px); letter-spacing: .14em; font-weight: 600; color: var(--rose); }
+.vd-kicker::before { content: ""; width: 26px; height: 1px; background: var(--rose); flex: 0 0 auto; }
+.vd-title { margin: 0 0 clamp(14px, 2.4vh, 28px); font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(29px, 3.4vw, 48px); line-height: 1.24; letter-spacing: -0.025em; text-wrap: balance; word-break: keep-all; }
+.vd-lead { margin: 0; font-size: clamp(20px, 1.9vw, 27px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-lead strong { color: var(--ink); font-weight: 800; }
+.vd-punch { margin: 0; font-family: "Noto Serif KR", serif; font-size: clamp(29px, 3.4vw, 50px); line-height: 1.3; letter-spacing: -0.025em; font-weight: 800; word-break: keep-all; }
+.vd-punch__sub { display: block; margin-top: .3em; font-size: .5em; color: var(--muted); letter-spacing: -0.01em; }
+.vd-sub { margin: 0; font-size: clamp(16px, 1.33vw, 19px); font-weight: 500; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+/* 시안 B2 — 강조 제목(Noto Serif KR 800) */
+.vd-title, .vd-punch, .vd-cover-title, .vd-cover-quote, .vd-diagram__big, .vd-vs__item strong, .vd-card h3, .vd-gloss__term { font-family: "Noto Serif KR", serif; font-weight: 800; letter-spacing: -0.025em; }
+/* 프롬프트 입력칸 [ … ] 강조 */
+.vd-var { color: #ffd166; font-weight: 700; }
+.vd-promptwrap--light .vd-var { color: #a62c3e; }
+.vd-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: rgba(31, 26, 27, 0.06); border: 1px solid var(--line-soft); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+
+/* ---------- 표지 ---------- */
+.vd-slide--cover .vd-inner { align-items: flex-start; gap: clamp(12px, 2vh, 26px); }
+.vd-cover-title { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 100px); line-height: 1.1; letter-spacing: -0.035em; }
+.vd-cover-quote { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(20px, 2.15vw, 34px); color: var(--rose-deep); line-height: 1.45; word-break: keep-all; letter-spacing: -0.025em; }
+.vd-cover-meta { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 4px; }
+.vd-cover-meta span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: clamp(12px, 1vw, 15px); color: var(--ink-soft); background: var(--cream); }
+
+/* ---------- 공통 그리드·카드 ---------- */
+.vd-grid { display: grid; gap: clamp(9px, 1.1vw, 18px); }
+.vd-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vd-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vd-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vd-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.vd-grid--5 .vd-card h3 { font-size: clamp(15px, 1.28vw, 19px); }
+.vd-grid--5 .vd-card p { font-size: clamp(13px, 1.06vw, 15.5px); }
+.vd-grid--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.vd-grid--6 .vd-card { padding: clamp(10px, 1vw, 16px) clamp(10px, 1.05vw, 18px); }
+.vd-grid--6 .vd-card__label { font-size: clamp(11px, .9vw, 13px); }
+.vd-grid--6 .vd-card h3 { font-size: clamp(14.5px, 1.16vw, 18px); }
+.vd-grid--6 .vd-card p { font-size: clamp(13px, 1.02vw, 15.5px); }
+
+.vd-card { background: var(--cream); border: 1px solid var(--line); padding: clamp(12px, 1.4vw, 22px) clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; gap: 6px; min-width: 0; word-break: keep-all; }
+.vd-card__label { font-size: clamp(11.5px, .95vw, 14px); letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.vd-card h3 { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(18px, 1.62vw, 25px); line-height: 1.3; letter-spacing: -0.025em; word-break: keep-all; }
+.vd-card p { margin: 0; font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-card p strong { color: var(--ink); font-weight: 800; }
+.vd-card p.vd-card__note, .vd-card__note { margin: 0; font-size: clamp(16px, 1.33vw, 19px); font-weight: 500; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.vd-card--accent { border-color: rgba(143, 74, 84, 0.42); background: #fdf4f6; }
+.vd-card--ink { background: var(--ink); border-color: var(--ink); }
+.vd-card--ink h3 { color: #fbf5f4; }
+.vd-card--ink p { color: #e8d9da; }
+.vd-tag { display: inline-block; align-self: flex-start; border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px; font-size: clamp(11px, .92vw, 13.5px); letter-spacing: .06em; color: var(--muted); }
+.vd-tag--rose { color: var(--rose); border-color: rgba(143, 74, 84, 0.38); }
+.vd-before { border-top: 3px solid #b9adaf; }
+.vd-after { border-top: 3px solid var(--rose); background: var(--pink-1); }
+
+.vd-ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-ul li { position: relative; padding-left: 1.25em; font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+.vd-ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); }
+
+.vd-quote { margin: 0; border-left: 3px solid var(--rose); background: #fdf4f6; padding: clamp(9px, 1vw, 15px) clamp(13px, 1.4vw, 22px); font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-quote strong { color: var(--ink); }
+.vd-bigquote { border-left: 3px solid var(--rose); padding-left: clamp(14px, 1.6vw, 24px); display: flex; flex-direction: column; gap: 5px; }
+.vd-bigquote p { margin: 0; font-family: var(--serif); font-size: clamp(21px, 2.05vw, 32px); line-height: 1.42; color: var(--ink); word-break: keep-all; }
+.vd-bigquote strong { color: var(--rose-deep); }
+.vd-bigquote span { font-size: clamp(12px, 1vw, 14.5px); color: var(--muted); }
+
+.vd-chips { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.vd-chip { display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid var(--line); background: var(--cream); padding: 6px 16px; font-size: clamp(14px, 1.2vw, 18px); color: var(--ink-soft); border-radius: 999px; word-break: keep-all; }
+.vd-chip strong { color: var(--rose-deep); font-weight: 600; }
+.vd-chips--4 .vd-chip { flex: 1 1 0; justify-content: center; border-radius: 0; border-color: rgba(143, 74, 84, 0.35); background: #fdf4f6; }
+.vd-chips--4 .vd-chip strong { display: block; text-align: center; }
+.vd-chips--4 .vd-chip { flex-direction: column; align-items: center; gap: 2px; }
+
+/* ---------- 표 ---------- */
+.vd-tblwrap { overflow-x: auto; }
+.vd-tbl { width: 100%; border-collapse: collapse; font-size: clamp(18.5px, 1.66vw, 24px); font-weight: 500; line-height: 1.46; word-break: keep-all; }
+.vd-tbl th, .vd-tbl td { border: 1px solid var(--line); padding: clamp(12px, 1.25vw, 19px) clamp(15px, 1.45vw, 25px); text-align: left; vertical-align: top; }
+.vd-tbl thead th { background: #f7edf0; color: var(--ink); font-weight: 800; }
+.vd-tbl tbody th { background: var(--cream); font-weight: 800; color: var(--ink); }
+.vd-tbl strong { color: var(--ink); font-weight: 800; }
+
+/* ---------- Before / After vs ---------- */
+.vd-vs { display: flex; align-items: stretch; gap: clamp(8px, 1.2vw, 20px); margin-top: 4px; }
+.vd-vs__item { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); background: var(--cream); padding: clamp(11px, 1.3vw, 20px) clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; gap: 4px; word-break: keep-all; }
+.vd-vs__item--old { border-left: 3px solid #b9adaf; }
+.vd-vs__item--new { border-left: 3px solid var(--rose); background: #fdf4f6; }
+.vd-vs__label { font-size: clamp(12px, 1vw, 15px); color: var(--muted); letter-spacing: .02em; }
+.vd-vs__item strong { font-family: "Noto Serif KR", serif; font-weight: 800; letter-spacing: -0.025em; font-size: clamp(19px, 1.95vw, 30px); line-height: 1.3; }
+.vd-vs__item--old strong { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--muted); }
+.vd-vs__arrow { align-self: center; flex: 0 0 auto; font-family: var(--serif); font-size: clamp(26px, 2.8vw, 46px); color: var(--rose); }
+
+/* ---------- 흐름 ---------- */
+.vd-flow { display: flex; align-items: stretch; gap: clamp(5px, .7vw, 12px); }
+.vd-flow__step { flex: 1 1 0; min-width: 0; background: var(--cream); border: 1px solid var(--line); padding: clamp(10px, 1.25vw, 20px); display: flex; flex-direction: column; gap: 5px; word-break: keep-all; }
+.vd-flow__num { font-family: var(--serif); font-size: clamp(20px, 1.9vw, 30px); line-height: 1; color: var(--rose); }
+.vd-flow__step h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(15.5px, 1.34vw, 20px); line-height: 1.3; letter-spacing: -0.01em; }
+.vd-flow__step p { margin: 0; font-size: clamp(13px, 1.08vw, 16.5px); line-height: 1.45; color: var(--ink-soft); }
+.vd-flow__arrow { flex: 0 0 auto; align-self: center; font-family: var(--serif); font-size: clamp(20px, 2.1vw, 34px); color: var(--rose); }
+
+/* ---------- 번호 목록 ---------- */
+.vd-numlist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-numlist li { display: flex; gap: 12px; align-items: flex-start; }
+.vd-numlist__n { flex: 0 0 auto; width: 1.7em; height: 1.7em; border: 1px solid var(--rose); border-radius: 50%; color: var(--rose); font-family: var(--serif); display: inline-flex; align-items: center; justify-content: center; font-size: clamp(14px, 1.2vw, 18px); margin-top: 1px; }
+.vd-numlist strong { display: block; font-size: clamp(19px, 1.63vw, 24px); line-height: 1.35; color: var(--ink); font-weight: 800; word-break: keep-all; }
+.vd-numlist p { margin: 2px 0 0; font-size: clamp(17px, 1.46vw, 21px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+
+/* ---------- 규칙 목록 (보안 5계명) ---------- */
+.vd-rules { display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-rule { display: flex; gap: 14px; align-items: flex-start; background: var(--cream); border: 1px solid var(--line); padding: clamp(7px, .85vw, 13px) clamp(11px, 1.3vw, 20px); word-break: keep-all; }
+.vd-rule__n { flex: 0 0 auto; min-width: 1.15em; font-family: var(--serif); font-size: clamp(21px, 1.95vw, 30px); line-height: 1.05; color: var(--rose); }
+.vd-rule h3 { margin: 0; font-size: clamp(19px, 1.63vw, 24px); line-height: 1.35; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+.vd-rule p { margin: 2px 0 0; font-size: clamp(17px, 1.46vw, 21px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); }
+
+/* ---------- 체크리스트 ---------- */
+.vd-check { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: clamp(5px, .65vw, 10px); }
+.vd-check--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vd-check li { display: flex; gap: 11px; align-items: flex-start; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+.vd-check__n { flex: 0 0 auto; width: 1.75em; height: 1.75em; border: 1px solid var(--rose); border-radius: 50%; color: var(--rose); font-family: var(--serif); display: inline-flex; align-items: center; justify-content: center; font-size: .9em; margin-top: 1px; }
+.vd-check strong { color: var(--ink); }
+
+/* ---------- 프롬프트 박스 · 복사 버튼 ---------- */
+.vd-promptwrap { background: var(--ink); color: #fdf6f4; border: 1px solid var(--ink); padding: clamp(13px, 1.55vw, 24px) clamp(16px, 1.9vw, 30px); }
+.vd-promptwrap__head { margin-bottom: 6px; }
+.vd-promptwrap__head .vd-card__label { color: #e6c3c9; }
+.vd-prompt { margin: 0; font-family: var(--sans); font-size: clamp(15px, 1.4vw, 21px); line-height: 1.58; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; letter-spacing: -0.005em; color: #fdf6f4; }
+.vd-promptwrap--light { background: var(--cream); color: var(--ink); border: 1px solid var(--line); padding: clamp(11px, 1.25vw, 18px) clamp(14px, 1.6vw, 24px); }
+.vd-promptwrap--light .vd-card__label { color: var(--muted); }
+.vd-promptwrap--light .vd-prompt { color: var(--ink); font-size: clamp(14.5px, 1.28vw, 19px); line-height: 1.55; }
+.vd-promptwrap--light .vd-copy-row { margin-top: 10px; }
+
+.vd-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.vd-copybtn { appearance: none; border: 1px solid #8e3b46; background: #8e3b46; color: #fff; padding: clamp(8px, .95vw, 13px) clamp(18px, 1.8vw, 28px); font: inherit; font-size: clamp(14.5px, 1.22vw, 18.5px); font-weight: 600; letter-spacing: .01em; cursor: pointer; transition: opacity .15s, background .15s, border-color .15s; }
+.vd-copybtn:hover { opacity: .9; }
+.vd-copybtn:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.vd-copybtn.is-copied { background: #2f5e4e; border-color: #2f5e4e; }
+.vd-copybtn--ghost { background: var(--cream); color: var(--ink); border-color: var(--line); }
+.vd-copybtn--ghost:hover { border-color: var(--ink); opacity: 1; }
+.vd-feedback { font-size: clamp(12.5px, 1.05vw, 15.5px); font-weight: 600; color: #2f5e4e; min-height: 1.2em; }
+
+/* ---------- 공식 칩 ---------- */
+.vd-formula { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.vd-formula span { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 34px); padding: 5px 16px; border: 1px solid rgba(143, 74, 84, 0.4); background: #fdf4f6; color: var(--rose-deep); }
+
+/* ---------- 하네스 도식 ---------- */
+.vd-diagram { display: flex; align-items: stretch; gap: clamp(6px, 1vw, 18px); }
+.vd-diagram__box { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); background: var(--cream); padding: clamp(12px, 1.7vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 5px; word-break: keep-all; }
+.vd-diagram__box--harness { border: 2px solid var(--rose); background: #fdf4f6; }
+.vd-diagram__box--target { background: var(--ink); border-color: var(--ink); color: #fbf5f4; }
+.vd-diagram__eyebrow { font-size: clamp(11.5px, .98vw, 15px); letter-spacing: .1em; font-weight: 600; color: var(--rose); }
+.vd-diagram__box--target .vd-diagram__eyebrow { color: #e2b9c0; }
+.vd-diagram__big { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(26px, 2.9vw, 46px); line-height: 1.12; letter-spacing: -0.025em; }
+.vd-diagram__box p { margin: 0; font-size: clamp(13px, 1.15vw, 18px); line-height: 1.45; color: var(--ink-soft); }
+.vd-diagram__box--target p { color: #e8d9da; }
+.vd-diagram__chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.vd-diagram__chips span { font-size: clamp(11.5px, .95vw, 14.5px); border: 1px solid rgba(143, 74, 84, 0.35); color: var(--rose-deep); padding: 2px 10px; border-radius: 999px; background: #fff; }
+.vd-diagram__op { flex: 0 0 auto; align-self: center; font-family: var(--serif); font-size: clamp(28px, 3.1vw, 52px); color: var(--rose); }
+
+/* ---------- 보안 경고창 3컷 ---------- */
+.vd-warn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 18px); }
+.vd-warn figure { margin: 0; border: 1px solid var(--line); background: var(--cream); padding: 10px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.vd-warn img { width: 100%; height: clamp(118px, 21vh, 205px); object-fit: contain; background: #fff; cursor: zoom-in; border: 1px solid var(--line-soft); }
+.vd-warn figcaption { font-size: clamp(12.5px, 1.04vw, 15.5px); line-height: 1.42; color: var(--ink-soft); word-break: keep-all; }
+.vd-warn figcaption strong { display: block; color: var(--ink); font-size: clamp(13.5px, 1.12vw, 17px); }
+
+/* ---------- 용어 사전 ---------- */
+.vd-gloss { display: flex; flex-direction: column; }
+.vd-gloss__row { display: grid; grid-template-columns: minmax(170px, .85fr) 1.5fr auto; gap: clamp(10px, 1.2vw, 22px); align-items: baseline; padding: clamp(7px, .85vw, 13px) 0; border-bottom: 1px solid var(--line-soft); }
+.vd-gloss__row:first-child { border-top: 1px solid var(--line); }
+.vd-gloss__term { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(19.5px, 1.68vw, 25px); line-height: 1.3; letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; }
+.vd-gloss__desc { font-size: clamp(17.5px, 1.5vw, 22px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+.vd-gloss__ch { font-size: clamp(11px, .92vw, 13.5px); color: var(--muted); white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+
+/* ---------- 링크 버튼 ---------- */
+.vd-linkrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.vd-linkbtn { display: inline-flex; align-items: center; gap: 8px; background: #8e3b46; color: #fff; text-decoration: none; font-weight: 600; font-size: clamp(15px, 1.4vw, 20px); padding: clamp(9px, 1.05vw, 15px) clamp(17px, 1.8vw, 28px); border: 1px solid #8e3b46; transition: opacity .15s; word-break: keep-all; }
+.vd-linkbtn:hover { opacity: .88; }
+.vd-linkbtn--ghost { background: var(--cream); color: var(--ink); border-color: var(--line); }
+.vd-linkbtn--ghost:hover { border-color: var(--ink); opacity: 1; }
+
+/* ---------- 목차 슬라이드 ---------- */
+.vd-toc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, .7vw, 12px); }
+.vd-toc-card { appearance: none; text-align: left; font: inherit; color: var(--ink); background: var(--cream); border: 1px solid var(--line); padding: clamp(7px, .85vw, 15px) clamp(13px, 1.5vw, 22px); display: flex; flex-direction: column; gap: 2px; cursor: pointer; transition: background .16s, border-color .16s; word-break: keep-all; }
+.vd-toc-card:hover { background: #fdf4f6; border-color: rgba(143, 74, 84, 0.45); }
+.vd-toc-card:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.vd-toc-card__num { font-family: var(--serif); font-size: clamp(12.5px, 1.02vw, 15.5px); color: var(--rose); }
+.vd-toc-card strong { font-family: var(--serif); font-weight: 600; font-size: clamp(17px, 1.52vw, 23px); line-height: 1.3; letter-spacing: -0.015em; }
+.vd-toc-card > span:last-child { font-size: clamp(12px, .98vw, 14.5px); color: var(--muted); }
+
+/* ---------- 하단 컨트롤 · 진행 막대 · 크레딧 ---------- */
+.vd-bar { position: absolute; left: 50%; bottom: clamp(10px, 1.7vh, 18px); transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 3px; background: rgba(255, 252, 253, 0.94); border: 1px solid var(--line); padding: 5px 6px; box-shadow: 0 8px 24px -16px rgba(31, 26, 27, 0.45); }
+.vd-bar__btn { appearance: none; border: 1px solid transparent; background: transparent; color: var(--ink); font: inherit; font-size: clamp(12.5px, 1vw, 15px); font-weight: 500; padding: 8px 13px; min-height: 38px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+.vd-bar__btn:hover { background: var(--pink-1); color: var(--rose-deep); }
+.vd-bar__btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+.vd-bar__btn:disabled { opacity: .3; cursor: default; }
+.vd-bar__btn--accent { background: #8e3b46; color: #fff; }
+.vd-bar__btn--accent:hover { background: #7a303b; color: #fff; }
+.vd-bar__sep { width: 1px; height: 20px; background: var(--line); margin: 0 3px; }
+.vd-credit { position: absolute; left: var(--vd-pad-x); bottom: clamp(16px, 2.1vh, 22px); z-index: 40; font-size: clamp(11px, .88vw, 13px); color: var(--muted); white-space: nowrap; border-bottom: 1px solid transparent; }
+.vd-credit:hover { color: var(--rose); border-color: var(--rose); }
+
+/* ---------- 토스트 · 목차 오버레이 · 사진 확대 ---------- */
+.vd-toast { position: absolute; left: 50%; bottom: clamp(62px, 8.6vh, 82px); transform: translate(-50%, 10px); z-index: 45; background: var(--ink); color: #fdf6f4; padding: 9px 18px; font-size: clamp(12.5px, 1.02vw, 15.5px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100% - 40px); text-align: center; }
+.vd-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+.vd-overlay { position: absolute; inset: 0; z-index: 60; background: rgba(31, 26, 27, 0.45); display: none; align-items: center; justify-content: center; padding: 22px; }
+.vd-overlay.is-open { display: flex; }
+.vd-toc-panel { width: min(760px, 100%); max-height: min(84vh, 720px); background: var(--cream); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.vd-toc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.vd-toc-head strong { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+.vd-toc-list { overflow-y: auto; padding: 8px 12px 16px; display: flex; flex-direction: column; }
+.vd-toc-group { font-size: 11.5px; letter-spacing: .1em; color: var(--rose); font-weight: 600; padding: 13px 10px 3px; }
+.vd-toc-item { appearance: none; background: transparent; border: 0; text-align: left; font: inherit; font-size: 14.5px; line-height: 1.4; padding: 7px 10px; cursor: pointer; color: var(--ink); display: flex; align-items: baseline; gap: 8px; word-break: keep-all; }
+.vd-toc-item:hover { background: var(--pink-1); color: var(--rose-deep); }
+.vd-toc-item.is-current { color: var(--rose); font-weight: 600; }
+.vd-tocclose { appearance: none; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font: inherit; font-size: 13px; padding: 6px 14px; cursor: pointer; }
+.vd-tocclose:hover { border-color: var(--ink); }
+
+.vd-zoom { position: absolute; inset: 0; z-index: 70; background: rgba(20, 16, 17, 0.84); display: none; align-items: center; justify-content: center; padding: 22px; }
+.vd-zoom.is-open { display: flex; }
+.vd-zoom__inner { width: min(1100px, 100%); background: var(--cream); border: 1px solid var(--line); padding: 14px; }
+.vd-zoom__inner img { width: 100%; max-height: 78vh; object-fit: contain; background: #fff; display: block; }
+.vd-zoom__bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+
+.vd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 시안 B2 — 글씨 확대에 맞춘 장별 미세 조정(내용 삭제 없음) ---------- */
+#toc .vd-inner { gap: clamp(8px, 1.2vh, 14px); }
+#toc .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#toc .vd-toc-grid { gap: clamp(5px, .55vw, 9px); }
+#toc .vd-toc-card { padding: clamp(4px, .45vw, 8px) clamp(10px, 1.1vw, 16px); }
+#toc .vd-toc-card__num { font-size: clamp(11.5px, .95vw, 14px); }
+#toc .vd-toc-card strong { font-size: clamp(16px, 1.4vw, 21px); }
+#toc .vd-toc-card > span:last-child { font-size: clamp(11.5px, .9vw, 13.5px); }
+#toc .vd-sub { font-size: clamp(14px, 1.1vw, 16px); }
+#s2-3parts .vd-inner { gap: clamp(8px, 1.3vh, 14px); }
+#s2-3parts .vd-title { margin-bottom: 4px; }
+#s2-3parts .vd-tbl { font-size: clamp(16.5px, 1.45vw, 20px); }
+#s2-3parts .vd-tbl th, #s2-3parts .vd-tbl td { padding: clamp(7px, .7vw, 11px) clamp(11px, 1.1vw, 18px); }
+#s2-3parts .vd-quote { padding: clamp(6px, .65vw, 10px) clamp(11px, 1.1vw, 16px); }
+#s2-3parts .vd-promptwrap { padding: clamp(9px, 1vw, 15px) clamp(12px, 1.3vw, 20px); }
+#s2-3parts .vd-prompt { font-size: clamp(14.5px, 1.25vw, 18px); line-height: 1.45; }
+#s2-3parts .vd-copybtn { padding: 6px 16px; }
+#p6 .vd-inner { gap: clamp(10px, 1.5vh, 18px); }
+#p6 .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#s5-rules .vd-inner { gap: clamp(10px, 1.5vh, 18px); }
+#s5-rules .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#s5-rules .vd-rules { gap: clamp(4px, .55vw, 8px); }
+#s5-rules .vd-rule { padding: clamp(6px, .7vw, 11px) clamp(10px, 1.2vw, 18px); }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 960px) {
+  .vd-grid--4, .vd-grid--5, .vd-grid--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vd-diagram { flex-wrap: wrap; }
+  .vd-diagram__box { flex: 1 1 40%; }
+}
+@media (max-width: 720px) {
+  :root { --vd-pad-x: 17px; --vd-pad-top: 52px; --vd-pad-bottom: 100px; --vd-safe-top: 48px; --vd-safe-bottom: 82px; }
+  .vd-slide { align-items: flex-start; }
+  .vd-inner { justify-content: flex-start; gap: 12px; }
+  .vd-kicker { font-size: 11.5px; letter-spacing: .1em; }
+  .vd-title { font-size: clamp(24px, 6.6vw, 34px); }
+  .vd-punch { font-size: clamp(24px, 6.4vw, 34px); }
+  .vd-lead { font-size: clamp(15px, 4.1vw, 18.5px); }
+  .vd-cover-title { font-size: clamp(40px, 12vw, 60px); }
+  .vd-cover-quote { font-size: clamp(17px, 4.6vw, 23px); }
+  .vd-grid--2, .vd-grid--3, .vd-grid--4, .vd-grid--5, .vd-grid--6 { grid-template-columns: 1fr; }
+  .vd-card { padding: 12px 14px; }
+  .vd-card h3 { font-size: clamp(17px, 4.5vw, 21px); }
+  .vd-card p { font-size: clamp(14px, 3.8vw, 17px); }
+  .vd-tbl { font-size: clamp(12px, 3.3vw, 14.5px); }
+  .vd-tbl th, .vd-tbl td { padding: 6px 8px; }
+  .vd-flow { flex-direction: column; }
+  .vd-flow__arrow { transform: rotate(90deg); align-self: center; font-size: 20px; }
+  .vd-flow__step h3 { font-size: clamp(15px, 4vw, 18px); }
+  .vd-flow__step p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-diagram { flex-direction: column; }
+  .vd-diagram__op { align-self: center; }
+  .vd-diagram__big { font-size: clamp(24px, 7vw, 34px); }
+  .vd-vs { flex-direction: column; }
+  .vd-vs__arrow { transform: rotate(90deg); align-self: center; }
+  .vd-vs__item strong { font-size: clamp(18px, 5vw, 24px); }
+  .vd-warn { grid-template-columns: 1fr; }
+  .vd-warn img { height: auto; max-height: 180px; }
+  .vd-toc-grid { grid-template-columns: 1fr; }
+  .vd-check--2 { grid-template-columns: 1fr; }
+  .vd-gloss__row { grid-template-columns: 1fr auto; gap: 2px 10px; }
+  .vd-gloss__desc { grid-column: 1 / -1; font-size: clamp(13.5px, 3.7vw, 16px); }
+  .vd-gloss__term { font-size: clamp(15.5px, 4.2vw, 19px); }
+  .vd-prompt { font-size: clamp(13.5px, 3.7vw, 16.5px); line-height: 1.55; }
+  .vd-promptwrap--light .vd-prompt { font-size: clamp(13px, 3.6vw, 16px); }
+  .vd-copybtn { font-size: 14px; padding: 8px 16px; }
+  .vd-hint { display: none; }
+  .vd-numlist strong { font-size: clamp(14.5px, 3.9vw, 17.5px); }
+  .vd-numlist p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-rule h3 { font-size: clamp(14.5px, 3.9vw, 17.5px); }
+  .vd-rule p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-quote { font-size: clamp(13.5px, 3.7vw, 16px); }
+  .vd-bigquote p { font-size: clamp(19px, 5.2vw, 24px); }
+  .vd-bar { bottom: 26px; padding: 4px; gap: 1px; max-width: calc(100% - 16px); }
+  .vd-bar__btn { padding: 7px 9px; font-size: 12.5px; min-height: 36px; }
+  .vd-credit { left: 0; right: 0; bottom: 6px; text-align: center; font-size: 10.5px; }
+  .vd-toast { bottom: 78px; }
+  .vd-chips--4 { flex-wrap: wrap; }
+  .vd-chips--4 .vd-chip { flex: 1 1 42%; }
+}
+
+/* =====================================================================
+   동국대 실습 준비 덱 (GitHub · Vercel) — 추가 보정
+   ===================================================================== */
+.vd-promptwrap .vd-tag,
+.vd-promptwrap .vd-tag--rose { color: #f6d3d9; border-color: rgba(246, 211, 217, 0.58); background: rgba(246, 211, 217, 0.10); }
+.vd-promptwrap .vd-card__label { color: #e9c9cf; }
+.vd-promptwrap__head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.vd-inner { gap: clamp(10px, 1.75vh, 19px); }
+.vd-cover-badge { margin: 0; align-self: flex-start; display: inline-flex; align-items: center; padding: 6px 16px; font-size: clamp(14px, 1.2vw, 18px); font-weight: 700; letter-spacing: -.01em; color: var(--rose-deep); background: #fdf4f6; border: 1px solid rgba(143, 74, 84, 0.45); border-left: 4px solid var(--rose); word-break: keep-all; }
+.vd-copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.vd-copyrow .vd-copybtn { padding: clamp(7px, .8vw, 11px) clamp(14px, 1.5vw, 22px); font-size: clamp(13.5px, 1.1vw, 17px); }
+
+/* 카드 묶음 — 글자가 너무 커지지 않게 */
+.dg-cards .vd-card { padding: clamp(10px, 1.1vw, 17px) clamp(12px, 1.3vw, 20px); gap: 4px; }
+.dg-cards .vd-card__label { font-size: clamp(11.5px, .95vw, 14px); letter-spacing: .04em; color: var(--rose-deep); font-weight: 700; }
+.dg-cards .vd-card h3 { font-size: clamp(17px, 1.45vw, 22px); }
+.dg-cards .vd-card p { font-size: clamp(15.5px, 1.3vw, 19.5px); line-height: 1.5; }
+.dg-stack { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 14px); min-width: 0; }
+
+/* 그림 + 설명 2칸 */
+.dg-two { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: clamp(10px, 1.3vw, 22px); align-items: start; }
+.dg-two__main, .dg-two__side { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 14px); min-width: 0; }
+.dg-fig { margin: 0 auto; width: fit-content; max-width: 100%; border: 1px solid var(--line); background: var(--cream); padding: clamp(5px, .6vw, 9px); display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.dg-fig img { display: block; margin: 0 auto; width: auto; max-width: 100%; height: auto; max-height: 44vh; cursor: zoom-in; background: #fff; border: 1px solid var(--line-soft); }
+.dg-fig figcaption { font-size: clamp(12px, .98vw, 14.5px); line-height: 1.42; color: var(--ink-soft); word-break: keep-all; }
+.dg-fig figcaption strong { color: var(--ink); }
+
+/* 영어 단어 뜻 목록 */
+.dg-terms { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .7vh, 9px); }
+.dg-terms li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 9px; border-left: 3px solid var(--rose); border-top: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); background: var(--cream); padding: clamp(6px, .75vh, 10px) clamp(9px, .95vw, 14px); word-break: keep-all; }
+.dg-term__en { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(12.5px, 1.02vw, 15.5px); font-weight: 700; color: var(--rose-deep); white-space: nowrap; }
+.dg-term__ko { font-size: clamp(14.5px, 1.18vw, 18px); font-weight: 700; color: var(--ink); }
+.dg-term__detail { grid-column: 1 / -1; margin-top: 1px; font-size: clamp(13px, 1.02vw, 15.5px); line-height: 1.45; color: var(--ink-soft); }
+
+/* 코드/프롬프트 상자 — 코드는 조금 작게 */
+.dg-prompt--code { padding: clamp(9px, 1vw, 14px) clamp(11px, 1.2vw, 18px); }
+.dg-prompt--code .vd-prompt { font-size: clamp(11.5px, .96vw, 14.5px); line-height: 1.42; }
+
+.dg-tbl { font-size: clamp(15px, 1.28vw, 19px); }
+.dg-tbl th, .dg-tbl td { padding: clamp(7px, .75vw, 12px) clamp(10px, 1.05vw, 17px); }
+
+@media (max-width: 900px) {
+  .dg-two { grid-template-columns: 1fr; }
+  .dg-fig img { max-height: none; }
+}
+@media (max-width: 720px) {
+  .dg-cards .vd-card p { font-size: clamp(15px, 3.9vw, 17px); }
+  .dg-cards .vd-card h3 { font-size: clamp(16.5px, 4.3vw, 20px); }
+  .dg-term__en { font-size: clamp(12px, 3.2vw, 14.5px); }
+  .dg-term__ko { font-size: clamp(14.5px, 3.8vw, 17px); }
+  .dg-term__detail { font-size: clamp(13px, 3.45vw, 15.5px); }
+  .dg-tbl { font-size: clamp(12.5px, 3.3vw, 14.5px); }
+  .dg-tbl th, .dg-tbl td { padding: 6px 8px; }
+  .dg-prompt--code .vd-prompt { font-size: clamp(11.5px, 3vw, 13.5px); }
+}
+
+/* =====================================================================
+   Supabase 덱 추가 — 목차 카드(강의 덱과 동일) · 밝은 상자 라벨 대비 보정
+   ===================================================================== */
+.vd-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); }
+.vd-step { appearance: none; text-align: left; font: inherit; color: var(--ink); background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--rose); padding: clamp(12px, 1.5vw, 24px) clamp(14px, 1.7vw, 28px); display: flex; flex-direction: column; gap: clamp(3px, .4vw, 7px); cursor: pointer; transition: background .16s, border-color .16s; word-break: keep-all; min-width: 0; }
+.vd-step:hover { background: #fdf4f6; border-color: rgba(143, 74, 84, 0.45); border-left-color: var(--rose-deep); }
+.vd-step:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.vd-step__num { font-family: var(--serif); font-size: clamp(13px, 1.05vw, 16px); font-weight: 700; letter-spacing: .06em; color: var(--rose); }
+.vd-step strong { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(21px, 1.95vw, 32px); line-height: 1.25; letter-spacing: -0.025em; }
+.vd-step > span:last-child { font-size: clamp(14px, 1.18vw, 18px); line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 720px) {
+  .vd-steps { grid-template-columns: 1fr; gap: 9px; }
+  .vd-step { padding: 10px 12px 10px 14px; gap: 1px; }
+  .vd-step__num { font-size: 11.5px; }
+  .vd-step strong { font-size: clamp(18px, 5.2vw, 24px); }
+  .vd-step > span:last-child { font-size: clamp(12.5px, 3.4vw, 14.5px); }
+}
+.vd-promptwrap--light .vd-tag--rose { color: var(--rose-deep); border-color: rgba(143, 74, 84, 0.38); background: #fdf4f6; }
+.vd-promptwrap .vd-feedback { color: #a8e6c4; }
+
+</style>
+<link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=20261222c">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261222c">
+</head>
+<body data-page-id="dongguk">
+<main>
+<section class="gate" data-apps-gate>
+    <div class="gate__card">
+      <span class="gate__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      <span class="eyebrow">11-3 — Dongguk · Supabase 가입</span>
+      <h1 class="gate__title">동국대 강의 · Supabase 가입 · DB 만들기</h1>
+      <p class="gate__desc">실습 준비 3 — Supabase 가입과 데이터베이스 만들기 슬라이드입니다. 앱과 도구와 같은 진입 코드를 사용합니다.</p>
+      <form class="gate__form">
+        <div class="field">
+          <label class="field__label" for="appsPw">진입 코드</label>
+          <input id="appsPw" type="password" autocomplete="off" placeholder="진입 코드를 입력해 주세요">
+        </div>
+        <span class="gate__err" role="status"></span>
+        <button class="btn btn--block" type="submit">발표자료 열기</button>
+      </form>
+      <span class="gate__hint">앱과 도구에서 먼저 열었다면 다시 입력하지 않아도 됩니다.</span>
+    </div>
+  </section>
+
+  <div data-apps-content hidden>
+    <div class="vd-deck" id="vdDeck" role="region" aria-label="동국대 강의 · Supabase 가입 · DB 만들기 발표 슬라이드">
+      <div class="vd-progress" aria-hidden="true"><span class="vd-progress__bar" id="vdProgressBar"></span></div>
+
+      <div class="vd-topbar">
+        <a class="vd-back" href="dongguk.html">← 동국대 강의</a>
+        <span class="vd-hint"><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>F</kbd> 전체화면 · <kbd>Home</kbd> 처음 · <kbd>End</kbd> 끝</span>
+      </div>
+
+
+      <section class="vd-slide vd-slide--cover is-active" id="cover" data-group="표지" data-title="표지 — Supabase 가입 · DB 만들기">
+        <div class="vd-inner">
+          <p class="vd-kicker">DONGGUK · 실습 준비 3</p>
+          <p class="vd-cover-badge">눈으로 따라 하기 · 2026-12-24 기준</p>
+          <h1 class="vd-cover-title">Supabase 가입<br>DB 만들기</h1>
+          <p class="vd-cover-quote">“0원으로 내 웹앱에 진짜 데이터 창고를 붙입니다”</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="toc" data-group="목차" data-title="목차 — 오늘 흐름 한눈에 보기" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">목차</p>
+          <h2 class="vd-title">오늘의 흐름 — 여섯 걸음</h2>
+          <p class="vd-lead">GitHub(집) → Vercel(간판) → Supabase(장부). 앞에서 만든 웹앱에 <strong>진짜 데이터 창고</strong>를 붙입니다.</p>
+          <div class="vd-steps">
+            <button class="vd-step" type="button" data-vd-go="why"><span class="vd-step__num">01</span><strong>먼저 알기</strong><span>Supabase가 뭔지, 무료 범위와 0원 안전 약속</span></button>
+            <button class="vd-step" type="button" data-vd-go="signup"><span class="vd-step__num">02</span><strong>가입하기</strong><span>GitHub로 가입 → 승인 → 조직 만들기</span></button>
+            <button class="vd-step" type="button" data-vd-go="project"><span class="vd-step__num">03</span><strong>프로젝트 · 키</strong><span>서울 리전으로 새 프로젝트 → 메뉴 지도 → API 키</span></button>
+            <button class="vd-step" type="button" data-vd-go="table"><span class="vd-step__num">04</span><strong>표와 잠금</strong><span>첫 표 만들기, RLS로 개인정보 잠그기</span></button>
+            <button class="vd-step" type="button" data-vd-go="vercel"><span class="vd-step__num">05</span><strong>Vercel과 잇기</strong><span>환경변수 넣고 Redeploy, 비밀값 주의</span></button>
+            <button class="vd-step" type="button" data-vd-go="issues"><span class="vd-step__num">06</span><strong>막히면 · 완료</strong><span>자주 막히는 4가지, AI 도움 프롬프트, 점검표</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="why" data-group="먼저 알기" data-title="Supabase가 뭔가요? — 창고 + 기본 서버" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">먼저 알기 ①</p>
+          <h2 class="vd-title">Supabase가 뭔가요? — ‘창고 + 기본 서버’</h2>
+          <p class="vd-lead">구글 시트는 간단하지만 금세 아쉬워집니다. <strong>Supabase(수파베이스)</strong>는 내 웹앱에 바로 붙이는 진짜 데이터 창고입니다.</p>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl dg-tbl">
+              <thead><tr><th style="width:16%">구분</th><th>구글 시트 + Apps Script</th><th>Supabase (수파베이스)</th></tr></thead>
+              <tbody>
+                <tr><th>무엇인가</th><td>구글 시트(표) + 붙이는 코드</td><td><strong>진짜 데이터베이스(Postgres) + 기본 서버</strong></td></tr>
+                <tr><th>회원·로그인</th><td>직접 만들어야 함</td><td><strong>Authentication</strong>(회원 관리)이 기본 내장</td></tr>
+                <tr><th>여러 명 동시에</th><td>느려지거나 잠길 수 있음</td><td>수천 명 접속을 위해 설계</td></tr>
+                <tr><th>잠금(보안)</th><td>시트 공유 설정에 의존</td><td><strong>RLS</strong>로 줄(row)마다 잠금</td></tr>
+                <tr><th>비용</th><td>구글 계정이면 무료</td><td>Free 플랜 <strong>0원</strong> (한도 있음)</td></tr>
+                <tr><th>언제 쓰나</th><td>작은 설문·명단을 빨리</td><td>방문자·회원이 늘고 데이터가 쌓일 때</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-quote"><strong>한 줄로</strong> — 구글 시트는 <strong>공책</strong>, Supabase는 <strong>잠금 금고가 딸린 자동 창고</strong>. 오늘 이 창고를 만들고, 앞에서 만든 Vercel 앱에 연결합니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="free" data-group="먼저 알기" data-title="무료 플랜 범위 &amp; 0원 안전 약속" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">먼저 알기 ②</p>
+          <h2 class="vd-title">무료 플랜 범위 &amp; 0원 안전 약속</h2>
+          <p class="vd-lead">Supabase <strong>Free 플랜은 0달러</strong>. 공식 요금표 기준(2026-12-24 확인)으로 무엇이 되고 무엇이 안 되는지 먼저 봅니다.</p>
+          <div class="vd-grid vd-grid--3 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">무료로 되는 것</span><p>활성 프로젝트 <strong>2개</strong> · DB <strong>500 MB</strong>/프로젝트 · 한 달 활성 사용자 <strong>5만 명</strong> · 파일 <strong>1 GB</strong> · API 요청 <strong>무제한</strong> · 송신 5 GB</p></div>
+            <div class="vd-card"><span class="vd-card__label">돈이 드는 것</span><p>Pro <strong>$25/월</strong>부터 · Free는 <strong>자동 백업 없음</strong> · 로그 보관 1일 · 이메일 지원 없음(커뮤니티 지원)</p></div>
+            <div class="vd-card"><span class="vd-card__label">카드 등록</span><p>Free 플랜은 <strong>카드 등록 없이</strong> 시작합니다. 직접 업그레이드하지 않는 한 청구되지 않습니다.</p></div>
+          </div>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">7일 미사용 일시정지 (Paused)</span><p>Free 프로젝트는 <strong>7일 동안 활동이 적으면</strong> 자동으로 멈춥니다. 데이터는 그대로 남고, 대시보드 <strong>Resume project</strong>(다시 시작)를 누르면 원래대로 돌아옵니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">멈추기 전에 알려 줍니다</span><p>멈추기 약 <strong>1주 전 경고 메일</strong>과 멈춘 뒤 확인 메일이 옵니다. 대시보드를 열어 보거나 앱에서 API를 한 번 부르면 활동으로 쳐서 계속 살아 있습니다.</p></div>
+          </div>
+          <p class="vd-quote"><strong>0원 안전 약속</strong> — 멈춘 프로젝트는 <strong>1년 안에</strong> 대시보드에서 다시 살릴 수 있습니다. 그 뒤에는 새 프로젝트로 옮겨야 해요. Pro 요금제는 자동으로 멈추지 않지만, 직접 바꾸지 않으면 절대 Pro로 올라가지 않습니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="signup" data-group="가입하기" data-title="Supabase 가입 ① — Start your project → Continue with GitHub" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">Supabase 가입 ①</p>
+          <h2 class="vd-title">회원가입 — Start your project → Continue with GitHub</h2>
+          <p class="vd-lead">주소: <strong>supabase.com</strong> → 오른쪽 위 <strong>Start your project</strong>(프로젝트 시작하기)</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+              <figure class="dg-fig"><img src="assets/dongguk-setup/supabase-01.png" alt="Supabase 시작 화면에서 Continue with GitHub, ChatGPT·Claude, 이메일 가입 버튼에 번호 1~3이 붙은 재현 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 1 · Get started</strong> — ① Continue with GitHub(추천) ② ChatGPT·Claude ③ 이메일 가입. 그림을 눌러 크게 볼 수 있어요.</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+              <ul class="dg-terms">
+                <li><span class="dg-term__en">Start your project</span><span class="dg-term__ko">프로젝트 시작하기</span><span class="dg-term__detail">첫 화면의 가입·로그인 버튼. 누르면 sign-up 화면이 열립니다.</span></li>
+                <li><span class="dg-term__en">Continue with GitHub</span><span class="dg-term__ko">GitHub로 계속 — 추천</span><span class="dg-term__detail">앞 장에서 만든 GitHub 계정 그대로 씁니다. 새 비밀번호를 또 만들지 않아도 돼요.</span></li>
+                <li><span class="dg-term__en">Continue with ChatGPT · Claude</span><span class="dg-term__ko">ChatGPT·Claude 계정으로 계속</span><span class="dg-term__detail">수업에서는 쓰지 않습니다. 어떤 방법이든 Supabase 결과는 같아요.</span></li>
+                <li><span class="dg-term__en">Sign in</span><span class="dg-term__ko">로그인</span><span class="dg-term__detail">이미 계정이 있을 때. 가입할 때는 누르지 마세요.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="auth" data-group="가입하기" data-title="GitHub 계정 연결 승인 — Authorize supabase" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">Supabase 가입 ②</p>
+          <h2 class="vd-title">GitHub 계정 연결 승인 — Authorize supabase</h2>
+          <p class="vd-lead">GitHub로 계속을 누르면 <strong>내 GitHub 계정을 Supabase에 연결해도 되는지</strong> 묻는 화면이 나옵니다.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+              <figure class="dg-fig"><img src="assets/dongguk-setup/supabase-02.png" alt="GitHub Authorize supabase 화면에서 권한 목록과 초록 Authorize supabase 버튼, 주소창에 번호 1~3이 붙은 재현 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 2 · Authorize supabase</strong> — ① Authorize supabase(허용) ② 무엇을 허용하는지 읽기 ③ 주소가 github.com 인지 확인</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+              <ul class="dg-terms">
+                <li><span class="dg-term__en">Authorize supabase</span><span class="dg-term__ko">Supabase에 내 GitHub 계정 연결 허용</span><span class="dg-term__detail">초록 버튼. 누르면 Supabase 가입이 끝나고 대시보드로 넘어갑니다.</span></li>
+                <li><span class="dg-term__en">Read your email address</span><span class="dg-term__ko">이메일 주소 읽기</span><span class="dg-term__detail">Supabase 회원 정보를 만들기 위해 이메일·계정 이름만 읽습니다.</span></li>
+                <li><span class="dg-term__en">Cancel</span><span class="dg-term__ko">취소</span><span class="dg-term__detail">허용하기 불안하거나 화면이 이상하면 누르세요.</span></li>
+              </ul>
+              <div class="dg-stack">
+                <div class="vd-card vd-card--accent"><span class="vd-card__label">누르기 전에 확인</span><p>주소창이 <strong>github.com</strong>, 제목이 <strong>Authorize supabase</strong> 인지 보세요. 내 저장소 코드를 고치거나 올리는 권한이 보이면 잠시 멈추고 무엇인지 확인하세요.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="org" data-group="가입하기" data-title="조직(Organization) 만들기 — Name · Personal · Free" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">Supabase 가입 ③</p>
+          <h2 class="vd-title">조직(Organization) 만들기 — 내 프로젝트를 담을 ‘큰 서랍’</h2>
+          <p class="vd-lead">가입 직후 처음 한 번만 만듭니다. <strong>Organization = 프로젝트·요금제를 담는 큰 서랍</strong>.</p>
+          <div class="vd-grid vd-grid--3 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">Name = 조직 이름</span><p>예: <span class="vd-code">my-project-org</span> · <span class="vd-code">my-web-id-lab</span><br>나중에 바꿀 수 있어요.</p></div>
+            <div class="vd-card"><span class="vd-card__label">Type = 종류</span><p>개인은 <strong>Personal</strong>(개인) 그대로. 회사·학교 공용 계정은 기관 담당자 안내를 따르세요.</p></div>
+            <div class="vd-card"><span class="vd-card__label">Plan = 요금제</span><p><strong>Free</strong>(무료) 그대로 두고 <strong>Create organization</strong>(조직 만들기)을 누릅니다.</p></div>
+          </div>
+          <p class="vd-quote"><strong>순서</strong> — ① Name에 영문 이름 적기 ② Type은 Personal ③ Plan은 Free → <strong>Create organization</strong>. 다음 화면에서 <strong>New project</strong>를 누르면 프로젝트 만들기가 시작됩니다.</p>
+          <p class="vd-quote"><strong>왜 필요한가요?</strong> — Supabase는 프로젝트·요금제·멤버를 모두 Organization 단위로 묶습니다. Free 플랜은 <strong>활성 프로젝트 2개</strong>까지이고, 멈춘(Paused) 프로젝트는 그 수에 세지 않습니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="project" data-group="프로젝트 만들기" data-title="새 프로젝트 만들기 — 이름 · DB 비밀번호 · 서울 리전" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">프로젝트 만들기 ①</p>
+          <h2 class="vd-title">새 프로젝트 만들기 — 이름 · DB 비밀번호 · 서울 리전</h2>
+          <p class="vd-lead">New project 화면의 칸은 네 개면 됩니다. <strong>Project name · Database Password · Region · Pricing Plan</strong>.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+              <figure class="dg-fig"><img src="assets/dongguk-setup/supabase-03.png" alt="Create a new project 화면에서 Project name, Database Password, Region Northeast Asia Seoul, Free 플랜에 번호 1~4가 붙은 재현 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 3 · Create a new project</strong> — ① Project name ② Database Password ③ Region: Northeast Asia (Seoul) ④ Free 플랜</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+              <ul class="dg-terms">
+                <li><span class="dg-term__en">Project name</span><span class="dg-term__ko">프로젝트 이름</span><span class="dg-term__detail">영문 소문자·숫자·하이픈. 예: my-first-db. 나중에 바꿀 수 있어요.</span></li>
+                <li><span class="dg-term__en">Database Password</span><span class="dg-term__ko">DB 비밀번호</span><span class="dg-term__detail">다시 보여 주지 않습니다. 비밀번호 관리자·종이에만 보관 — 채팅·GitHub에 적지 말 것.</span></li>
+                <li><span class="dg-term__en">Generate a password</span><span class="dg-term__ko">비밀번호 자동 만들기</span><span class="dg-term__detail">누르면 채워 줍니다. 만든 뒤 꼭 복사해 따로 보관하세요.</span></li>
+                <li><span class="dg-term__en">Region</span><span class="dg-term__ko">데이터 저장 지역 — Northeast Asia (Seoul)</span><span class="dg-term__detail">만든 뒤에는 리전을 바꿀 수 없습니다. 옮기려면 새 프로젝트로 이사해야 해요.</span></li>
+                <li><span class="dg-term__en">Create new project</span><span class="dg-term__ko">새 프로젝트 만들기</span><span class="dg-term__detail">누르고 1~2분 기다립니다. 창을 닫지 마세요.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="menu" data-group="프로젝트 만들기" data-title="생성 대기 &amp; 첫 화면 메뉴 지도" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">프로젝트 만들기 ②</p>
+          <h2 class="vd-title">생성 대기 &amp; 첫 화면 메뉴 지도</h2>
+          <p class="vd-lead">만드는 데 보통 <strong>1~2분</strong>. “Setting up project…”가 끝나고 <strong>Project Overview</strong>가 열리면 다 된 것입니다.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+              <figure class="dg-fig"><img src="assets/dongguk-setup/supabase-04.png" alt="Supabase 프로젝트 첫 화면 왼쪽 메뉴 Project Overview, Table Editor, SQL Editor, Authentication, Project Settings에 번호 1~5가 붙은 재현 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 4 · 프로젝트 첫 화면</strong> — 왼쪽 메뉴 다섯 곳만 알면 됩니다(①~⑤). 그림을 눌러 크게 볼 수 있어요.</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+              <ul class="dg-terms">
+                <li><span class="dg-term__en">Project Overview</span><span class="dg-term__ko">프로젝트 첫 화면</span><span class="dg-term__detail">상태(Healthy·Active)와 리전을 봅니다.</span></li>
+                <li><span class="dg-term__en">Table Editor</span><span class="dg-term__ko">표 편집기</span><span class="dg-term__detail">엑셀처럼 표를 눈으로 보고 고칩니다. 표를 만들면 RLS가 자동으로 켜져요.</span></li>
+                <li><span class="dg-term__en">SQL Editor</span><span class="dg-term__ko">SQL 편집기</span><span class="dg-term__detail">AI가 준 SQL을 붙여 넣고 <strong>Run</strong>(실행). SQL로 만든 표는 RLS를 직접 켭니다.</span></li>
+                <li><span class="dg-term__en">Authentication</span><span class="dg-term__ko">회원·로그인 관리</span><span class="dg-term__detail">회원 가입·로그인을 붙일 때. 지금은 안 봐도 돼요.</span></li>
+                <li><span class="dg-term__en">Project Settings</span><span class="dg-term__ko">프로젝트 설정</span><span class="dg-term__detail">안에 <strong>API Keys</strong>가 있습니다(다음 장).</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="keys" data-group="프로젝트 만들기" data-title="API 키 확인과 구분 — Project URL · Publishable · Secret" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">프로젝트 만들기 ③</p>
+          <h2 class="vd-title">API 키 확인과 구분 — Project URL · Publishable · Secret</h2>
+          <p class="vd-lead">위치: <strong>Project Settings → API Keys</strong> (또는 <strong>Connect</strong> 버튼) — <strong>Publishable=대문 열쇠 · Secret=마스터 키</strong>.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+              <figure class="dg-fig"><img src="assets/dongguk-setup/supabase-05.png" alt="Supabase Project Settings API Keys 화면에서 Project URL, Publishable key, Secret key, Legacy anon·service_role에 번호 1~4가 붙은 재현 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 5 · Settings › API Keys</strong> — ① Project URL ② Publishable 키 ③ Secret 키 ④ 옛 anon·service_role</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+              <ul class="dg-terms">
+                <li><span class="dg-term__en">Project URL</span><span class="dg-term__ko">내 데이터 창고 주소</span><span class="dg-term__detail">예: https://your-project.supabase.co — 프로젝트마다 다릅니다.</span></li>
+                <li><span class="dg-term__en">Publishable key</span><span class="dg-term__ko">공개 키 (sb_publishable_…)</span><span class="dg-term__detail">웹페이지·앱에 넣어도 됩니다. 권한이 낮고 RLS가 허락한 줄만 보입니다.</span></li>
+                <li><span class="dg-term__en">Secret key</span><span class="dg-term__ko">비밀 키 (sb_secret_…)</span><span class="dg-term__detail">RLS를 통째로 지나갑니다. Vercel 환경변수(서버)에만 — 브라우저·GitHub 금지.</span></li>
+                <li><span class="dg-term__en">anon · service_role</span><span class="dg-term__ko">옛 이름 (eyJ… 긴 키)</span><span class="dg-term__detail">2027년 초에 없어집니다. 새 프로젝트는 publishable·secret를 씁니다.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="table" data-group="표 만들기와 잠금" data-title="첫 표(Table) 만들기 — Table Editor 또는 SQL Editor" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">표 만들기 ①</p>
+          <h2 class="vd-title">첫 표 만들기 — Table Editor, 또는 AI가 준 SQL로</h2>
+          <p class="vd-lead">표 이름은 영문 소문자·밑줄만. 예시로 <strong>공지 표 notices</strong>를 만듭니다.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+              <p class="vd-sub">Table Editor = 표 편집기 · New table = 새 표 · Add column = 열 추가 · Save = 저장 · SQL Editor = SQL 편집기 · Run = 실행</p>
+              <ol class="vd-check">
+                <li><span class="vd-check__n">1</span><span><strong>Table Editor</strong> → <strong>New table</strong>(새 표) → 이름 <span class="vd-code">notices</span></span></li>
+                <li><span class="vd-check__n">2</span><span><strong>Add column</strong>(열 추가): <span class="vd-code">title</span> · <span class="vd-code">body</span>, 둘 다 <strong>text</strong>형</span></li>
+                <li><span class="vd-check__n">3</span><span><strong>Save</strong>. 이렇게 표 편집기로 만들면 <strong>RLS가 자동으로 켜집니다</strong></span></li>
+                <li><span class="vd-check__n">4</span><span>아니면 <strong>SQL Editor</strong> → <strong>New query</strong> → 오른쪽 SQL 붙여 넣기 → <strong>Run</strong>(실행)</span></li>
+                <li><span class="vd-check__n">5</span><span>SQL로 만들면 <strong>RLS를 직접 켜야</strong> 합니다 — 아래 SQL에 그 줄이 들어 있어요</span></li>
+              </ol>
+              <p class="vd-quote"><strong>예시 SQL이 하는 일</strong> — 표 만들기 + RLS 켜기 + <strong>읽기만</strong> 공개. 쓰기(insert) 정책은 일부러 넣지 않았습니다. 쓰기는 Vercel 서버에서 Secret 키로만 합니다.</p>
+            </div>
+            <div class="dg-two__side">
+              <div class="vd-promptwrap dg-prompt dg-prompt--code">
+                <div class="vd-promptwrap__head"><span class="vd-tag vd-tag--rose">SQL Editor에 그대로 붙여 넣기</span></div>
+                <pre class="vd-prompt" id="sql-notices">create table public.notices (
+  id bigint generated always as identity primary key,
+  title text not null,
+  body text not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.notices enable row level security;
+
+create policy "누구나 공지 읽기"
+on public.notices for select
+to anon, authenticated
+using (true);</pre>
+              </div>
+              <div class="vd-copyrow">
+                <button class="vd-copybtn" type="button" data-vd-copy="#sql-notices">복사</button>
+                <span class="vd-feedback" role="status"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="rls" data-group="표 만들기와 잠금" data-title="RLS(행 수준 보안)와 Unrestricted 경고 이해하기" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">표 만들기 ②</p>
+          <h2 class="vd-title">RLS(행 수준 보안) — 표마다 ‘누가 어느 줄까지 보나’ 규칙</h2>
+          <p class="vd-lead"><strong>RLS</strong> = Row Level Security(행 수준 보안). 표 전체가 아니라 <strong>줄 하나하나</strong>를 누가 읽고 쓸지 잠그는 규칙입니다.</p>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">Unrestricted 배지가 보이면</span><p>RLS가 꺼졌거나 정책이 없다는 <strong>경고 표시</strong>. Publishable 키를 가진 누구나 그 표의 <strong>모든 줄을 읽고 쓸 수 있습니다</strong>.</p></div>
+            <div class="vd-card"><span class="vd-card__label">왜 꼭 잠그나요?</span><p>Publishable 키는 웹페이지에 그대로 보입니다. 키를 숨길 수 없으니 잠금은 <strong>DB 안(RLS)</strong>에서 겁니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">규칙이 없으면 어떻게 되나요?</span><p>RLS를 켜고 정책을 만들기 전까지 API로는 <strong>아무 줄도 안 보입니다</strong>(잠긴 문). SQL Editor는 소유자 권한이라 다 보여요 — 헷갈리지 마세요.</p></div>
+            <div class="vd-card"><span class="vd-card__label">어디서 보나요?</span><p>Table Editor에서 표 이름 옆 <span class="vd-code">Unrestricted</span> 배지를 누르거나, Policies(정책)에서 규칙을 추가합니다. SQL로 켜려면 <span class="vd-code">alter table notices enable row level security;</span></p></div>
+          </div>
+          <p class="vd-quote"><strong>쉬운 비유</strong> — 공개 키는 <strong>건물 정문 열쇠</strong>, RLS는 <strong>층별·방별 잠금</strong>. 개인정보(전화번호·주민등록번호·명단) 표는 반드시 RLS로 잠그고, 운영자만 읽을 수 있게 정책을 씁니다. 정책과 함께 <strong>grant</strong>(권한)도 확인하세요.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="vercel" data-group="Vercel과 잇기" data-title="Vercel과 연결하기 — Environment Variables + Redeploy" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">Vercel과 잇기 ①</p>
+          <h2 class="vd-title">Vercel과 연결하기 — Environment Variables → Redeploy</h2>
+          <p class="vd-lead">내 앱이 Supabase를 부르려면 <strong>주소와 키</strong>를 Vercel에 넣어 줍니다. 코드에 직접 적지 말고 <strong>환경변수</strong>에요.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+              <figure class="dg-fig"><img src="assets/dongguk-setup/supabase-06.png" alt="Vercel Environment Variables에 Supabase 키와 PII_KEY를 넣고 Deployments에서 Redeploy하는 흐름도" data-vd-zoom loading="lazy"><figcaption><strong>그림 6 · Environment Variables → Redeploy</strong> — ① 키 이름·값 넣기 ② Secret 키는 서버용 ③ 최신 배포의 ⋯ ④ Redeploy(필수)</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+              <ol class="vd-check">
+                <li><span class="vd-check__n">1</span><span>Vercel → 내 프로젝트 → <strong>Settings</strong> → <strong>Environment Variables</strong>(환경 변수)</span></li>
+                <li><span class="vd-check__n">2</span><span>이름(Name)·값(Value) 입력 — 예 <span class="vd-code">NEXT_PUBLIC_SUPABASE_URL</span> · <span class="vd-code">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</span> · (서버용) <span class="vd-code">SUPABASE_SECRET_KEY</span></span></li>
+                <li><span class="vd-check__n">3</span><span>Environment(환경)는 <strong>Production·Preview·Development</strong> 모두 체크 → <strong>Save</strong></span></li>
+                <li><span class="vd-check__n">4</span><span><strong>Deployments</strong> → 맨 위 최신 배포 → <strong>⋯</strong> → <strong>Redeploy</strong> — <strong>필수!</strong></span></li>
+              </ol>
+              <p class="vd-quote"><strong>왜 Redeploy인가요?</strong> 공식 문서: 환경변수 변경은 <strong>새 배포에만</strong> 적용되고 기존 배포는 옛 값을 그대로 씁니다. Save만 하면 앱은 계속 “키가 없다”며 500 오류를 냅니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="secrets" data-group="Vercel과 잇기" data-title="절대 GitHub에 올리면 안 되는 3가지 &amp; .env.local · PII_KEY" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">Vercel과 잇기 ② · 꼭 지킬 것</p>
+          <h2 class="vd-title">GitHub에 절대 올리면 안 되는 3가지 — .env.local · 키 · 개인정보</h2>
+          <p class="vd-lead">비밀값은 코드가 아니라 <strong>Vercel 환경변수</strong>에만. 공개 저장소는 봇이 몇 분 안에 주워 갑니다.</p>
+          <div class="vd-grid vd-grid--3 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">① .env.local (비밀값 파일)</span><p>API 키·비밀번호를 적는 파일. <span class="vd-code">.gitignore</span>에 <span class="vd-code">.env</span>를 적어 Git이 못 올리게 합니다. 실수로 올렸다면 키를 폐기·재발급하고 기록을 정리하세요.</p></div>
+            <div class="vd-card"><span class="vd-card__label">② Secret key · service_role</span><p><span class="vd-code">sb_secret_…</span> · <span class="vd-code">service_role</span>. Vercel Environment Variables에만. 브라우저·GitHub·채팅에 절대 넣지 마세요.</p></div>
+            <div class="vd-card"><span class="vd-card__label">③ 개인정보와 PII_KEY</span><p>전화번호·명단을 암호화해서 저장할 때 쓰는 열쇠. 잃으면 <strong>암호문을 영원히 못 풉니다</strong>(복호화 불가).</p></div>
+          </div>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">실제로 있었던 일 (일반화)</span><p>환경변수에 <span class="vd-code">PII_KEY</span>가 빠지자, 암호화된 명단을 읽는 화면들이 모두 <strong>500 오류</strong>로 멈췄습니다. 코드 문제가 아니라 <strong>Vercel 설정에 열쇠가 없어서</strong>였습니다. 해결: 작업 PC <span class="vd-code">.env.local</span>의 <strong>원래</strong> 값을 Environment Variables에 넣고 <strong>Redeploy</strong>.</p></div>
+            <div class="vd-card"><span class="vd-card__label">절대 하지 말 것</span><p>새 <span class="vd-code">PII_KEY</span>를 임의로 만들지 마세요. 새 열쇠로는 예전 데이터를 못 풉니다. 값은 채팅·메일·GitHub·화면 캡처에도 남기지 않습니다.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="issues" data-group="막히면" data-title="자주 막히는 4가지 — 증상으로 찾기" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">막히면 ①</p>
+          <h2 class="vd-title">자주 막히는 4가지 — 증상으로 찾기</h2>
+          <p class="vd-lead">아래 네 가지 중 하나일 거예요. 오류 문구는 지우지 말고 <strong>그대로 복사</strong>해 다음 장의 프롬프트에 붙여 넣으세요.</p>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">1 · 프로젝트가 Paused</span><p><strong>증상</strong> 앱이 갑자기 안 열리고, 대시보드에 Paused 표시.<br><strong>이렇게</strong> 대시보드 → 조직 선택 → 프로젝트 → <strong>Resume project</strong> → 확인. 데이터·설정은 그대로 돌아옵니다(1년 안에).</p></div>
+            <div class="vd-card"><span class="vd-card__label">2 · 키 오류 (401·403, Invalid API key)</span><p><strong>증상</strong> Invalid API key · Unauthorized.<br><strong>이렇게</strong> Project URL과 키가 서로 바뀌지 않았는지 확인. Publishable은 브라우저·공개 변수에, Secret은 서버에만 넣습니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">3 · RLS에 막힘 (빈 결과·permission denied)</span><p><strong>증상</strong> 표에는 데이터가 있는데 앱에선 안 보임 · permission denied.<br><strong>이렇게</strong> RLS 켜짐+정책 없음 = 빈 결과. 정책이 있는데 permission denied면 <strong>grant</strong>(권한)를 확인하세요.</p></div>
+            <div class="vd-card"><span class="vd-card__label">4 · 환경변수를 바꿨는데 그대로 (500)</span><p><strong>증상</strong> 값을 넣고 Save했는데 앱은 계속 키가 없다며 500 오류.<br><strong>이렇게</strong> <strong>Deployments → ⋯ → Redeploy</strong>. 환경변수는 새 배포에만 적용됩니다.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="prompts" data-group="막히면" data-title="AI에 붙여 넣을 도움 프롬프트 4종" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">막히면 ②</p>
+          <h2 class="vd-title">AI에 붙여 넣을 도움 프롬프트 4종</h2>
+          <p class="vd-lead">증상에 맞는 상자를 골라 복사 → AI 대화창에 붙여 넣고 <strong>[대괄호]</strong>만 내 상황으로 바꾸세요.</p>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-promptwrap dg-prompt dg-prompt--code">
+              <div class="vd-promptwrap__head"><span class="vd-tag vd-tag--rose">7일 일시정지</span></div>
+              <pre class="vd-prompt" id="prompt-paused">내 Supabase 무료 프로젝트가 Paused 상태야. 1) 왜 멈췄는지 2) 대시보드에서 Resume project를 누르는 순서 3) 다시 멈추지 않게 하는 방법을 초보자도 따라 할 수 있게 알려 줘.</pre>
+              <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#prompt-paused">복사</button><span class="vd-feedback" role="status"></span></div>
+            </div>
+            <div class="vd-promptwrap dg-prompt dg-prompt--code">
+              <div class="vd-promptwrap__head"><span class="vd-tag vd-tag--rose">키 오류</span></div>
+              <pre class="vd-prompt" id="prompt-key">Supabase와 Vercel을 연결했는데 [여기에 오류 문구를 그대로 붙여 넣기] 오류가 나. publishable 키, secret 키, Project URL을 각각 어디에 넣어야 하는지와 브라우저에 넣으면 안 되는 키를 알려 줘.</pre>
+              <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#prompt-key">복사</button><span class="vd-feedback" role="status"></span></div>
+            </div>
+            <div class="vd-promptwrap dg-prompt dg-prompt--code">
+              <div class="vd-promptwrap__head"><span class="vd-tag vd-tag--rose">RLS 차단</span></div>
+              <pre class="vd-prompt" id="prompt-rls">Supabase Table Editor에서 표를 만들었는데 앱에서 데이터가 안 보여. RLS 때문에 막힌 건지 확인하고, 내 표 [표 이름]에 맞는 select·insert 정책 SQL을 초보자용으로 만들어 줘. 비밀키를 코드에 넣지 않는 방법으로 알려 줘.</pre>
+              <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#prompt-rls">복사</button><span class="vd-feedback" role="status"></span></div>
+            </div>
+            <div class="vd-promptwrap dg-prompt dg-prompt--code">
+              <div class="vd-promptwrap__head"><span class="vd-tag vd-tag--rose">환경변수 변경 미반영</span></div>
+              <pre class="vd-prompt" id="prompt-env">Vercel Environment Variables에 값을 넣었는데 앱에 반영이 안 돼. 지금 배포에 적용됐는지 확인하는 방법과 Deployments에서 Redeploy하는 순서를 초보자도 따라 할 수 있게 알려 줘.</pre>
+              <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#prompt-env">복사</button><span class="vd-feedback" role="status"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="finish" data-group="완료" data-title="마무리 — GitHub → Vercel → Supabase 3단계 완성 지도" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">마무리</p>
+          <h2 class="vd-title">3단계 완성 — 집(GitHub) → 간판(Vercel) → 장부(Supabase)</h2>
+          <div class="vd-flow">
+            <div class="vd-flow__step"><span class="vd-flow__num">01</span><h3>GitHub 저장소</h3><p>내 파일의 <strong>집</strong> — 만든 화면 파일을 보관</p></div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step"><span class="vd-flow__num">02</span><h3>Vercel 배포</h3><p>누구나 여는 <strong>간판·문</strong> — 내 주소.vercel.app</p></div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step"><span class="vd-flow__num">03</span><h3>Supabase DB</h3><p>신청·회원 기록을 쌓는 <strong>장부</strong> — 오늘 만든 창고</p></div>
+          </div>
+          <p class="vd-quote"><strong>이제 내 웹앱은</strong> — 주소를 열면 Vercel이 화면을 보여 주고, 그 화면이 Supabase에서 데이터를 읽어 옵니다. 데이터는 DB에, 비밀값은 Vercel 환경변수에.</p>
+          <div class="vd-linkrow">
+            <a class="vd-linkbtn" href="dongguk.html">동국대 강의 메뉴로</a>
+            <a class="vd-linkbtn vd-linkbtn--ghost" href="dongguk-github.html">GitHub 가입 덱 보기</a>
+            <a class="vd-linkbtn vd-linkbtn--ghost" href="dongguk-vercel.html">Vercel 가입 덱 보기</a>
+            <a class="vd-linkbtn vd-linkbtn--ghost" href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="checklist" data-group="완료" data-title="Supabase 완료 — 스스로 점검하기" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">완료 점검표</p>
+          <h2 class="vd-title">Supabase 완료 — 스스로 점검하기</h2>
+          <ol class="vd-check vd-check--2">
+            <li><span class="vd-check__n">1</span><span>Supabase에 GitHub 계정으로 로그인된다</span></li>
+            <li><span class="vd-check__n">2</span><span>Organization이 Personal · Free로 만들어졌다</span></li>
+            <li><span class="vd-check__n">3</span><span>프로젝트 Region이 <strong>Northeast Asia (Seoul)</strong>이다</span></li>
+            <li><span class="vd-check__n">4</span><span>Project URL과 Publishable key를 찾았다. <strong>Secret key는 아무 데도 적지 않았다</strong></span></li>
+            <li><span class="vd-check__n">5</span><span>내 표가 있고, RLS가 켜져 있으며 <span class="vd-code">Unrestricted</span> 배지가 없다</span></li>
+            <li><span class="vd-check__n">6</span><span>Vercel Environment Variables에 키를 넣고 <strong>Redeploy</strong>했다</span></li>
+            <li><span class="vd-check__n">7</span><span><span class="vd-code">.env.local</span>·Secret key·<span class="vd-code">PII_KEY</span>가 GitHub 공개 저장소에 없다</span></li>
+            <li><span class="vd-check__n">8</span><span>7일 이상 안 쓰면 Paused가 된다는 걸 알고, <strong>Resume project</strong> 위치를 안다</span></li>
+          </ol>
+          <div class="vd-linkrow">
+            <a class="vd-linkbtn" href="dongguk.html">동국대 강의 메뉴로</a>
+            <a class="vd-linkbtn vd-linkbtn--ghost" href="#cover">처음(표지)으로</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="vd-bar" role="group" aria-label="슬라이드 조작">
+        <button class="vd-bar__btn" type="button" data-vd-nav="prev" aria-label="이전 슬라이드">← 이전</button>
+        <button class="vd-bar__btn vd-bar__btn--accent" type="button" data-vd-nav="next" aria-label="다음 슬라이드">다음 →</button>
+        <span class="vd-bar__sep" aria-hidden="true"></span>
+        <button class="vd-bar__btn" type="button" data-vd-nav="toc" aria-haspopup="dialog" aria-controls="vdTocOverlay">목차</button>
+        <button class="vd-bar__btn" type="button" data-vd-nav="fs" aria-pressed="false">전체화면</button>
+      </div>
+
+      <a class="vd-credit" href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
+
+      <div class="vd-toast" id="vdToast" role="status" aria-live="polite"></div>
+
+      <div class="vd-overlay" id="vdTocOverlay" role="dialog" aria-modal="true" aria-label="목차">
+        <div class="vd-toc-panel">
+          <div class="vd-toc-head">
+            <strong>목차</strong>
+            <button class="vd-tocclose" type="button" id="vdTocClose">닫기</button>
+          </div>
+          <div class="vd-toc-list" id="vdTocList"></div>
+        </div>
+      </div>
+
+      <div class="vd-zoom" id="vdZoom" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+        <div class="vd-zoom__inner">
+          <img id="vdZoomImg" src="" alt="">
+          <div class="vd-zoom__bar">
+            <span id="vdZoomCap"></span>
+            <button class="vd-tocclose" type="button" id="vdZoomClose">닫기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vd-sr" id="vdLive" aria-live="polite"></div>
+    </div>
+  </div>
+</main>
+<script src="assets/control.js?v=20261224a"></script>
+<script>
+(function () {
+  var gate = document.querySelector('[data-apps-gate]');
+  var content = document.querySelector('[data-apps-content]');
+  var deck = document.getElementById('vdDeck');
+  var started = false;
+
+  function initDeck() {
+    if (started || !deck) return;
+    started = true;
+    var slides = Array.prototype.slice.call(deck.querySelectorAll('.vd-slide'));
+    var total = slides.length;
+    var bar = document.getElementById('vdProgressBar');
+    var prevBtn = deck.querySelector('[data-vd-nav="prev"]');
+    var nextBtn = deck.querySelector('[data-vd-nav="next"]');
+    var fsBtn = deck.querySelector('[data-vd-nav="fs"]');
+    var tocBtn = deck.querySelector('[data-vd-nav="toc"]');
+    var overlay = document.getElementById('vdTocOverlay');
+    var tocList = document.getElementById('vdTocList');
+    var tocClose = document.getElementById('vdTocClose');
+    var live = document.getElementById('vdLive');
+    var toast = document.getElementById('vdToast');
+    var zoom = document.getElementById('vdZoom');
+    var zoomImg = document.getElementById('vdZoomImg');
+    var zoomCap = document.getElementById('vdZoomCap');
+    var zoomClose = document.getElementById('vdZoomClose');
+    var cur = 0;
+    var toastTimer = null;
+
+    /* 목차 오버레이 자동 생성 (data-group / data-title 기준) */
+    var groups = [];
+    slides.forEach(function (s, i) {
+      var g = s.getAttribute('data-group') || 'Supabase 가입 · DB 만들기';
+      var found = null;
+      for (var k = 0; k < groups.length; k++) { if (groups[k].name === g) { found = groups[k]; break; } }
+      if (!found) { found = { name: g, items: [] }; groups.push(found); }
+      found.items.push({ idx: i, title: s.getAttribute('data-title') || ('슬라이드 ' + (i + 1)) });
+    });
+    if (tocList) {
+      groups.forEach(function (g) {
+        var gh = document.createElement('div');
+        gh.className = 'vd-toc-group';
+        gh.textContent = g.name;
+        tocList.appendChild(gh);
+        g.items.forEach(function (it) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'vd-toc-item';
+          b.setAttribute('data-vd-go', String(it.idx));
+          b.textContent = it.title;
+          tocList.appendChild(b);
+        });
+      });
+    }
+
+    function slideLabel(s) { return s ? (s.getAttribute('data-title') || '') : ''; }
+
+    function show(idx) {
+      idx = Math.max(0, Math.min(total - 1, idx));
+      cur = idx;
+      slides.forEach(function (s, i) {
+        if (i === idx) { s.removeAttribute('hidden'); s.classList.add('is-active'); }
+        else { s.setAttribute('hidden', ''); s.classList.remove('is-active'); }
+      });
+      if (bar) bar.style.transform = 'scaleX(' + ((idx + 1) / total) + ')';
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) nextBtn.disabled = (idx === total - 1);
+      var slideEl = slides[idx];
+      slideEl.scrollTop = 0;
+      if (live) live.textContent = slideLabel(slideEl);
+      try { if (slideEl.id) history.replaceState(null, '', '#' + slideEl.id); } catch (e) {}
+      var items = tocList ? tocList.querySelectorAll('.vd-toc-item') : [];
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.toggle('is-current', items[i].getAttribute('data-vd-go') === String(idx));
+      }
+    }
+    function next() { if (cur < total - 1) show(cur + 1); }
+    function prev() { if (cur > 0) show(cur - 1); }
+    function indexOfId(id) {
+      for (var i = 0; i < slides.length; i++) if (slides[i].id === id) return i;
+      return -1;
+    }
+    function goValue(v) {
+      if (v === null || v === undefined) return;
+      if (/^\d+$/.test(String(v))) { show(parseInt(v, 10)); return; }
+      var i = indexOfId(String(v));
+      if (i >= 0) show(i);
+    }
+    function openToc() {
+      if (!overlay) return;
+      overlay.classList.add('is-open');
+      var curItem = tocList ? tocList.querySelector('.vd-toc-item.is-current') : null;
+      if (curItem && curItem.scrollIntoView) curItem.scrollIntoView({ block: 'center' });
+      if (tocClose) tocClose.focus();
+    }
+    function closeToc() { if (overlay) overlay.classList.remove('is-open'); }
+
+    /* 전체화면 */
+    function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    function toggleFs() {
+      var el = document.documentElement;
+      if (!isFs()) {
+        var req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) { try { var p = req.call(el); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+      } else {
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) { try { ex.call(document); } catch (e) {} }
+      }
+    }
+    function syncFsBtn() {
+      if (!fsBtn) return;
+      fsBtn.textContent = isFs() ? '전체화면 끄기' : '전체화면';
+      fsBtn.setAttribute('aria-pressed', isFs() ? 'true' : 'false');
+    }
+    document.addEventListener('fullscreenchange', syncFsBtn);
+    document.addEventListener('webkitfullscreenchange', syncFsBtn);
+    if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) && fsBtn) {
+      fsBtn.style.display = 'none';
+    }
+
+    /* 복사 */
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('is-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2200);
+    }
+    function handleCopy(btn) {
+      var sel = btn.getAttribute('data-vd-copy');
+      var target = sel ? document.querySelector(sel) : null;
+      if (!target) return;
+      var text = target.textContent.replace(/^\s+|\s+$/g, '');
+      if (!text) return;
+      copyText(text).then(function (ok) {
+        if (!ok) { showToast('복사가 막혔습니다. 직접 선택해서 복사해 주세요.'); return; }
+        if (!btn.getAttribute('data-vd-label')) btn.setAttribute('data-vd-label', btn.textContent);
+        btn.classList.add('is-copied');
+        btn.textContent = '복사됨';
+        var fb = btn.parentElement ? btn.parentElement.querySelector('.vd-feedback') : null;
+        if (fb) fb.textContent = '복사 완료 — 새 대화창에 붙여 넣으세요.';
+        showToast('복사됐습니다. 이제 붙여 넣기만 하면 됩니다.');
+        setTimeout(function () {
+          btn.classList.remove('is-copied');
+          btn.textContent = btn.getAttribute('data-vd-label') || '복사';
+          if (fb) fb.textContent = '';
+        }, 1800);
+      });
+    }
+
+    /* 사진 확대 */
+    function openZoom(img) {
+      if (!zoom || !zoomImg) return;
+      zoomImg.src = img.src;
+      zoomImg.alt = img.alt || '';
+      if (zoomCap) {
+        var fig = img.closest ? img.closest('figure') : null;
+        var cap = fig ? fig.querySelector('figcaption') : null;
+        zoomCap.textContent = cap ? cap.textContent : (img.alt || '');
+      }
+      zoom.classList.add('is-open');
+    }
+    function closeZoom() { if (zoom) zoom.classList.remove('is-open'); }
+
+    /* 클릭 위임 */
+    deck.addEventListener('click', function (e) {
+      var navBtn = e.target.closest ? e.target.closest('[data-vd-nav]') : null;
+      if (navBtn) {
+        var act = navBtn.getAttribute('data-vd-nav');
+        if (act === 'prev') prev();
+        else if (act === 'next') next();
+        else if (act === 'toc') { if (overlay && overlay.classList.contains('is-open')) closeToc(); else openToc(); }
+        else if (act === 'fs') toggleFs();
+        return;
+      }
+      var goBtn = e.target.closest ? e.target.closest('[data-vd-go]') : null;
+      if (goBtn) {
+        goValue(goBtn.getAttribute('data-vd-go'));
+        closeToc();
+        return;
+      }
+      var copyBtn = e.target.closest ? e.target.closest('[data-vd-copy]') : null;
+      if (copyBtn) { handleCopy(copyBtn); return; }
+      var zoomEl = e.target.closest ? e.target.closest('[data-vd-zoom]') : null;
+      if (zoomEl) { openZoom(zoomEl); return; }
+      if (e.target === overlay) closeToc();
+      if (e.target === zoom) closeZoom();
+    });
+    if (tocClose) tocClose.addEventListener('click', closeToc);
+    if (zoomClose) zoomClose.addEventListener('click', closeZoom);
+
+    /* 키보드 */
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target || {};
+      var tag = (t.tagName || '').toLowerCase();
+      var editable = (tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable);
+      var interactive = (tag === 'button' || tag === 'a' || editable);
+      if (e.key === 'Escape') {
+        if (zoom && zoom.classList.contains('is-open')) { closeZoom(); return; }
+        if (overlay && overlay.classList.contains('is-open')) { closeToc(); return; }
+        return;
+      }
+      if (zoom && zoom.classList.contains('is-open')) return;
+      if (overlay && overlay.classList.contains('is-open')) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') return;
+        return;
+      }
+      if (editable) return;
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); next(); }
+      else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
+      else if (k === 'Home') { e.preventDefault(); show(0); }
+      else if (k === 'End') { e.preventDefault(); show(total - 1); }
+      else if (k === ' ' || k === 'Spacebar') {
+        if (interactive) return;
+        e.preventDefault();
+        if (e.shiftKey) prev(); else next();
+      } else if (k === 'f' || k === 'F') {
+        if (editable) return;
+        e.preventDefault(); toggleFs();
+      }
+    });
+
+    /* 모바일 좌우 스와이프 */
+    var tx = 0, ty = 0, tt = 0, tracking = false;
+    deck.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      var t = e.touches[0];
+      tx = t.clientX; ty = t.clientY; tt = Date.now(); tracking = true;
+    }, { passive: true });
+    deck.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      if (Date.now() - tt > 900) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if (e.target && e.target.closest && e.target.closest('a, button, input, textarea, select, .vd-tblwrap')) return;
+      if (dx < 0) next(); else prev();
+    }, { passive: true });
+
+    /* 해시로 열기 */
+    var startIdx = 0;
+    if (location.hash && location.hash.length > 1) {
+      var h = decodeURIComponent(location.hash.slice(1));
+      var hi = indexOfId(h);
+      if (hi >= 0) startIdx = hi;
+    }
+    show(startIdx);
+    syncFsBtn();
+    window.addEventListener('hashchange', function () {
+      if (location.hash && location.hash.length > 1) {
+        var hi2 = indexOfId(decodeURIComponent(location.hash.slice(1)));
+        if (hi2 >= 0) show(hi2);
+      }
+    });
+  }
+
+  function unlock() {
+    if (gate) gate.setAttribute('hidden', '');
+    if (content) content.removeAttribute('hidden');
+    document.body.classList.add('vd-deck-on');
+    initDeck();
+  }
+
+  if (gate && content) {
+    try { if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('dongguk') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') unlock(); } catch (ex) {}
+    var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+    function allowedHash(hex) {
+      if (!hex) return false;
+      if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+      if (window.HWAEOM_CTRL) return window.HWAEOM_CTRL.acceptCode(hex);
+      return hex === TARGET_HASH;
+    }
+    var input = gate.querySelector('#appsPw');
+    var err = gate.querySelector('.gate__err');
+    function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        var buf = new TextEncoder().encode(str);
+        return window.crypto.subtle.digest('SHA-256', buf).then(function (hashBuf) {
+          return Array.prototype.map.call(new Uint8Array(hashBuf), function (b) { return ('00' + b.toString(16)).slice(-2); }).join('');
+        });
+      }
+      return Promise.resolve('');
+    }
+    gate.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = (input.value || '').trim();
+      if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
+      sha256Hex(val).then(function (hex) {
+        if (!allowedHash(hex)) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+        try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
+        unlock();
+      });
+    });
+    input.addEventListener('input', function () { err.textContent = ''; });
+  } else if (deck) {
+    unlock();
+  }
+})();
+</script>
+</body>
+</html>
