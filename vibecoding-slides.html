@@ -20,6 +20,9 @@
   --vd-pad-x: clamp(20px, 2.6vw, 44px);
   --vd-pad-top: clamp(30px, 4.2vh, 46px);
   --vd-pad-bottom: clamp(64px, 8.8vh, 84px);
+  /* 상·하단 고정 바를 피한 슬라이드 스크롤 영역: 상단 바(위 여백+높이 24px+여유 8px) · 하단 바(아래 여백+높이 52px+여유 10px) */
+  --vd-safe-top: calc(clamp(12px, 2vh, 20px) + 32px);
+  --vd-safe-bottom: calc(clamp(10px, 1.7vh, 18px) + 62px);
 }
 body.vd-deck-on { overflow: hidden; height: 100vh; height: 100svh; }
 body.vd-deck-on .nav, body.vd-deck-on .footer { display: none; }
@@ -33,9 +36,10 @@ body.vd-deck-on .nav, body.vd-deck-on .footer { display: none; }
 .vd-hint { white-space: nowrap; }
 .vd-deck kbd { font-family: inherit; font-size: .88em; border: 1px solid var(--line); background: var(--cream); padding: 1px 6px; border-radius: 3px; margin: 0 1px; color: var(--ink-soft); }
 
-.vd-slide { position: absolute; inset: 0; height: 100vh; height: 100svh; padding: var(--vd-pad-top) var(--vd-pad-x) var(--vd-pad-bottom); padding-top: clamp(58px, 8.8vh, 86px); overflow-y: auto; overflow-x: hidden; display: flex; align-items: flex-start; justify-content: center; }
-/* 표지·마무리·각 교시 간지는 중앙 정렬 유지 */
-.vd-slide--cover, #s0, #s1, #s2, #s3, #s4, #s5, #end { align-items: center; padding-top: var(--vd-pad-top); }
+.vd-slide { position: absolute; top: var(--vd-safe-top); right: 0; bottom: var(--vd-safe-bottom); left: 0; padding: clamp(12px, 2.2vh, 20px) var(--vd-pad-x); overflow-y: auto; overflow-x: hidden; display: flex; align-items: flex-start; justify-content: center; }
+.vd-slide:focus { outline: none; }
+/* 표지·마무리·각 교시 간지는 중앙 정렬 유지 (내용이 넘치면 위가 잘리지 않고 위에서부터 스크롤되도록 margin auto 사용) */
+.vd-slide--cover .vd-inner, #s0 .vd-inner, #s1 .vd-inner, #s2 .vd-inner, #s3 .vd-inner, #s4 .vd-inner, #s5 .vd-inner, #end .vd-inner { margin-top: auto; margin-bottom: auto; }
 .vd-inner { width: 100%; max-width: 1640px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2vh, 24px); word-break: keep-all; }
 /* 시안 B2 — 본문 서체(굵기 500) */
 body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 500; }
@@ -299,7 +303,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
   .vd-diagram__box { flex: 1 1 40%; }
 }
 @media (max-width: 720px) {
-  :root { --vd-pad-x: 17px; --vd-pad-top: 52px; --vd-pad-bottom: 100px; }
+  :root { --vd-pad-x: 17px; --vd-pad-top: 52px; --vd-pad-bottom: 100px; --vd-safe-top: 48px; --vd-safe-bottom: 82px; }
   .vd-slide { align-items: flex-start; }
   .vd-inner { justify-content: flex-start; gap: 12px; }
   .vd-kicker { font-size: 11.5px; letter-spacing: .1em; }
