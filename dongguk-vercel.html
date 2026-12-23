@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>동국대 강의 · Vercel 가입 · 첫 웹앱 배포하기 — 화엄세계</title>
+<meta name="description" content="동국대학교 사회복지학과 실습 준비 — Vercel Hobby 가입, GitHub 연결, Import → Deploy 첫 배포, 배포 후 확인, 자주 막히는 오류 5종 대처까지 쉬운 말로 풀어 놓은 슬라이드 18장.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;600;700;800&family=Noto+Serif+KR:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
+<style>
+/* =====================================================================
+   바이브코딩 초보 특강 · 전체화면 발표 슬라이드 (화엄세계 톤)
+   배경 미색·먹색·딥 로즈 / 그라데이션 없음 / 이모지 없음
+   ===================================================================== */
+:root {
+  --vd-pad-x: clamp(20px, 2.6vw, 44px);
+  --vd-pad-top: clamp(30px, 4.2vh, 46px);
+  --vd-pad-bottom: clamp(64px, 8.8vh, 84px);
+  /* 상·하단 고정 바를 피한 슬라이드 스크롤 영역: 상단 바(위 여백+높이 24px+여유 8px) · 하단 바(아래 여백+높이 52px+여유 10px) */
+  --vd-safe-top: calc(clamp(12px, 2vh, 20px) + 32px);
+  --vd-safe-bottom: calc(clamp(10px, 1.7vh, 18px) + 62px);
+}
+body.vd-deck-on { overflow: hidden; height: 100vh; height: 100svh; }
+body.vd-deck-on .nav, body.vd-deck-on .footer { display: none; }
+
+.vd-deck { position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--ink); overflow: hidden; }
+.vd-progress { position: absolute; left: 0; top: 0; right: 0; height: 4px; background: rgba(31, 26, 27, 0.08); z-index: 30; }
+.vd-progress__bar { display: block; width: 100%; height: 100%; background: var(--rose); transform-origin: 0 50%; transform: scaleX(0); transition: transform .35s var(--ease); }
+.vd-topbar { position: absolute; top: clamp(12px, 2vh, 20px); left: var(--vd-pad-x); right: var(--vd-pad-x); z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.vd-back { color: var(--muted); border-bottom: 1px solid transparent; padding-bottom: 1px; transition: color .15s, border-color .15s; }
+.vd-back:hover { color: var(--rose); border-color: var(--rose); }
+.vd-hint { white-space: nowrap; }
+.vd-deck kbd { font-family: inherit; font-size: .88em; border: 1px solid var(--line); background: var(--cream); padding: 1px 6px; border-radius: 3px; margin: 0 1px; color: var(--ink-soft); }
+
+.vd-slide { position: absolute; top: var(--vd-safe-top); right: 0; bottom: var(--vd-safe-bottom); left: 0; padding: clamp(12px, 2.2vh, 20px) var(--vd-pad-x); overflow-y: auto; overflow-x: hidden; display: flex; align-items: flex-start; justify-content: center; }
+.vd-slide:focus { outline: none; }
+/* 표지·마무리·각 교시 간지는 중앙 정렬 유지 (내용이 넘치면 위가 잘리지 않고 위에서부터 스크롤되도록 margin auto 사용) */
+.vd-slide--cover .vd-inner, #s0 .vd-inner, #s1 .vd-inner, #s2 .vd-inner, #s3 .vd-inner, #s4 .vd-inner, #s5 .vd-inner, #end .vd-inner { margin-top: auto; margin-bottom: auto; }
+.vd-inner { width: 100%; max-width: 1640px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2vh, 24px); word-break: keep-all; }
+/* 시안 B2 — 본문 서체(굵기 500) */
+body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 500; }
+.vd-slide.is-active .vd-inner { animation: vdIn .32s var(--ease) both; }
+@keyframes vdIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .vd-slide.is-active .vd-inner { animation: none; }
+  .vd-progress__bar { transition: none; }
+}
+
+/* ---------- 타이포 ---------- */
+.vd-kicker { margin: 0; display: flex; align-items: center; gap: 12px; font-size: clamp(12.5px, 1.05vw, 15px); letter-spacing: .14em; font-weight: 600; color: var(--rose); }
+.vd-kicker::before { content: ""; width: 26px; height: 1px; background: var(--rose); flex: 0 0 auto; }
+.vd-title { margin: 0 0 clamp(14px, 2.4vh, 28px); font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(29px, 3.4vw, 48px); line-height: 1.24; letter-spacing: -0.025em; text-wrap: balance; word-break: keep-all; }
+.vd-lead { margin: 0; font-size: clamp(20px, 1.9vw, 27px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-lead strong { color: var(--ink); font-weight: 800; }
+.vd-punch { margin: 0; font-family: "Noto Serif KR", serif; font-size: clamp(29px, 3.4vw, 50px); line-height: 1.3; letter-spacing: -0.025em; font-weight: 800; word-break: keep-all; }
+.vd-punch__sub { display: block; margin-top: .3em; font-size: .5em; color: var(--muted); letter-spacing: -0.01em; }
+.vd-sub { margin: 0; font-size: clamp(16px, 1.33vw, 19px); font-weight: 500; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+/* 시안 B2 — 강조 제목(Noto Serif KR 800) */
+.vd-title, .vd-punch, .vd-cover-title, .vd-cover-quote, .vd-diagram__big, .vd-vs__item strong, .vd-card h3, .vd-gloss__term { font-family: "Noto Serif KR", serif; font-weight: 800; letter-spacing: -0.025em; }
+/* 프롬프트 입력칸 [ … ] 강조 */
+.vd-var { color: #ffd166; font-weight: 700; }
+.vd-promptwrap--light .vd-var { color: #a62c3e; }
+.vd-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: rgba(31, 26, 27, 0.06); border: 1px solid var(--line-soft); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+
+/* ---------- 표지 ---------- */
+.vd-slide--cover .vd-inner { align-items: flex-start; gap: clamp(12px, 2vh, 26px); }
+.vd-cover-title { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 100px); line-height: 1.1; letter-spacing: -0.035em; }
+.vd-cover-quote { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(20px, 2.15vw, 34px); color: var(--rose-deep); line-height: 1.45; word-break: keep-all; letter-spacing: -0.025em; }
+.vd-cover-meta { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 4px; }
+.vd-cover-meta span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: clamp(12px, 1vw, 15px); color: var(--ink-soft); background: var(--cream); }
+
+/* ---------- 공통 그리드·카드 ---------- */
+.vd-grid { display: grid; gap: clamp(9px, 1.1vw, 18px); }
+.vd-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vd-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vd-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vd-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.vd-grid--5 .vd-card h3 { font-size: clamp(15px, 1.28vw, 19px); }
+.vd-grid--5 .vd-card p { font-size: clamp(13px, 1.06vw, 15.5px); }
+.vd-grid--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.vd-grid--6 .vd-card { padding: clamp(10px, 1vw, 16px) clamp(10px, 1.05vw, 18px); }
+.vd-grid--6 .vd-card__label { font-size: clamp(11px, .9vw, 13px); }
+.vd-grid--6 .vd-card h3 { font-size: clamp(14.5px, 1.16vw, 18px); }
+.vd-grid--6 .vd-card p { font-size: clamp(13px, 1.02vw, 15.5px); }
+
+.vd-card { background: var(--cream); border: 1px solid var(--line); padding: clamp(12px, 1.4vw, 22px) clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; gap: 6px; min-width: 0; word-break: keep-all; }
+.vd-card__label { font-size: clamp(11.5px, .95vw, 14px); letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.vd-card h3 { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(18px, 1.62vw, 25px); line-height: 1.3; letter-spacing: -0.025em; word-break: keep-all; }
+.vd-card p { margin: 0; font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-card p strong { color: var(--ink); font-weight: 800; }
+.vd-card p.vd-card__note, .vd-card__note { margin: 0; font-size: clamp(16px, 1.33vw, 19px); font-weight: 500; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.vd-card--accent { border-color: rgba(143, 74, 84, 0.42); background: #fdf4f6; }
+.vd-card--ink { background: var(--ink); border-color: var(--ink); }
+.vd-card--ink h3 { color: #fbf5f4; }
+.vd-card--ink p { color: #e8d9da; }
+.vd-tag { display: inline-block; align-self: flex-start; border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px; font-size: clamp(11px, .92vw, 13.5px); letter-spacing: .06em; color: var(--muted); }
+.vd-tag--rose { color: var(--rose); border-color: rgba(143, 74, 84, 0.38); }
+.vd-before { border-top: 3px solid #b9adaf; }
+.vd-after { border-top: 3px solid var(--rose); background: var(--pink-1); }
+
+.vd-ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-ul li { position: relative; padding-left: 1.25em; font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+.vd-ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); }
+
+.vd-quote { margin: 0; border-left: 3px solid var(--rose); background: #fdf4f6; padding: clamp(9px, 1vw, 15px) clamp(13px, 1.4vw, 22px); font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-quote strong { color: var(--ink); }
+.vd-bigquote { border-left: 3px solid var(--rose); padding-left: clamp(14px, 1.6vw, 24px); display: flex; flex-direction: column; gap: 5px; }
+.vd-bigquote p { margin: 0; font-family: var(--serif); font-size: clamp(21px, 2.05vw, 32px); line-height: 1.42; color: var(--ink); word-break: keep-all; }
+.vd-bigquote strong { color: var(--rose-deep); }
+.vd-bigquote span { font-size: clamp(12px, 1vw, 14.5px); color: var(--muted); }
+
+.vd-chips { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.vd-chip { display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid var(--line); background: var(--cream); padding: 6px 16px; font-size: clamp(14px, 1.2vw, 18px); color: var(--ink-soft); border-radius: 999px; word-break: keep-all; }
+.vd-chip strong { color: var(--rose-deep); font-weight: 600; }
+.vd-chips--4 .vd-chip { flex: 1 1 0; justify-content: center; border-radius: 0; border-color: rgba(143, 74, 84, 0.35); background: #fdf4f6; }
+.vd-chips--4 .vd-chip strong { display: block; text-align: center; }
+.vd-chips--4 .vd-chip { flex-direction: column; align-items: center; gap: 2px; }
+
+/* ---------- 표 ---------- */
+.vd-tblwrap { overflow-x: auto; }
+.vd-tbl { width: 100%; border-collapse: collapse; font-size: clamp(18.5px, 1.66vw, 24px); font-weight: 500; line-height: 1.46; word-break: keep-all; }
+.vd-tbl th, .vd-tbl td { border: 1px solid var(--line); padding: clamp(12px, 1.25vw, 19px) clamp(15px, 1.45vw, 25px); text-align: left; vertical-align: top; }
+.vd-tbl thead th { background: #f7edf0; color: var(--ink); font-weight: 800; }
+.vd-tbl tbody th { background: var(--cream); font-weight: 800; color: var(--ink); }
+.vd-tbl strong { color: var(--ink); font-weight: 800; }
+
+/* ---------- Before / After vs ---------- */
+.vd-vs { display: flex; align-items: stretch; gap: clamp(8px, 1.2vw, 20px); margin-top: 4px; }
+.vd-vs__item { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); background: var(--cream); padding: clamp(11px, 1.3vw, 20px) clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; gap: 4px; word-break: keep-all; }
+.vd-vs__item--old { border-left: 3px solid #b9adaf; }
+.vd-vs__item--new { border-left: 3px solid var(--rose); background: #fdf4f6; }
+.vd-vs__label { font-size: clamp(12px, 1vw, 15px); color: var(--muted); letter-spacing: .02em; }
+.vd-vs__item strong { font-family: "Noto Serif KR", serif; font-weight: 800; letter-spacing: -0.025em; font-size: clamp(19px, 1.95vw, 30px); line-height: 1.3; }
+.vd-vs__item--old strong { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--muted); }
+.vd-vs__arrow { align-self: center; flex: 0 0 auto; font-family: var(--serif); font-size: clamp(26px, 2.8vw, 46px); color: var(--rose); }
+
+/* ---------- 흐름 ---------- */
+.vd-flow { display: flex; align-items: stretch; gap: clamp(5px, .7vw, 12px); }
+.vd-flow__step { flex: 1 1 0; min-width: 0; background: var(--cream); border: 1px solid var(--line); padding: clamp(10px, 1.25vw, 20px); display: flex; flex-direction: column; gap: 5px; word-break: keep-all; }
+.vd-flow__num { font-family: var(--serif); font-size: clamp(20px, 1.9vw, 30px); line-height: 1; color: var(--rose); }
+.vd-flow__step h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(15.5px, 1.34vw, 20px); line-height: 1.3; letter-spacing: -0.01em; }
+.vd-flow__step p { margin: 0; font-size: clamp(13px, 1.08vw, 16.5px); line-height: 1.45; color: var(--ink-soft); }
+.vd-flow__arrow { flex: 0 0 auto; align-self: center; font-family: var(--serif); font-size: clamp(20px, 2.1vw, 34px); color: var(--rose); }
+
+/* ---------- 번호 목록 ---------- */
+.vd-numlist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-numlist li { display: flex; gap: 12px; align-items: flex-start; }
+.vd-numlist__n { flex: 0 0 auto; width: 1.7em; height: 1.7em; border: 1px solid var(--rose); border-radius: 50%; color: var(--rose); font-family: var(--serif); display: inline-flex; align-items: center; justify-content: center; font-size: clamp(14px, 1.2vw, 18px); margin-top: 1px; }
+.vd-numlist strong { display: block; font-size: clamp(19px, 1.63vw, 24px); line-height: 1.35; color: var(--ink); font-weight: 800; word-break: keep-all; }
+.vd-numlist p { margin: 2px 0 0; font-size: clamp(17px, 1.46vw, 21px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+
+/* ---------- 규칙 목록 (보안 5계명) ---------- */
+.vd-rules { display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-rule { display: flex; gap: 14px; align-items: flex-start; background: var(--cream); border: 1px solid var(--line); padding: clamp(7px, .85vw, 13px) clamp(11px, 1.3vw, 20px); word-break: keep-all; }
+.vd-rule__n { flex: 0 0 auto; min-width: 1.15em; font-family: var(--serif); font-size: clamp(21px, 1.95vw, 30px); line-height: 1.05; color: var(--rose); }
+.vd-rule h3 { margin: 0; font-size: clamp(19px, 1.63vw, 24px); line-height: 1.35; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+.vd-rule p { margin: 2px 0 0; font-size: clamp(17px, 1.46vw, 21px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); }
+
+/* ---------- 체크리스트 ---------- */
+.vd-check { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: clamp(5px, .65vw, 10px); }
+.vd-check--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vd-check li { display: flex; gap: 11px; align-items: flex-start; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+.vd-check__n { flex: 0 0 auto; width: 1.75em; height: 1.75em; border: 1px solid var(--rose); border-radius: 50%; color: var(--rose); font-family: var(--serif); display: inline-flex; align-items: center; justify-content: center; font-size: .9em; margin-top: 1px; }
+.vd-check strong { color: var(--ink); }
+
+/* ---------- 프롬프트 박스 · 복사 버튼 ---------- */
+.vd-promptwrap { background: var(--ink); color: #fdf6f4; border: 1px solid var(--ink); padding: clamp(13px, 1.55vw, 24px) clamp(16px, 1.9vw, 30px); }
+.vd-promptwrap__head { margin-bottom: 6px; }
+.vd-promptwrap__head .vd-card__label { color: #e6c3c9; }
+.vd-prompt { margin: 0; font-family: var(--sans); font-size: clamp(15px, 1.4vw, 21px); line-height: 1.58; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; letter-spacing: -0.005em; color: #fdf6f4; }
+.vd-promptwrap--light { background: var(--cream); color: var(--ink); border: 1px solid var(--line); padding: clamp(11px, 1.25vw, 18px) clamp(14px, 1.6vw, 24px); }
+.vd-promptwrap--light .vd-card__label { color: var(--muted); }
+.vd-promptwrap--light .vd-prompt { color: var(--ink); font-size: clamp(14.5px, 1.28vw, 19px); line-height: 1.55; }
+.vd-promptwrap--light .vd-copy-row { margin-top: 10px; }
+
+.vd-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.vd-copybtn { appearance: none; border: 1px solid #8e3b46; background: #8e3b46; color: #fff; padding: clamp(8px, .95vw, 13px) clamp(18px, 1.8vw, 28px); font: inherit; font-size: clamp(14.5px, 1.22vw, 18.5px); font-weight: 600; letter-spacing: .01em; cursor: pointer; transition: opacity .15s, background .15s, border-color .15s; }
+.vd-copybtn:hover { opacity: .9; }
+.vd-copybtn:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.vd-copybtn.is-copied { background: #2f5e4e; border-color: #2f5e4e; }
+.vd-copybtn--ghost { background: var(--cream); color: var(--ink); border-color: var(--line); }
+.vd-copybtn--ghost:hover { border-color: var(--ink); opacity: 1; }
+.vd-feedback { font-size: clamp(12.5px, 1.05vw, 15.5px); font-weight: 600; color: #2f5e4e; min-height: 1.2em; }
+
+/* ---------- 공식 칩 ---------- */
+.vd-formula { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.vd-formula span { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 34px); padding: 5px 16px; border: 1px solid rgba(143, 74, 84, 0.4); background: #fdf4f6; color: var(--rose-deep); }
+
+/* ---------- 하네스 도식 ---------- */
+.vd-diagram { display: flex; align-items: stretch; gap: clamp(6px, 1vw, 18px); }
+.vd-diagram__box { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); background: var(--cream); padding: clamp(12px, 1.7vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 5px; word-break: keep-all; }
+.vd-diagram__box--harness { border: 2px solid var(--rose); background: #fdf4f6; }
+.vd-diagram__box--target { background: var(--ink); border-color: var(--ink); color: #fbf5f4; }
+.vd-diagram__eyebrow { font-size: clamp(11.5px, .98vw, 15px); letter-spacing: .1em; font-weight: 600; color: var(--rose); }
+.vd-diagram__box--target .vd-diagram__eyebrow { color: #e2b9c0; }
+.vd-diagram__big { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(26px, 2.9vw, 46px); line-height: 1.12; letter-spacing: -0.025em; }
+.vd-diagram__box p { margin: 0; font-size: clamp(13px, 1.15vw, 18px); line-height: 1.45; color: var(--ink-soft); }
+.vd-diagram__box--target p { color: #e8d9da; }
+.vd-diagram__chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.vd-diagram__chips span { font-size: clamp(11.5px, .95vw, 14.5px); border: 1px solid rgba(143, 74, 84, 0.35); color: var(--rose-deep); padding: 2px 10px; border-radius: 999px; background: #fff; }
+.vd-diagram__op { flex: 0 0 auto; align-self: center; font-family: var(--serif); font-size: clamp(28px, 3.1vw, 52px); color: var(--rose); }
+
+/* ---------- 보안 경고창 3컷 ---------- */
+.vd-warn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 18px); }
+.vd-warn figure { margin: 0; border: 1px solid var(--line); background: var(--cream); padding: 10px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.vd-warn img { width: 100%; height: clamp(118px, 21vh, 205px); object-fit: contain; background: #fff; cursor: zoom-in; border: 1px solid var(--line-soft); }
+.vd-warn figcaption { font-size: clamp(12.5px, 1.04vw, 15.5px); line-height: 1.42; color: var(--ink-soft); word-break: keep-all; }
+.vd-warn figcaption strong { display: block; color: var(--ink); font-size: clamp(13.5px, 1.12vw, 17px); }
+
+/* ---------- 용어 사전 ---------- */
+.vd-gloss { display: flex; flex-direction: column; }
+.vd-gloss__row { display: grid; grid-template-columns: minmax(170px, .85fr) 1.5fr auto; gap: clamp(10px, 1.2vw, 22px); align-items: baseline; padding: clamp(7px, .85vw, 13px) 0; border-bottom: 1px solid var(--line-soft); }
+.vd-gloss__row:first-child { border-top: 1px solid var(--line); }
+.vd-gloss__term { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(19.5px, 1.68vw, 25px); line-height: 1.3; letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; }
+.vd-gloss__desc { font-size: clamp(17.5px, 1.5vw, 22px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+.vd-gloss__ch { font-size: clamp(11px, .92vw, 13.5px); color: var(--muted); white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+
+/* ---------- 링크 버튼 ---------- */
+.vd-linkrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.vd-linkbtn { display: inline-flex; align-items: center; gap: 8px; background: #8e3b46; color: #fff; text-decoration: none; font-weight: 600; font-size: clamp(15px, 1.4vw, 20px); padding: clamp(9px, 1.05vw, 15px) clamp(17px, 1.8vw, 28px); border: 1px solid #8e3b46; transition: opacity .15s; word-break: keep-all; }
+.vd-linkbtn:hover { opacity: .88; }
+.vd-linkbtn--ghost { background: var(--cream); color: var(--ink); border-color: var(--line); }
+.vd-linkbtn--ghost:hover { border-color: var(--ink); opacity: 1; }
+
+/* ---------- 목차 슬라이드 ---------- */
+.vd-toc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, .7vw, 12px); }
+.vd-toc-card { appearance: none; text-align: left; font: inherit; color: var(--ink); background: var(--cream); border: 1px solid var(--line); padding: clamp(7px, .85vw, 15px) clamp(13px, 1.5vw, 22px); display: flex; flex-direction: column; gap: 2px; cursor: pointer; transition: background .16s, border-color .16s; word-break: keep-all; }
+.vd-toc-card:hover { background: #fdf4f6; border-color: rgba(143, 74, 84, 0.45); }
+.vd-toc-card:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.vd-toc-card__num { font-family: var(--serif); font-size: clamp(12.5px, 1.02vw, 15.5px); color: var(--rose); }
+.vd-toc-card strong { font-family: var(--serif); font-weight: 600; font-size: clamp(17px, 1.52vw, 23px); line-height: 1.3; letter-spacing: -0.015em; }
+.vd-toc-card > span:last-child { font-size: clamp(12px, .98vw, 14.5px); color: var(--muted); }
+
+/* ---------- 하단 컨트롤 · 진행 막대 · 크레딧 ---------- */
+.vd-bar { position: absolute; left: 50%; bottom: clamp(10px, 1.7vh, 18px); transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 3px; background: rgba(255, 252, 253, 0.94); border: 1px solid var(--line); padding: 5px 6px; box-shadow: 0 8px 24px -16px rgba(31, 26, 27, 0.45); }
+.vd-bar__btn { appearance: none; border: 1px solid transparent; background: transparent; color: var(--ink); font: inherit; font-size: clamp(12.5px, 1vw, 15px); font-weight: 500; padding: 8px 13px; min-height: 38px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+.vd-bar__btn:hover { background: var(--pink-1); color: var(--rose-deep); }
+.vd-bar__btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+.vd-bar__btn:disabled { opacity: .3; cursor: default; }
+.vd-bar__btn--accent { background: #8e3b46; color: #fff; }
+.vd-bar__btn--accent:hover { background: #7a303b; color: #fff; }
+.vd-bar__sep { width: 1px; height: 20px; background: var(--line); margin: 0 3px; }
+.vd-credit { position: absolute; left: var(--vd-pad-x); bottom: clamp(16px, 2.1vh, 22px); z-index: 40; font-size: clamp(11px, .88vw, 13px); color: var(--muted); white-space: nowrap; border-bottom: 1px solid transparent; }
+.vd-credit:hover { color: var(--rose); border-color: var(--rose); }
+
+/* ---------- 토스트 · 목차 오버레이 · 사진 확대 ---------- */
+.vd-toast { position: absolute; left: 50%; bottom: clamp(62px, 8.6vh, 82px); transform: translate(-50%, 10px); z-index: 45; background: var(--ink); color: #fdf6f4; padding: 9px 18px; font-size: clamp(12.5px, 1.02vw, 15.5px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100% - 40px); text-align: center; }
+.vd-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+.vd-overlay { position: absolute; inset: 0; z-index: 60; background: rgba(31, 26, 27, 0.45); display: none; align-items: center; justify-content: center; padding: 22px; }
+.vd-overlay.is-open { display: flex; }
+.vd-toc-panel { width: min(760px, 100%); max-height: min(84vh, 720px); background: var(--cream); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.vd-toc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.vd-toc-head strong { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+.vd-toc-list { overflow-y: auto; padding: 8px 12px 16px; display: flex; flex-direction: column; }
+.vd-toc-group { font-size: 11.5px; letter-spacing: .1em; color: var(--rose); font-weight: 600; padding: 13px 10px 3px; }
+.vd-toc-item { appearance: none; background: transparent; border: 0; text-align: left; font: inherit; font-size: 14.5px; line-height: 1.4; padding: 7px 10px; cursor: pointer; color: var(--ink); display: flex; align-items: baseline; gap: 8px; word-break: keep-all; }
+.vd-toc-item:hover { background: var(--pink-1); color: var(--rose-deep); }
+.vd-toc-item.is-current { color: var(--rose); font-weight: 600; }
+.vd-tocclose { appearance: none; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font: inherit; font-size: 13px; padding: 6px 14px; cursor: pointer; }
+.vd-tocclose:hover { border-color: var(--ink); }
+
+.vd-zoom { position: absolute; inset: 0; z-index: 70; background: rgba(20, 16, 17, 0.84); display: none; align-items: center; justify-content: center; padding: 22px; }
+.vd-zoom.is-open { display: flex; }
+.vd-zoom__inner { width: min(1100px, 100%); background: var(--cream); border: 1px solid var(--line); padding: 14px; }
+.vd-zoom__inner img { width: 100%; max-height: 78vh; object-fit: contain; background: #fff; display: block; }
+.vd-zoom__bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+
+.vd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 시안 B2 — 글씨 확대에 맞춘 장별 미세 조정(내용 삭제 없음) ---------- */
+#toc .vd-inner { gap: clamp(8px, 1.2vh, 14px); }
+#toc .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#toc .vd-toc-grid { gap: clamp(5px, .55vw, 9px); }
+#toc .vd-toc-card { padding: clamp(4px, .45vw, 8px) clamp(10px, 1.1vw, 16px); }
+#toc .vd-toc-card__num { font-size: clamp(11.5px, .95vw, 14px); }
+#toc .vd-toc-card strong { font-size: clamp(16px, 1.4vw, 21px); }
+#toc .vd-toc-card > span:last-child { font-size: clamp(11.5px, .9vw, 13.5px); }
+#toc .vd-sub { font-size: clamp(14px, 1.1vw, 16px); }
+#s2-3parts .vd-inner { gap: clamp(8px, 1.3vh, 14px); }
+#s2-3parts .vd-title { margin-bottom: 4px; }
+#s2-3parts .vd-tbl { font-size: clamp(16.5px, 1.45vw, 20px); }
+#s2-3parts .vd-tbl th, #s2-3parts .vd-tbl td { padding: clamp(7px, .7vw, 11px) clamp(11px, 1.1vw, 18px); }
+#s2-3parts .vd-quote { padding: clamp(6px, .65vw, 10px) clamp(11px, 1.1vw, 16px); }
+#s2-3parts .vd-promptwrap { padding: clamp(9px, 1vw, 15px) clamp(12px, 1.3vw, 20px); }
+#s2-3parts .vd-prompt { font-size: clamp(14.5px, 1.25vw, 18px); line-height: 1.45; }
+#s2-3parts .vd-copybtn { padding: 6px 16px; }
+#p6 .vd-inner { gap: clamp(10px, 1.5vh, 18px); }
+#p6 .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#s5-rules .vd-inner { gap: clamp(10px, 1.5vh, 18px); }
+#s5-rules .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#s5-rules .vd-rules { gap: clamp(4px, .55vw, 8px); }
+#s5-rules .vd-rule { padding: clamp(6px, .7vw, 11px) clamp(10px, 1.2vw, 18px); }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 960px) {
+  .vd-grid--4, .vd-grid--5, .vd-grid--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vd-diagram { flex-wrap: wrap; }
+  .vd-diagram__box { flex: 1 1 40%; }
+}
+@media (max-width: 720px) {
+  :root { --vd-pad-x: 17px; --vd-pad-top: 52px; --vd-pad-bottom: 100px; --vd-safe-top: 48px; --vd-safe-bottom: 82px; }
+  .vd-slide { align-items: flex-start; }
+  .vd-inner { justify-content: flex-start; gap: 12px; }
+  .vd-kicker { font-size: 11.5px; letter-spacing: .1em; }
+  .vd-title { font-size: clamp(24px, 6.6vw, 34px); }
+  .vd-punch { font-size: clamp(24px, 6.4vw, 34px); }
+  .vd-lead { font-size: clamp(15px, 4.1vw, 18.5px); }
+  .vd-cover-title { font-size: clamp(40px, 12vw, 60px); }
+  .vd-cover-quote { font-size: clamp(17px, 4.6vw, 23px); }
+  .vd-grid--2, .vd-grid--3, .vd-grid--4, .vd-grid--5, .vd-grid--6 { grid-template-columns: 1fr; }
+  .vd-card { padding: 12px 14px; }
+  .vd-card h3 { font-size: clamp(17px, 4.5vw, 21px); }
+  .vd-card p { font-size: clamp(14px, 3.8vw, 17px); }
+  .vd-tbl { font-size: clamp(12px, 3.3vw, 14.5px); }
+  .vd-tbl th, .vd-tbl td { padding: 6px 8px; }
+  .vd-flow { flex-direction: column; }
+  .vd-flow__arrow { transform: rotate(90deg); align-self: center; font-size: 20px; }
+  .vd-flow__step h3 { font-size: clamp(15px, 4vw, 18px); }
+  .vd-flow__step p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-diagram { flex-direction: column; }
+  .vd-diagram__op { align-self: center; }
+  .vd-diagram__big { font-size: clamp(24px, 7vw, 34px); }
+  .vd-vs { flex-direction: column; }
+  .vd-vs__arrow { transform: rotate(90deg); align-self: center; }
+  .vd-vs__item strong { font-size: clamp(18px, 5vw, 24px); }
+  .vd-warn { grid-template-columns: 1fr; }
+  .vd-warn img { height: auto; max-height: 180px; }
+  .vd-toc-grid { grid-template-columns: 1fr; }
+  .vd-check--2 { grid-template-columns: 1fr; }
+  .vd-gloss__row { grid-template-columns: 1fr auto; gap: 2px 10px; }
+  .vd-gloss__desc { grid-column: 1 / -1; font-size: clamp(13.5px, 3.7vw, 16px); }
+  .vd-gloss__term { font-size: clamp(15.5px, 4.2vw, 19px); }
+  .vd-prompt { font-size: clamp(13.5px, 3.7vw, 16.5px); line-height: 1.55; }
+  .vd-promptwrap--light .vd-prompt { font-size: clamp(13px, 3.6vw, 16px); }
+  .vd-copybtn { font-size: 14px; padding: 8px 16px; }
+  .vd-hint { display: none; }
+  .vd-numlist strong { font-size: clamp(14.5px, 3.9vw, 17.5px); }
+  .vd-numlist p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-rule h3 { font-size: clamp(14.5px, 3.9vw, 17.5px); }
+  .vd-rule p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-quote { font-size: clamp(13.5px, 3.7vw, 16px); }
+  .vd-bigquote p { font-size: clamp(19px, 5.2vw, 24px); }
+  .vd-bar { bottom: 26px; padding: 4px; gap: 1px; max-width: calc(100% - 16px); }
+  .vd-bar__btn { padding: 7px 9px; font-size: 12.5px; min-height: 36px; }
+  .vd-credit { left: 0; right: 0; bottom: 6px; text-align: center; font-size: 10.5px; }
+  .vd-toast { bottom: 78px; }
+  .vd-chips--4 { flex-wrap: wrap; }
+  .vd-chips--4 .vd-chip { flex: 1 1 42%; }
+}
+
+/* =====================================================================
+   동국대 실습 준비 덱 (GitHub · Vercel) — 추가 보정
+   ===================================================================== */
+.vd-promptwrap .vd-tag,
+.vd-promptwrap .vd-tag--rose { color: #f6d3d9; border-color: rgba(246, 211, 217, 0.58); background: rgba(246, 211, 217, 0.10); }
+.vd-promptwrap .vd-card__label { color: #e9c9cf; }
+.vd-promptwrap__head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.vd-inner { gap: clamp(10px, 1.75vh, 19px); }
+.vd-cover-badge { margin: 0; align-self: flex-start; display: inline-flex; align-items: center; padding: 6px 16px; font-size: clamp(14px, 1.2vw, 18px); font-weight: 700; letter-spacing: -.01em; color: var(--rose-deep); background: #fdf4f6; border: 1px solid rgba(143, 74, 84, 0.45); border-left: 4px solid var(--rose); word-break: keep-all; }
+.vd-copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.vd-copyrow .vd-copybtn { padding: clamp(7px, .8vw, 11px) clamp(14px, 1.5vw, 22px); font-size: clamp(13.5px, 1.1vw, 17px); }
+
+/* 카드 묶음 — 글자가 너무 커지지 않게 */
+.dg-cards .vd-card { padding: clamp(10px, 1.1vw, 17px) clamp(12px, 1.3vw, 20px); gap: 4px; }
+.dg-cards .vd-card__label { font-size: clamp(11.5px, .95vw, 14px); letter-spacing: .04em; color: var(--rose-deep); font-weight: 700; }
+.dg-cards .vd-card h3 { font-size: clamp(17px, 1.45vw, 22px); }
+.dg-cards .vd-card p { font-size: clamp(15.5px, 1.3vw, 19.5px); line-height: 1.5; }
+.dg-stack { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 14px); min-width: 0; }
+
+/* 그림 + 설명 2칸 */
+.dg-two { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: clamp(10px, 1.3vw, 22px); align-items: start; }
+.dg-two__main, .dg-two__side { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 14px); min-width: 0; }
+.dg-fig { margin: 0 auto; width: fit-content; max-width: 100%; border: 1px solid var(--line); background: var(--cream); padding: clamp(5px, .6vw, 9px); display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.dg-fig img { display: block; margin: 0 auto; width: auto; max-width: 100%; height: auto; max-height: 44vh; cursor: zoom-in; background: #fff; border: 1px solid var(--line-soft); }
+.dg-fig figcaption { font-size: clamp(12px, .98vw, 14.5px); line-height: 1.42; color: var(--ink-soft); word-break: keep-all; }
+.dg-fig figcaption strong { color: var(--ink); }
+
+/* 영어 단어 뜻 목록 */
+.dg-terms { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .7vh, 9px); }
+.dg-terms li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 9px; border-left: 3px solid var(--rose); border-top: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); background: var(--cream); padding: clamp(6px, .75vh, 10px) clamp(9px, .95vw, 14px); word-break: keep-all; }
+.dg-term__en { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(12.5px, 1.02vw, 15.5px); font-weight: 700; color: var(--rose-deep); white-space: nowrap; }
+.dg-term__ko { font-size: clamp(14.5px, 1.18vw, 18px); font-weight: 700; color: var(--ink); }
+.dg-term__detail { grid-column: 1 / -1; margin-top: 1px; font-size: clamp(13px, 1.02vw, 15.5px); line-height: 1.45; color: var(--ink-soft); }
+
+/* 코드/프롬프트 상자 — 코드는 조금 작게 */
+.dg-prompt--code { padding: clamp(9px, 1vw, 14px) clamp(11px, 1.2vw, 18px); }
+.dg-prompt--code .vd-prompt { font-size: clamp(11.5px, .96vw, 14.5px); line-height: 1.42; }
+
+.dg-tbl { font-size: clamp(15px, 1.28vw, 19px); }
+.dg-tbl th, .dg-tbl td { padding: clamp(7px, .75vw, 12px) clamp(10px, 1.05vw, 17px); }
+
+@media (max-width: 900px) {
+  .dg-two { grid-template-columns: 1fr; }
+  .dg-fig img { max-height: none; }
+}
+@media (max-width: 720px) {
+  .dg-cards .vd-card p { font-size: clamp(15px, 3.9vw, 17px); }
+  .dg-cards .vd-card h3 { font-size: clamp(16.5px, 4.3vw, 20px); }
+  .dg-term__en { font-size: clamp(12px, 3.2vw, 14.5px); }
+  .dg-term__ko { font-size: clamp(14.5px, 3.8vw, 17px); }
+  .dg-term__detail { font-size: clamp(13px, 3.45vw, 15.5px); }
+  .dg-tbl { font-size: clamp(12.5px, 3.3vw, 14.5px); }
+  .dg-tbl th, .dg-tbl td { padding: 6px 8px; }
+  .dg-prompt--code .vd-prompt { font-size: clamp(11.5px, 3vw, 13.5px); }
+}
+</style>
+<link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=20261222c">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261222c">
+</head>
+<body data-page-id="dongguk">
+<main>
+<section class="gate" data-apps-gate>
+    <div class="gate__card">
+      <span class="gate__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      <span class="eyebrow">11-2 — Dongguk · Vercel 가입·배포</span>
+      <h1 class="gate__title">동국대 강의 · Vercel 가입 · 첫 웹앱 배포하기</h1>
+      <p class="gate__desc">실습 준비 2 — Vercel 가입과 첫 웹앱 배포 슬라이드입니다. 앱과 도구와 같은 진입 코드를 사용합니다.</p>
+      <form class="gate__form">
+        <div class="field">
+          <label class="field__label" for="appsPw">진입 코드</label>
+          <input id="appsPw" type="password" autocomplete="off" placeholder="진입 코드를 입력해 주세요">
+        </div>
+        <span class="gate__err" role="status"></span>
+        <button class="btn btn--block" type="submit">발표자료 열기</button>
+      </form>
+      <span class="gate__hint">앱과 도구에서 먼저 열었다면 다시 입력하지 않아도 됩니다.</span>
+    </div>
+  </section>
+
+  <div data-apps-content hidden>
+    <div class="vd-deck" id="vdDeck" role="region" aria-label="동국대 강의 · Vercel 가입 · 첫 웹앱 배포하기 발표 슬라이드">
+      <div class="vd-progress" aria-hidden="true"><span class="vd-progress__bar" id="vdProgressBar"></span></div>
+
+      <div class="vd-topbar">
+        <a class="vd-back" href="dongguk.html">← 동국대 강의</a>
+        <span class="vd-hint"><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>F</kbd> 전체화면 · <kbd>Home</kbd> 처음 · <kbd>End</kbd> 끝</span>
+      </div>
+
+
+      <section class="vd-slide vd-slide--cover is-active" id="cover" data-group="표지" data-title="표지 — Vercel 가입 · 첫 웹앱 배포하기">
+        <div class="vd-inner">
+          <p class="vd-kicker">DONGGUK · 실습 준비 2</p>
+          <p class="vd-cover-badge">눈으로 따라 하기 · 2026-12-19 기준</p>
+          <h1 class="vd-cover-title">Vercel 가입<br>첫 웹앱 배포하기</h1>
+          <p class="vd-cover-quote">“내 저장소를 가져와, 누구나 여는 인터넷 주소(.vercel.app)를 답니다”</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="why" data-group="시작 전" data-title="왜 GitHub + Vercel인가 — 30초 그림 요약" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">왜 깃허브 + 버셀인가</p>
+          <h2 class="vd-title">왜 GitHub + Vercel인가 — 30초 그림 요약</h2>
+          <p class="vd-lead">AI가 만든 화면에 <strong>‘살 집’(GitHub)</strong>과 <strong>‘간판·문’(Vercel)</strong>을 붙입니다. 장부(DB)는 나중에!</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <figure class="dg-fig"><img src="assets/dongguk-setup/step-01.png" alt="만든다(AI), 보관한다(GitHub=집), 띄운다(Vercel=간판·문), 기억한다(DB=장부) 네 단계 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 0 · 30초 요약</strong> — 만든다(AI) → 보관한다(GitHub=집) → 띄운다(Vercel=간판·문) → 기억한다(DB=장부)</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+          <div class="dg-stack">
+            <div class="vd-card"><span class="vd-card__label">집 = GitHub (깃허브)</span><p>파일 창고. 만든 파일이 인터넷 위의 집에 보관돼요. PC를 꺼도 그대로, 바꾼 기록이 남아 되돌리기도 됩니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">간판·문 = Vercel (버셀)</span><p>공개 주소. 집의 파일을 가져와 누구나 여는 문을 달아 줍니다. 주소는 내이름.vercel.app.</p></div>
+            <div class="vd-card"><span class="vd-card__label">장부 = DB (구글 시트 · Supabase)</span><p><strong>오늘은 하지 않아요</strong> — 가입·배포가 먼저!</p></div>
+          </div>
+            </div>
+          </div>
+          <p class="vd-quote"><strong>순서가 중요해요</strong> — 집(GitHub)에 파일이 먼저 있어야 버셀이 간판을 답니다. 그래서 GitHub 가입 → 저장소 → Vercel 순서로 갑니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="vercel-signup" data-group="Vercel 가입" data-title="Vercel 가입 ① — Sign Up부터 Hobby 선택까지" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">Vercel 가입 ①</p>
+          <h2 class="vd-title">Vercel 가입 화면 — Sign Up부터 Hobby 선택까지</h2>
+          <p class="vd-lead">주소: <strong>vercel.com</strong> → 오른쪽 위 <strong>Sign Up</strong>(가입) · 또는 vercel.com/signup</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <figure class="dg-fig"><img src="assets/dongguk-setup/step-07.png" alt="Vercel 가입 화면에서 Hobby 플랜과 Continue with GitHub 버튼에 빨간 번호 1, 2가 붙은 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 4-1 · Vercel 가입</strong> — ① Hobby(개인·비상업 무료) 선택 ② Continue with GitHub(깃허브로 계속)</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+          <ul class="dg-terms">
+              <li><span class="dg-term__en">Sign Up</span><span class="dg-term__ko">가입</span><span class="dg-term__detail">오른쪽 위 가입 버튼.</span></li>
+              <li><span class="dg-term__en">Hobby</span><span class="dg-term__ko">개인·비상업 무료 플랜</span><span class="dg-term__detail">$0 · 카드 등록 없이 시작.</span></li>
+              <li><span class="dg-term__en">Pro</span><span class="dg-term__ko">유료 플랜</span><span class="dg-term__detail">월 $20부터 · 카드 필요 — 누르지 마세요!</span></li>
+              <li><span class="dg-term__en">Continue with GitHub</span><span class="dg-term__ko">GitHub 계정으로 이어서 가입</span><span class="dg-term__detail">Vercel은 새 비밀번호를 만들지 않아요.</span></li>
+          </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="vercel-why" data-group="Vercel 가입" data-title="Vercel 가입 ② — 왜 Hobby · Continue with GitHub를 고르나요?" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">Vercel 가입 ②</p>
+          <h2 class="vd-title">왜 Hobby · Continue with GitHub를 고르나요?</h2>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">왜 Hobby(무료)인가요?</span><p>개인 공부·수업·비영리 안내 페이지는 <strong>Hobby</strong>가 맞습니다. $0, 카드 등록 없음.<br>광고·결제·회사 업무용 사이트는 Pro(유료) — 약관 위반이면 일시정지될 수 있어요.</p></div>
+            <div class="vd-card"><span class="vd-card__label">왜 Continue with GitHub인가요?</span><p>새 비밀번호를 또 만들지 않고, <strong>내 GitHub 저장소를 바로 불러오려고</strong>.<br>GitHub 로그인창에서 아이디·비밀번호·인증 앱 6자리를 다시 물을 수 있어요 — 정상입니다.</p></div>
+          </div>
+          <p class="vd-quote"><strong>Hobby 무료 포함량(2026-12-19 확인)</strong> — 전송 월 100 GB · 서버 함수 월 100만 회 · 이미지 최적화 월 5,000회. 넘으면 요금이 아니라 기능이 멈춥니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="vercel-auth" data-group="Vercel 가입" data-title="Vercel 가입 ③ — GitHub 권한 허용 + 신원 확인" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">Vercel 가입 ③</p>
+          <h2 class="vd-title">GitHub 권한 허용 + 신원 확인 — 버튼 3개만 누르면 됩니다</h2>
+          <p class="vd-lead">GitHub이 “Vercel이 내 저장소를 볼 수 있게 허용할래?”라고 묻는 화면입니다.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <figure class="dg-fig"><img src="assets/dongguk-setup/step-08.png" alt="GitHub Authorize Vercel 권한 허용 화면과 Vercel 신원 확인 화면에 번호 1~3이 붙은 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 4-2 · 권한 허용 + 신원 확인</strong> — ① Only select repositories ② Authorize Vercel ③ 메일로 온 6자리 코드</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+          <ul class="dg-terms">
+              <li><span class="dg-term__en">Only select repositories</span><span class="dg-term__ko">고른 저장소만</span><span class="dg-term__detail">이번에 배포할 my-first-site 하나만 고르기.</span></li>
+              <li><span class="dg-term__en">Authorize Vercel</span><span class="dg-term__ko">Vercel에 허용</span><span class="dg-term__detail">버튼이 Install Vercel로 보일 수도 있어요 — 같은 뜻.</span></li>
+              <li><span class="dg-term__en">Verify your identity</span><span class="dg-term__ko">본인 확인</span><span class="dg-term__detail">메일로 온 6자리 코드를 적고 Continue.</span></li>
+          </ul>
+          <div class="dg-stack">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">왜 ‘고른 저장소만’인가요?</span><p>내 저장소 전부가 아니라 이번에 배포할 한 개만 보여 주려고(안전).</p></div>
+          </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="vercel-deploy" data-group="첫 배포" data-title="첫 웹앱 배포하기 — Import → Deploy → 내 주소 완성" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">첫 배포 ①</p>
+          <h2 class="vd-title">첫 웹앱 배포하기 — Import → Deploy → 내 주소 완성</h2>
+          <p class="vd-lead">주소: <strong>vercel.com/new</strong> (또는 Add New… → Project) · Import=가져오기 · Deploy=인터넷에 공개하기 · Configure Project=프로젝트 설정</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <figure class="dg-fig"><img src="assets/dongguk-setup/step-09.png" alt="Vercel에서 저장소를 Import하고 Deploy한 뒤 my-first-site.vercel.app 주소가 나온 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 4-3 · Import → Deploy → 주소 완성</strong> — ① Import ② Deploy ③ my-first-site.vercel.app</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+          <ol class="vd-check">
+              <li><span class="vd-check__n">1</span><span><strong>Import Git Repository</strong>(가져올 GitHub 저장소 목록)에서 my-first-site 찾아 <strong>Import</strong> — 목록에 없으면 Adjust GitHub App Permissions</span></li>
+              <li><span class="vd-check__n">2</span><span><strong>Configure Project</strong>(프로젝트 설정)는 아무것도 바꾸지 말고 그대로 <strong>Deploy</strong></span></li>
+              <li><span class="vd-check__n">3</span><span>30초~1분 기다리면 <strong>Congratulations!</strong>(축하합니다) → 내 주소 my-first-site.vercel.app</span></li>
+              <li><span class="vd-check__n">4</span><span>주소를 눌러 새 창에서 열리면 배포 성공!</span></li>
+          </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="vercel-after" data-group="첫 배포" data-title="배포가 끝난 뒤 — 주소 확인과 자동 재배포" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">첫 배포 ②</p>
+          <h2 class="vd-title">배포가 끝난 뒤 — 주소 확인과 자동 재배포</h2>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">내 주소 확인</span><p>my-first-site.vercel.app — 주소를 복사해 카톡·문자·QR로 보내 보세요. 다른 사람 폰에서도 열리면 끝입니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">고치면 자동으로 다시 배포</span><p>GitHub의 같은 저장소에 파일을 고쳐 올리면(커밋 = “이렇게 바꿨어요” 하고 올리는 기록), Vercel이 자동으로 다시 배포합니다. 주소는 그대로예요.</p></div>
+            <div class="vd-card"><span class="vd-card__label">Deployments = 배포 기록</span><p>Vercel 화면의 Deployments 목록에서 배포 기록과 성공·실패를 봅니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">Production = 실제 공개 주소</span><p>기본 주소가 여기에 해당합니다.</p></div>
+          </div>
+          <p class="vd-quote"><strong>저장소가 비어 있으면(README뿐)</strong> 주소를 열었을 때 404가 날 수 있어요 → 다음 장에서 <span class="vd-code">index.html</span> 한 장을 만듭니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="index-html" data-group="첫 배포" data-title="저장소가 비어 있다면 — index.html 한 장 만들기 (방법 A)" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">첫 배포 ③</p>
+          <h2 class="vd-title">저장소가 비어 있다면 — index.html 한 장 만들기</h2>
+          <p class="vd-lead">Vercel은 저장소의 <strong>index.html</strong>을 첫 화면으로 보여 줍니다. 방법 A: GitHub 화면에서 직접 만들기</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <p class="vd-sub">Add file = 파일 추가 · Create new file = 새 파일 만들기 · Commit changes = 바꾼 내용 저장(올리기)</p>
+          <ol class="vd-check">
+              <li><span class="vd-check__n">1</span><span>저장소 화면에서 <strong>Add file → Create new file</strong></span></li>
+              <li><span class="vd-check__n">2</span><span>파일 이름 칸에 <span class="vd-code">index.html</span> 이라고 적기</span></li>
+              <li><span class="vd-check__n">3</span><span>아래 칸에 오른쪽 코드를 그대로 붙여 넣기</span></li>
+              <li><span class="vd-check__n">4</span><span>오른쪽 위 초록 버튼 <strong>Commit changes…</strong> → 다시 <strong>Commit changes</strong></span></li>
+          </ol>
+            </div>
+            <div class="dg-two__side">
+          <div class="vd-promptwrap dg-prompt dg-prompt--code">
+            <div class="vd-promptwrap__head"><span class="vd-tag vd-tag--rose">index.html 코드 · 그대로 붙여 넣기</span></div>
+            <pre class="vd-prompt" id="code-index">&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;내 첫 웹앱&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; max-width: 640px; margin: 60px auto; padding: 0 20px; line-height: 1.7; color: #1b2433; }
+    h1 { color: #0b57d0; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;내 첫 웹앱입니다&lt;/h1&gt;
+  &lt;p&gt;깃허브에 올린 이 파일이 버셀로 와서 인터넷 주소가 되었습니다.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+          </div>
+          <div class="vd-copyrow">
+            <button class="vd-copybtn" type="button" data-vd-copy="#code-index">복사</button>
+            <span class="vd-feedback" role="status"></span>
+          </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="index-ai" data-group="첫 배포" data-title="이미 만든 앱이 있으면 — AI에게 시키기 (방법 B)" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">첫 배포 ④</p>
+          <h2 class="vd-title">이미 만든 앱이 있으면 — AI에게 시키기</h2>
+          <p class="vd-lead">방법 B: AI에게 index.html을 만들고 GitHub에 올리는 법까지 물어봅니다.</p>
+          <div class="vd-promptwrap dg-prompt">
+            <div class="vd-promptwrap__head"><span class="vd-tag vd-tag--rose">AI에게 그대로 붙여넣기</span></div>
+            <pre class="vd-prompt" id="prompt-index-ai">내 컴퓨터의 이 폴더에 index.html 파일이 있는지 확인하고, 없으면 index.html 한 장으로 된 간단한 ‘내 첫 웹앱’ 페이지를 만들어 줘. 다 만들면 GitHub의 내 저장소(my-first-site)에 올리는 방법도 초보자가 따라 할 수 있게 하나씩 알려 줘.</pre>
+          </div>
+          <div class="vd-copyrow">
+            <button class="vd-copybtn" type="button" data-vd-copy="#prompt-index-ai">복사</button>
+            <span class="vd-feedback" role="status"></span>
+          </div>
+          <p class="vd-quote">파일을 바꿔 GitHub에 다시 올리면 Vercel이 자동으로 다시 배포합니다 — Vercel 화면에서 다시 Deploy를 누를 필요가 없어요.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="errors-overview" data-group="오류 5종" data-title="자주 막히는 오류 5종 — 증상은 정해져 있습니다" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">자주 막히는 오류</p>
+          <h2 class="vd-title">자주 막히는 오류 5종 — 증상은 정해져 있습니다</h2>
+          <p class="vd-lead">아래 다섯 가지 중 하나일 거예요. 순서대로 찾아 보세요.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <figure class="dg-fig"><img src="assets/dongguk-setup/step-10.png" alt="Private 공개로 바꾸기, Vercel 빌드 실패 로그 복사, .env 비밀키 유출 시 키 재발급 세 가지 난관 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 5 · 난관 3가지 한눈에</strong> — ① Private 실수 → Public ② Build Failed → 로그 복사 ③ .env 유출 → 키 재발급</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+          <ol class="vd-check">
+              <li><span class="vd-check__n">1</span><span>2단계 인증 코드가 안 오거나, 인증 앱이 헷갈릴 때</span></li>
+              <li><span class="vd-check__n">2</span><span>GitHub ‘사람 확인(퍼즐)’ 화면에서 멈출 때</span></li>
+              <li><span class="vd-check__n">3</span><span>실수로 Private으로 만들어 배포·복제가 안 될 때</span></li>
+              <li><span class="vd-check__n">4</span><span>공개 저장소에 개인정보·비밀키(.env)가 올라갔을 때 — 긴급!</span></li>
+              <li><span class="vd-check__n">5</span><span>Build Failed(빌드 실패) & Hobby 요금제 주의</span></li>
+          </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="err-tfa" data-group="오류 5종" data-title="오류 1 — 2단계 인증 코드가 안 오거나 인증 앱이 헷갈릴 때" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">오류 1</p>
+          <h2 class="vd-title">2단계 인증 코드가 안 오거나, 인증 앱이 헷갈릴 때</h2>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">이런 화면·증상이면</span><p>“The code you entered is incorrect”(입력한 코드가 틀립니다) · 6자리가 계속 틀려요 · 문자가 안 와요 · 인증 앱에 GitHub 항목이 두 개 보여요</p></div>
+            <div class="vd-card"><span class="vd-card__label">원인</span><p>코드는 30초마다 바뀝니다. 휴대폰 시계가 몇 초 어긋나면 계속 틀리고, GitHub을 여러 번 등록하면 앱에 항목이 두 개 생깁니다. 문자(SMS)는 해외에서 늦거나 안 올 수 있어요.</p></div>
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">이렇게 하세요</span><p>① 휴대폰 설정 → 날짜와 시간 → 시간 자동 설정 켜기 ② 앱에 뜬 6자리를 남은 시간 안에 적기 ③ 앱의 GitHub 항목 중 가장 최근 것만 쓰기(헷갈리면 QR 다시 찍기) ④ 문자가 안 오면 로그인 화면 <strong>More options</strong>(더 보기) → SMS 또는 <strong>Use a recovery code</strong>(복구 코드 사용)로 들어가 이메일 확인 후 인증 앱 재등록</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="err-puzzle" data-group="오류 5종" data-title="오류 2 — 사람 확인(퍼즐) 화면에서 멈출 때" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">오류 2</p>
+          <h2 class="vd-title">사람 확인(퍼즐) 화면에서 멈출 때</h2>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">이런 화면이면</span><p>Verify your account — Use the arrows to rotate the animal… (동물이 계속 제자리이거나, Continue를 눌러도 넘어가지 않음)</p></div>
+            <div class="vd-card"><span class="vd-card__label">원인</span><p>퍼즐은 사람인지 확인하는 장치라서 대신 풀어 줄 수 없습니다. 브라우저 확장 프로그램(광고 차단 등)이나 느린 네트워크가 퍼즐 표시를 방해할 수 있어요.</p></div>
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">이렇게 하세요</span><p>① ⟳ 새로고침 후 다시 풀기 ② 다른 브라우저(크롬 ↔ 엣지) ③ 시크릿(비공개) 창 ④ 광고 차단 확장 프로그램 잠시 끄기 ⑤ 다른 인터넷(휴대폰 핫스팟) ⑥ 10분쯤 뒤 다시</p></div>
+            <div class="vd-card"><span class="vd-card__label">화면 크기</span><p>화면을 확대해 두면 퍼즐 조각이나 Continue 버튼이 화면 밖으로 밀려 안 보일 수 있어요. <span class="vd-code">Ctrl+0</span>(확대 100%로 되돌리기)을 누르세요.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="err-private" data-group="오류 5종" data-title="오류 3 — 실수로 Private으로 만들었을 때: Public으로 바꾸기" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">오류 3</p>
+          <h2 class="vd-title">실수로 Private으로 만들었을 때 — Public으로 바꾸기</h2>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">이런 화면이면</span><p>저장소 이름 옆에 Private 표시 · 다른 사람이 “접근 권한이 없다”고 함 · 복제(clone)가 인증을 요구함 · (조직 저장소라면) Vercel Hobby에서 Import가 안 됨</p></div>
+            <div class="vd-card"><span class="vd-card__label">원인</span><p>Private(비공개)을 골랐습니다. 내 개인 저장소의 Private은 Vercel 배포가 되지만, 다른 사람이 보거나 복제할 수 없고, GitHub 조직의 비공개 저장소는 Hobby에 올릴 수 없어요.</p></div>
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">이렇게 하세요</span><p>저장소 위쪽 <strong>Settings</strong>(설정) → 왼쪽 General 맨 아래까지 스크롤 → <strong>Danger Zone</strong>(위험 구역) → <strong>Change visibility</strong>(공개 범위 바꾸기) → Change to public → 확인 문구에 저장소 이름을 그대로 적고 → I understand, change… 초록 버튼</p></div>
+            <div class="vd-card"><span class="vd-card__label">바꾼 뒤</span><p>Vercel에서 다시 Import하세요. 목록에 안 보이면 Adjust GitHub App Permissions에서 이 저장소를 추가합니다.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="err-env" data-group="오류 5종" data-title="오류 4 · 긴급 — 공개 저장소에 개인정보·비밀키(.env)가 올라갔을 때" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">오류 4 · 긴급</p>
+          <h2 class="vd-title">공개 저장소에 개인정보·비밀키(.env)가 올라갔을 때</h2>
+          <p class="vd-lead"><strong>.env</strong> = 비밀키·비밀번호를 적어 두는 파일(절대 공개 금지) · <strong>.gitignore</strong> = ‘이 파일은 올리지 마세요’ 목록 · <strong>history</strong> = 이전 기록</p>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">이런 상황이면</span><p>저장소 파일 목록에 .env가 보임 · API 키·비밀번호·주민번호·전화번호·명단이 들어 있는 파일을 커밋함 · 화면 캡처에 개인정보가 보임</p></div>
+            <div class="vd-card"><span class="vd-card__label">원인</span><p>Public 저장소는 누구나 보고, 검색·봇이 몇 분 안에 주워 갑니다. 파일을 지워도 이전 기록(history)에 남아 있어요.</p></div>
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">지금 바로</span><p>① 키를 폐기하고 새로 발급(Regenerate/Roll) ② 저장소에서 .env 파일을 삭제해 다시 올림 ③ .gitignore에 .env 한 줄 추가 ④ 기록까지 지우는 법은 다음 장의 한 줄로 AI에게 묻기 ⑤ 개인정보가 올라갔다면 저장소를 비공개(Private)로 바꾸고 기록 정리</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="err-env-ask" data-group="오류 5종" data-title="오류 4 이어서 — AI에게 묻는 한 줄" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">오류 4 · 이어서</p>
+          <h2 class="vd-title">긴급 — AI에게 물어보는 한 줄</h2>
+          <p class="vd-lead">키를 새로 발급한 뒤, 기록까지 지우는 방법을 이 한 줄로 물어봅니다.</p>
+          <div class="vd-promptwrap dg-prompt">
+            <div class="vd-promptwrap__head"><span class="vd-tag vd-tag--rose">AI에게 그대로 붙여넣기</span></div>
+            <pre class="vd-prompt" id="prompt-env">공개 GitHub 저장소에 .env 파일(비밀키)이 실수로 올라갔어. 지금 당장 해야 할 일을 초보자가 따라 할 수 있게 순서대로 알려 줘. 1) 키를 새로 발급받는 방법 2) 저장소와 이전 기록에서 .env를 지우는 방법(.gitignore 포함) 3) 앞으로 올리기 전에 확인하는 방법까지. 내 저장소 주소는 https://github.com/my-web-id/my-first-site 이야.</pre>
+          </div>
+          <div class="vd-copyrow">
+            <button class="vd-copybtn" type="button" data-vd-copy="#prompt-env">복사</button>
+            <span class="vd-feedback" role="status"></span>
+          </div>
+          <p class="vd-quote"><strong>올리기 전이 제일 중요합니다</strong> — .env·비밀번호·주민등록번호·전화번호·환자/회원 명단은 공개 저장소에 절대 넣지 마세요. 필요한 키는 Vercel의 <strong>Environment Variables</strong>(환경 변수)에 따로 넣습니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="err-build" data-group="오류 5종" data-title="오류 5 — Build Failed(빌드 실패) &amp; Hobby 요금제 주의" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">오류 5</p>
+          <h2 class="vd-title">Build Failed(빌드 실패) &amp; Hobby 요금제 주의</h2>
+          <p class="vd-lead"><strong>Build Failed</strong> = 빌드 실패(버셀이 파일을 조립하다가 실패) · <strong>Deployments</strong> = 배포 기록 · <strong>Paused</strong> = 일시정지 · <strong>Usage limit reached</strong> = 무료 한도 다 씀</p>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">이런 화면이면</span><p>Deployment → ✕ Build Failed(빨간 글씨) · Error: No Output Directory named "public" found… · “Usage limit reached” · 프로젝트가 Paused</p></div>
+            <div class="vd-card"><span class="vd-card__label">원인</span><p>① Build Failed: 저장소에 화면 파일(index.html)이 없거나, 설정을 바꿨거나, 코드에 오류가 있을 때. ② 요금제: Hobby는 개인·비상업 용도 전용이라 광고·결제·회사 업무용 사이트는 약관 위반이며 일시정지될 수 있어요.</p></div>
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">Build Failed 대처</span><p>실패 화면을 지우지 말고, 빨간 글씨를 포함한 로그 전체를 복사 → 다음 장의 한 줄에 붙여 AI에게 질문 → 고친 뒤 저장소에 다시 올리면 자동 재배포. 로그는 몇 분 뒤 사라질 수 있으니 바로 복사하세요.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="err-build-ask" data-group="오류 5종" data-title="오류 5 이어서 — Build Failed 로그를 복사해 AI에게" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">오류 5 · 이어서</p>
+          <h2 class="vd-title">Build Failed — 빨간 로그를 복사해 AI에게 붙이기</h2>
+          <div class="vd-promptwrap dg-prompt">
+            <div class="vd-promptwrap__head"><span class="vd-tag vd-tag--rose">AI에게 그대로 붙여넣기</span></div>
+            <pre class="vd-prompt" id="prompt-build">버셀(Vercel) 배포가 Build Failed로 실패했어. 아래 로그를 보고 원인과 고치는 방법을 초보자가 따라 할 수 있게 하나씩 알려 줘. 내 저장소는 GitHub의 my-web-id/my-first-site이고, 화면 파일은 index.html 이야. 로그: [여기에 빨간 글씨를 포함해 로그 전체를 그대로 붙여 넣기]</pre>
+          </div>
+          <div class="vd-copyrow">
+            <button class="vd-copybtn" type="button" data-vd-copy="#prompt-build">복사</button>
+            <span class="vd-feedback" role="status"></span>
+          </div>
+          <p class="vd-quote"><strong>요금제 점검</strong> — 내 사이트가 돈을 받거나·광고를 붙이거나·회사 업무용이면 Hobby가 아닙니다. Vercel 요금제에서 Pro로 바꾸거나 기관 담당자와 상의하세요. 개인 공부·수업·비영리 안내 페이지는 보통 Hobby 범위예요.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="checklist" data-group="완료 점검표" data-title="Vercel 배포 완료 — 스스로 점검하기" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">완료 점검표</p>
+          <h2 class="vd-title">Vercel 배포 완료 — 스스로 점검하기</h2>
+          <ol class="vd-check vd-check--2">
+            <li><span class="vd-check__n">1</span><span>Vercel 계정이 Hobby로 만들어졌다</span></li>
+            <li><span class="vd-check__n">2</span><span>GitHub 권한 허용에서 내 저장소(my-first-site)를 골랐다</span></li>
+            <li><span class="vd-check__n">3</span><span>내 저장소 이름.vercel.app 주소가 다른 기기에서도 열린다</span></li>
+            <li><span class="vd-check__n">4</span><span>저장소에 index.html이 있고, 고치면 자동으로 다시 배포된다</span></li>
+            <li><span class="vd-check__n">5</span><span>공개 저장소에 개인정보·.env·비밀키가 없다</span></li>
+            <li><span class="vd-check__n">6</span><span>개인·수업·비영리 용도다 (광고·결제·회사 업무용이면 Pro)</span></li>
+          </ol>
+          <div class="vd-linkrow">
+            <a class="vd-linkbtn vd-linkbtn--ghost" href="dongguk.html">동국대 강의 메뉴로 돌아가기</a>
+            <a class="vd-linkbtn vd-linkbtn--ghost" href="dongguk-github.html">← GitHub 가입 · 저장소 만들기 복습</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="vd-bar" role="group" aria-label="슬라이드 조작">
+        <button class="vd-bar__btn" type="button" data-vd-nav="prev" aria-label="이전 슬라이드">← 이전</button>
+        <button class="vd-bar__btn vd-bar__btn--accent" type="button" data-vd-nav="next" aria-label="다음 슬라이드">다음 →</button>
+        <span class="vd-bar__sep" aria-hidden="true"></span>
+        <button class="vd-bar__btn" type="button" data-vd-nav="toc" aria-haspopup="dialog" aria-controls="vdTocOverlay">목차</button>
+        <button class="vd-bar__btn" type="button" data-vd-nav="fs" aria-pressed="false">전체화면</button>
+      </div>
+
+      <a class="vd-credit" href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
+
+      <div class="vd-toast" id="vdToast" role="status" aria-live="polite"></div>
+
+      <div class="vd-overlay" id="vdTocOverlay" role="dialog" aria-modal="true" aria-label="목차">
+        <div class="vd-toc-panel">
+          <div class="vd-toc-head">
+            <strong>목차</strong>
+            <button class="vd-tocclose" type="button" id="vdTocClose">닫기</button>
+          </div>
+          <div class="vd-toc-list" id="vdTocList"></div>
+        </div>
+      </div>
+
+      <div class="vd-zoom" id="vdZoom" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+        <div class="vd-zoom__inner">
+          <img id="vdZoomImg" src="" alt="">
+          <div class="vd-zoom__bar">
+            <span id="vdZoomCap"></span>
+            <button class="vd-tocclose" type="button" id="vdZoomClose">닫기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vd-sr" id="vdLive" aria-live="polite"></div>
+    </div>
+  </div>
+</main>
+<script src="assets/control.js?v=20261222b"></script>
+<script>
+(function () {
+  var gate = document.querySelector('[data-apps-gate]');
+  var content = document.querySelector('[data-apps-content]');
+  var deck = document.getElementById('vdDeck');
+  var started = false;
+
+  function initDeck() {
+    if (started || !deck) return;
+    started = true;
+    var slides = Array.prototype.slice.call(deck.querySelectorAll('.vd-slide'));
+    var total = slides.length;
+    var bar = document.getElementById('vdProgressBar');
+    var prevBtn = deck.querySelector('[data-vd-nav="prev"]');
+    var nextBtn = deck.querySelector('[data-vd-nav="next"]');
+    var fsBtn = deck.querySelector('[data-vd-nav="fs"]');
+    var tocBtn = deck.querySelector('[data-vd-nav="toc"]');
+    var overlay = document.getElementById('vdTocOverlay');
+    var tocList = document.getElementById('vdTocList');
+    var tocClose = document.getElementById('vdTocClose');
+    var live = document.getElementById('vdLive');
+    var toast = document.getElementById('vdToast');
+    var zoom = document.getElementById('vdZoom');
+    var zoomImg = document.getElementById('vdZoomImg');
+    var zoomCap = document.getElementById('vdZoomCap');
+    var zoomClose = document.getElementById('vdZoomClose');
+    var cur = 0;
+    var toastTimer = null;
+
+    /* 목차 오버레이 자동 생성 (data-group / data-title 기준) */
+    var groups = [];
+    slides.forEach(function (s, i) {
+      var g = s.getAttribute('data-group') || 'Vercel 가입 · 첫 웹앱 배포';
+      var found = null;
+      for (var k = 0; k < groups.length; k++) { if (groups[k].name === g) { found = groups[k]; break; } }
+      if (!found) { found = { name: g, items: [] }; groups.push(found); }
+      found.items.push({ idx: i, title: s.getAttribute('data-title') || ('슬라이드 ' + (i + 1)) });
+    });
+    if (tocList) {
+      groups.forEach(function (g) {
+        var gh = document.createElement('div');
+        gh.className = 'vd-toc-group';
+        gh.textContent = g.name;
+        tocList.appendChild(gh);
+        g.items.forEach(function (it) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'vd-toc-item';
+          b.setAttribute('data-vd-go', String(it.idx));
+          b.textContent = it.title;
+          tocList.appendChild(b);
+        });
+      });
+    }
+
+    function slideLabel(s) { return s ? (s.getAttribute('data-title') || '') : ''; }
+
+    function show(idx) {
+      idx = Math.max(0, Math.min(total - 1, idx));
+      cur = idx;
+      slides.forEach(function (s, i) {
+        if (i === idx) { s.removeAttribute('hidden'); s.classList.add('is-active'); }
+        else { s.setAttribute('hidden', ''); s.classList.remove('is-active'); }
+      });
+      if (bar) bar.style.transform = 'scaleX(' + ((idx + 1) / total) + ')';
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) nextBtn.disabled = (idx === total - 1);
+      var slideEl = slides[idx];
+      slideEl.scrollTop = 0;
+      if (live) live.textContent = slideLabel(slideEl);
+      try { if (slideEl.id) history.replaceState(null, '', '#' + slideEl.id); } catch (e) {}
+      var items = tocList ? tocList.querySelectorAll('.vd-toc-item') : [];
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.toggle('is-current', items[i].getAttribute('data-vd-go') === String(idx));
+      }
+    }
+    function next() { if (cur < total - 1) show(cur + 1); }
+    function prev() { if (cur > 0) show(cur - 1); }
+    function indexOfId(id) {
+      for (var i = 0; i < slides.length; i++) if (slides[i].id === id) return i;
+      return -1;
+    }
+    function goValue(v) {
+      if (v === null || v === undefined) return;
+      if (/^\d+$/.test(String(v))) { show(parseInt(v, 10)); return; }
+      var i = indexOfId(String(v));
+      if (i >= 0) show(i);
+    }
+    function openToc() {
+      if (!overlay) return;
+      overlay.classList.add('is-open');
+      var curItem = tocList ? tocList.querySelector('.vd-toc-item.is-current') : null;
+      if (curItem && curItem.scrollIntoView) curItem.scrollIntoView({ block: 'center' });
+      if (tocClose) tocClose.focus();
+    }
+    function closeToc() { if (overlay) overlay.classList.remove('is-open'); }
+
+    /* 전체화면 */
+    function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    function toggleFs() {
+      var el = document.documentElement;
+      if (!isFs()) {
+        var req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) { try { var p = req.call(el); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+      } else {
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) { try { ex.call(document); } catch (e) {} }
+      }
+    }
+    function syncFsBtn() {
+      if (!fsBtn) return;
+      fsBtn.textContent = isFs() ? '전체화면 끄기' : '전체화면';
+      fsBtn.setAttribute('aria-pressed', isFs() ? 'true' : 'false');
+    }
+    document.addEventListener('fullscreenchange', syncFsBtn);
+    document.addEventListener('webkitfullscreenchange', syncFsBtn);
+    if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) && fsBtn) {
+      fsBtn.style.display = 'none';
+    }
+
+    /* 복사 */
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('is-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2200);
+    }
+    function handleCopy(btn) {
+      var sel = btn.getAttribute('data-vd-copy');
+      var target = sel ? document.querySelector(sel) : null;
+      if (!target) return;
+      var text = target.textContent.replace(/^\s+|\s+$/g, '');
+      if (!text) return;
+      copyText(text).then(function (ok) {
+        if (!ok) { showToast('복사가 막혔습니다. 직접 선택해서 복사해 주세요.'); return; }
+        if (!btn.getAttribute('data-vd-label')) btn.setAttribute('data-vd-label', btn.textContent);
+        btn.classList.add('is-copied');
+        btn.textContent = '복사됨';
+        var fb = btn.parentElement ? btn.parentElement.querySelector('.vd-feedback') : null;
+        if (fb) fb.textContent = '복사 완료 — 새 대화창에 붙여 넣으세요.';
+        showToast('복사됐습니다. 이제 붙여 넣기만 하면 됩니다.');
+        setTimeout(function () {
+          btn.classList.remove('is-copied');
+          btn.textContent = btn.getAttribute('data-vd-label') || '복사';
+          if (fb) fb.textContent = '';
+        }, 1800);
+      });
+    }
+
+    /* 사진 확대 */
+    function openZoom(img) {
+      if (!zoom || !zoomImg) return;
+      zoomImg.src = img.src;
+      zoomImg.alt = img.alt || '';
+      if (zoomCap) {
+        var fig = img.closest ? img.closest('figure') : null;
+        var cap = fig ? fig.querySelector('figcaption') : null;
+        zoomCap.textContent = cap ? cap.textContent : (img.alt || '');
+      }
+      zoom.classList.add('is-open');
+    }
+    function closeZoom() { if (zoom) zoom.classList.remove('is-open'); }
+
+    /* 클릭 위임 */
+    deck.addEventListener('click', function (e) {
+      var navBtn = e.target.closest ? e.target.closest('[data-vd-nav]') : null;
+      if (navBtn) {
+        var act = navBtn.getAttribute('data-vd-nav');
+        if (act === 'prev') prev();
+        else if (act === 'next') next();
+        else if (act === 'toc') { if (overlay && overlay.classList.contains('is-open')) closeToc(); else openToc(); }
+        else if (act === 'fs') toggleFs();
+        return;
+      }
+      var goBtn = e.target.closest ? e.target.closest('[data-vd-go]') : null;
+      if (goBtn) {
+        goValue(goBtn.getAttribute('data-vd-go'));
+        closeToc();
+        return;
+      }
+      var copyBtn = e.target.closest ? e.target.closest('[data-vd-copy]') : null;
+      if (copyBtn) { handleCopy(copyBtn); return; }
+      var zoomEl = e.target.closest ? e.target.closest('[data-vd-zoom]') : null;
+      if (zoomEl) { openZoom(zoomEl); return; }
+      if (e.target === overlay) closeToc();
+      if (e.target === zoom) closeZoom();
+    });
+    if (tocClose) tocClose.addEventListener('click', closeToc);
+    if (zoomClose) zoomClose.addEventListener('click', closeZoom);
+
+    /* 키보드 */
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target || {};
+      var tag = (t.tagName || '').toLowerCase();
+      var editable = (tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable);
+      var interactive = (tag === 'button' || tag === 'a' || editable);
+      if (e.key === 'Escape') {
+        if (zoom && zoom.classList.contains('is-open')) { closeZoom(); return; }
+        if (overlay && overlay.classList.contains('is-open')) { closeToc(); return; }
+        return;
+      }
+      if (zoom && zoom.classList.contains('is-open')) return;
+      if (overlay && overlay.classList.contains('is-open')) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') return;
+        return;
+      }
+      if (editable) return;
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); next(); }
+      else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
+      else if (k === 'Home') { e.preventDefault(); show(0); }
+      else if (k === 'End') { e.preventDefault(); show(total - 1); }
+      else if (k === ' ' || k === 'Spacebar') {
+        if (interactive) return;
+        e.preventDefault();
+        if (e.shiftKey) prev(); else next();
+      } else if (k === 'f' || k === 'F') {
+        if (editable) return;
+        e.preventDefault(); toggleFs();
+      }
+    });
+
+    /* 모바일 좌우 스와이프 */
+    var tx = 0, ty = 0, tt = 0, tracking = false;
+    deck.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      var t = e.touches[0];
+      tx = t.clientX; ty = t.clientY; tt = Date.now(); tracking = true;
+    }, { passive: true });
+    deck.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      if (Date.now() - tt > 900) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if (e.target && e.target.closest && e.target.closest('a, button, input, textarea, select, .vd-tblwrap')) return;
+      if (dx < 0) next(); else prev();
+    }, { passive: true });
+
+    /* 해시로 열기 */
+    var startIdx = 0;
+    if (location.hash && location.hash.length > 1) {
+      var h = decodeURIComponent(location.hash.slice(1));
+      var hi = indexOfId(h);
+      if (hi >= 0) startIdx = hi;
+    }
+    show(startIdx);
+    syncFsBtn();
+    window.addEventListener('hashchange', function () {
+      if (location.hash && location.hash.length > 1) {
+        var hi2 = indexOfId(decodeURIComponent(location.hash.slice(1)));
+        if (hi2 >= 0) show(hi2);
+      }
+    });
+  }
+
+  function unlock() {
+    if (gate) gate.setAttribute('hidden', '');
+    if (content) content.removeAttribute('hidden');
+    document.body.classList.add('vd-deck-on');
+    initDeck();
+  }
+
+  if (gate && content) {
+    try { if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('dongguk') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') unlock(); } catch (ex) {}
+    var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+    function allowedHash(hex) {
+      if (!hex) return false;
+      if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+      if (window.HWAEOM_CTRL) return window.HWAEOM_CTRL.acceptCode(hex);
+      return hex === TARGET_HASH;
+    }
+    var input = gate.querySelector('#appsPw');
+    var err = gate.querySelector('.gate__err');
+    function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        var buf = new TextEncoder().encode(str);
+        return window.crypto.subtle.digest('SHA-256', buf).then(function (hashBuf) {
+          return Array.prototype.map.call(new Uint8Array(hashBuf), function (b) { return ('00' + b.toString(16)).slice(-2); }).join('');
+        });
+      }
+      return Promise.resolve('');
+    }
+    gate.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = (input.value || '').trim();
+      if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
+      sha256Hex(val).then(function (hex) {
+        if (!allowedHash(hex)) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+        try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
+        unlock();
+      });
+    });
+    input.addEventListener('input', function () { err.textContent = ''; });
+  } else if (deck) {
+    unlock();
+  }
+})();
+</script>
+</body>
+</html>

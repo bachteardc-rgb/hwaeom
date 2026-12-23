@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>동국대 강의 · GitHub 가입 · 저장소 만들기 — 화엄세계</title>
+<meta name="description" content="동국대학교 사회복지학과 실습 준비 — GitHub 가입, 사람 확인 퍼즐, 이메일 확인, 2단계 인증과 복구 코드, 첫 공개 저장소 만들기까지 영어 화면을 쉬운 말로 풀어 놓은 슬라이드 16장.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;600;700;800&family=Noto+Serif+KR:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
+<style>
+/* =====================================================================
+   바이브코딩 초보 특강 · 전체화면 발표 슬라이드 (화엄세계 톤)
+   배경 미색·먹색·딥 로즈 / 그라데이션 없음 / 이모지 없음
+   ===================================================================== */
+:root {
+  --vd-pad-x: clamp(20px, 2.6vw, 44px);
+  --vd-pad-top: clamp(30px, 4.2vh, 46px);
+  --vd-pad-bottom: clamp(64px, 8.8vh, 84px);
+  /* 상·하단 고정 바를 피한 슬라이드 스크롤 영역: 상단 바(위 여백+높이 24px+여유 8px) · 하단 바(아래 여백+높이 52px+여유 10px) */
+  --vd-safe-top: calc(clamp(12px, 2vh, 20px) + 32px);
+  --vd-safe-bottom: calc(clamp(10px, 1.7vh, 18px) + 62px);
+}
+body.vd-deck-on { overflow: hidden; height: 100vh; height: 100svh; }
+body.vd-deck-on .nav, body.vd-deck-on .footer { display: none; }
+
+.vd-deck { position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--ink); overflow: hidden; }
+.vd-progress { position: absolute; left: 0; top: 0; right: 0; height: 4px; background: rgba(31, 26, 27, 0.08); z-index: 30; }
+.vd-progress__bar { display: block; width: 100%; height: 100%; background: var(--rose); transform-origin: 0 50%; transform: scaleX(0); transition: transform .35s var(--ease); }
+.vd-topbar { position: absolute; top: clamp(12px, 2vh, 20px); left: var(--vd-pad-x); right: var(--vd-pad-x); z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.vd-back { color: var(--muted); border-bottom: 1px solid transparent; padding-bottom: 1px; transition: color .15s, border-color .15s; }
+.vd-back:hover { color: var(--rose); border-color: var(--rose); }
+.vd-hint { white-space: nowrap; }
+.vd-deck kbd { font-family: inherit; font-size: .88em; border: 1px solid var(--line); background: var(--cream); padding: 1px 6px; border-radius: 3px; margin: 0 1px; color: var(--ink-soft); }
+
+.vd-slide { position: absolute; top: var(--vd-safe-top); right: 0; bottom: var(--vd-safe-bottom); left: 0; padding: clamp(12px, 2.2vh, 20px) var(--vd-pad-x); overflow-y: auto; overflow-x: hidden; display: flex; align-items: flex-start; justify-content: center; }
+.vd-slide:focus { outline: none; }
+/* 표지·마무리·각 교시 간지는 중앙 정렬 유지 (내용이 넘치면 위가 잘리지 않고 위에서부터 스크롤되도록 margin auto 사용) */
+.vd-slide--cover .vd-inner, #s0 .vd-inner, #s1 .vd-inner, #s2 .vd-inner, #s3 .vd-inner, #s4 .vd-inner, #s5 .vd-inner, #end .vd-inner { margin-top: auto; margin-bottom: auto; }
+.vd-inner { width: 100%; max-width: 1640px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2vh, 24px); word-break: keep-all; }
+/* 시안 B2 — 본문 서체(굵기 500) */
+body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 500; }
+.vd-slide.is-active .vd-inner { animation: vdIn .32s var(--ease) both; }
+@keyframes vdIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .vd-slide.is-active .vd-inner { animation: none; }
+  .vd-progress__bar { transition: none; }
+}
+
+/* ---------- 타이포 ---------- */
+.vd-kicker { margin: 0; display: flex; align-items: center; gap: 12px; font-size: clamp(12.5px, 1.05vw, 15px); letter-spacing: .14em; font-weight: 600; color: var(--rose); }
+.vd-kicker::before { content: ""; width: 26px; height: 1px; background: var(--rose); flex: 0 0 auto; }
+.vd-title { margin: 0 0 clamp(14px, 2.4vh, 28px); font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(29px, 3.4vw, 48px); line-height: 1.24; letter-spacing: -0.025em; text-wrap: balance; word-break: keep-all; }
+.vd-lead { margin: 0; font-size: clamp(20px, 1.9vw, 27px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-lead strong { color: var(--ink); font-weight: 800; }
+.vd-punch { margin: 0; font-family: "Noto Serif KR", serif; font-size: clamp(29px, 3.4vw, 50px); line-height: 1.3; letter-spacing: -0.025em; font-weight: 800; word-break: keep-all; }
+.vd-punch__sub { display: block; margin-top: .3em; font-size: .5em; color: var(--muted); letter-spacing: -0.01em; }
+.vd-sub { margin: 0; font-size: clamp(16px, 1.33vw, 19px); font-weight: 500; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+/* 시안 B2 — 강조 제목(Noto Serif KR 800) */
+.vd-title, .vd-punch, .vd-cover-title, .vd-cover-quote, .vd-diagram__big, .vd-vs__item strong, .vd-card h3, .vd-gloss__term { font-family: "Noto Serif KR", serif; font-weight: 800; letter-spacing: -0.025em; }
+/* 프롬프트 입력칸 [ … ] 강조 */
+.vd-var { color: #ffd166; font-weight: 700; }
+.vd-promptwrap--light .vd-var { color: #a62c3e; }
+.vd-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: rgba(31, 26, 27, 0.06); border: 1px solid var(--line-soft); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+
+/* ---------- 표지 ---------- */
+.vd-slide--cover .vd-inner { align-items: flex-start; gap: clamp(12px, 2vh, 26px); }
+.vd-cover-title { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 100px); line-height: 1.1; letter-spacing: -0.035em; }
+.vd-cover-quote { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(20px, 2.15vw, 34px); color: var(--rose-deep); line-height: 1.45; word-break: keep-all; letter-spacing: -0.025em; }
+.vd-cover-meta { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 4px; }
+.vd-cover-meta span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: clamp(12px, 1vw, 15px); color: var(--ink-soft); background: var(--cream); }
+
+/* ---------- 공통 그리드·카드 ---------- */
+.vd-grid { display: grid; gap: clamp(9px, 1.1vw, 18px); }
+.vd-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vd-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vd-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vd-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.vd-grid--5 .vd-card h3 { font-size: clamp(15px, 1.28vw, 19px); }
+.vd-grid--5 .vd-card p { font-size: clamp(13px, 1.06vw, 15.5px); }
+.vd-grid--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.vd-grid--6 .vd-card { padding: clamp(10px, 1vw, 16px) clamp(10px, 1.05vw, 18px); }
+.vd-grid--6 .vd-card__label { font-size: clamp(11px, .9vw, 13px); }
+.vd-grid--6 .vd-card h3 { font-size: clamp(14.5px, 1.16vw, 18px); }
+.vd-grid--6 .vd-card p { font-size: clamp(13px, 1.02vw, 15.5px); }
+
+.vd-card { background: var(--cream); border: 1px solid var(--line); padding: clamp(12px, 1.4vw, 22px) clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; gap: 6px; min-width: 0; word-break: keep-all; }
+.vd-card__label { font-size: clamp(11.5px, .95vw, 14px); letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.vd-card h3 { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(18px, 1.62vw, 25px); line-height: 1.3; letter-spacing: -0.025em; word-break: keep-all; }
+.vd-card p { margin: 0; font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-card p strong { color: var(--ink); font-weight: 800; }
+.vd-card p.vd-card__note, .vd-card__note { margin: 0; font-size: clamp(16px, 1.33vw, 19px); font-weight: 500; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.vd-card--accent { border-color: rgba(143, 74, 84, 0.42); background: #fdf4f6; }
+.vd-card--ink { background: var(--ink); border-color: var(--ink); }
+.vd-card--ink h3 { color: #fbf5f4; }
+.vd-card--ink p { color: #e8d9da; }
+.vd-tag { display: inline-block; align-self: flex-start; border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px; font-size: clamp(11px, .92vw, 13.5px); letter-spacing: .06em; color: var(--muted); }
+.vd-tag--rose { color: var(--rose); border-color: rgba(143, 74, 84, 0.38); }
+.vd-before { border-top: 3px solid #b9adaf; }
+.vd-after { border-top: 3px solid var(--rose); background: var(--pink-1); }
+
+.vd-ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-ul li { position: relative; padding-left: 1.25em; font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+.vd-ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); }
+
+.vd-quote { margin: 0; border-left: 3px solid var(--rose); background: #fdf4f6; padding: clamp(9px, 1vw, 15px) clamp(13px, 1.4vw, 22px); font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-quote strong { color: var(--ink); }
+.vd-bigquote { border-left: 3px solid var(--rose); padding-left: clamp(14px, 1.6vw, 24px); display: flex; flex-direction: column; gap: 5px; }
+.vd-bigquote p { margin: 0; font-family: var(--serif); font-size: clamp(21px, 2.05vw, 32px); line-height: 1.42; color: var(--ink); word-break: keep-all; }
+.vd-bigquote strong { color: var(--rose-deep); }
+.vd-bigquote span { font-size: clamp(12px, 1vw, 14.5px); color: var(--muted); }
+
+.vd-chips { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.vd-chip { display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid var(--line); background: var(--cream); padding: 6px 16px; font-size: clamp(14px, 1.2vw, 18px); color: var(--ink-soft); border-radius: 999px; word-break: keep-all; }
+.vd-chip strong { color: var(--rose-deep); font-weight: 600; }
+.vd-chips--4 .vd-chip { flex: 1 1 0; justify-content: center; border-radius: 0; border-color: rgba(143, 74, 84, 0.35); background: #fdf4f6; }
+.vd-chips--4 .vd-chip strong { display: block; text-align: center; }
+.vd-chips--4 .vd-chip { flex-direction: column; align-items: center; gap: 2px; }
+
+/* ---------- 표 ---------- */
+.vd-tblwrap { overflow-x: auto; }
+.vd-tbl { width: 100%; border-collapse: collapse; font-size: clamp(18.5px, 1.66vw, 24px); font-weight: 500; line-height: 1.46; word-break: keep-all; }
+.vd-tbl th, .vd-tbl td { border: 1px solid var(--line); padding: clamp(12px, 1.25vw, 19px) clamp(15px, 1.45vw, 25px); text-align: left; vertical-align: top; }
+.vd-tbl thead th { background: #f7edf0; color: var(--ink); font-weight: 800; }
+.vd-tbl tbody th { background: var(--cream); font-weight: 800; color: var(--ink); }
+.vd-tbl strong { color: var(--ink); font-weight: 800; }
+
+/* ---------- Before / After vs ---------- */
+.vd-vs { display: flex; align-items: stretch; gap: clamp(8px, 1.2vw, 20px); margin-top: 4px; }
+.vd-vs__item { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); background: var(--cream); padding: clamp(11px, 1.3vw, 20px) clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; gap: 4px; word-break: keep-all; }
+.vd-vs__item--old { border-left: 3px solid #b9adaf; }
+.vd-vs__item--new { border-left: 3px solid var(--rose); background: #fdf4f6; }
+.vd-vs__label { font-size: clamp(12px, 1vw, 15px); color: var(--muted); letter-spacing: .02em; }
+.vd-vs__item strong { font-family: "Noto Serif KR", serif; font-weight: 800; letter-spacing: -0.025em; font-size: clamp(19px, 1.95vw, 30px); line-height: 1.3; }
+.vd-vs__item--old strong { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--muted); }
+.vd-vs__arrow { align-self: center; flex: 0 0 auto; font-family: var(--serif); font-size: clamp(26px, 2.8vw, 46px); color: var(--rose); }
+
+/* ---------- 흐름 ---------- */
+.vd-flow { display: flex; align-items: stretch; gap: clamp(5px, .7vw, 12px); }
+.vd-flow__step { flex: 1 1 0; min-width: 0; background: var(--cream); border: 1px solid var(--line); padding: clamp(10px, 1.25vw, 20px); display: flex; flex-direction: column; gap: 5px; word-break: keep-all; }
+.vd-flow__num { font-family: var(--serif); font-size: clamp(20px, 1.9vw, 30px); line-height: 1; color: var(--rose); }
+.vd-flow__step h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(15.5px, 1.34vw, 20px); line-height: 1.3; letter-spacing: -0.01em; }
+.vd-flow__step p { margin: 0; font-size: clamp(13px, 1.08vw, 16.5px); line-height: 1.45; color: var(--ink-soft); }
+.vd-flow__arrow { flex: 0 0 auto; align-self: center; font-family: var(--serif); font-size: clamp(20px, 2.1vw, 34px); color: var(--rose); }
+
+/* ---------- 번호 목록 ---------- */
+.vd-numlist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-numlist li { display: flex; gap: 12px; align-items: flex-start; }
+.vd-numlist__n { flex: 0 0 auto; width: 1.7em; height: 1.7em; border: 1px solid var(--rose); border-radius: 50%; color: var(--rose); font-family: var(--serif); display: inline-flex; align-items: center; justify-content: center; font-size: clamp(14px, 1.2vw, 18px); margin-top: 1px; }
+.vd-numlist strong { display: block; font-size: clamp(19px, 1.63vw, 24px); line-height: 1.35; color: var(--ink); font-weight: 800; word-break: keep-all; }
+.vd-numlist p { margin: 2px 0 0; font-size: clamp(17px, 1.46vw, 21px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+
+/* ---------- 규칙 목록 (보안 5계명) ---------- */
+.vd-rules { display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-rule { display: flex; gap: 14px; align-items: flex-start; background: var(--cream); border: 1px solid var(--line); padding: clamp(7px, .85vw, 13px) clamp(11px, 1.3vw, 20px); word-break: keep-all; }
+.vd-rule__n { flex: 0 0 auto; min-width: 1.15em; font-family: var(--serif); font-size: clamp(21px, 1.95vw, 30px); line-height: 1.05; color: var(--rose); }
+.vd-rule h3 { margin: 0; font-size: clamp(19px, 1.63vw, 24px); line-height: 1.35; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+.vd-rule p { margin: 2px 0 0; font-size: clamp(17px, 1.46vw, 21px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); }
+
+/* ---------- 체크리스트 ---------- */
+.vd-check { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: clamp(5px, .65vw, 10px); }
+.vd-check--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vd-check li { display: flex; gap: 11px; align-items: flex-start; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+.vd-check__n { flex: 0 0 auto; width: 1.75em; height: 1.75em; border: 1px solid var(--rose); border-radius: 50%; color: var(--rose); font-family: var(--serif); display: inline-flex; align-items: center; justify-content: center; font-size: .9em; margin-top: 1px; }
+.vd-check strong { color: var(--ink); }
+
+/* ---------- 프롬프트 박스 · 복사 버튼 ---------- */
+.vd-promptwrap { background: var(--ink); color: #fdf6f4; border: 1px solid var(--ink); padding: clamp(13px, 1.55vw, 24px) clamp(16px, 1.9vw, 30px); }
+.vd-promptwrap__head { margin-bottom: 6px; }
+.vd-promptwrap__head .vd-card__label { color: #e6c3c9; }
+.vd-prompt { margin: 0; font-family: var(--sans); font-size: clamp(15px, 1.4vw, 21px); line-height: 1.58; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; letter-spacing: -0.005em; color: #fdf6f4; }
+.vd-promptwrap--light { background: var(--cream); color: var(--ink); border: 1px solid var(--line); padding: clamp(11px, 1.25vw, 18px) clamp(14px, 1.6vw, 24px); }
+.vd-promptwrap--light .vd-card__label { color: var(--muted); }
+.vd-promptwrap--light .vd-prompt { color: var(--ink); font-size: clamp(14.5px, 1.28vw, 19px); line-height: 1.55; }
+.vd-promptwrap--light .vd-copy-row { margin-top: 10px; }
+
+.vd-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.vd-copybtn { appearance: none; border: 1px solid #8e3b46; background: #8e3b46; color: #fff; padding: clamp(8px, .95vw, 13px) clamp(18px, 1.8vw, 28px); font: inherit; font-size: clamp(14.5px, 1.22vw, 18.5px); font-weight: 600; letter-spacing: .01em; cursor: pointer; transition: opacity .15s, background .15s, border-color .15s; }
+.vd-copybtn:hover { opacity: .9; }
+.vd-copybtn:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.vd-copybtn.is-copied { background: #2f5e4e; border-color: #2f5e4e; }
+.vd-copybtn--ghost { background: var(--cream); color: var(--ink); border-color: var(--line); }
+.vd-copybtn--ghost:hover { border-color: var(--ink); opacity: 1; }
+.vd-feedback { font-size: clamp(12.5px, 1.05vw, 15.5px); font-weight: 600; color: #2f5e4e; min-height: 1.2em; }
+
+/* ---------- 공식 칩 ---------- */
+.vd-formula { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.vd-formula span { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 34px); padding: 5px 16px; border: 1px solid rgba(143, 74, 84, 0.4); background: #fdf4f6; color: var(--rose-deep); }
+
+/* ---------- 하네스 도식 ---------- */
+.vd-diagram { display: flex; align-items: stretch; gap: clamp(6px, 1vw, 18px); }
+.vd-diagram__box { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); background: var(--cream); padding: clamp(12px, 1.7vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 5px; word-break: keep-all; }
+.vd-diagram__box--harness { border: 2px solid var(--rose); background: #fdf4f6; }
+.vd-diagram__box--target { background: var(--ink); border-color: var(--ink); color: #fbf5f4; }
+.vd-diagram__eyebrow { font-size: clamp(11.5px, .98vw, 15px); letter-spacing: .1em; font-weight: 600; color: var(--rose); }
+.vd-diagram__box--target .vd-diagram__eyebrow { color: #e2b9c0; }
+.vd-diagram__big { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(26px, 2.9vw, 46px); line-height: 1.12; letter-spacing: -0.025em; }
+.vd-diagram__box p { margin: 0; font-size: clamp(13px, 1.15vw, 18px); line-height: 1.45; color: var(--ink-soft); }
+.vd-diagram__box--target p { color: #e8d9da; }
+.vd-diagram__chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.vd-diagram__chips span { font-size: clamp(11.5px, .95vw, 14.5px); border: 1px solid rgba(143, 74, 84, 0.35); color: var(--rose-deep); padding: 2px 10px; border-radius: 999px; background: #fff; }
+.vd-diagram__op { flex: 0 0 auto; align-self: center; font-family: var(--serif); font-size: clamp(28px, 3.1vw, 52px); color: var(--rose); }
+
+/* ---------- 보안 경고창 3컷 ---------- */
+.vd-warn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 18px); }
+.vd-warn figure { margin: 0; border: 1px solid var(--line); background: var(--cream); padding: 10px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.vd-warn img { width: 100%; height: clamp(118px, 21vh, 205px); object-fit: contain; background: #fff; cursor: zoom-in; border: 1px solid var(--line-soft); }
+.vd-warn figcaption { font-size: clamp(12.5px, 1.04vw, 15.5px); line-height: 1.42; color: var(--ink-soft); word-break: keep-all; }
+.vd-warn figcaption strong { display: block; color: var(--ink); font-size: clamp(13.5px, 1.12vw, 17px); }
+
+/* ---------- 용어 사전 ---------- */
+.vd-gloss { display: flex; flex-direction: column; }
+.vd-gloss__row { display: grid; grid-template-columns: minmax(170px, .85fr) 1.5fr auto; gap: clamp(10px, 1.2vw, 22px); align-items: baseline; padding: clamp(7px, .85vw, 13px) 0; border-bottom: 1px solid var(--line-soft); }
+.vd-gloss__row:first-child { border-top: 1px solid var(--line); }
+.vd-gloss__term { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(19.5px, 1.68vw, 25px); line-height: 1.3; letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; }
+.vd-gloss__desc { font-size: clamp(17.5px, 1.5vw, 22px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+.vd-gloss__ch { font-size: clamp(11px, .92vw, 13.5px); color: var(--muted); white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+
+/* ---------- 링크 버튼 ---------- */
+.vd-linkrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.vd-linkbtn { display: inline-flex; align-items: center; gap: 8px; background: #8e3b46; color: #fff; text-decoration: none; font-weight: 600; font-size: clamp(15px, 1.4vw, 20px); padding: clamp(9px, 1.05vw, 15px) clamp(17px, 1.8vw, 28px); border: 1px solid #8e3b46; transition: opacity .15s; word-break: keep-all; }
+.vd-linkbtn:hover { opacity: .88; }
+.vd-linkbtn--ghost { background: var(--cream); color: var(--ink); border-color: var(--line); }
+.vd-linkbtn--ghost:hover { border-color: var(--ink); opacity: 1; }
+
+/* ---------- 목차 슬라이드 ---------- */
+.vd-toc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, .7vw, 12px); }
+.vd-toc-card { appearance: none; text-align: left; font: inherit; color: var(--ink); background: var(--cream); border: 1px solid var(--line); padding: clamp(7px, .85vw, 15px) clamp(13px, 1.5vw, 22px); display: flex; flex-direction: column; gap: 2px; cursor: pointer; transition: background .16s, border-color .16s; word-break: keep-all; }
+.vd-toc-card:hover { background: #fdf4f6; border-color: rgba(143, 74, 84, 0.45); }
+.vd-toc-card:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.vd-toc-card__num { font-family: var(--serif); font-size: clamp(12.5px, 1.02vw, 15.5px); color: var(--rose); }
+.vd-toc-card strong { font-family: var(--serif); font-weight: 600; font-size: clamp(17px, 1.52vw, 23px); line-height: 1.3; letter-spacing: -0.015em; }
+.vd-toc-card > span:last-child { font-size: clamp(12px, .98vw, 14.5px); color: var(--muted); }
+
+/* ---------- 하단 컨트롤 · 진행 막대 · 크레딧 ---------- */
+.vd-bar { position: absolute; left: 50%; bottom: clamp(10px, 1.7vh, 18px); transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 3px; background: rgba(255, 252, 253, 0.94); border: 1px solid var(--line); padding: 5px 6px; box-shadow: 0 8px 24px -16px rgba(31, 26, 27, 0.45); }
+.vd-bar__btn { appearance: none; border: 1px solid transparent; background: transparent; color: var(--ink); font: inherit; font-size: clamp(12.5px, 1vw, 15px); font-weight: 500; padding: 8px 13px; min-height: 38px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+.vd-bar__btn:hover { background: var(--pink-1); color: var(--rose-deep); }
+.vd-bar__btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+.vd-bar__btn:disabled { opacity: .3; cursor: default; }
+.vd-bar__btn--accent { background: #8e3b46; color: #fff; }
+.vd-bar__btn--accent:hover { background: #7a303b; color: #fff; }
+.vd-bar__sep { width: 1px; height: 20px; background: var(--line); margin: 0 3px; }
+.vd-credit { position: absolute; left: var(--vd-pad-x); bottom: clamp(16px, 2.1vh, 22px); z-index: 40; font-size: clamp(11px, .88vw, 13px); color: var(--muted); white-space: nowrap; border-bottom: 1px solid transparent; }
+.vd-credit:hover { color: var(--rose); border-color: var(--rose); }
+
+/* ---------- 토스트 · 목차 오버레이 · 사진 확대 ---------- */
+.vd-toast { position: absolute; left: 50%; bottom: clamp(62px, 8.6vh, 82px); transform: translate(-50%, 10px); z-index: 45; background: var(--ink); color: #fdf6f4; padding: 9px 18px; font-size: clamp(12.5px, 1.02vw, 15.5px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100% - 40px); text-align: center; }
+.vd-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+.vd-overlay { position: absolute; inset: 0; z-index: 60; background: rgba(31, 26, 27, 0.45); display: none; align-items: center; justify-content: center; padding: 22px; }
+.vd-overlay.is-open { display: flex; }
+.vd-toc-panel { width: min(760px, 100%); max-height: min(84vh, 720px); background: var(--cream); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.vd-toc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.vd-toc-head strong { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+.vd-toc-list { overflow-y: auto; padding: 8px 12px 16px; display: flex; flex-direction: column; }
+.vd-toc-group { font-size: 11.5px; letter-spacing: .1em; color: var(--rose); font-weight: 600; padding: 13px 10px 3px; }
+.vd-toc-item { appearance: none; background: transparent; border: 0; text-align: left; font: inherit; font-size: 14.5px; line-height: 1.4; padding: 7px 10px; cursor: pointer; color: var(--ink); display: flex; align-items: baseline; gap: 8px; word-break: keep-all; }
+.vd-toc-item:hover { background: var(--pink-1); color: var(--rose-deep); }
+.vd-toc-item.is-current { color: var(--rose); font-weight: 600; }
+.vd-tocclose { appearance: none; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font: inherit; font-size: 13px; padding: 6px 14px; cursor: pointer; }
+.vd-tocclose:hover { border-color: var(--ink); }
+
+.vd-zoom { position: absolute; inset: 0; z-index: 70; background: rgba(20, 16, 17, 0.84); display: none; align-items: center; justify-content: center; padding: 22px; }
+.vd-zoom.is-open { display: flex; }
+.vd-zoom__inner { width: min(1100px, 100%); background: var(--cream); border: 1px solid var(--line); padding: 14px; }
+.vd-zoom__inner img { width: 100%; max-height: 78vh; object-fit: contain; background: #fff; display: block; }
+.vd-zoom__bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+
+.vd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 시안 B2 — 글씨 확대에 맞춘 장별 미세 조정(내용 삭제 없음) ---------- */
+#toc .vd-inner { gap: clamp(8px, 1.2vh, 14px); }
+#toc .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#toc .vd-toc-grid { gap: clamp(5px, .55vw, 9px); }
+#toc .vd-toc-card { padding: clamp(4px, .45vw, 8px) clamp(10px, 1.1vw, 16px); }
+#toc .vd-toc-card__num { font-size: clamp(11.5px, .95vw, 14px); }
+#toc .vd-toc-card strong { font-size: clamp(16px, 1.4vw, 21px); }
+#toc .vd-toc-card > span:last-child { font-size: clamp(11.5px, .9vw, 13.5px); }
+#toc .vd-sub { font-size: clamp(14px, 1.1vw, 16px); }
+#s2-3parts .vd-inner { gap: clamp(8px, 1.3vh, 14px); }
+#s2-3parts .vd-title { margin-bottom: 4px; }
+#s2-3parts .vd-tbl { font-size: clamp(16.5px, 1.45vw, 20px); }
+#s2-3parts .vd-tbl th, #s2-3parts .vd-tbl td { padding: clamp(7px, .7vw, 11px) clamp(11px, 1.1vw, 18px); }
+#s2-3parts .vd-quote { padding: clamp(6px, .65vw, 10px) clamp(11px, 1.1vw, 16px); }
+#s2-3parts .vd-promptwrap { padding: clamp(9px, 1vw, 15px) clamp(12px, 1.3vw, 20px); }
+#s2-3parts .vd-prompt { font-size: clamp(14.5px, 1.25vw, 18px); line-height: 1.45; }
+#s2-3parts .vd-copybtn { padding: 6px 16px; }
+#p6 .vd-inner { gap: clamp(10px, 1.5vh, 18px); }
+#p6 .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#s5-rules .vd-inner { gap: clamp(10px, 1.5vh, 18px); }
+#s5-rules .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#s5-rules .vd-rules { gap: clamp(4px, .55vw, 8px); }
+#s5-rules .vd-rule { padding: clamp(6px, .7vw, 11px) clamp(10px, 1.2vw, 18px); }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 960px) {
+  .vd-grid--4, .vd-grid--5, .vd-grid--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vd-diagram { flex-wrap: wrap; }
+  .vd-diagram__box { flex: 1 1 40%; }
+}
+@media (max-width: 720px) {
+  :root { --vd-pad-x: 17px; --vd-pad-top: 52px; --vd-pad-bottom: 100px; --vd-safe-top: 48px; --vd-safe-bottom: 82px; }
+  .vd-slide { align-items: flex-start; }
+  .vd-inner { justify-content: flex-start; gap: 12px; }
+  .vd-kicker { font-size: 11.5px; letter-spacing: .1em; }
+  .vd-title { font-size: clamp(24px, 6.6vw, 34px); }
+  .vd-punch { font-size: clamp(24px, 6.4vw, 34px); }
+  .vd-lead { font-size: clamp(15px, 4.1vw, 18.5px); }
+  .vd-cover-title { font-size: clamp(40px, 12vw, 60px); }
+  .vd-cover-quote { font-size: clamp(17px, 4.6vw, 23px); }
+  .vd-grid--2, .vd-grid--3, .vd-grid--4, .vd-grid--5, .vd-grid--6 { grid-template-columns: 1fr; }
+  .vd-card { padding: 12px 14px; }
+  .vd-card h3 { font-size: clamp(17px, 4.5vw, 21px); }
+  .vd-card p { font-size: clamp(14px, 3.8vw, 17px); }
+  .vd-tbl { font-size: clamp(12px, 3.3vw, 14.5px); }
+  .vd-tbl th, .vd-tbl td { padding: 6px 8px; }
+  .vd-flow { flex-direction: column; }
+  .vd-flow__arrow { transform: rotate(90deg); align-self: center; font-size: 20px; }
+  .vd-flow__step h3 { font-size: clamp(15px, 4vw, 18px); }
+  .vd-flow__step p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-diagram { flex-direction: column; }
+  .vd-diagram__op { align-self: center; }
+  .vd-diagram__big { font-size: clamp(24px, 7vw, 34px); }
+  .vd-vs { flex-direction: column; }
+  .vd-vs__arrow { transform: rotate(90deg); align-self: center; }
+  .vd-vs__item strong { font-size: clamp(18px, 5vw, 24px); }
+  .vd-warn { grid-template-columns: 1fr; }
+  .vd-warn img { height: auto; max-height: 180px; }
+  .vd-toc-grid { grid-template-columns: 1fr; }
+  .vd-check--2 { grid-template-columns: 1fr; }
+  .vd-gloss__row { grid-template-columns: 1fr auto; gap: 2px 10px; }
+  .vd-gloss__desc { grid-column: 1 / -1; font-size: clamp(13.5px, 3.7vw, 16px); }
+  .vd-gloss__term { font-size: clamp(15.5px, 4.2vw, 19px); }
+  .vd-prompt { font-size: clamp(13.5px, 3.7vw, 16.5px); line-height: 1.55; }
+  .vd-promptwrap--light .vd-prompt { font-size: clamp(13px, 3.6vw, 16px); }
+  .vd-copybtn { font-size: 14px; padding: 8px 16px; }
+  .vd-hint { display: none; }
+  .vd-numlist strong { font-size: clamp(14.5px, 3.9vw, 17.5px); }
+  .vd-numlist p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-rule h3 { font-size: clamp(14.5px, 3.9vw, 17.5px); }
+  .vd-rule p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-quote { font-size: clamp(13.5px, 3.7vw, 16px); }
+  .vd-bigquote p { font-size: clamp(19px, 5.2vw, 24px); }
+  .vd-bar { bottom: 26px; padding: 4px; gap: 1px; max-width: calc(100% - 16px); }
+  .vd-bar__btn { padding: 7px 9px; font-size: 12.5px; min-height: 36px; }
+  .vd-credit { left: 0; right: 0; bottom: 6px; text-align: center; font-size: 10.5px; }
+  .vd-toast { bottom: 78px; }
+  .vd-chips--4 { flex-wrap: wrap; }
+  .vd-chips--4 .vd-chip { flex: 1 1 42%; }
+}
+
+/* =====================================================================
+   동국대 실습 준비 덱 (GitHub · Vercel) — 추가 보정
+   ===================================================================== */
+.vd-promptwrap .vd-tag,
+.vd-promptwrap .vd-tag--rose { color: #f6d3d9; border-color: rgba(246, 211, 217, 0.58); background: rgba(246, 211, 217, 0.10); }
+.vd-promptwrap .vd-card__label { color: #e9c9cf; }
+.vd-promptwrap__head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.vd-inner { gap: clamp(10px, 1.75vh, 19px); }
+.vd-cover-badge { margin: 0; align-self: flex-start; display: inline-flex; align-items: center; padding: 6px 16px; font-size: clamp(14px, 1.2vw, 18px); font-weight: 700; letter-spacing: -.01em; color: var(--rose-deep); background: #fdf4f6; border: 1px solid rgba(143, 74, 84, 0.45); border-left: 4px solid var(--rose); word-break: keep-all; }
+.vd-copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.vd-copyrow .vd-copybtn { padding: clamp(7px, .8vw, 11px) clamp(14px, 1.5vw, 22px); font-size: clamp(13.5px, 1.1vw, 17px); }
+
+/* 카드 묶음 — 글자가 너무 커지지 않게 */
+.dg-cards .vd-card { padding: clamp(10px, 1.1vw, 17px) clamp(12px, 1.3vw, 20px); gap: 4px; }
+.dg-cards .vd-card__label { font-size: clamp(11.5px, .95vw, 14px); letter-spacing: .04em; color: var(--rose-deep); font-weight: 700; }
+.dg-cards .vd-card h3 { font-size: clamp(17px, 1.45vw, 22px); }
+.dg-cards .vd-card p { font-size: clamp(15.5px, 1.3vw, 19.5px); line-height: 1.5; }
+.dg-stack { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 14px); min-width: 0; }
+
+/* 그림 + 설명 2칸 */
+.dg-two { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: clamp(10px, 1.3vw, 22px); align-items: start; }
+.dg-two__main, .dg-two__side { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 14px); min-width: 0; }
+.dg-fig { margin: 0 auto; width: fit-content; max-width: 100%; border: 1px solid var(--line); background: var(--cream); padding: clamp(5px, .6vw, 9px); display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.dg-fig img { display: block; margin: 0 auto; width: auto; max-width: 100%; height: auto; max-height: 44vh; cursor: zoom-in; background: #fff; border: 1px solid var(--line-soft); }
+.dg-fig figcaption { font-size: clamp(12px, .98vw, 14.5px); line-height: 1.42; color: var(--ink-soft); word-break: keep-all; }
+.dg-fig figcaption strong { color: var(--ink); }
+
+/* 영어 단어 뜻 목록 */
+.dg-terms { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .7vh, 9px); }
+.dg-terms li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 9px; border-left: 3px solid var(--rose); border-top: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); background: var(--cream); padding: clamp(6px, .75vh, 10px) clamp(9px, .95vw, 14px); word-break: keep-all; }
+.dg-term__en { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(12.5px, 1.02vw, 15.5px); font-weight: 700; color: var(--rose-deep); white-space: nowrap; }
+.dg-term__ko { font-size: clamp(14.5px, 1.18vw, 18px); font-weight: 700; color: var(--ink); }
+.dg-term__detail { grid-column: 1 / -1; margin-top: 1px; font-size: clamp(13px, 1.02vw, 15.5px); line-height: 1.45; color: var(--ink-soft); }
+
+/* 코드/프롬프트 상자 — 코드는 조금 작게 */
+.dg-prompt--code { padding: clamp(9px, 1vw, 14px) clamp(11px, 1.2vw, 18px); }
+.dg-prompt--code .vd-prompt { font-size: clamp(11.5px, .96vw, 14.5px); line-height: 1.42; }
+
+.dg-tbl { font-size: clamp(15px, 1.28vw, 19px); }
+.dg-tbl th, .dg-tbl td { padding: clamp(7px, .75vw, 12px) clamp(10px, 1.05vw, 17px); }
+
+@media (max-width: 900px) {
+  .dg-two { grid-template-columns: 1fr; }
+  .dg-fig img { max-height: none; }
+}
+@media (max-width: 720px) {
+  .dg-cards .vd-card p { font-size: clamp(15px, 3.9vw, 17px); }
+  .dg-cards .vd-card h3 { font-size: clamp(16.5px, 4.3vw, 20px); }
+  .dg-term__en { font-size: clamp(12px, 3.2vw, 14.5px); }
+  .dg-term__ko { font-size: clamp(14.5px, 3.8vw, 17px); }
+  .dg-term__detail { font-size: clamp(13px, 3.45vw, 15.5px); }
+  .dg-tbl { font-size: clamp(12.5px, 3.3vw, 14.5px); }
+  .dg-tbl th, .dg-tbl td { padding: 6px 8px; }
+  .dg-prompt--code .vd-prompt { font-size: clamp(11.5px, 3vw, 13.5px); }
+}
+</style>
+<link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=20261222c">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261222c">
+</head>
+<body data-page-id="dongguk">
+<main>
+<section class="gate" data-apps-gate>
+    <div class="gate__card">
+      <span class="gate__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      <span class="eyebrow">11-1 — Dongguk · GitHub 가입</span>
+      <h1 class="gate__title">동국대 강의 · GitHub 가입 · 저장소 만들기</h1>
+      <p class="gate__desc">실습 준비 1 — GitHub 가입과 첫 공개 저장소 만들기 슬라이드입니다. 앱과 도구와 같은 진입 코드를 사용합니다.</p>
+      <form class="gate__form">
+        <div class="field">
+          <label class="field__label" for="appsPw">진입 코드</label>
+          <input id="appsPw" type="password" autocomplete="off" placeholder="진입 코드를 입력해 주세요">
+        </div>
+        <span class="gate__err" role="status"></span>
+        <button class="btn btn--block" type="submit">발표자료 열기</button>
+      </form>
+      <span class="gate__hint">앱과 도구에서 먼저 열었다면 다시 입력하지 않아도 됩니다.</span>
+    </div>
+  </section>
+
+  <div data-apps-content hidden>
+    <div class="vd-deck" id="vdDeck" role="region" aria-label="동국대 강의 · GitHub 가입 · 저장소 만들기 발표 슬라이드">
+      <div class="vd-progress" aria-hidden="true"><span class="vd-progress__bar" id="vdProgressBar"></span></div>
+
+      <div class="vd-topbar">
+        <a class="vd-back" href="dongguk.html">← 동국대 강의</a>
+        <span class="vd-hint"><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>F</kbd> 전체화면 · <kbd>Home</kbd> 처음 · <kbd>End</kbd> 끝</span>
+      </div>
+
+
+      <section class="vd-slide vd-slide--cover is-active" id="cover" data-group="표지" data-title="표지 — GitHub 가입 · 저장소 만들기">
+        <div class="vd-inner">
+          <p class="vd-kicker">DONGGUK · 실습 준비 1</p>
+          <p class="vd-cover-badge">눈으로 따라 하기 · 2026-12-19 기준</p>
+          <h1 class="vd-cover-title">GitHub 가입<br>저장소 만들기</h1>
+          <p class="vd-cover-quote">“영어 화면이 두려워도 괜찮아요 — 버튼 옆에 한글 뜻을 달았어요”</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="prep" data-group="시작 전" data-title="시작 전 준비물 — 딱 2개" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">시작 전 준비물</p>
+          <h2 class="vd-title">시작 전 준비물 — 딱 2개</h2>
+          <p class="vd-lead">이 두 가지만 있으면 됩니다. <strong>돈은 한 푼도 들지 않아요.</strong></p>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">① 개인 이메일</span><p>평소에 자주 여는 <strong>개인 메일</strong>(@gmail.com 등). 확인 코드·안내 메일이 여기로 옵니다. 예: <span class="vd-code">example@gmail.com</span><br>기관·회사·학교 계정은 피하세요 — 확인 메일이 막히거나 나중에 계정을 이어받기 어려울 수 있어요.</p></div>
+            <div class="vd-card"><span class="vd-card__label">② 스마트폰</span><p>문자(SMS)를 받거나 <strong>인증 앱</strong>을 쓰는 데 씁니다. 2단계 인증에서 꼭 필요해요.<br>인증 앱 예: Google Authenticator · Microsoft Authenticator · Authy (무료)</p></div>
+          </div>
+          <p class="vd-quote"><strong>있으면 좋은 것(없어도 돼요)</strong> — PC 크롬·엣지 브라우저 / 메모장·종이와 펜(복구 코드 적을 곳) / AI가 만들어 준 <span class="vd-code">index.html</span> · <strong>걸리는 시간 20~30분</strong></p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="why" data-group="시작 전" data-title="왜 GitHub를 쓰나 — 만든 파일의 살 집" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">왜 깃허브를 쓰나</p>
+          <h2 class="vd-title">왜 GitHub를 쓰나 — 만든 파일의 ‘살 집’</h2>
+          <p class="vd-lead">만든 파일이 내 PC에만 있으면 인터넷 밖으로 못 나갑니다. <strong>GitHub(깃허브) = 파일 창고(집)</strong>.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <figure class="dg-fig"><img src="assets/dongguk-setup/step-01.png" alt="만든다(AI), 보관한다(GitHub=집), 띄운다(Vercel=간판·문), 기억한다(DB=장부) 네 단계 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 0 · 30초 요약</strong> — 만든다(AI) → 보관한다(GitHub=집) → 띄운다(Vercel=간판·문) → 기억한다(DB=장부). 그림을 눌러 크게 볼 수 있어요.</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+          <div class="dg-stack">
+            <div class="vd-card"><span class="vd-card__label">GitHub (깃허브) = 파일 창고(집)</span><p>만든 파일이 인터넷 위의 집에 보관돼요. PC를 꺼도 그대로, 바꾼 기록이 남아 되돌리기도 됩니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">Vercel (버셀) = 공개 주소(간판·문)</span><p>집의 파일을 가져와 누구나 여는 문을 달아 줍니다. 주소는 내이름.vercel.app — 다음 시간에 배포할 때 씁니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">DB (구글 시트 · Supabase) = 장부</span><p>신청·회원 명단을 적는 장부. <strong>오늘은 하지 않아요</strong> — 가입·배포가 먼저!</p></div>
+          </div>
+            </div>
+          </div>
+          <p class="vd-quote"><strong>순서가 중요해요</strong> — 집(GitHub)에 파일이 먼저 있어야 버셀이 간판을 답니다. 그래서 GitHub 가입 → 저장소 → Vercel 순서로 갑니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="gh-join" data-group="GitHub 가입" data-title="GitHub 가입 ① — 가입 화면 영어 칸 3개" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">GitHub 가입 ①</p>
+          <h2 class="vd-title">GitHub 가입 화면 — 영어 칸 3개만 읽으면 됩니다</h2>
+          <p class="vd-lead">주소: <strong>github.com/signup</strong> (또는 github.com 오른쪽 위 <strong>Sign up = 가입</strong>)</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <figure class="dg-fig"><img src="assets/dongguk-setup/step-02.png" alt="GitHub 가입 화면에서 Email, Password, Username 입력 칸과 Continue 버튼에 번호 1~4가 붙은 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 1 · Sign up for GitHub</strong> — ① Email ② Password ③ Username ④ Continue(계속). 그림을 눌러 크게 볼 수 있어요.</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+          <ul class="dg-terms">
+              <li><span class="dg-term__en">Email</span><span class="dg-term__ko">이메일</span><span class="dg-term__detail">평소 자주 여는 개인 메일 — 확인 코드가 이리로 옵니다.</span></li>
+              <li><span class="dg-term__en">Password</span><span class="dg-term__ko">비밀번호</span><span class="dg-term__detail">다른 사이트와 다른 새 비밀번호.</span></li>
+              <li><span class="dg-term__en">Username</span><span class="dg-term__ko">사용자 이름(내 주소용 영어 아이디)</span><span class="dg-term__detail">내 GitHub 주소(github.com/내아이디)에 들어갑니다.</span></li>
+              <li><span class="dg-term__en">Continue</span><span class="dg-term__ko">계속</span><span class="dg-term__detail">초록 버튼 — 누르면 다음(사람 확인 퍼즐)으로!</span></li>
+          </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="gh-type" data-group="GitHub 가입" data-title="GitHub 가입 ② — 세 칸 입력 예시와 주의" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">GitHub 가입 ②</p>
+          <h2 class="vd-title">세 칸에 뭐라고 적나요? — 입력 예시와 주의</h2>
+          <div class="vd-grid vd-grid--3 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">Email · 이메일</span><p><strong>적기</strong> <span class="vd-code">example@gmail.com</span><br><strong>피하기</strong> 회사·학교 계정, 주소 오타(gmial.com)<br><strong>왜?</strong> 확인 메일을 오래 받으려고 내 개인 메일</p></div>
+            <div class="vd-card"><span class="vd-card__label">Password · 비밀번호</span><p><strong>적기</strong> 15자 이상(또는 8자 이상 + 숫자·소문자). 예: 긴 문장 한 줄 <span class="vd-code">Buddha-lotus-2027!</span><br><strong>왜?</strong> 다른 사이트와 같은 비번이면, 그곳에서 새면 내 GitHub까지 열려요</p></div>
+            <div class="vd-card"><span class="vd-card__label">Username · 내 주소용 영어 아이디</span><p><strong>적기</strong> 영문 소문자·숫자·하이픈(-)만. 예: <span class="vd-code">my-web-id</span><br><strong>피하기</strong> 한글·대문자·띄어쓰기, 앞뒤 하이픈<br><strong>주의</strong> 나중에 바꾸면 내 주소도 바뀝니다. 이미 있으면 “Username is already taken” → 숫자를 붙여 다시</p></div>
+          </div>
+          <p class="vd-quote"><strong>건너뛰어도 돼요</strong> — Continue with Google · Apple 버튼은 안 눌러도 됩니다(구글·애플 계정에 함께 묶여요). <strong>Email preferences</strong> 체크박스는 광고 메일 설정 — 그냥 두어도 됩니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="gh-puzzle" data-group="GitHub 가입" data-title="GitHub 가입 ③ — 사람 확인 퍼즐" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">GitHub 가입 ③</p>
+          <h2 class="vd-title">사람 확인 퍼즐 — 동물을 바른 방향으로 돌리기</h2>
+          <p class="vd-lead">Continue를 누르면 <strong>내가 사람인지 확인하는 화면</strong>이 나옵니다. 퍼즐 종류는 사람마다 달라요.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <figure class="dg-fig"><img src="assets/dongguk-setup/step-03.png" alt="GitHub Verify your account 화면에서 동물 돌리기 퍼즐과 Continue 버튼" data-vd-zoom loading="lazy"><figcaption><strong>그림 2 · Verify your account</strong> — ① 화살표로 동물을 바른 방향으로 ② Continue(계속)</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+          <ul class="dg-terms">
+              <li><span class="dg-term__en">Verify your account</span><span class="dg-term__ko">계정 확인</span><span class="dg-term__detail">사람이 맞는지 보는 화면.</span></li>
+              <li><span class="dg-term__en">Use the arrows …</span><span class="dg-term__ko">화살표로 동물을 바른 방향으로</span><span class="dg-term__detail">① 화살표를 눌러 동물을 맞춥니다.</span></li>
+              <li><span class="dg-term__en">Continue</span><span class="dg-term__ko">계속</span><span class="dg-term__detail">② 맞췄으면 누르는 버튼.</span></li>
+          </ul>
+          <div class="dg-stack">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">막히면 — 오류 2</span><p>⟳ 새로고침 후 다시 · 다른 브라우저(크롬↔엣지) · 시크릿 창 · 광고 차단 끄기 · 다른 인터넷(휴대폰 핫스팟) · 10분 뒤 다시.<br>화면을 키워 버튼이 안 보이면 <span class="vd-code">Ctrl+0</span></p></div>
+          </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="gh-email" data-group="GitHub 가입" data-title="GitHub 가입 ④ — 이메일 확인 코드" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">GitHub 가입 ④</p>
+          <h2 class="vd-title">이메일 확인 코드 — 8자리 숫자를 Verify(확인)에</h2>
+          <p class="vd-lead">가입하자마자 “Verify your email address” 화면이 나오고, 방금 적은 메일로 GitHub 메일이 옵니다.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <figure class="dg-fig"><img src="assets/dongguk-setup/step-04.png" alt="GitHub 이메일 주소 확인 화면과 메일함의 GitHub launch code 메일" data-vd-zoom loading="lazy"><figcaption><strong>그림 2-1 · 이메일 확인</strong> — ① 메일함에서 GitHub 메일 열기 ② 8자리 코드 적기 ③ Verify</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+          <ul class="dg-terms">
+              <li><span class="dg-term__en">Verify your email address</span><span class="dg-term__ko">이메일 주소 확인</span><span class="dg-term__detail">내 메일이 진짜 내 것인지 확인하는 단계.</span></li>
+              <li><span class="dg-term__en">Your GitHub launch code</span><span class="dg-term__ko">GitHub이 보낸 8자리 시작 코드</span><span class="dg-term__detail">메일 제목이 이것이에요.</span></li>
+              <li><span class="dg-term__en">Verify</span><span class="dg-term__ko">확인</span><span class="dg-term__detail">8자리를 적고 누르는 버튼.</span></li>
+              <li><span class="dg-term__en">Resend</span><span class="dg-term__ko">다시 보내기</span><span class="dg-term__detail">5분이 지나도 메일이 없을 때.</span></li>
+          </ul>
+          <div class="dg-stack">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">메일이 안 보이면</span><p>스팸함·프로모션함 먼저 확인(발신자 GitHub, 제목 Your GitHub launch code) → 1~2분 기다리기 → 5분 뒤 Resend → 주소 오타 확인.<br>“Email is already in use”는 예전 계정이 있다는 뜻 → 가입하지 말고 <strong>Sign in</strong></p></div>
+          </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="tfa-why" data-group="2단계 인증" data-title="2단계 인증(2FA) = 이중 잠금 — 왜 켜나요?" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">2단계 인증 ①</p>
+          <h2 class="vd-title">2단계 인증(2FA) = 이중 잠금 — 비밀번호 + 휴대폰 6자리</h2>
+          <p class="vd-lead">비밀번호를 남이 알아내도, <strong>내 휴대폰의 6자리 코드</strong>가 없으면 로그인할 수 없게 하는 두 겹의 잠금입니다.</p>
+          <div class="vd-grid vd-grid--3 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">2FA · Two-factor authentication</span><p><strong>2단계 인증(이중 잠금)</strong> — 비밀번호 + 휴대폰 코드</p></div>
+            <div class="vd-card"><span class="vd-card__label">Authenticator app = 인증 앱</span><p><strong>30초마다 바뀌는 6자리 숫자</strong>가 뜨는 앱. 예: Google Authenticator · Microsoft Authenticator · Authy (무료)</p></div>
+            <div class="vd-card"><span class="vd-card__label">Recovery codes = 복구 코드</span><p>로그인할 수 없을 때 쓰는 <strong>1회용 열쇠 16개</strong></p></div>
+          </div>
+          <p class="vd-quote"><strong>왜 꼭 켜나요?</strong> GitHub은 2023년 3월부터 코드를 올리는 사용자에게 2단계 인증을 의무로 합니다(공식 문서 기준). 가입 직후 설정 화면이 바로 나올 수 있어요.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="tfa-how" data-group="2단계 인증" data-title="2단계 인증 ② — 어떤 방법으로 받을까요?" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">2단계 인증 ②</p>
+          <h2 class="vd-title">어떤 방법으로 받을까요? — 하나만 고르면 됩니다</h2>
+          <p class="vd-lead">가장 편한 <strong>인증 앱(Authenticator app)</strong>을 GitHub도 권장합니다.</p>
+          <div class="vd-grid vd-grid--3 dg-cards">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">Authenticator app — 인증 앱 · 추천</span><p>QR을 찍으면 30초마다 바뀌는 6자리 숫자가 뜹니다. 인터넷·문자가 없어도 됩니다.<br>앱 예: Google Authenticator · Microsoft Authenticator · Authy</p></div>
+            <div class="vd-card"><span class="vd-card__label">SMS/Text message — 문자 · 간단하지만 불안정</span><p>휴대폰 번호로 6자리 문자를 받습니다. 해외에서 문자가 늦거나 안 올 수 있다고 GitHub이 안내합니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">Security key / Passkey — 보안 키·패스키 · 백업용</span><p>지문·얼굴 인식이나 USB 보안 키로 켜는 방법. 보조 수단으로 더해 두면 좋아요.</p></div>
+          </div>
+          <p class="vd-quote"><strong>왜 인증 앱인가요?</strong> GitHub 권장이고, 문자가 안 오는 곳에서도 숫자가 바로 뜹니다.<br><strong>나중에 직접 켜려면</strong> — 오른쪽 위 내 사진(프로필) → Settings → Password and authentication → Two-factor authentication → 초록 Enable two-factor authentication</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="tfa-setup" data-group="2단계 인증" data-title="2단계 인증 ③ — 설정 순서: QR → 6자리 → 복구 코드 → 켜기" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">2단계 인증 ③</p>
+          <h2 class="vd-title">2단계 인증 설정 — QR 찍기 → 6자리 → 복구 코드 저장 → 켜기</h2>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <figure class="dg-fig"><img src="assets/dongguk-setup/step-05.png" alt="GitHub 두 단계 인증 설정 화면과 복구 코드 저장 화면에 빨간 번호 1~5가 붙은 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 3 · 2단계 인증과 복구 코드</strong> — ① QR 찍기 ② 6자리 적기 ③ Verify ④ 복구 코드 저장 ⑤ 초록 버튼으로 켜기</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+          <p class="vd-sub">Authenticator app = 인증 앱 · setup key = 수동 입력 열쇠 · Verify = 확인 · Save your recovery codes = 복구 코드 저장(Download 내려받기 · Print 인쇄 · Copy 복사)</p>
+          <ol class="vd-check">
+              <li><span class="vd-check__n">1</span><span>인증 앱 먼저 설치(무료) → 앱의 + → “QR 코드 스캔”</span></li>
+              <li><span class="vd-check__n">2</span><span>GitHub 화면의 <strong>Authenticator app</strong> 탭에서 QR을 인증 앱으로 찍기 — 안 찍히면 setup key(영문·숫자 열쇠)를 수동 입력</span></li>
+              <li><span class="vd-check__n">3</span><span>앱에 뜬 6자리를 GitHub 화면에 적고 <strong>Verify</strong></span></li>
+              <li><span class="vd-check__n">4</span><span><strong>Save your recovery codes</strong> → Download · Print · Copy 중 하나로 16개 저장</span></li>
+              <li><span class="vd-check__n">5</span><span>“I have saved my recovery codes” 체크 → 초록 버튼(<strong>Enable two-factor authentication</strong>)으로 켜기</span></li>
+          </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="tfa-recovery" data-group="2단계 인증" data-title="복구 코드(Recovery codes) — 어디에 보관할까요?" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">2단계 인증 ④</p>
+          <h2 class="vd-title">복구 코드(Recovery codes) — 폰을 잃으면 이 16개가 마지막 열쇠</h2>
+          <p class="vd-lead">복구 코드를 잃으면 계정을 잃습니다. 인증 앱을 지우거나 휴대폰을 바꾸면, 이 코드 16개 중 하나로만 로그인할 수 있어요.</p>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">보관하는 곳 — 여기 넣으세요</span><p>① 인쇄 종이(수첩·서랍) ② 사진 찍어 다른 기기(PC·태블릿·인쇄) ③ Download 파일 → 안 쓰는 USB·클라우드 ④ 비밀번호 관리자에 ‘비밀 메모’로 저장</p></div>
+            <div class="vd-card"><span class="vd-card__label">하지 말 것 — 여기 두면 잃습니다</span><p>① 인증 앱을 넣은 그 휴대폰에만 저장(폰을 잃으면 둘 다 잃어요) ② 카톡·문자로 다른 사람에게 보내기 ③ 공개 저장소·블로그에 올리기</p></div>
+          </div>
+          <p class="vd-quote"><strong>1회용 열쇠 16개</strong> — 하나를 써서 로그인했다면 Settings에서 새 코드를 다시 받아 두세요. 잃었을 때는 로그인 화면 <strong>Use a recovery code</strong>에 코드 하나를 적으면 들어갈 수 있어요.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="repo-new" data-group="저장소 만들기" data-title="첫 공개 저장소 만들기 — New repository" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">저장소 만들기 ①</p>
+          <h2 class="vd-title">첫 공개 저장소 만들기 — New repository</h2>
+          <p class="vd-lead">주소: <strong>github.com/new</strong> (또는 오른쪽 위 + → New repository) — 집(GitHub)에 내 창고 한 칸을 만듭니다.</p>
+          <div class="dg-two">
+            <div class="dg-two__main">
+          <figure class="dg-fig"><img src="assets/dongguk-setup/step-06.png" alt="GitHub Create a new repository 화면에서 Repository name, Public, Create repository에 번호 1~3이 붙은 그림" data-vd-zoom loading="lazy"><figcaption><strong>그림 4 · New repository</strong> — ① Repository name(저장소 이름) ② Public(공개) ③ Create repository(만들기)</figcaption></figure>
+            </div>
+            <div class="dg-two__side">
+          <ol class="vd-check">
+              <li><span class="vd-check__n">1</span><span><strong>Repository name</strong>(저장소 이름)에 영문 소문자 이름 — 예: <span class="vd-code">my-first-site</span></span></li>
+              <li><span class="vd-check__n">2</span><span><strong>Public</strong>(공개) 고르기 — Private이 아니라 Public!</span></li>
+              <li><span class="vd-check__n">3</span><span><strong>Add a README file</strong> 체크(권장) — 빈 창고가 아니게 됩니다</span></li>
+              <li><span class="vd-check__n">4</span><span>초록 버튼 <strong>Create repository</strong> → 저장소 완성</span></li>
+          </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="repo-words" data-group="저장소 만들기" data-title="New repository 화면, 영어 단어 뜻" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">저장소 만들기 ②</p>
+          <h2 class="vd-title">New repository 화면, 영어 단어 뜻</h2>
+          <p class="vd-lead">이 화면의 단어만 알면 칸을 채우는 건 어렵지 않습니다.</p>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">Repository = 저장소(프로젝트 폴더)</span><p>내 파일을 담아 두는 <strong>창고 한 칸</strong>. 주소는 github.com/내아이디/저장소이름</p></div>
+            <div class="vd-card"><span class="vd-card__label">Repository name = 저장소 이름</span><p>이 이름이 나중에 주소(<strong>저장소이름.vercel.app</strong>)에 들어갑니다. 짧고 뜻이 분명하게</p></div>
+            <div class="vd-card"><span class="vd-card__label">Public = 공개 / Private = 비공개</span><p>Public은 링크만 알면 누구나 봄 — <strong>이걸 고르세요</strong>. Private은 나와 초대한 사람만</p></div>
+            <div class="vd-card"><span class="vd-card__label">Add a README file = 설명문 파일 추가</span><p>README(읽어 보세요)는 저장소 첫 화면에 보이는 설명문입니다. 체크하면 빈 창고가 아니게 됩니다</p></div>
+            <div class="vd-card"><span class="vd-card__label">Create repository = 저장소 만들기</span><p>초록 버튼 — 누르면 저장소가 만들어집니다</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="repo-public" data-group="저장소 만들기" data-title="Public(공개) vs Private(비공개) — 왜 Public을 고르나요?" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">저장소 만들기 ③</p>
+          <h2 class="vd-title">Public(공개) vs Private(비공개) — 왜 Public을 고르나요?</h2>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl dg-tbl">
+              <thead><tr><th style="width:17%">구분</th><th>Public (공개) — 이걸 고르세요</th><th>Private (비공개)</th></tr></thead>
+              <tbody>
+                <tr><th>다른 사람이 보나요?</th><td>볼 수 있음 — 링크만 알면 누구나</td><td>나와 초대한 사람만</td></tr>
+                <tr><th>복제·수업 공유</th><td>쉽게 가능</td><td>막힘(확인이 필요)</td></tr>
+                <tr><th>Vercel 무료 배포</th><td><strong>잘 됨</strong></td><td>내 개인 저장소는 되지만, 조직의 비공개 저장소는 무료 Hobby에 못 올림</td></tr>
+                <tr><th>조심할 점</th><td><strong>비밀키·개인정보는 절대 올리면 안 됨</strong></td><td>상대적으로 덜 드러남</td></tr>
+                <tr><th>실수로 골랐다면</th><td>Settings → General → Danger Zone → Change visibility로 바꿀 수 있어요</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-quote"><strong>왜 Public인가요?</strong> 강사와 수업에서 링크로 같이 보고, 복제하고, Vercel 무료 배포에 바로 올리려고. 대신 공개 저장소에는 <strong>비밀번호·주민등록번호·전화번호·회원 명단·.env</strong>를 절대 넣지 마세요.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="repo-name" data-group="저장소 만들기" data-title="저장소 이름 짓는 법 — 소문자·하이픈만" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">저장소 만들기 ④</p>
+          <h2 class="vd-title">저장소 이름 짓는 법 — 주소가 되니 소문자·하이픈만</h2>
+          <div class="vd-grid vd-grid--2 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">적기 — 이렇게</span><p>영문 소문자와 숫자, 하이픈(-)만. 예: <span class="vd-code">my-first-site</span> · <span class="vd-code">seonju-2027-app</span></p></div>
+            <div class="vd-card"><span class="vd-card__label">피하기 — 안 되거나 헷갈리는 것</span><p>한글·대문자·띄어쓰기 (띄어쓰기는 하이픈으로)<br>이미 같은 이름이 있으면 “repository name already exists” → 다른 이름으로</p></div>
+          </div>
+          <p class="vd-quote"><strong>왜?</strong> 이 이름이 나중에 주소(저장소이름.vercel.app)에 들어갑니다 — 짧고 뜻이 분명하게.<br><strong>Add a README file에 체크하는 이유</strong> — 저장소가 비어 있으면 Vercel이 가져올 파일이 없습니다.</p>
+          <p class="vd-quote"><strong>절대 넣지 말 것</strong> — 공개 저장소에는 비밀번호·주민등록번호·전화번호·회원 명단·<span class="vd-code">.env</span>(비밀키 파일)를 올리지 마세요.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="checklist" data-group="완료 점검표" data-title="GitHub 준비 완료 — 스스로 점검하기" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">완료 점검표</p>
+          <h2 class="vd-title">GitHub 준비 완료 — 스스로 점검하기</h2>
+          <ol class="vd-check vd-check--2">
+            <li><span class="vd-check__n">1</span><span>GitHub에 내 계정으로 로그인된다</span></li>
+            <li><span class="vd-check__n">2</span><span>2단계 인증(인증 앱 또는 문자)이 켜져 있다</span></li>
+            <li><span class="vd-check__n">3</span><span>복구 코드를 휴대폰 밖에도 보관했다</span></li>
+            <li><span class="vd-check__n">4</span><span>Public 저장소가 1개 있고 README가 있다</span></li>
+            <li><span class="vd-check__n">5</span><span>가입 이메일은 개인 이메일이고, 비밀번호는 다른 곳과 다르다</span></li>
+            <li><span class="vd-check__n">6</span><span>공개 저장소에 개인정보·.env·비밀키가 없다</span></li>
+          </ol>
+          <div class="vd-linkrow">
+            <a class="vd-linkbtn" href="dongguk-vercel.html">다음 → Vercel 가입 · 첫 웹앱 배포하기</a>
+            <a class="vd-linkbtn vd-linkbtn--ghost" href="dongguk.html">동국대 강의 메뉴로</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="vd-bar" role="group" aria-label="슬라이드 조작">
+        <button class="vd-bar__btn" type="button" data-vd-nav="prev" aria-label="이전 슬라이드">← 이전</button>
+        <button class="vd-bar__btn vd-bar__btn--accent" type="button" data-vd-nav="next" aria-label="다음 슬라이드">다음 →</button>
+        <span class="vd-bar__sep" aria-hidden="true"></span>
+        <button class="vd-bar__btn" type="button" data-vd-nav="toc" aria-haspopup="dialog" aria-controls="vdTocOverlay">목차</button>
+        <button class="vd-bar__btn" type="button" data-vd-nav="fs" aria-pressed="false">전체화면</button>
+      </div>
+
+      <a class="vd-credit" href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
+
+      <div class="vd-toast" id="vdToast" role="status" aria-live="polite"></div>
+
+      <div class="vd-overlay" id="vdTocOverlay" role="dialog" aria-modal="true" aria-label="목차">
+        <div class="vd-toc-panel">
+          <div class="vd-toc-head">
+            <strong>목차</strong>
+            <button class="vd-tocclose" type="button" id="vdTocClose">닫기</button>
+          </div>
+          <div class="vd-toc-list" id="vdTocList"></div>
+        </div>
+      </div>
+
+      <div class="vd-zoom" id="vdZoom" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+        <div class="vd-zoom__inner">
+          <img id="vdZoomImg" src="" alt="">
+          <div class="vd-zoom__bar">
+            <span id="vdZoomCap"></span>
+            <button class="vd-tocclose" type="button" id="vdZoomClose">닫기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vd-sr" id="vdLive" aria-live="polite"></div>
+    </div>
+  </div>
+</main>
+<script src="assets/control.js?v=20261222b"></script>
+<script>
+(function () {
+  var gate = document.querySelector('[data-apps-gate]');
+  var content = document.querySelector('[data-apps-content]');
+  var deck = document.getElementById('vdDeck');
+  var started = false;
+
+  function initDeck() {
+    if (started || !deck) return;
+    started = true;
+    var slides = Array.prototype.slice.call(deck.querySelectorAll('.vd-slide'));
+    var total = slides.length;
+    var bar = document.getElementById('vdProgressBar');
+    var prevBtn = deck.querySelector('[data-vd-nav="prev"]');
+    var nextBtn = deck.querySelector('[data-vd-nav="next"]');
+    var fsBtn = deck.querySelector('[data-vd-nav="fs"]');
+    var tocBtn = deck.querySelector('[data-vd-nav="toc"]');
+    var overlay = document.getElementById('vdTocOverlay');
+    var tocList = document.getElementById('vdTocList');
+    var tocClose = document.getElementById('vdTocClose');
+    var live = document.getElementById('vdLive');
+    var toast = document.getElementById('vdToast');
+    var zoom = document.getElementById('vdZoom');
+    var zoomImg = document.getElementById('vdZoomImg');
+    var zoomCap = document.getElementById('vdZoomCap');
+    var zoomClose = document.getElementById('vdZoomClose');
+    var cur = 0;
+    var toastTimer = null;
+
+    /* 목차 오버레이 자동 생성 (data-group / data-title 기준) */
+    var groups = [];
+    slides.forEach(function (s, i) {
+      var g = s.getAttribute('data-group') || 'GitHub 가입 · 저장소 만들기';
+      var found = null;
+      for (var k = 0; k < groups.length; k++) { if (groups[k].name === g) { found = groups[k]; break; } }
+      if (!found) { found = { name: g, items: [] }; groups.push(found); }
+      found.items.push({ idx: i, title: s.getAttribute('data-title') || ('슬라이드 ' + (i + 1)) });
+    });
+    if (tocList) {
+      groups.forEach(function (g) {
+        var gh = document.createElement('div');
+        gh.className = 'vd-toc-group';
+        gh.textContent = g.name;
+        tocList.appendChild(gh);
+        g.items.forEach(function (it) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'vd-toc-item';
+          b.setAttribute('data-vd-go', String(it.idx));
+          b.textContent = it.title;
+          tocList.appendChild(b);
+        });
+      });
+    }
+
+    function slideLabel(s) { return s ? (s.getAttribute('data-title') || '') : ''; }
+
+    function show(idx) {
+      idx = Math.max(0, Math.min(total - 1, idx));
+      cur = idx;
+      slides.forEach(function (s, i) {
+        if (i === idx) { s.removeAttribute('hidden'); s.classList.add('is-active'); }
+        else { s.setAttribute('hidden', ''); s.classList.remove('is-active'); }
+      });
+      if (bar) bar.style.transform = 'scaleX(' + ((idx + 1) / total) + ')';
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) nextBtn.disabled = (idx === total - 1);
+      var slideEl = slides[idx];
+      slideEl.scrollTop = 0;
+      if (live) live.textContent = slideLabel(slideEl);
+      try { if (slideEl.id) history.replaceState(null, '', '#' + slideEl.id); } catch (e) {}
+      var items = tocList ? tocList.querySelectorAll('.vd-toc-item') : [];
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.toggle('is-current', items[i].getAttribute('data-vd-go') === String(idx));
+      }
+    }
+    function next() { if (cur < total - 1) show(cur + 1); }
+    function prev() { if (cur > 0) show(cur - 1); }
+    function indexOfId(id) {
+      for (var i = 0; i < slides.length; i++) if (slides[i].id === id) return i;
+      return -1;
+    }
+    function goValue(v) {
+      if (v === null || v === undefined) return;
+      if (/^\d+$/.test(String(v))) { show(parseInt(v, 10)); return; }
+      var i = indexOfId(String(v));
+      if (i >= 0) show(i);
+    }
+    function openToc() {
+      if (!overlay) return;
+      overlay.classList.add('is-open');
+      var curItem = tocList ? tocList.querySelector('.vd-toc-item.is-current') : null;
+      if (curItem && curItem.scrollIntoView) curItem.scrollIntoView({ block: 'center' });
+      if (tocClose) tocClose.focus();
+    }
+    function closeToc() { if (overlay) overlay.classList.remove('is-open'); }
+
+    /* 전체화면 */
+    function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    function toggleFs() {
+      var el = document.documentElement;
+      if (!isFs()) {
+        var req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) { try { var p = req.call(el); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+      } else {
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) { try { ex.call(document); } catch (e) {} }
+      }
+    }
+    function syncFsBtn() {
+      if (!fsBtn) return;
+      fsBtn.textContent = isFs() ? '전체화면 끄기' : '전체화면';
+      fsBtn.setAttribute('aria-pressed', isFs() ? 'true' : 'false');
+    }
+    document.addEventListener('fullscreenchange', syncFsBtn);
+    document.addEventListener('webkitfullscreenchange', syncFsBtn);
+    if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) && fsBtn) {
+      fsBtn.style.display = 'none';
+    }
+
+    /* 복사 */
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('is-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2200);
+    }
+    function handleCopy(btn) {
+      var sel = btn.getAttribute('data-vd-copy');
+      var target = sel ? document.querySelector(sel) : null;
+      if (!target) return;
+      var text = target.textContent.replace(/^\s+|\s+$/g, '');
+      if (!text) return;
+      copyText(text).then(function (ok) {
+        if (!ok) { showToast('복사가 막혔습니다. 직접 선택해서 복사해 주세요.'); return; }
+        if (!btn.getAttribute('data-vd-label')) btn.setAttribute('data-vd-label', btn.textContent);
+        btn.classList.add('is-copied');
+        btn.textContent = '복사됨';
+        var fb = btn.parentElement ? btn.parentElement.querySelector('.vd-feedback') : null;
+        if (fb) fb.textContent = '복사 완료 — 새 대화창에 붙여 넣으세요.';
+        showToast('복사됐습니다. 이제 붙여 넣기만 하면 됩니다.');
+        setTimeout(function () {
+          btn.classList.remove('is-copied');
+          btn.textContent = btn.getAttribute('data-vd-label') || '복사';
+          if (fb) fb.textContent = '';
+        }, 1800);
+      });
+    }
+
+    /* 사진 확대 */
+    function openZoom(img) {
+      if (!zoom || !zoomImg) return;
+      zoomImg.src = img.src;
+      zoomImg.alt = img.alt || '';
+      if (zoomCap) {
+        var fig = img.closest ? img.closest('figure') : null;
+        var cap = fig ? fig.querySelector('figcaption') : null;
+        zoomCap.textContent = cap ? cap.textContent : (img.alt || '');
+      }
+      zoom.classList.add('is-open');
+    }
+    function closeZoom() { if (zoom) zoom.classList.remove('is-open'); }
+
+    /* 클릭 위임 */
+    deck.addEventListener('click', function (e) {
+      var navBtn = e.target.closest ? e.target.closest('[data-vd-nav]') : null;
+      if (navBtn) {
+        var act = navBtn.getAttribute('data-vd-nav');
+        if (act === 'prev') prev();
+        else if (act === 'next') next();
+        else if (act === 'toc') { if (overlay && overlay.classList.contains('is-open')) closeToc(); else openToc(); }
+        else if (act === 'fs') toggleFs();
+        return;
+      }
+      var goBtn = e.target.closest ? e.target.closest('[data-vd-go]') : null;
+      if (goBtn) {
+        goValue(goBtn.getAttribute('data-vd-go'));
+        closeToc();
+        return;
+      }
+      var copyBtn = e.target.closest ? e.target.closest('[data-vd-copy]') : null;
+      if (copyBtn) { handleCopy(copyBtn); return; }
+      var zoomEl = e.target.closest ? e.target.closest('[data-vd-zoom]') : null;
+      if (zoomEl) { openZoom(zoomEl); return; }
+      if (e.target === overlay) closeToc();
+      if (e.target === zoom) closeZoom();
+    });
+    if (tocClose) tocClose.addEventListener('click', closeToc);
+    if (zoomClose) zoomClose.addEventListener('click', closeZoom);
+
+    /* 키보드 */
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target || {};
+      var tag = (t.tagName || '').toLowerCase();
+      var editable = (tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable);
+      var interactive = (tag === 'button' || tag === 'a' || editable);
+      if (e.key === 'Escape') {
+        if (zoom && zoom.classList.contains('is-open')) { closeZoom(); return; }
+        if (overlay && overlay.classList.contains('is-open')) { closeToc(); return; }
+        return;
+      }
+      if (zoom && zoom.classList.contains('is-open')) return;
+      if (overlay && overlay.classList.contains('is-open')) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') return;
+        return;
+      }
+      if (editable) return;
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); next(); }
+      else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
+      else if (k === 'Home') { e.preventDefault(); show(0); }
+      else if (k === 'End') { e.preventDefault(); show(total - 1); }
+      else if (k === ' ' || k === 'Spacebar') {
+        if (interactive) return;
+        e.preventDefault();
+        if (e.shiftKey) prev(); else next();
+      } else if (k === 'f' || k === 'F') {
+        if (editable) return;
+        e.preventDefault(); toggleFs();
+      }
+    });
+
+    /* 모바일 좌우 스와이프 */
+    var tx = 0, ty = 0, tt = 0, tracking = false;
+    deck.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      var t = e.touches[0];
+      tx = t.clientX; ty = t.clientY; tt = Date.now(); tracking = true;
+    }, { passive: true });
+    deck.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      if (Date.now() - tt > 900) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if (e.target && e.target.closest && e.target.closest('a, button, input, textarea, select, .vd-tblwrap')) return;
+      if (dx < 0) next(); else prev();
+    }, { passive: true });
+
+    /* 해시로 열기 */
+    var startIdx = 0;
+    if (location.hash && location.hash.length > 1) {
+      var h = decodeURIComponent(location.hash.slice(1));
+      var hi = indexOfId(h);
+      if (hi >= 0) startIdx = hi;
+    }
+    show(startIdx);
+    syncFsBtn();
+    window.addEventListener('hashchange', function () {
+      if (location.hash && location.hash.length > 1) {
+        var hi2 = indexOfId(decodeURIComponent(location.hash.slice(1)));
+        if (hi2 >= 0) show(hi2);
+      }
+    });
+  }
+
+  function unlock() {
+    if (gate) gate.setAttribute('hidden', '');
+    if (content) content.removeAttribute('hidden');
+    document.body.classList.add('vd-deck-on');
+    initDeck();
+  }
+
+  if (gate && content) {
+    try { if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('dongguk') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') unlock(); } catch (ex) {}
+    var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+    function allowedHash(hex) {
+      if (!hex) return false;
+      if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+      if (window.HWAEOM_CTRL) return window.HWAEOM_CTRL.acceptCode(hex);
+      return hex === TARGET_HASH;
+    }
+    var input = gate.querySelector('#appsPw');
+    var err = gate.querySelector('.gate__err');
+    function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        var buf = new TextEncoder().encode(str);
+        return window.crypto.subtle.digest('SHA-256', buf).then(function (hashBuf) {
+          return Array.prototype.map.call(new Uint8Array(hashBuf), function (b) { return ('00' + b.toString(16)).slice(-2); }).join('');
+        });
+      }
+      return Promise.resolve('');
+    }
+    gate.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = (input.value || '').trim();
+      if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
+      sha256Hex(val).then(function (hex) {
+        if (!allowedHash(hex)) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+        try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
+        unlock();
+      });
+    });
+    input.addEventListener('input', function () { err.textContent = ''; });
+  } else if (deck) {
+    unlock();
+  }
+})();
+</script>
+</body>
+</html>
