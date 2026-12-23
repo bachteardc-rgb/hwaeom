@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실전 전환 최종 체크리스트 — 화엄세계</title>
+<meta name="description" content="앱을 실제로 운영하기 전에 확인하는 실전 전환 최종 체크리스트. 내 앱 유형을 고르고 6가지 점검 프롬프트를 하나씩 복사해 AI와 함께 점검하세요.">
+<link rel="canonical" href="https://bachteardc-rgb.github.io/hwaeom/checklist.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="실전 전환 최종 체크리스트 — 화엄세계">
+<meta property="og:description" content="내 앱 유형을 고르고, 6가지 점검 프롬프트를 하나씩 복사해 AI와 함께 점검하세요.">
+<meta property="og:url" content="https://bachteardc-rgb.github.io/hwaeom/checklist.html">
+<meta property="og:image" content="https://bachteardc-rgb.github.io/hwaeom/assets/icon-512.png">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
+<link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=20261222c">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261222c">
+<style>
+/* ==========================================================================
+   실전 전환 최종 체크리스트 — 화엄세계 연분홍·딥 로즈 통일 (그라데이션 없음, 이모지 없음)
+   ========================================================================== */
+
+.cl-wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+
+/* ---------- 독립 상단 바 ---------- */
+.cl-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  background: rgba(252, 245, 246, 0.92);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.cl-nav__inner {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cl-nav__brand {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cl-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.cl-nav__links a {
+  color: var(--ink-soft);
+  padding-bottom: 1px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+.cl-nav__links a:hover { color: var(--rose); border-color: var(--rose); }
+.cl-nav__sep { color: var(--muted); opacity: 0.55; }
+
+/* ---------- 히어로 ---------- */
+.cl-hero {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+  padding: calc(var(--nav-h) + 78px) 0 64px;
+}
+.cl-hero__title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5.2vw, 54px);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.045em;
+  margin: 16px 0 18px;
+  word-break: keep-all;
+}
+.cl-hero__sub {
+  margin: 0;
+  max-width: 620px;
+  font-size: clamp(15.5px, 1.6vw, 18px);
+  line-height: 1.85;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.cl-hero__note {
+  margin: 16px 0 0;
+  max-width: 660px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* ---------- 공통 섹션 ---------- */
+.cl-sec { padding: 68px 0 78px; scroll-margin-top: calc(var(--nav-h) + 8px); }
+.cl-sec--alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cl-step {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--rose);
+}
+.cl-sec__title {
+  font-family: var(--serif);
+  font-size: clamp(25px, 3.2vw, 36px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.35;
+  margin: 10px 0 10px;
+  word-break: keep-all;
+}
+.cl-sec__lead {
+  margin: 0;
+  max-width: 640px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+/* ---------- 1단계 · 앱 유형 고르기 ---------- */
+.cl-types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 30px;
+}
+.cl-type {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 22px 22px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 0.22s var(--ease), background 0.22s var(--ease);
+}
+.cl-type:hover { border-color: var(--rose); }
+.cl-type:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.cl-type[aria-pressed="true"] { border-color: var(--rose); box-shadow: inset 0 0 0 1px var(--rose); }
+.cl-type__name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.cl-type__name::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--rose);
+  background: transparent;
+  transition: background 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+.cl-type[aria-pressed="true"] .cl-type__name::before { background: var(--rose); box-shadow: inset 0 0 0 3px var(--card); }
+.cl-type__desc { font-size: 13.5px; line-height: 1.75; color: var(--ink-soft); word-break: keep-all; }
+.cl-type-status {
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.cl-type-status.is-on { color: var(--rose-deep); font-weight: 500; }
+
+/* ---------- 진행률 ---------- */
+.cl-progress {
+  margin-top: 28px;
+  padding: 18px 22px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.cl-progress__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cl-progress__count { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.cl-progress__count b { font-size: 20px; color: var(--rose-deep); font-variant-numeric: tabular-nums; }
+.cl-reset {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.22s var(--ease), color 0.22s var(--ease);
+}
+.cl-reset:hover { border-color: var(--rose); color: var(--rose); }
+.cl-reset:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.cl-progress__bar {
+  margin-top: 12px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  overflow: hidden;
+}
+.cl-progress__fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--rose);
+  transition: width 0.35s var(--ease);
+}
+
+/* ---------- 2단계 · 점검 카드 6개 ---------- */
+.cl-cards { display: grid; gap: 18px; margin-top: 22px; }
+.cl-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 28px 26px;
+  transition: border-color 0.25s var(--ease);
+}
+.cl-card.is-done { border-color: rgba(143, 74, 84, 0.55); }
+.cl-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+}
+.cl-card__title { display: flex; align-items: center; gap: 13px; margin: 0; min-width: 0; }
+.cl-card__num {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rose);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1;
+  color: var(--rose-deep);
+}
+.cl-card__title h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.cl-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.cl-check:hover { border-color: var(--rose); }
+.cl-check input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--rose);
+  cursor: pointer;
+}
+.cl-check:has(input:checked) { border-color: var(--rose); color: var(--rose-deep); background: var(--card); font-weight: 500; }
+.cl-core {
+  margin: 16px 0 0;
+  padding: 1px 0 1px 14px;
+  border-left: 3px solid var(--pink-3);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.cl-core__label {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--rose);
+  vertical-align: 1px;
+}
+.cl-prompt {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.cl-prompt__body { flex: 1 1 auto; min-width: 0; }
+.cl-prompt__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.cl-prompt__text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.cl-copy {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 8px 16px;
+  border: 1px solid var(--rose);
+  border-radius: 999px;
+  background: var(--rose);
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease);
+}
+.cl-copy:hover { background: var(--rose-deep); border-color: var(--rose-deep); }
+.cl-copy:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.cl-copy.is-copied { background: transparent; color: var(--rose-deep); border-color: var(--rose); }
+
+/* ---------- 푸터 ---------- */
+.cl-footer { background: var(--bg-alt); border-top: 1px solid var(--line); padding: 34px 0 40px; }
+.cl-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.cl-footer__link { color: var(--ink-soft); border-bottom: 1px solid transparent; transition: color 0.2s var(--ease), border-color 0.2s var(--ease); }
+.cl-footer__link:hover { color: var(--rose); border-color: var(--rose); }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 860px) {
+  .cl-wrap, .cl-nav__inner { width: calc(100% - 32px); }
+  .cl-hero { padding: calc(var(--nav-h) + 52px) 0 46px; }
+  .cl-sec { padding: 56px 0 62px; }
+  .cl-types { grid-template-columns: 1fr; gap: 10px; margin-top: 24px; }
+  .cl-type { padding: 18px 18px 16px; }
+  .cl-card { padding: 22px 20px 22px; }
+}
+@media (max-width: 560px) {
+  .cl-wrap, .cl-nav__inner { width: calc(100% - 28px); }
+  .cl-nav__brand { font-size: 15px; }
+  .cl-nav__links { flex-direction: column; align-items: flex-end; gap: 0; font-size: 11px; line-height: 1.5; }
+  .cl-nav__sep { display: none; }
+  .cl-hero__title { font-size: clamp(28px, 8.6vw, 36px); }
+  .cl-progress { padding: 16px 16px 18px; }
+  .cl-card { padding: 20px 16px 20px; border-radius: 14px; }
+  .cl-card__num { width: 30px; height: 30px; font-size: 14px; }
+  .cl-core { font-size: 14px; }
+  .cl-prompt { flex-direction: column; gap: 12px; padding: 14px 14px 14px; }
+  .cl-prompt__text { font-size: 14px; }
+  .cl-copy { align-self: flex-end; }
+  .cl-footer__inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+</style>
+</head>
+<body data-page-id="checklist">
+
+<header class="cl-nav">
+  <div class="cl-nav__inner">
+    <a class="cl-nav__brand" href="#top">실전 전환 최종 체크리스트</a>
+    <nav class="cl-nav__links" aria-label="페이지 이동">
+      <a href="monk-training.html">승려연수교육으로 돌아가기</a>
+      <span class="cl-nav__sep" aria-hidden="true">·</span>
+      <a href="index.html">화엄세계</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================ 히어로 ============================ -->
+  <section class="cl-hero" id="top">
+    <div class="cl-wrap">
+      <span class="eyebrow">FINAL CHECKLIST · 실전 전환</span>
+      <h1 class="cl-hero__title">실전 전환 최종 체크리스트</h1>
+      <p class="cl-hero__sub">내 앱 유형을 고르고, 6가지 점검 프롬프트를 하나씩 복사해 AI와 함께 점검하세요.</p>
+      <p class="cl-hero__note">각 카드의 프롬프트를 AI 대화창에 붙여넣으면, 쉬운 말로 점검하고 고치는 방법까지 알려 줍니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================ 1단계 · 내 앱 유형 고르기 ============================ -->
+  <section class="cl-sec" id="type" aria-labelledby="type-title">
+    <div class="cl-wrap">
+      <span class="cl-step">1단계</span>
+      <h2 class="cl-sec__title" id="type-title">내 앱 유형 고르기</h2>
+      <p class="cl-sec__lead">내 앱에 가장 가까운 유형 하나를 고르세요. 고르면 1·2번 프롬프트에 유형이 자동으로 들어갑니다.</p>
+
+      <div class="cl-types" role="group" aria-label="내 앱 유형 선택">
+        <button type="button" class="cl-type" data-type="내부 전용" aria-pressed="false">
+          <span class="cl-type__name">내부 전용형</span>
+          <span class="cl-type__desc">나·실무자만 사용 (비공개 배포 또는 로그인/PIN 필수)</span>
+        </button>
+        <button type="button" class="cl-type" data-type="공개·신청" aria-pressed="false">
+          <span class="cl-type__name">공개·신청형</span>
+          <span class="cl-type__desc">누구나 조회·신청 (‘신청/조회’만 열고 ‘전체 명단·수정·삭제’는 잠금)</span>
+        </button>
+        <button type="button" class="cl-type" data-type="공동 참여" aria-pressed="false">
+          <span class="cl-type__name">공동 참여형</span>
+          <span class="cl-type__desc">여러 명이 각자 기록 (내 기록만 수정 · 타인 개인정보 비노출)</span>
+        </button>
+      </div>
+
+      <p class="cl-type-status" data-type-status>아직 유형을 고르지 않았습니다. 고르면 1·2번 프롬프트의 [내부 전용 / 공개·신청 / 공동 참여]가 선택한 유형으로 바뀝니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================ 2단계 · 공통 6대 점검 ============================ -->
+  <section class="cl-sec cl-sec--alt" id="checklist" aria-labelledby="checklist-title">
+    <div class="cl-wrap">
+      <span class="cl-step">2단계</span>
+      <h2 class="cl-sec__title" id="checklist-title">공통 6대 점검</h2>
+      <p class="cl-sec__lead">하나씩 복사해 AI에게 붙여넣고, 점검을 마친 항목은 ‘점검 완료’에 표시하세요.</p>
+
+      <div class="cl-progress">
+        <div class="cl-progress__top">
+          <span class="cl-progress__count">점검 완료 <b data-count>0</b> / 6</span>
+          <button type="button" class="cl-reset" data-reset>체크 초기화</button>
+        </div>
+        <div class="cl-progress__bar" role="progressbar" aria-label="점검 완료 진행률" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" data-bar>
+          <span class="cl-progress__fill" data-fill></span>
+        </div>
+      </div>
+
+      <div class="cl-cards">
+
+        <!-- 1. 정보 최소화 -->
+        <article class="cl-card" data-card="1">
+          <div class="cl-card__head">
+            <div class="cl-card__title">
+              <span class="cl-card__num" aria-hidden="true">1</span>
+              <h3>정보 최소화</h3>
+            </div>
+            <label class="cl-check"><input type="checkbox" data-check="1"><span>점검 완료</span></label>
+          </div>
+          <p class="cl-core"><span class="cl-core__label">한 줄 핵심</span>꼭 필요한 칸만 받기(주민번호·계좌 등 제외) + 수집 목적·보관 기간 한 줄 안내</p>
+          <div class="cl-prompt">
+            <div class="cl-prompt__body">
+              <span class="cl-prompt__label">점검 프롬프트</span>
+              <p class="cl-prompt__text" data-prompt-tpl="내 앱 유형은 [내부 전용 / 공개·신청 / 공동 참여]입니다. 지금 받는 입력 항목 중에 꼭 필요하지 않거나 위험한 개인정보(주민번호·계좌·상세주소 등)가 있는지 점검하고, 빼야 할 항목과 화면에 넣을 '수집 목적·보관 기간·삭제 요청 안내' 한 줄 문구를 만들어 주세요.">내 앱 유형은 [내부 전용 / 공개·신청 / 공동 참여]입니다. 지금 받는 입력 항목 중에 꼭 필요하지 않거나 위험한 개인정보(주민번호·계좌·상세주소 등)가 있는지 점검하고, 빼야 할 항목과 화면에 넣을 '수집 목적·보관 기간·삭제 요청 안내' 한 줄 문구를 만들어 주세요.</p>
+            </div>
+            <button type="button" class="cl-copy" aria-label="정보 최소화 프롬프트 복사">복사</button>
+          </div>
+        </article>
+
+        <!-- 2. 권한·비밀 관리 -->
+        <article class="cl-card" data-card="2">
+          <div class="cl-card__head">
+            <div class="cl-card__title">
+              <span class="cl-card__num" aria-hidden="true">2</span>
+              <h3>권한·비밀 관리</h3>
+            </div>
+            <label class="cl-check"><input type="checkbox" data-check="2"><span>점검 완료</span></label>
+          </div>
+          <p class="cl-core"><span class="cl-core__label">한 줄 핵심</span>초기 비밀번호/PIN 교체 · 시트/DB 원본은 비공개 · 비밀번호·API 키는 공개 코드 밖에 두기</p>
+          <div class="cl-prompt">
+            <div class="cl-prompt__body">
+              <span class="cl-prompt__label">점검 프롬프트</span>
+              <p class="cl-prompt__text" data-prompt-tpl="내 앱 유형은 [내부 전용 / 공개·신청 / 공동 참여]입니다. 로그인 안 한 사람이 다른 사람의 명단·관리자 기능·원본 시트/DB를 볼 수 있는 구멍이 있는지, 초기 비밀번호·PIN·API 키가 코드 안에 그대로 노출돼 있는지 쉬운 말로 점검하고 고치는 방법을 순서대로 알려 주세요.">내 앱 유형은 [내부 전용 / 공개·신청 / 공동 참여]입니다. 로그인 안 한 사람이 다른 사람의 명단·관리자 기능·원본 시트/DB를 볼 수 있는 구멍이 있는지, 초기 비밀번호·PIN·API 키가 코드 안에 그대로 노출돼 있는지 쉬운 말로 점검하고 고치는 방법을 순서대로 알려 주세요.</p>
+            </div>
+            <button type="button" class="cl-copy" aria-label="권한·비밀 관리 프롬프트 복사">복사</button>
+          </div>
+        </article>
+
+        <!-- 3. 백업·복구 -->
+        <article class="cl-card" data-card="3">
+          <div class="cl-card__head">
+            <div class="cl-card__title">
+              <span class="cl-card__num" aria-hidden="true">3</span>
+              <h3>백업·복구</h3>
+            </div>
+            <label class="cl-check"><input type="checkbox" data-check="3"><span>점검 완료</span></label>
+          </div>
+          <p class="cl-core"><span class="cl-core__label">한 줄 핵심</span>테스트 데이터 전부 삭제 · 주기적 사본 백업(또는 내보내기) · 삭제 전 확인창 두기</p>
+          <div class="cl-prompt">
+            <div class="cl-prompt__body">
+              <span class="cl-prompt__label">점검 프롬프트</span>
+              <p class="cl-prompt__text" data-prompt-tpl="지금 만든 앱에서 실사용 전 지워야 할 테스트 데이터 위치와, 운영 중 데이터를 안전하게 백업(사본 만들기·내보내기)하고 실수로 지웠을 때 되살리는 가장 쉬운 방법을 내 앱 구조에 맞게 알려 주세요.">지금 만든 앱에서 실사용 전 지워야 할 테스트 데이터 위치와, 운영 중 데이터를 안전하게 백업(사본 만들기·내보내기)하고 실수로 지웠을 때 되살리는 가장 쉬운 방법을 내 앱 구조에 맞게 알려 주세요.</p>
+            </div>
+            <button type="button" class="cl-copy" aria-label="백업·복구 프롬프트 복사">복사</button>
+          </div>
+        </article>
+
+        <!-- 4. 실수·오남용 방지 -->
+        <article class="cl-card" data-card="4">
+          <div class="cl-card__head">
+            <div class="cl-card__title">
+              <span class="cl-card__num" aria-hidden="true">4</span>
+              <h3>실수·오남용 방지</h3>
+            </div>
+            <label class="cl-check"><input type="checkbox" data-check="4"><span>점검 완료</span></label>
+          </div>
+          <p class="cl-core"><span class="cl-core__label">한 줄 핵심</span>필수 칸·형식 검사 · 중복 제출/연타 막기 · 마감·정원 초과 차단 · 취소·문의 안내</p>
+          <div class="cl-prompt">
+            <div class="cl-prompt__body">
+              <span class="cl-prompt__label">점검 프롬프트</span>
+              <p class="cl-prompt__text" data-prompt-tpl="사용자가 실수하거나 장난칠 상황을 가정해서 점검해 주세요. 필수 입력 누락, 전화번호 오타, 버튼 두 번 연속 클릭(중복 제출), 마감·정원 초과 상황 각각 지금 막혀 있는지 확인하고, 안 막힌 부분은 고칠 코드와 안내 문구를 제안해 주세요.">사용자가 실수하거나 장난칠 상황을 가정해서 점검해 주세요. 필수 입력 누락, 전화번호 오타, 버튼 두 번 연속 클릭(중복 제출), 마감·정원 초과 상황 각각 지금 막혀 있는지 확인하고, 안 막힌 부분은 고칠 코드와 안내 문구를 제안해 주세요.</p>
+            </div>
+            <button type="button" class="cl-copy" aria-label="실수·오남용 방지 프롬프트 복사">복사</button>
+          </div>
+        </article>
+
+        <!-- 5. 남의 폰·시크릿 창 테스트 -->
+        <article class="cl-card" data-card="5">
+          <div class="cl-card__head">
+            <div class="cl-card__title">
+              <span class="cl-card__num" aria-hidden="true">5</span>
+              <h3>남의 폰·시크릿 창 테스트</h3>
+            </div>
+            <label class="cl-check"><input type="checkbox" data-check="5"><span>점검 완료</span></label>
+          </div>
+          <p class="cl-core"><span class="cl-core__label">한 줄 핵심</span>로그인 안 된 시크릿 창 + 실제 스마트폰으로 열기 → 입력 → 관리자 확인까지 1회 완주</p>
+          <div class="cl-prompt">
+            <div class="cl-prompt__body">
+              <span class="cl-prompt__label">점검 프롬프트</span>
+              <p class="cl-prompt__text" data-prompt-tpl="이 앱을 처음 쓰는 사람 입장에서 스마트폰과 시크릿 창(로그아웃 상태)으로 꼭 눌러 봐야 할 테스트 순서 5가지를 만들어 주세요. 각 단계마다 '정상일 때 보여야 하는 화면'과 '이상하면 위험한 신호'도 같이 적어 주세요.">이 앱을 처음 쓰는 사람 입장에서 스마트폰과 시크릿 창(로그아웃 상태)으로 꼭 눌러 봐야 할 테스트 순서 5가지를 만들어 주세요. 각 단계마다 '정상일 때 보여야 하는 화면'과 '이상하면 위험한 신호'도 같이 적어 주세요.</p>
+            </div>
+            <button type="button" class="cl-copy" aria-label="남의 폰·시크릿 창 테스트 프롬프트 복사">복사</button>
+          </div>
+        </article>
+
+        <!-- 6. 운영 지속성·긴급 대응 -->
+        <article class="cl-card" data-card="6">
+          <div class="cl-card__head">
+            <div class="cl-card__title">
+              <span class="cl-card__num" aria-hidden="true">6</span>
+              <h3>운영 지속성·긴급 대응</h3>
+            </div>
+            <label class="cl-check"><input type="checkbox" data-check="6"><span>점검 완료</span></label>
+          </div>
+          <p class="cl-core"><span class="cl-core__label">한 줄 핵심</span>소유 계정 확인 · 무료 한도/휴면 조건 파악 · 문제 시 접수 잠시 닫는 방법 확인</p>
+          <div class="cl-prompt">
+            <div class="cl-prompt__body">
+              <span class="cl-prompt__label">점검 프롬프트</span>
+              <p class="cl-prompt__text" data-prompt-tpl="이 앱을 계속 운영할 때 주의할 점(소유 계정, 무료 요금제 한도, 일정 기간 미사용 시 일시정지 여부 등)을 쉬운 말로 정리하고, 문제가 생겼을 때 1분 만에 접수를 잠시 닫거나 공지하는 방법을 만들어 주세요.">이 앱을 계속 운영할 때 주의할 점(소유 계정, 무료 요금제 한도, 일정 기간 미사용 시 일시정지 여부 등)을 쉬운 말로 정리하고, 문제가 생겼을 때 1분 만에 접수를 잠시 닫거나 공지하는 방법을 만들어 주세요.</p>
+            </div>
+            <button type="button" class="cl-copy" aria-label="운영 지속성·긴급 대응 프롬프트 복사">복사</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="cl-footer">
+  <div class="cl-wrap cl-footer__inner">
+    <span>제작일 2026.12.23 · 피클(Pickle)로 만듦</span>
+    <a class="cl-footer__link" href="https://bachteardc-rgb.github.io/hwaeom/">화엄세계 — 복지계 DX·AX 경험 공유</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var PLACEHOLDER = '[내부 전용 / 공개·신청 / 공동 참여]';
+  var CHECK_KEY = 'hwaeom-checklist-checks-v1';
+  var TYPE_KEY = 'hwaeom-checklist-type-v1';
+  var DEFAULT_STATUS = '아직 유형을 고르지 않았습니다. 고르면 1·2번 프롬프트의 [내부 전용 / 공개·신청 / 공동 참여]가 선택한 유형으로 바뀝니다.';
+
+  function storageGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function storageSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (e) {}
+  }
+  function storageRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) {}
+  }
+
+  /* ---------- 1단계 · 앱 유형 고르기 → 프롬프트 1·2번 치환 ---------- */
+  var typeButtons = Array.prototype.slice.call(document.querySelectorAll('.cl-type'));
+  var typeStatus = document.querySelector('[data-type-status]');
+  var promptTexts = Array.prototype.slice.call(document.querySelectorAll('.cl-prompt__text[data-prompt-tpl]'));
+  var currentType = '';
+
+  function applyType(name) {
+    currentType = name || '';
+    typeButtons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-type') === currentType ? 'true' : 'false');
+    });
+    promptTexts.forEach(function (el) {
+      var tpl = el.getAttribute('data-prompt-tpl');
+      el.textContent = currentType ? tpl.split(PLACEHOLDER).join(currentType) : tpl;
+    });
+    if (typeStatus) {
+      if (currentType) {
+        typeStatus.textContent = '선택한 유형: ' + currentType + '형 — 1·2번 프롬프트에 반영되었습니다.';
+        typeStatus.classList.add('is-on');
+      } else {
+        typeStatus.textContent = DEFAULT_STATUS;
+        typeStatus.classList.remove('is-on');
+      }
+    }
+  }
+
+  typeButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var name = btn.getAttribute('data-type');
+      var next = currentType === name ? '' : name;
+      applyType(next);
+      if (next) { storageSet(TYPE_KEY, next); } else { storageRemove(TYPE_KEY); }
+    });
+  });
+
+  /* ---------- 2단계 · 완료 체크 · 진행률 (localStorage 유지) ---------- */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-check]'));
+  var countEl = document.querySelector('[data-count]');
+  var fillEl = document.querySelector('[data-fill]');
+  var barEl = document.querySelector('[data-bar]');
+  var resetBtn = document.querySelector('[data-reset]');
+  var TOTAL = boxes.length;
+
+  function saveChecks() {
+    var state = {};
+    boxes.forEach(function (box) { if (box.checked) { state[box.getAttribute('data-check')] = 1; } });
+    storageSet(CHECK_KEY, JSON.stringify(state));
+  }
+
+  function updateProgress() {
+    var done = 0;
+    boxes.forEach(function (box) {
+      if (box.checked) { done += 1; }
+      var card = box.closest ? box.closest('.cl-card') : null;
+      if (card) { card.classList.toggle('is-done', box.checked); }
+    });
+    if (countEl) { countEl.textContent = String(done); }
+    if (fillEl) { fillEl.style.width = (TOTAL ? Math.round(done / TOTAL * 100) : 0) + '%'; }
+    if (barEl) {
+      barEl.setAttribute('aria-valuenow', String(done));
+      barEl.setAttribute('aria-valuetext', '점검 완료 ' + done + ' / ' + TOTAL);
+    }
+  }
+
+  boxes.forEach(function (box) {
+    box.addEventListener('change', function () {
+      saveChecks();
+      updateProgress();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      boxes.forEach(function (box) { box.checked = false; });
+      saveChecks();
+      updateProgress();
+    });
+  }
+
+  /* ---------- 프롬프트 복사 ---------- */
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  document.querySelectorAll('.cl-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var prompt = btn.closest('.cl-prompt');
+      var textEl = prompt ? prompt.querySelector('.cl-prompt__text') : null;
+      var text = textEl ? textEl.textContent.replace(/\s+/g, ' ').trim() : '';
+      if (!text) { return; }
+      copyText(text, function (ok) {
+        btn.textContent = ok ? '복사됨' : '복사 실패';
+        btn.classList.toggle('is-copied', !!ok);
+        if (btn._timer) { clearTimeout(btn._timer); }
+        btn._timer = setTimeout(function () {
+          btn.textContent = '복사';
+          btn.classList.remove('is-copied');
+        }, 1600);
+      });
+    });
+  });
+
+  /* ---------- 초기 상태 복원 ---------- */
+  try {
+    var savedChecks = JSON.parse(storageGet(CHECK_KEY) || '{}') || {};
+    boxes.forEach(function (box) {
+      if (savedChecks[box.getAttribute('data-check')]) { box.checked = true; }
+    });
+  } catch (e) {}
+  updateProgress();
+
+  var savedType = storageGet(TYPE_KEY);
+  if (savedType) {
+    var valid = typeButtons.some(function (btn) { return btn.getAttribute('data-type') === savedType; });
+    if (valid) { applyType(savedType); }
+  }
+})();
+</script>
+
+</body>
+</html>
