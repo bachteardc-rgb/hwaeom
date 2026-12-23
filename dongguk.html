@@ -456,6 +456,26 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
   .vd-prep { font-size: clamp(13px, 3.5vw, 15.5px); }
   #llm-prompt .vd-vs__item strong { font-size: clamp(18px, 5vw, 24px); }
 }
+
+/* =====================================================================
+   2026-12-23 — 수업 안내(목차) 4단계 여정 카드 (학생용)
+   ===================================================================== */
+#toc .vd-inner { margin-top: auto; margin-bottom: auto; }
+#toc .vd-title { margin-bottom: clamp(4px, .8vh, 10px); }
+.vd-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); }
+.vd-step { appearance: none; text-align: left; font: inherit; color: var(--ink); background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--rose); padding: clamp(14px, 1.7vw, 28px) clamp(16px, 1.9vw, 32px); display: flex; flex-direction: column; gap: clamp(4px, .45vw, 8px); cursor: pointer; transition: background .16s, border-color .16s; word-break: keep-all; min-width: 0; }
+.vd-step:hover { background: #fdf4f6; border-color: rgba(143, 74, 84, 0.45); border-left-color: var(--rose-deep); }
+.vd-step:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.vd-step__num { font-family: var(--serif); font-size: clamp(14px, 1.1vw, 17px); font-weight: 700; letter-spacing: .06em; color: var(--rose); }
+.vd-step strong { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(23px, 2.15vw, 36px); line-height: 1.25; letter-spacing: -0.025em; }
+.vd-step > span:last-child { font-size: clamp(15px, 1.25vw, 19px); line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 720px) {
+  .vd-steps { grid-template-columns: 1fr; gap: 10px; }
+  .vd-step { padding: 12px 14px 12px 16px; gap: 2px; }
+  .vd-step__num { font-size: 12px; }
+  .vd-step strong { font-size: clamp(19px, 5.4vw, 25px); }
+  .vd-step > span:last-child { font-size: clamp(13px, 3.55vw, 15px); }
+}
 </style>
 <link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
@@ -503,26 +523,17 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="toc" data-group="표지 · 목차" data-title="목차 — 오늘의 지도" hidden>
+      <section class="vd-slide" id="toc" data-group="표지 · 목차" data-title="수업 안내 — 이렇게 진행됩니다" hidden>
         <div class="vd-inner">
-          <p class="vd-kicker">목차</p>
-          <h2 class="vd-title">오늘의 지도</h2>
-          <div class="vd-toc-choice">
-            <button class="vd-toc-card vd-toc-card--main" type="button" data-vd-go="why-direction"><span class="vd-toc-card__num">오프닝 · 압축 3장 · 기본</span><strong>왜 &amp; 어디로 — 압축 3장</strong><span>왜 배우나 → LLM·프롬프트 → 웹앱과 데이터</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="cmp-1"><span class="vd-toc-card__num">비교용 · 상세 6장</span><strong>같은 내용 자세한 판 — 눈으로 비교</strong><span>목적 · 방향 · 도착점 · LLM 특징 · 프롬프트 차이 · 데이터와 웹앱</span></button>
+          <p class="vd-kicker">수업 안내</p>
+          <h2 class="vd-title">이렇게 진행됩니다</h2>
+          <p class="vd-lead">예산도 팀원도 없이, 한 줄 아이디어가 내 포트폴리오가 되기까지.</p>
+          <div class="vd-steps">
+            <button class="vd-step" type="button" data-vd-go="why-direction"><span class="vd-step__num">01</span><strong>먼저 알기</strong><span>왜 배우는지, AI와 데이터가 왜 힘인지</span></button>
+            <button class="vd-step" type="button" data-vd-go="story-3act"><span class="vd-step__num">02</span><strong>계획 짜기</strong><span>한 줄 아이디어 → 0원 계획 · 쌓을 데이터 정하기</span></button>
+            <button class="vd-step" type="button" data-vd-go="s5"><span class="vd-step__num">03</span><strong>앱 만들기</strong><span>신청·기록을 대신해 줄 내 웹앱 만들고 돌려 보기</span></button>
+            <button class="vd-step" type="button" data-vd-go="s7"><span class="vd-step__num">04</span><strong>포트폴리오로 남기기</strong><span>쌓인 숫자와 내 판단 3줄로 공개 페이지 완성</span></button>
           </div>
-          <div class="vd-toc-grid">
-            <button class="vd-toc-card" type="button" data-vd-go="story-3act"><span class="vd-toc-card__num">01</span><strong>오프닝 · 스토리라인</strong><span>3막 스토리 · 결과물 4가지 · 0원 아이디어 5선</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="formula"><span class="vd-toc-card__num">02</span><strong>파트너 대화 기본 공식</strong><span>역질문 받기 · 동료로 다루기 · 4칸 공식</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="s1"><span class="vd-toc-card__num">03</span><strong>S1–S2 · 막막할 때 → 미니앱</strong><span>S1 방향 잡기 · S2 20분 만에 HTML 1장</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="s3"><span class="vd-toc-card__num">04</span><strong>S3–S4 · 허점과 데이터</strong><span>S3 숨은 비용 캐기 · S4 데이터 4칸 설계</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="save1"><span class="vd-toc-card__num">05</span><strong>1회차 세이브포인트</strong><span>막혀도 갈아탈 체크리스트 · 결정 로그 #1</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="s5"><span class="vd-toc-card__num">06</span><strong>S5–S6 · 운영 웹앱</strong><span>S5 앱이 팀원 2명 · S6 디버깅 대화법</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="rehearsal"><span class="vd-toc-card__num">07</span><strong>모의 운영 &amp; 안전·윤리</strong><span>서로 3건씩 · 가상 데이터만 · 최소 수집</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="s7"><span class="vd-toc-card__num">08</span><strong>S7–S8 · 데이터와 포트폴리오</strong><span>S7 숫자 → 다음 사업 근거 · S8 판단 흔적 3줄</span></button>
-            <button class="vd-toc-card" type="button" data-vd-go="rubric"><span class="vd-toc-card__num">09</span><strong>평가 기준 · 마무리</strong><span>완성도보다 판단력 100점 · 수업 후 굴리는 법</span></button>
-          </div>
-          <p class="vd-sub">오프닝은 <strong>압축 3장</strong>(기본)과 <strong>비교용 상세 6장</strong> 두 가지로 들어 있습니다. 한 곳을 누르면 그 장으로 바로 갑니다. 27장 전체 목록은 아래 <kbd>목차</kbd> 버튼에서 언제든 열 수 있습니다.</p>
         </div>
       </section>
 
