@@ -78,7 +78,6 @@
   color: var(--ink-soft);
   word-break: keep-all;
 }
-.mt-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .mt-hero__eyebrows { display: flex; flex-direction: column; gap: 5px; }
 .mt-hero__kicker { font-size: 11px; letter-spacing: 0.18em; color: var(--muted); }
 .mt-hero__title em { font-style: normal; color: var(--rose); }
@@ -275,22 +274,43 @@
 }
 .mt-apply__head { max-width: 720px; margin-bottom: 30px; }
 .mt-apply__head .lead { margin: 14px 0 0; }
-.mt-apply__frame {
-  display: block;
-  width: 100%;
-  height: 720px;
-  border: 1px solid var(--line);
+.mt-apply__card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap;
+  padding: 36px 38px;
   background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--rose);
 }
-.mt-apply__note {
-  margin: 12px 0 0;
-  font-size: 12.5px;
-  line-height: 1.8;
-  color: var(--muted);
+.mt-apply__card-main { flex: 1 1 420px; min-width: 0; }
+.mt-apply__card-title {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  margin: 12px 0 8px;
   word-break: keep-all;
 }
-.mt-apply__note a { color: var(--rose); border-bottom: 1px solid rgba(143, 74, 84, 0.5); padding-bottom: 1px; }
-.mt-apply__note a:hover { color: var(--rose-deep); border-color: var(--rose-deep); }
+.mt-apply__card-desc { margin: 0; font-size: 15px; line-height: 1.85; color: var(--ink-soft); word-break: keep-all; }
+.mt-apply__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 6px 14px;
+  border: 1px solid var(--pink-3);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.mt-apply__code b { font-size: 14px; font-weight: 600; letter-spacing: 0.12em; color: var(--rose-deep); }
+.mt-apply__btn { flex: 0 0 auto; font-size: 16px; padding: 18px 34px; }
 
 /* ---------- 현장 공감 · 진행 과정 · 강사 · Q&A ---------- */
 .mt-sec { padding: 96px 0 100px; }
@@ -548,7 +568,7 @@ body.mt-lb-open { overflow: hidden; }
   .mt-panel { padding: 22px 20px 20px; }
   .mt-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .mt-apply { padding: 76px 0 84px; }
-  .mt-apply__frame { height: 680px; }
+  .mt-apply__card { padding: 28px 24px; }
   .mt-sec { padding: 72px 0 76px; }
   .mt-why { padding: 72px 0 76px; }
   .mt-why__grid { grid-template-columns: 1fr; }
@@ -558,7 +578,8 @@ body.mt-lb-open { overflow: hidden; }
 @media (max-width: 560px) {
   .mt-shots { grid-template-columns: 1fr; }
   .mt-tab { padding: 10px 15px; font-size: 13.5px; }
-  .mt-apply__frame { height: 640px; }
+  .mt-apply__card { padding: 24px 20px; }
+  .mt-apply__btn { width: 100%; }
   .mt-lightbox { padding: 10px; }
   .mt-lightbox__panel { max-height: calc(100vh - 20px); }
   .mt-lightbox__head { padding: 12px 14px; }
@@ -578,7 +599,7 @@ body.mt-lb-open { overflow: hidden; }
     </a>
     <nav class="nav__links mt-nav__links" aria-label="승려연수교육 메뉴">
       <a class="nav__link mt-nav__link" href="#why">교육 안내</a>
-      <a class="nav__link mt-nav__link" href="#showcase">앱 시연 보기</a>
+      <a class="nav__link mt-nav__link" href="#showcase">수업 맛보기</a>
       <a class="nav__link mt-nav__link" href="#journey">진행 과정</a>
       <a class="nav__link mt-nav__link" href="#instructor">강사 소개</a>
       <a class="nav__link mt-nav__link" href="#faq">자주 묻는 질문</a>
@@ -599,10 +620,6 @@ body.mt-lb-open { overflow: hidden; }
         </div>
         <h1 class="mt-hero__title">우리 절에도<br><em>이런 앱이 생긴다면?</em></h1>
         <p class="mt-hero__sub">코딩을 몰라도 괜찮습니다. AI와 대화하며 사찰 업무와 포교에 필요한 디지털 서비스를 직접 만들어 봅니다.</p>
-        <div class="mt-hero__actions">
-          <a class="btn" href="#showcase">무엇을 만들 수 있을까요?</a>
-          <a class="btn btn--ghost" href="#apply">참가 신청하기</a>
-        </div>
         <p class="mt-hero__note">3일 연수 과정 중 진행되는 AI 활용·웹앱 제작 실습 강의 · 반복되는 사찰 업무는 줄이고, 사람과 사람을 잇는 일에 집중하세요.</p>
       </div>
       <span class="mt-hero__seal" aria-hidden="true"><b>2027</b><span>승려연수교육</span></span>
@@ -884,7 +901,7 @@ body.mt-lb-open { overflow: hidden; }
         <details><summary>컴퓨터를 잘 다루지 못해도 되나요?</summary><p>기본적인 인터넷 사용과 파일 관리가 가능하면 참여할 수 있습니다. 실습은 단계별로 따라오도록 진행합니다.</p></details>
         <details><summary>노트북과 구글 계정이 필요한가요?</summary><p>실습을 위해 개인 노트북과 로그인 가능한 구글 계정을 준비해 주세요. 교육장 인터넷 환경과 기기 지참 여부는 최종 안내를 확인해 주세요.</p></details>
         <details><summary>우리 절에 필요한 앱도 만들 수 있나요?</summary><p>네. 연등 관리, 행사 신청, 교육 접수 등 사찰 업무 중 하나를 주제로 정해 웹앱을 기획하고 제작하는 경험을 합니다.</p></details>
-        <details><summary>수업이 끝나면 바로 실제 운영할 수 있나요?</summary><p>네, 수업에서 기본 제작·배포를 익힌 뒤 마지막에 ‘실전 전환 6대 체크리스트’를 AI와 함께 하나씩 확인하면 바로 운영을 시작할 수 있습니다. 모르는 용어가 있어도 각 단계의 복사 프롬프트를 붙여 넣으면 AI가 쉬운 말로 점검하고 고치는 방법까지 알려 줍니다.</p><p><a class="btn btn--ghost" href="checklist.html">실전 전환 최종 체크리스트 열기 →</a></p></details>
+        <details><summary>수업이 끝나면 바로 실제 운영할 수 있나요?</summary><p>네, 수업에서 기본 제작·배포를 익힌 뒤 마지막에 ‘실전 전환 6대 체크리스트’를 AI와 함께 하나씩 확인하면 바로 운영을 시작할 수 있습니다. 모르는 용어가 있어도 각 단계의 복사 프롬프트를 붙여 넣으면 AI가 쉬운 말로 점검하고 고치는 방법까지 알려 줍니다. 화엄세계 ‘앱과 도구’에서 실전 전환 최종 체크리스트를 열어 확인하실 수 있습니다.</p></details>
         <details><summary>실습에 실제 신도 정보를 사용하나요?</summary><p>개인정보 보호를 위해 가상의 예시 데이터를 사용하는 것을 원칙으로 합니다.</p></details>
         <details><summary>3일 내내 웹앱만 배우나요?</summary><p>아닙니다. 3일 연수 과정 중 일부 시간에 진행되는 강의이며, 해당 시간에는 Google Workspace와 AI 활용, 바이브코딩 및 웹앱 제작을 집중적으로 다룹니다.</p></details>
       </div>
@@ -900,9 +917,15 @@ body.mt-lb-open { overflow: hidden; }
         <p class="lead">AI를 배우는 데서 그치지 않고, 우리 절의 일하는 방식을 바꾸는 첫걸음.</p>
       </div>
 
-      <iframe class="mt-apply__frame" src="https://event-app-zeta-eight.vercel.app/e/LU6YT9" title="2027년 승려연수교육 참가 신청" loading="lazy"></iframe>
-
-      <p class="mt-apply__note">화면에서 바로 둘러보실 수 있고, 중복 응답 방지나 내 참가 정보 확인이 필요할 때는 <a href="https://event-app-zeta-eight.vercel.app/e/LU6YT9" target="_blank" rel="noopener">새 창으로 열기</a>를 눌러 주세요.</p>
+      <div class="mt-apply__card">
+        <div class="mt-apply__card-main">
+          <span class="mt-case-tag">참가 신청 · 전용 참가 페이지</span>
+          <h3 class="mt-apply__card-title">2027년 승려연수교육 신청·참여</h3>
+          <p class="mt-apply__card-desc">아래 버튼을 누르면 신청 전용 참가 페이지가 새 창으로 열립니다. 중복 응답 방지와 내 참가 정보 확인, 질문·응답이 모두 정상 동작합니다.</p>
+          <p class="mt-apply__code">접속 코드 <b>LU6YT9</b></p>
+        </div>
+        <a class="btn mt-apply__btn" href="https://event-app-zeta-eight.vercel.app/e/LU6YT9" target="_blank" rel="noopener noreferrer">참가 신청·행사 페이지 열기 →</a>
+      </div>
     </div>
   </section>
 
