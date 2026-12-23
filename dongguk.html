@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>동국대 강의 — 1인 복지관 프로젝트 · AI 파트너 대화 레시피 — 화엄세계</title>
-<meta name="description" content="동국대학교 사회복지학과 1인 복지관 프로젝트 · AI 파트너 대화 레시피 전체화면 슬라이드 18장. 역질문 기본 공식, 0원 아이디어 5선, S1~S8 대화 레시피, 운영 웹앱, 데이터 4칸, 평가 기준.">
+<meta name="description" content="동국대학교 사회복지학과 1인 복지관 프로젝트 · AI 파트너 대화 레시피 전체화면 슬라이드 27장. 앞부분 압축 3장과 비교용 상세 6장, 역질문 기본 공식, 0원 아이디어 5선, S1~S8 대화 레시피, 운영 웹앱, 데이터 4칸, 평가 기준.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
@@ -400,6 +400,62 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
   #rubric .vd-rule h3 { font-size: clamp(14.5px, 3.9vw, 17.5px); }
   #rubric .vd-rule p { font-size: clamp(12.5px, 3.4vw, 15px); }
 }
+
+/* =====================================================================
+   2026-12-23 추가 — 앞부분 압축 3장 · 비교용 상세 6장 · 시작 전 10초 준비
+   ===================================================================== */
+/* 표지 배지: 비전공자용 · 무료 계정 기준 (비용 0원) */
+.vd-cover-badge { margin: 0; align-self: flex-start; display: inline-flex; align-items: center; padding: 6px 16px; font-size: clamp(14px, 1.2vw, 18px); font-weight: 700; letter-spacing: -.01em; color: var(--rose-deep); background: #fdf4f6; border: 1px solid rgba(143, 74, 84, 0.45); border-left: 4px solid var(--rose); word-break: keep-all; }
+
+/* 목차 상단 — 압축 3장 / 비교용 상세 6장 선택 */
+.vd-toc-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, .7vw, 12px); }
+#toc .vd-toc-choice { gap: clamp(5px, .55vw, 9px); }
+.vd-toc-choice .vd-toc-card { border-left: 3px solid #b9adaf; background: var(--cream); }
+.vd-toc-choice .vd-toc-card--main { border-left-color: var(--rose); background: #fdf4f6; }
+.vd-toc-choice .vd-toc-card__num { font-weight: 700; letter-spacing: .02em; }
+
+/* 전·후 비교표 — 왼쪽(기존 방식)은 차분하게 */
+.vd-tbl--ba .vd-tbl__old { color: var(--muted); }
+.vd-tbl--ba thead th:first-child { color: var(--muted); }
+#why-direction .vd-tbl, #cmp-2 .vd-tbl, #cmp-5 .vd-tbl { font-size: clamp(16px, 1.42vw, 21px); }
+#why-direction .vd-tbl th, #why-direction .vd-tbl td,
+#cmp-2 .vd-tbl th, #cmp-2 .vd-tbl td,
+#cmp-5 .vd-tbl th, #cmp-5 .vd-tbl td { padding: clamp(7px, .8vw, 13px) clamp(11px, 1.15vw, 19px); }
+
+/* LLM 압축 — 옛 프롬프트에 취소선은 넣지 않는다 */
+#llm-prompt .vd-vs__item--old strong { text-decoration: none; }
+#llm-prompt .vd-vs__item strong { font-size: clamp(18px, 1.72vw, 26px); }
+#llm-prompt .vd-vs__item--new .vd-card__note { color: var(--rose-deep); font-weight: 700; }
+
+/* 데이터·웹앱 압축 — 시간 절감 숫자 띠 */
+.vd-stat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border: 1px solid var(--line); border-left: 4px solid var(--rose); background: #fdf4f6; padding: clamp(8px, .9vw, 14px) clamp(12px, 1.3vw, 20px); word-break: keep-all; }
+.vd-stat__tag { border: 1px solid rgba(143, 74, 84, 0.45); border-radius: 999px; background: var(--cream); color: var(--rose-deep); font-size: clamp(12px, .95vw, 14px); font-weight: 700; letter-spacing: .06em; padding: 2px 11px; }
+.vd-stat__calc { font-size: clamp(16.5px, 1.42vw, 21px); font-weight: 500; color: var(--ink-soft); }
+.vd-stat__calc strong { color: var(--ink); font-weight: 800; }
+.vd-stat__calc--web strong { color: var(--rose-deep); }
+.vd-stat__arrow { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 24px); font-weight: 800; color: var(--rose); }
+.vd-stat__note { font-size: clamp(13px, 1.05vw, 15.5px); color: var(--muted); }
+
+/* 기본 공식 — 시작 전 10초 준비 */
+.vd-prep { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; border: 1px dashed rgba(143, 74, 84, 0.55); background: var(--cream); padding: clamp(8px, .85vw, 12px) clamp(12px, 1.3vw, 20px); font-size: clamp(15px, 1.28vw, 19px); font-weight: 500; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+.vd-prep__label { color: var(--rose-deep); font-weight: 800; letter-spacing: .02em; }
+.vd-prep strong { color: var(--ink); font-weight: 800; }
+
+/* 기본 공식 — 준비 한 줄이 들어가도 한 화면에 */
+#formula .vd-inner { gap: clamp(9px, 1.35vh, 16px); }
+#formula .vd-title { margin-bottom: clamp(4px, 1vh, 10px); }
+#formula .vd-quote { padding: clamp(7px, .8vw, 12px) clamp(12px, 1.2vw, 18px); }
+#formula .vd-grid--4 .vd-card { padding: clamp(9px, .9vw, 14px) clamp(11px, 1.1vw, 16px); }
+#formula .vd-promptwrap { padding: clamp(10px, 1vw, 16px) clamp(13px, 1.3vw, 20px); }
+#formula .vd-prompt { font-size: clamp(14px, 1.2vw, 17.5px); }
+
+@media (max-width: 720px) {
+  .vd-toc-choice { grid-template-columns: 1fr; }
+  #why-direction .vd-tbl, #cmp-2 .vd-tbl, #cmp-5 .vd-tbl { font-size: clamp(12px, 3.3vw, 14.5px); }
+  .vd-stat__calc { font-size: clamp(14px, 3.7vw, 16px); }
+  .vd-prep { font-size: clamp(13px, 3.5vw, 15.5px); }
+  #llm-prompt .vd-vs__item strong { font-size: clamp(18px, 5vw, 24px); }
+}
 </style>
 <link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
@@ -414,7 +470,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
       </span>
       <span class="eyebrow">11 — Dongguk · AI 파트너 대화 레시피</span>
-      <h1 class="gate__title">동국대 강의 · AI 파트너 대화 레시피 (18장)</h1>
+      <h1 class="gate__title">동국대 강의 · AI 파트너 대화 레시피 (27장)</h1>
       <p class="gate__desc">1인 복지관 프로젝트 · AI 파트너 대화 레시피 전체화면 슬라이드입니다. 앱과 도구와 같은 진입 코드를 사용합니다.</p>
       <form class="gate__form">
         <div class="field">
@@ -441,11 +497,13 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
       <section class="vd-slide vd-slide--cover is-active" id="cover" data-group="표지 · 목차" data-title="표지 — 1인 복지관 프로젝트 · AI 파트너 대화 레시피">
         <div class="vd-inner">
           <p class="vd-kicker">DONGGUK · 1인 복지관 프로젝트</p>
+          <p class="vd-cover-badge">비전공자용 · 무료 계정 기준 (비용 0원)</p>
           <h1 class="vd-cover-title">AI 파트너<br>대화 레시피</h1>
           <p class="vd-cover-quote">“예산 0원, 팀원 0명 — 한 줄 아이디어에서 0원 프로그램, 운영 웹앱, 데이터 자산, 공개 포트폴리오까지”</p>
           <p class="vd-sub">동국대학교 사회복지학과 · 3시간 × 3회</p>
           <div class="vd-cover-meta">
-            <span>18장</span>
+            <span>27장</span>
+            <span>오프닝 압축 3장 · 비교용 상세 6장</span>
             <span>복사해서 쓰는 프롬프트 8종</span>
             <span>0원 아이디어 5선</span>
             <span>전체화면 발표</span>
@@ -457,6 +515,10 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         <div class="vd-inner">
           <p class="vd-kicker">목차</p>
           <h2 class="vd-title">오늘의 지도</h2>
+          <div class="vd-toc-choice">
+            <button class="vd-toc-card vd-toc-card--main" type="button" data-vd-go="why-direction"><span class="vd-toc-card__num">오프닝 · 압축 3장 · 기본</span><strong>왜 &amp; 어디로 — 압축 3장</strong><span>왜 배우나 → LLM·프롬프트 → 웹앱과 데이터</span></button>
+            <button class="vd-toc-card" type="button" data-vd-go="cmp-1"><span class="vd-toc-card__num">비교용 · 상세 6장</span><strong>같은 내용 자세한 판 — 눈으로 비교</strong><span>목적 · 방향 · 도착점 · LLM 특징 · 프롬프트 차이 · 데이터와 웹앱</span></button>
+          </div>
           <div class="vd-toc-grid">
             <button class="vd-toc-card" type="button" data-vd-go="story-3act"><span class="vd-toc-card__num">01</span><strong>오프닝 · 스토리라인</strong><span>3막 스토리 · 결과물 4가지 · 0원 아이디어 5선</span></button>
             <button class="vd-toc-card" type="button" data-vd-go="formula"><span class="vd-toc-card__num">02</span><strong>파트너 대화 기본 공식</strong><span>역질문 받기 · 동료로 다루기 · 4칸 공식</span></button>
@@ -468,7 +530,193 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             <button class="vd-toc-card" type="button" data-vd-go="s7"><span class="vd-toc-card__num">08</span><strong>S7–S8 · 데이터와 포트폴리오</strong><span>S7 숫자 → 다음 사업 근거 · S8 판단 흔적 3줄</span></button>
             <button class="vd-toc-card" type="button" data-vd-go="rubric"><span class="vd-toc-card__num">09</span><strong>평가 기준 · 마무리</strong><span>완성도보다 판단력 100점 · 수업 후 굴리는 법</span></button>
           </div>
-          <p class="vd-sub">한 곳을 누르면 그 장으로 바로 갑니다. 18장 전체 목록은 아래 <kbd>목차</kbd> 버튼에서 언제든 열 수 있습니다.</p>
+          <p class="vd-sub">오프닝은 <strong>압축 3장</strong>(기본)과 <strong>비교용 상세 6장</strong> 두 가지로 들어 있습니다. 한 곳을 누르면 그 장으로 바로 갑니다. 27장 전체 목록은 아래 <kbd>목차</kbd> 버튼에서 언제든 열 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="why-direction" data-group="오프닝 · 왜 &amp; 어디로 (압축 3장)" data-title="압축 ① 왜 지금 이걸 배우나 · 우리가 가는 방향" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">오프닝 압축 ① · 왜 &amp; 어디로</p>
+          <h2 class="vd-title">왜 지금 이걸 배우나 · 우리가 가는 방향</h2>
+          <p class="vd-lead"><strong>개발자 만들기 X</strong> — 예산 0원·혼자일 때도 <strong>첫 판을 설계하고·돌리고·숫자로 증명하는 사회복지사</strong>가 됩니다.</p>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl vd-tbl--ba">
+              <thead><tr><th style="width:46%">기존 방식</th><th>이 강의가 가는 방향</th></tr></thead>
+              <tbody>
+                <tr><td class="vd-tbl__old">가상 예산 프로포절 → 제출 후 끝</td><td><strong>예산 0원 실전 프로그램</strong> 기획</td></tr>
+                <tr><td class="vd-tbl__old">AI에게 답만 받아 베끼기</td><td><strong>AI와 역질문·반박하는 파트너 대화</strong></td></tr>
+                <tr><td class="vd-tbl__old">행사 끝나면 사라지는 출석부</td><td><strong>다음 사업 근거가 되는 데이터 축적</strong></td></tr>
+                <tr><td class="vd-tbl__old">자소서 “열심히 했다” 한 줄</td><td><strong>열리는 웹앱·숫자·판단 흔적 포트폴리오</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-quote">도착점 — 9시간 뒤, 아이디어 하나가 <strong>0원 기획 → 운영 웹앱 → 쌓인 데이터 → 공개 포트폴리오</strong>까지 끝나 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="llm-prompt" data-group="오프닝 · 왜 &amp; 어디로 (압축 3장)" data-title="압축 ② LLM의 특징 · 프롬프트가 답을 바꾸는 이유" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">오프닝 압축 ② · LLM과 프롬프트</p>
+          <h2 class="vd-title">LLM의 특징 · 프롬프트가 답을 바꾸는 이유</h2>
+          <p class="vd-lead">검색엔진이 아니라 <strong>맥락을 보고 다음 말을 예측하는 모델</strong> — <strong>LLM · 대규모 언어 모델</strong>입니다.</p>
+          <div class="vd-grid vd-grid--3">
+            <div class="vd-card">
+              <span class="vd-card__label">① 모를 때도 지어냅니다</span>
+              <p>그럴듯하게 지어낼 수 있음 — <strong>환각 · Hallucination</strong> → 사실·숫자는 <strong>원자료로 확인</strong></p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">② 대화창마다 기억이 끊김</span>
+              <p>조건·맥락을 <strong>다시 줘야</strong> 합니다</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">③ 준 맥락 수준만큼만 똑똑해짐</span>
+              <p>내가 준 맥락의 수준만큼만 답이 좋아집니다</p>
+            </div>
+          </div>
+          <div class="vd-vs">
+            <div class="vd-vs__item vd-vs__item--old">
+              <span class="vd-vs__label">이렇게 던지면</span>
+              <strong>“노인 프로그램 기획해 줘”</strong>
+              <p class="vd-card__note">뻔한 교과서 답</p>
+            </div>
+            <span class="vd-vs__arrow" aria-hidden="true">→</span>
+            <div class="vd-vs__item vd-vs__item--new">
+              <span class="vd-vs__label">이렇게 던지면</span>
+              <strong>“예산 0원·혼자 운영·바로 쓰지 말고 질문 3개 먼저 해 줘”</strong>
+              <p class="vd-card__note">내 현장 제약에 맞는 현실 질문·실행안</p>
+            </div>
+          </div>
+          <p class="vd-quote">짧은 명령 = 대필기 / <strong>맥락·제약·역질문 = 같이 고민하는 파트너</strong></p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="data-webapp" data-group="오프닝 · 왜 &amp; 어디로 (압축 3장)" data-title="압축 ③ 왜 굳이 웹앱을 만들어 데이터를 쌓나" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">오프닝 압축 ③ · 웹앱과 데이터</p>
+          <h2 class="vd-title">왜 굳이 웹앱을 만들어 데이터를 쌓나</h2>
+          <p class="vd-lead"><strong>홈페이지</strong>는 보여 주는 종이, <strong>웹앱</strong>은 신청을 받아 시트에 자동으로 쌓아 주는 일꾼입니다.</p>
+          <p class="vd-quote">데이터가 없으면 AI는 평균적인 추측만 합니다. <strong>내 데이터가 있으면 우리 현장의 실제 패턴을 읽는 눈</strong>이 생깁니다.</p>
+          <div class="vd-stat">
+            <span class="vd-stat__tag">예시</span>
+            <span class="vd-stat__calc">종이·수기 정리 1명당 <strong>3분</strong> × <strong>100명</strong> = <strong>300분(5시간)</strong></span>
+            <span class="vd-stat__arrow" aria-hidden="true">→</span>
+            <span class="vd-stat__calc vd-stat__calc--web">웹앱 자동 저장 <strong>0분</strong></span>
+            <span class="vd-stat__note">시간 절감 근거 — 이해를 돕기 위한 예시 숫자</span>
+          </div>
+          <div class="vd-grid vd-grid--3">
+            <div class="vd-card"><span class="vd-card__label">① 실시간 파악</span><p>종이·단톡방에 흩어지지 않고, 시트에 <strong>자동으로 정리</strong>됩니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">② 근거 있는 다음 사업</span><p>“좋아 보입니다” 대신 <strong>“이 시간대 이탈이 많았다”</strong>로 설득합니다.</p></div>
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">③ 우리 기관 전용 AI 분석가</span><p>남들과 똑같은 AI에 <strong>내 데이터를 붙이면</strong> 우리 기관 전용 분석가가 됩니다.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="cmp-1" data-group="비교용 · 상세 6장" data-title="상세 ① 왜 지금 이걸 배우나 (강의 목적)" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">비교용 상세 ① · 강의 목적</p>
+          <h2 class="vd-title">왜 지금 이걸 배우나 — 강의 목적</h2>
+          <p class="vd-lead"><strong>개발자 만들기 X · 현장에서 버티는 사회복지사 만들기 O</strong></p>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card">
+              <span class="vd-card__label">현장의 현실</span>
+              <p>예산 부족 · 인력 부족 · 기록 과부하 — 막상 나가면 <strong>“예산 0원, 나 혼자”</strong>인 순간이 자주 옵니다.</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">이 강의의 목적</span>
+              <p>코딩을 외우는 게 아니라, <strong>예산도 팀원도 없을 때 첫 판을 직접 설계하고, 돌려 보고, 숫자로 증명하는 힘</strong>을 익히는 것입니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="cmp-2" data-group="비교용 · 상세 6장" data-title="상세 ② 우리가 가고자 하는 방향 (전·후 비교표)" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">비교용 상세 ② · 가고자 하는 방향</p>
+          <h2 class="vd-title">우리가 가고자 하는 방향 — 전·후 비교표</h2>
+          <p class="vd-lead">“과제”에서 <strong>“진짜 굴러가는 자산”</strong>으로</p>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl vd-tbl--ba">
+              <thead><tr><th style="width:46%">기존 방식</th><th>이 강의가 가는 방향</th></tr></thead>
+              <tbody>
+                <tr><td class="vd-tbl__old">가상 예산 프로포절 → 제출 후 끝</td><td><strong>예산 0원 실전 프로그램</strong> 기획</td></tr>
+                <tr><td class="vd-tbl__old">AI에게 답만 받아 베끼기</td><td><strong>AI와 역질문·반박하는 파트너 대화</strong></td></tr>
+                <tr><td class="vd-tbl__old">행사 끝나면 사라지는 출석부</td><td><strong>다음 사업 근거가 되는 데이터 축적</strong></td></tr>
+                <tr><td class="vd-tbl__old">자소서 “열심히 했다” 한 줄</td><td><strong>열리는 웹앱·숫자·판단 흔적 포트폴리오</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="cmp-3" data-group="비교용 · 상세 6장" data-title="상세 ③ 9시간 뒤의 도착점 (선언 + 프롬프트로 잇는 다리)" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">비교용 상세 ③ · 9시간 뒤의 도착점</p>
+          <h2 class="vd-title">9시간 뒤의 도착점 — “이 대화 카드들은 코딩 명령어가 아니에요”</h2>
+          <div class="vd-bigquote">
+            <span>도착점 한 줄</span>
+            <p>9시간 뒤 여러분은 <strong>아이디어 하나를 0원 기획 → 운영 웹앱 → 쌓인 데이터 → 공개 포트폴리오</strong>까지 끝내 본 사람이 됩니다.</p>
+          </div>
+          <div class="vd-card">
+            <span class="vd-card__label">프롬프트로 잇는 다리</span>
+            <p>이제 나올 대화 카드 8장은 기술 외우기용이 아니라, <strong>부족한 팀원 몫을 AI·앱에게 맡기고 나는 사람과 판단에 집중하기 위한 질문법</strong>입니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="cmp-4" data-group="비교용 · 상세 6장" data-title="상세 ④ LLM의 특징 · 똑똑한데 왜 엉뚱할까?" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">비교용 상세 ④ · LLM의 특징</p>
+          <h2 class="vd-title">LLM의 특징 · 똑똑한데 왜 엉뚱할까?</h2>
+          <p class="vd-lead">검색엔진이 아니라 <strong>‘맥락 예측 모델’</strong> — <strong>LLM · 대규모 언어 모델</strong></p>
+          <p class="vd-quote"><strong>원리</strong> — 정답을 뒤져 오는 사전이 아니라, 앞 문맥을 보고 <strong>가장 그럴듯한 다음 말을 이어 쓰는 구조</strong>입니다.</p>
+          <p class="vd-sub">그래서 생기는 3가지 특징</p>
+          <ol class="vd-numlist">
+            <li><span class="vd-numlist__n">1</span><div><strong>모를 때도 그럴듯하게 지어냅니다 — 환각 · Hallucination</strong><p>→ 사실·숫자는 반드시 원자료로 확인</p></div></li>
+            <li><span class="vd-numlist__n">2</span><div><strong>대화창마다 기억이 끊깁니다</strong><p>→ 중요한 조건은 매번 맥락으로 다시 줘야 합니다</p></div></li>
+            <li><span class="vd-numlist__n">3</span><div><strong>내가 준 맥락 수준만큼만 똑똑해집니다</strong><p>→ 맥락을 구체적으로 줄수록 답이 좋아집니다</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="cmp-5" data-group="비교용 · 상세 6장" data-title="상세 ⑤ 프롬프트에 따라 답변이 어떻게 달라지나" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">비교용 상세 ⑤ · 프롬프트에 따라</p>
+          <h2 class="vd-title">프롬프트에 따라 답변이 어떻게 달라지나</h2>
+          <p class="vd-lead">명령어가 아니라 <strong>AI의 ‘자리와 시선’</strong>을 정해 주는 일</p>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl">
+              <thead><tr><th style="width:44%">이렇게 던지면</th><th>AI의 반응</th></tr></thead>
+              <tbody>
+                <tr><td>“노인 프로그램 기획해 줘”</td><td>전국 어디서나 나오는 뻔한 교과서 답</td></tr>
+                <tr><td>“예산 0원·혼자 운영·바로 쓰지 말고 질문 3개 먼저 해 줘”</td><td><strong>내 현장 제약에 맞는 현실 질문과 실행안</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-quote"><strong>한 줄 정리</strong> — 짧은 명령 = 대필기 / 맥락·제약·역질문 = <strong>같이 고민하는 파트너</strong></p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="cmp-6" data-group="비교용 · 상세 6장" data-title="상세 ⑥ 데이터가 AI에게 주는 눈 · 웹앱을 갖는 이유" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">비교용 상세 ⑥ · 데이터와 웹앱</p>
+          <h2 class="vd-title">데이터가 AI에게 주는 눈 · 웹앱을 갖는 이유</h2>
+          <p class="vd-lead">추측이 아니라 <strong>‘우리 현장의 사실’</strong>로 일하게 만들기</p>
+          <p class="vd-quote"><strong>AI에게 데이터의 의미</strong> — 데이터가 없으면 평균적인 추측만 하고, <strong>데이터가 있으면 실제 패턴과 원인을 읽는 눈</strong>이 생깁니다.</p>
+          <p class="vd-sub">웹앱으로 내 데이터를 직접 가지면 가능해지는 3가지</p>
+          <div class="vd-grid vd-grid--3">
+            <div class="vd-card">
+              <span class="vd-card__label">① 즉시 파악</span>
+              <p>종이·단톡방에 흩어지지 않고 <strong>시트에 자동 정리</strong></p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">② 근거 있는 다음 사업</span>
+              <p>“좋아 보입니다” 대신 <strong>“이 시간대 이탈이 많았다”</strong>로 설득</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">③ 내 기관 전용 AI</span>
+              <p>남들과 똑같은 AI에 <strong>내 데이터를 붙이는 순간, 나만의 분석가</strong>로 바뀝니다</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -584,6 +832,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             <button class="vd-copybtn" type="button" data-vd-copy="#prompt-formula">프롬프트 복사</button>
             <span class="vd-feedback" role="status"></span>
           </div>
+          <p class="vd-prep"><span class="vd-prep__label">시작 전 10초 준비</span> <span>무료 AI 대화창 1개 열기(ChatGPT · Gemini · Claude · 피클 중 편한 것) + 실제 개인정보 대신 <strong>가상 정보만 입력</strong></span></p>
         </div>
       </section>
 
