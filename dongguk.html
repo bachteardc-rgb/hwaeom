@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>동국대 강의 — 1인 복지관 프로젝트 · AI 파트너 대화 레시피 — 화엄세계</title>
-<meta name="description" content="동국대학교 사회복지학과 1인 복지관 프로젝트 · AI 파트너 대화 레시피 전체화면 슬라이드 24장. 오프닝 6장(강의 목적·방향·도착점·LLM·프롬프트·데이터와 웹앱), 역질문 기본 공식, 0원 아이디어 5선, S1~S8 대화 레시피, 운영 웹앱, 데이터 4칸, 평가 기준.">
+<meta name="description" content="동국대학교 사회복지학과 1인 복지관 프로젝트 · AI 파트너 대화 레시피 전체화면 슬라이드 25장. 오프닝 7장(강의 목적·방향·도착점·LLM·LLM vs AI 에이전트·프롬프트·데이터와 웹앱), 역질문 기본 공식, 0원 아이디어 5선, S1~S8 대화 레시피, 운영 웹앱, 데이터 4칸, 평가 기준.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
@@ -381,8 +381,8 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
 @media (max-width: 600px) { .vd-toc-grid { grid-template-columns: 1fr; } }
 
 /* 표가 큰 장은 조금 더 조밀하게 */
-#ideas .vd-tbl, #rubric .vd-tbl { font-size: clamp(15.5px, 1.36vw, 20px); }
-#ideas .vd-tbl th, #ideas .vd-tbl td, #rubric .vd-tbl th, #rubric .vd-tbl td { padding: clamp(7px, .75vw, 12px) clamp(10px, 1.05vw, 17px); }
+#rubric .vd-tbl { font-size: clamp(15.5px, 1.36vw, 20px); }
+#rubric .vd-tbl th, #rubric .vd-tbl td { padding: clamp(7px, .75vw, 12px) clamp(10px, 1.05vw, 17px); }
 #rubric .vd-rule { padding: clamp(6px, .7vw, 11px) clamp(10px, 1.15vw, 17px); }
 #rubric .vd-rule h3 { font-size: clamp(15.5px, 1.3vw, 19px); }
 #rubric .vd-rule p { font-size: clamp(14px, 1.16vw, 17px); }
@@ -396,7 +396,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
 @media (max-width: 720px) {
   .vd-sgrid .vd-prompt { font-size: clamp(13px, 3.6vw, 16px); }
   .vd-sgrid .vd-card p, .vd-reply p { font-size: clamp(13.5px, 3.7vw, 16px); }
-  #ideas .vd-tbl, #rubric .vd-tbl { font-size: clamp(12px, 3.3vw, 14.5px); }
+  #rubric .vd-tbl { font-size: clamp(12px, 3.3vw, 14.5px); }
   #rubric .vd-rule h3 { font-size: clamp(14.5px, 3.9vw, 17.5px); }
   #rubric .vd-rule p { font-size: clamp(12.5px, 3.4vw, 15px); }
 }
@@ -461,6 +461,52 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
   .vd-step strong { font-size: clamp(19px, 5.4vw, 25px); }
   .vd-step > span:last-child { font-size: clamp(13px, 3.55vw, 15px); }
 }
+
+/* =====================================================================
+   2026-12-23 — 0원 아이디어 5선: 좁은 4칸 표 → 읽기 쉬운 세로 카드
+   카드마다 ① 이름 + 0원 방식 ② 쌓이는 기록(실제 예시) ③ 어디에 쓰나
+   ===================================================================== */
+#ideas .vd-inner { gap: clamp(8px, 1.1vh, 14px); }
+.vd-ideas { display: flex; flex-direction: column; gap: clamp(7px, 1vh, 12px); }
+.vd-idea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr) minmax(0, 1.04fr); align-items: start; gap: 4px clamp(12px, 1.5vw, 26px); background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--rose); padding: clamp(8px, 1vh, 13px) clamp(12px, 1.4vw, 22px); word-break: keep-all; }
+.vd-idea--accent { background: #fdf4f6; border-color: rgba(143, 74, 84, 0.42); border-left: 4px solid var(--rose-deep); }
+.vd-idea__head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: start; min-width: 0; }
+.vd-idea__num { font-family: var(--serif); font-size: clamp(20px, 1.7vw, 27px); font-weight: 900; line-height: 1.15; color: var(--rose); }
+.vd-idea__name { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.32; letter-spacing: -0.025em; color: var(--ink); }
+.vd-idea__gloss { display: block; margin-top: 1px; font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 500; font-size: clamp(12px, .95vw, 14px); letter-spacing: 0; color: var(--muted); }
+.vd-idea__how { margin: 3px 0 0; font-size: clamp(13px, 1.02vw, 15.5px); line-height: 1.45; color: var(--muted); }
+.vd-idea__how b { color: var(--rose-deep); font-weight: 700; }
+.vd-idea__badge { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: var(--rose); color: #fff; font-size: .88em; font-weight: 700; vertical-align: 1px; white-space: nowrap; }
+.vd-idea__row { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vd-idea__label { font-size: clamp(11px, .9vw, 13px); letter-spacing: .06em; font-weight: 700; line-height: 1.3; color: var(--rose-deep); }
+.vd-idea__row p { margin: 0; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.45; font-weight: 500; color: var(--ink); }
+.vd-idea__row--rec p { font-weight: 700; }
+@media (max-width: 860px) {
+  .vd-ideas { gap: 10px; }
+  .vd-idea { grid-template-columns: 1fr; gap: 7px; padding: 11px 13px 12px; }
+  .vd-idea__head { column-gap: 8px; }
+  .vd-idea__num { font-size: 21px; }
+  .vd-idea__name { font-size: clamp(16.5px, 4.4vw, 20px); }
+  .vd-idea__gloss { font-size: clamp(12px, 3.2vw, 14px); }
+  .vd-idea__how { font-size: clamp(13px, 3.5vw, 15px); }
+  .vd-idea__row { gap: 1px; }
+  .vd-idea__label { font-size: 12px; }
+  .vd-idea__row p { font-size: clamp(14.5px, 3.9vw, 17px); line-height: 1.5; }
+}
+
+/* =====================================================================
+   2026-12-23 — 05 · LLM vs AI 에이전트 (2단 비교표)
+   ===================================================================== */
+.vd-th-sub { display: block; margin-top: 2px; font-size: .72em; font-weight: 700; color: var(--rose-deep); letter-spacing: .01em; }
+.vd-th-ex { display: block; margin-top: 1px; font-size: .66em; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+#cmp-agent .vd-tbl { font-size: clamp(16px, 1.42vw, 21px); }
+#cmp-agent .vd-tbl th, #cmp-agent .vd-tbl td { padding: clamp(8px, .85vw, 14px) clamp(11px, 1.15vw, 19px); }
+#cmp-agent .vd-tbl tbody th { white-space: nowrap; }
+@media (max-width: 720px) {
+  #cmp-agent .vd-tbl { font-size: clamp(12.5px, 3.35vw, 14.5px); }
+  #cmp-agent .vd-tbl th, #cmp-agent .vd-tbl td { padding: 6px 8px; }
+  #cmp-agent .vd-tbl tbody th { white-space: nowrap; font-size: .95em; }
+}
 </style>
 <link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
@@ -475,7 +521,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
       </span>
       <span class="eyebrow">11 — Dongguk · AI 파트너 대화 레시피</span>
-      <h1 class="gate__title">동국대 강의 · AI 파트너 대화 레시피 (24장)</h1>
+      <h1 class="gate__title">동국대 강의 · AI 파트너 대화 레시피 (25장)</h1>
       <p class="gate__desc">1인 복지관 프로젝트 · AI 파트너 대화 레시피 전체화면 슬라이드입니다. 앱과 도구와 같은 진입 코드를 사용합니다.</p>
       <form class="gate__form">
         <div class="field">
@@ -516,7 +562,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
           <div class="vd-steps">
             <button class="vd-step" type="button" data-vd-go="cmp-1"><span class="vd-step__num">01</span><strong>먼저 알기</strong><span>왜 배우는지, AI와 데이터가 왜 힘인지</span></button>
             <button class="vd-step" type="button" data-vd-go="story-3act"><span class="vd-step__num">02</span><strong>계획 짜기</strong><span>한 줄 아이디어 → 0원 계획 · 쌓을 데이터 정하기</span></button>
-            <button class="vd-step" type="button" data-vd-go="s5"><span class="vd-step__num">03</span><strong>앱 만들기</strong><span>신청·기록을 대신해 줄 내 웹앱 만들고 돌려 보기</span></button>
+            <button class="vd-step" type="button" data-vd-go="s5"><span class="vd-step__num">03</span><strong>앱 만들기</strong><span>신청을 받아 표에 자동 저장하는 내 웹앱 만들고 돌려 보기</span></button>
             <button class="vd-step" type="button" data-vd-go="s7"><span class="vd-step__num">04</span><strong>포트폴리오로 남기기</strong><span>쌓인 숫자와 내 판단 3줄로 공개 페이지 완성</span></button>
           </div>
         </div>
@@ -549,10 +595,10 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             <table class="vd-tbl vd-tbl--ba">
               <thead><tr><th style="width:46%">기존 방식</th><th>이 강의가 가는 방향</th></tr></thead>
               <tbody>
-                <tr><td class="vd-tbl__old">가상 예산 프로포절 → 제출 후 끝</td><td><strong>예산 0원 실전 프로그램</strong> 기획</td></tr>
-                <tr><td class="vd-tbl__old">AI에게 답만 받아 베끼기</td><td><strong>AI와 역질문·반박하는 파트너 대화</strong></td></tr>
+                <tr><td class="vd-tbl__old">가상 예산 프로포절(사업 제안서) → 제출 후 끝</td><td><strong>예산 0원 실전 프로그램</strong> 기획</td></tr>
+                <tr><td class="vd-tbl__old">AI에게 답만 받아 베끼기</td><td><strong>AI와 역질문(되묻기)·반박하는 파트너 대화</strong></td></tr>
                 <tr><td class="vd-tbl__old">행사 끝나면 사라지는 출석부</td><td><strong>다음 사업 근거가 되는 데이터 축적</strong></td></tr>
-                <tr><td class="vd-tbl__old">자소서 “열심히 했다” 한 줄</td><td><strong>열리는 웹앱·숫자·판단 흔적 포트폴리오</strong></td></tr>
+                <tr><td class="vd-tbl__old">자소서 “열심히 했다” 한 줄</td><td><strong>링크로 열리는 웹앱 · 숫자 · 내가 고르고 버린 이유(판단 흔적) 포트폴리오</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -568,7 +614,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             <p>9시간 뒤 여러분은 <strong>아이디어 하나를 0원 기획 → 운영 웹앱 → 쌓인 데이터 → 공개 포트폴리오</strong>까지 끝내 본 사람이 됩니다.</p>
           </div>
           <div class="vd-card">
-            <span class="vd-card__label">프롬프트로 잇는 다리</span>
+            <span class="vd-card__label">프롬프트(AI에게 건네는 말·질문)로 잇는 다리</span>
             <p>이제 나올 대화 카드 8장은 기술 외우기용이 아니라, <strong>부족한 팀원 몫을 AI·앱에게 맡기고 나는 사람과 판단에 집중하기 위한 질문법</strong>입니다.</p>
           </div>
         </div>
@@ -578,7 +624,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         <div class="vd-inner">
           <p class="vd-kicker">04 · LLM의 특징</p>
           <h2 class="vd-title">LLM의 특징 · 똑똑한데 왜 엉뚱할까?</h2>
-          <p class="vd-lead">검색엔진이 아니라 <strong>‘맥락 예측 모델’</strong> — <strong>LLM · 대규모 언어 모델</strong></p>
+          <p class="vd-lead">검색엔진이 아니라 <strong>‘맥락(앞뒤 이야기) 예측 모델’</strong> — <strong>LLM(대규모 언어 모델)</strong></p>
           <p class="vd-quote"><strong>원리</strong> — 정답을 뒤져 오는 사전이 아니라, 앞 문맥을 보고 <strong>가장 그럴듯한 다음 말을 이어 쓰는 구조</strong>입니다.</p>
           <p class="vd-sub">그래서 생기는 3가지 특징</p>
           <ol class="vd-numlist">
@@ -589,11 +635,36 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="cmp-5" data-group="오프닝 · 왜 &amp; 어떻게" data-title="05 · 프롬프트의 힘 — 프롬프트에 따라 답변이 어떻게 달라지나" hidden>
+      <section class="vd-slide" id="cmp-agent" data-group="오프닝 · 왜 &amp; 어떻게" data-title="05 · LLM vs AI 에이전트 — 대화하는 AI와 일하는 AI" hidden>
         <div class="vd-inner">
-          <p class="vd-kicker">05 · 프롬프트의 힘</p>
+          <p class="vd-kicker">05 · LLM vs AI 에이전트</p>
+          <h2 class="vd-title">LLM vs AI 에이전트 — 대화하는 AI와 일하는 AI</h2>
+          <p class="vd-lead">같은 AI라도 <strong>“말을 거는 상대(LLM)”</strong>와 <strong>“일을 맡기는 동료(AI 에이전트)”</strong>가 다릅니다.</p>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl vd-tbl--agent">
+              <thead>
+                <tr>
+                  <th style="width:15%"></th>
+                  <th style="width:43%"><strong>LLM</strong><span class="vd-th-sub">대화창형 · 오늘 실습 기준</span><span class="vd-th-ex">ChatGPT · Gemini · Claude 무료 계정</span></th>
+                  <th><strong>AI 에이전트</strong><span class="vd-th-sub">실행형 · 피클 등</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th>하는 일</th><td>내가 질문·코드를 붙여 넣고, 답을 받습니다</td><td>내가 목표를 주면 <strong>파일 만들기 · 시트 연결 · 배포 · 결과 확인까지 직접 실행</strong>합니다</td></tr>
+                <tr><th>내가 할 일</th><td>결과는 <strong>내가 직접 복사·실행</strong></td><td>목표만 정해 주고, 결과를 확인합니다</td></tr>
+                <tr><th>비용 · 문턱</th><td>특정 도구에 묶이지 않아 <strong>무료로 누구나 가능</strong></td><td>반복 수고를 크게 줄여 줍니다</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-quote">이 수업은 <strong>무료 LLM으로 원리를 먼저 익히고</strong>, “반복 실행을 AI 에이전트에게 맡기면 어디까지 편해지나”까지 확장해 보는 구조예요.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="cmp-5" data-group="오프닝 · 왜 &amp; 어떻게" data-title="06 · 프롬프트의 힘 — 프롬프트에 따라 답변이 어떻게 달라지나" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">06 · 프롬프트의 힘</p>
           <h2 class="vd-title">프롬프트에 따라 답변이 어떻게 달라지나</h2>
-          <p class="vd-lead">명령어가 아니라 <strong>AI의 ‘자리와 시선’</strong>을 정해 주는 일</p>
+          <p class="vd-lead">AI에게 던지는 말·질문(프롬프트) 한마디로 답이 달라집니다 — 명령어가 아니라 <strong>AI의 ‘자리와 시선’</strong>을 정해 주는 일</p>
           <div class="vd-tblwrap">
             <table class="vd-tbl">
               <thead><tr><th style="width:44%">이렇게 던지면</th><th>AI의 반응</th></tr></thead>
@@ -603,25 +674,25 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
               </tbody>
             </table>
           </div>
-          <p class="vd-quote"><strong>한 줄 정리</strong> — 짧은 명령 = 대필기 / 맥락·제약·역질문 = <strong>같이 고민하는 파트너</strong></p>
+          <p class="vd-quote"><strong>한 줄 정리</strong> — 짧은 명령 = 시키는 대로 적는 기계(대필기) / 맥락·제약·역질문 = <strong>같이 고민하는 파트너</strong></p>
         </div>
       </section>
 
-      <section class="vd-slide" id="cmp-6" data-group="오프닝 · 왜 &amp; 어떻게" data-title="06 · 데이터와 웹앱 — 데이터가 AI에게 주는 눈 · 웹앱을 갖는 이유" hidden>
+      <section class="vd-slide" id="cmp-6" data-group="오프닝 · 왜 &amp; 어떻게" data-title="07 · 데이터와 웹앱 — 데이터가 AI에게 주는 눈 · 웹앱을 갖는 이유" hidden>
         <div class="vd-inner">
-          <p class="vd-kicker">06 · 데이터와 웹앱</p>
+          <p class="vd-kicker">07 · 데이터와 웹앱</p>
           <h2 class="vd-title">데이터가 AI에게 주는 눈 · 웹앱을 갖는 이유</h2>
           <p class="vd-lead">추측이 아니라 <strong>‘우리 현장의 사실’</strong>로 일하게 만들기</p>
           <p class="vd-quote"><strong>AI에게 데이터의 의미</strong> — 데이터가 없으면 평균적인 추측만 하고, <strong>데이터가 있으면 실제 패턴과 원인을 읽는 눈</strong>이 생깁니다.</p>
-          <p class="vd-sub">웹앱으로 내 데이터를 직접 가지면 가능해지는 3가지</p>
+          <p class="vd-sub"><strong>웹앱</strong> = 소개만 하는 홈페이지와 달리, 신청을 받아 표에 자동 저장해 주는 웹 화면. 이걸로 내 데이터를 직접 가지면 가능해지는 3가지</p>
           <div class="vd-grid vd-grid--3">
             <div class="vd-card">
               <span class="vd-card__label">① 즉시 파악</span>
-              <p>종이·단톡방에 흩어지지 않고 <strong>시트에 자동 정리</strong></p>
+              <p>종이·단톡방에 흩어지지 않고 <strong>표(구글 시트)에 자동 정리</strong></p>
             </div>
             <div class="vd-card">
               <span class="vd-card__label">② 근거 있는 다음 사업</span>
-              <p>“좋아 보입니다” 대신 <strong>“이 시간대 이탈이 많았다”</strong>로 설득</p>
+              <p>“좋아 보입니다” 대신 <strong>“이 시간대에 신청만 하고 안 오신 분(이탈)이 많았다”</strong>로 설득</p>
             </div>
             <div class="vd-card vd-card--accent">
               <span class="vd-card__label">③ 내 기관 전용 AI</span>
@@ -639,13 +710,13 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             <div class="vd-flow__step">
               <span class="vd-flow__num">1막</span>
               <h3>나 혼자 기획팀</h3>
-              <p>막막한 아이디어를 역질문으로 다듬어, 0원 프로그램 기획 카드와 데이터 설계까지 혼자 정리합니다.</p>
+              <p>막막한 아이디어를 역질문(AI가 나에게 먼저 되묻는 질문)으로 다듬어, 0원 프로그램 기획 카드와 데이터 설계까지 혼자 정리합니다.</p>
             </div>
             <span class="vd-flow__arrow" aria-hidden="true">→</span>
             <div class="vd-flow__step">
               <span class="vd-flow__num">2막</span>
               <h3>앱이 팀원 2명</h3>
-              <p>신청 받고, 시트에 쌓고, 확인 메일 보내는 일을 운영 웹앱이 대신합니다. 대리입력까지 챙깁니다.</p>
+              <p>신청 받고, 표(시트)에 쌓고, 확인 메일 보내는 일을 운영 웹앱이 대신합니다. 대리입력(전화·현장 접수분을 담당자가 대신 입력)까지 챙깁니다.</p>
             </div>
             <span class="vd-flow__arrow" aria-hidden="true">→</span>
             <div class="vd-flow__step">
@@ -666,11 +737,11 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             <div class="vd-card">
               <span class="vd-card__label">① 실생활 미니앱</span>
               <h3>오늘 바로 쓰는<br>HTML 1장</h3>
-              <p>카운트다운, 식비 메모처럼 내가 매일 쓰는 작은 도구.</p>
+              <p>카운트다운, 식비 메모처럼 내가 매일 쓰는 작은 도구. 웹 페이지 파일(HTML) 1장이면 됩니다.</p>
             </div>
             <div class="vd-card">
               <span class="vd-card__label">② 0원 프로그램 기획 카드</span>
-              <h3>장소·재료·사람<br>조달 한 장</h3>
+              <h3>장소·재료·사람<br>조달(구하는 곳) 한 장</h3>
               <p>숨은 비용까지 캐서 “진짜 0원”을 증명하는 기획 카드.</p>
             </div>
             <div class="vd-card vd-card--accent">
@@ -681,7 +752,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             <div class="vd-card">
               <span class="vd-card__label">④ 공개 포트폴리오</span>
               <h3>내 판단 흔적<br>3줄이 앞에</h3>
-              <p>AI 티를 빼고, 고르고 버린 이유를 보여 주는 1장.</p>
+              <p>AI 티를 빼고, 고른 것·버린 이유 3줄(처음 틀린 가정 · 버린 AI 제안 · 데이터 보고 바꿀 점)을 맨 앞에 둔 1장.</p>
             </div>
           </div>
           <p class="vd-quote">평가하는 것은 결과물만이 아닙니다. <strong>왜 그렇게 정했는지</strong>가 남아야 합니다.</p>
@@ -692,17 +763,96 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         <div class="vd-inner">
           <p class="vd-kicker">오프닝 · 아이디어</p>
           <h2 class="vd-title">백지 공포를 없애는 0원 아이디어 5선</h2>
-          <div class="vd-tblwrap">
-            <table class="vd-tbl">
-              <thead><tr><th style="width:4%">#</th><th style="width:30%">프로그램</th><th style="width:36%">0원 방식</th><th>쌓이는 데이터</th></tr></thead>
-              <tbody>
-                <tr><th>1</th><td><strong>자취 어르신 스마트폰 1:1 도우미</strong> (대표 예시)</td><td>복지관 공간 · 어르신 본인 폰 · 학생 봉사</td><td>참여·이탈, 자주 막히는 기능</td></tr>
-                <tr><th>2</th><td>시험기간 청년 마음 안부 챌린지</td><td>학과 채널 · 무료 폼 · 자율 체크인</td><td>참여 인원, 도움 요청 주제</td></tr>
-                <tr><th>3</th><td>우리 동네 무장애 산책 지도</td><td>무료 지도 도구 · 주민 제보</td><td>제보 지점, 확인된 경로 수</td></tr>
-                <tr><th>4</th><td>학과 중고 전공책·실습복 나눔터</td><td>학과 게시판 · 직접 전달</td><td>등록·거래 건수, 품목</td></tr>
-                <tr><th>5</th><td>사회복지 실습생 생존 Q&amp;A 보드</td><td>무료 보드 · 선배 응답</td><td>질문 수, 자주 묻는 질문</td></tr>
-              </tbody>
-            </table>
+          <div class="vd-ideas">
+            <article class="vd-idea vd-idea--accent">
+              <div class="vd-idea__head">
+                <span class="vd-idea__num">1</span>
+                <div class="vd-idea__title">
+                  <h3 class="vd-idea__name">자취 어르신 스마트폰 1:1 도우미</h3>
+                  <p class="vd-idea__how"><b>0원 방식</b> — 복지관 빈 시간 · 학생 봉사<span class="vd-idea__badge">대표 예시</span></p>
+                </div>
+              </div>
+              <div class="vd-idea__row vd-idea__row--rec">
+                <span class="vd-idea__label">쌓이는 기록 · 실제 예시</span>
+                <p>“카톡 사진 보내는 법 질문 12명 · 이상한 문자 확인 요청 7건”</p>
+              </div>
+              <div class="vd-idea__row">
+                <span class="vd-idea__label">어디에 쓰나</span>
+                <p>다음 달 교육 주제를 감이 아니라 이 두 가지로 정함</p>
+              </div>
+            </article>
+
+            <article class="vd-idea">
+              <div class="vd-idea__head">
+                <span class="vd-idea__num">2</span>
+                <div class="vd-idea__title">
+                  <h3 class="vd-idea__name">시험기간 청년 마음 안부 챌린지</h3>
+                  <p class="vd-idea__how"><b>0원 방식</b> — 무료 폼 · 하루 1줄 체크인</p>
+                </div>
+              </div>
+              <div class="vd-idea__row vd-idea__row--rec">
+                <span class="vd-idea__label">쌓이는 기록 · 실제 예시</span>
+                <p>“시험 3일 전부터 응답 끊긴 비율 40% · 잠 못 잔다는 호소 증가”</p>
+              </div>
+              <div class="vd-idea__row">
+                <span class="vd-idea__label">어디에 쓰나</span>
+                <p>도움이 급한 시점을 알고 먼저 연락·상담 연결</p>
+              </div>
+            </article>
+
+            <article class="vd-idea">
+              <div class="vd-idea__head">
+                <span class="vd-idea__num">3</span>
+                <div class="vd-idea__title">
+                  <h3 class="vd-idea__name">우리 동네 무장애 산책 지도<span class="vd-idea__gloss">계단·턱 없이 누구나 다니기 편한 길</span></h3>
+                  <p class="vd-idea__how"><b>0원 방식</b> — 무료 지도 · 주민 사진 제보</p>
+                </div>
+              </div>
+              <div class="vd-idea__row vd-idea__row--rec">
+                <span class="vd-idea__label">쌓이는 기록 · 실제 예시</span>
+                <p>“○○역 3번 출구 높은 턱 사진 · 쉴 벤치 없는 500m 구간”</p>
+              </div>
+              <div class="vd-idea__row">
+                <span class="vd-idea__label">어디에 쓰나</span>
+                <p>구청·기관에 시설 개선을 요청할 근거 자료</p>
+              </div>
+            </article>
+
+            <article class="vd-idea">
+              <div class="vd-idea__head">
+                <span class="vd-idea__num">4</span>
+                <div class="vd-idea__title">
+                  <h3 class="vd-idea__name">학과 중고 전공책·실습복 나눔터</h3>
+                  <p class="vd-idea__how"><b>0원 방식</b> — 학과 게시판 · 직접 전달</p>
+                </div>
+              </div>
+              <div class="vd-idea__row vd-idea__row--rec">
+                <span class="vd-idea__label">쌓이는 기록 · 실제 예시</span>
+                <p>“가장 많이 찾은 품목 1~3위 · 학생 1인당 아낀 평균 금액”</p>
+              </div>
+              <div class="vd-idea__row">
+                <span class="vd-idea__label">어디에 쓰나</span>
+                <p>다음 학기 수요 예측 + 학과 지원금·공모 근거</p>
+              </div>
+            </article>
+
+            <article class="vd-idea">
+              <div class="vd-idea__head">
+                <span class="vd-idea__num">5</span>
+                <div class="vd-idea__title">
+                  <h3 class="vd-idea__name">사회복지 실습생 생존 Q&amp;A 보드</h3>
+                  <p class="vd-idea__how"><b>0원 방식</b> — 선배 답변 누적</p>
+                </div>
+              </div>
+              <div class="vd-idea__row vd-idea__row--rec">
+                <span class="vd-idea__label">쌓이는 기록 · 실제 예시</span>
+                <p>“자주 나온 면접 질문 · 실습 때 가장 헷갈린 서류 Top 5”</p>
+              </div>
+              <div class="vd-idea__row">
+                <span class="vd-idea__label">어디에 쓰나</span>
+                <p>후배들이 매 학기 똑같이 찾는 학과 자산으로 누적</p>
+              </div>
+            </article>
           </div>
           <p class="vd-sub">1번은 이 수업 내내 <strong>대표 예시</strong>로 끝까지 시연합니다. 다른 아이디어를 골라도 대화 순서는 같습니다.</p>
         </div>
@@ -712,7 +862,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         <div class="vd-inner">
           <p class="vd-kicker">파트너 대화 기본 공식</p>
           <h2 class="vd-title">바로 답을 받지 말고, 역질문부터 받습니다</h2>
-          <p class="vd-quote">대필가가 아니라 <strong>같이 검토하는 동료</strong>로 다룹니다. 조건이 부족하면 먼저 3가지만 묻게 하고, 결정은 내가 합니다.</p>
+          <p class="vd-quote">대필가(대신 써 주는 사람)가 아니라 <strong>같이 검토하는 동료</strong>로 다룹니다. 조건이 부족하면 AI가 나에게 먼저 되묻는 질문(역질문) 3개만 하게 하고, 결정은 내가 합니다.</p>
           <div class="vd-grid vd-grid--4">
             <div class="vd-card">
               <span class="vd-card__label">언제 쓰나</span>
@@ -838,7 +988,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
               </div>
               <div class="vd-card vd-card--accent">
                 <span class="vd-card__label">확인 1줄</span>
-                <p>‘후원 예정’이 아니라 조달처 이름·주는 것·시점이 적혔는가</p>
+                <p>‘후원 예정’이 아니라 조달처(어디서 받는지) 이름·주는 것·시점이 적혔는가</p>
               </div>
             </div>
             <div class="vd-scol">
@@ -867,10 +1017,10 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
           <p class="vd-kicker">S4 · 데이터 4칸 설계</p>
           <h2 class="vd-title">출석부를 버리고, 다음 사업을 말할 4칸을 남깁니다</h2>
           <div class="vd-grid vd-grid--4">
-            <div class="vd-card"><span class="vd-card__label">① 유입 경로</span><p>어디를 보고 왔나 — 카톡 · 문자 · QR · 지인</p></div>
-            <div class="vd-card"><span class="vd-card__label">② 참여·이탈</span><p>신청 → 참여 → 어느 대목에서 빠졌나</p></div>
-            <div class="vd-card"><span class="vd-card__label">③ 욕구·변화</span><p>무엇을 바랐고, 뭐가 달라졌나</p></div>
-            <div class="vd-card vd-card--accent"><span class="vd-card__label">④ 운영 절감 시간</span><p>앱이 팀원 2명 몫을 했는지 증명</p></div>
+            <div class="vd-card"><span class="vd-card__label">① 유입 경로(어디서 알았나)</span><p>어디를 보고 왔나 — 카톡 · 문자 · QR · 지인</p></div>
+            <div class="vd-card"><span class="vd-card__label">② 참여 · 이탈</span><p>신청 → 참여 → 중간에 그만두거나 안 오신 분(이탈)</p></div>
+            <div class="vd-card"><span class="vd-card__label">③ 욕구·변화</span><p>무엇을 바랐고(욕구), 뭐가 달라졌나(변화)</p></div>
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">④ 운영 절감 시간</span><p>수기로 정리할 때보다 아낀 시간 — 앱이 팀원 2명 몫을 했는지 증명</p></div>
           </div>
           <div class="vd-sgrid">
             <div class="vd-scol">
@@ -906,7 +1056,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
 
       <section class="vd-slide" id="save1" data-group="1회차 세이브포인트" data-title="1회차 세이브포인트 &amp; 결정 로그 #1" hidden>
         <div class="vd-inner">
-          <p class="vd-kicker">1회차 · 세이브포인트</p>
+          <p class="vd-kicker">1회차 · 세이브포인트(중간에 막혀도 바로 이어갈 기본판)</p>
           <h2 class="vd-title">막힌 학생도 갈아탈 수 있는 세이브포인트</h2>
           <div class="vd-grid vd-grid--2">
             <ol class="vd-check">
@@ -919,7 +1069,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             </ol>
             <div class="vd-scol">
               <div class="vd-card vd-card--accent">
-                <span class="vd-card__label">결정 로그 #1 · 3줄로 남기기</span>
+                <span class="vd-card__label">결정 로그(고르고 버린 기록) #1 · 3줄로 남기기</span>
                 <p><strong>오늘 버린 생각</strong> — 예) “홍보는 알아서 되겠지”</p>
                 <p><strong>바꾼 생각</strong> — 예) 문자 링크와 QR를 같이 안내한다</p>
                 <p><strong>다음 할 일</strong> — 예) 우리 조 대표 아이디어 1개 고르기</p>
@@ -957,7 +1107,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             <div class="vd-scol">
               <div class="vd-card">
                 <span class="vd-card__label">언제 쓰나</span>
-                <p>신청을 받기 시작할 때. <strong>대리입력 칸</strong>은 스마트폰이 어려운 어르신을 위한 배려 칸입니다.</p>
+                <p>신청을 받기 시작할 때. <strong>대리입력 칸</strong>은 스마트폰이 어려운 어르신을 위한 배려 칸입니다. 제출하면 구글 시트(온라인 표)에 한 줄씩 쌓이고, 숫자 카드의 <strong>유효 신청</strong>은 중복을 뺀 실제 신청 수입니다.</p>
               </div>
               <div class="vd-card vd-card--accent">
                 <span class="vd-card__label">확인 1줄</span>
@@ -989,9 +1139,9 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         </div>
       </section>
 
-      <section class="vd-slide" id="s6" data-group="운영 웹앱 제작" data-title="S6 · 디버깅 대화법 — 에러·엉뚱한 화면 날 때" hidden>
+      <section class="vd-slide" id="s6" data-group="운영 웹앱 제작" data-title="S6 · 디버깅(오류 고치기) 대화법 — 에러·엉뚱한 화면 날 때" hidden>
         <div class="vd-inner">
-          <p class="vd-kicker">S6 · 디버깅 대화법</p>
+          <p class="vd-kicker">S6 · 디버깅(오류 고치기) 대화법</p>
           <h2 class="vd-title">초보가 제일 많이 포기하는 순간 — 원인 1개씩만</h2>
           <div class="vd-vs">
             <div class="vd-vs__item vd-vs__item--old">
@@ -1054,7 +1204,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
               <p>가짜 이름과 임시 번호만. ‘가상’ 표시를 남기고 화면에 실제 정보를 넣지 않습니다.</p>
             </div>
             <div class="vd-card vd-card--accent">
-              <span class="vd-card__label">최소 수집 · 동의 · 파기</span>
+              <span class="vd-card__label">최소 수집(꼭 필요한 것만) · 동의 · 파기(끝나면 지우기)</span>
               <h3>필수 3개 · 동의 분리<br>끝나면 지우기</h3>
               <p>목적과 동의 문구를 확인하고, 실습이 끝나면 시트의 시험 데이터를 삭제합니다.</p>
             </div>
@@ -1072,8 +1222,8 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
         <div class="vd-inner">
           <p class="vd-kicker">S7 · 데이터 읽기</p>
           <h2 class="vd-title">잘 된 점 말고, 다음에 바꿀 근거 1개</h2>
-          <p class="vd-lead">모의 운영 시트를 보고 <strong>‘몇 명 중 몇 명’</strong>으로 말하는 연습. 응답 수가 없는 숫자는 주장하지 않습니다.</p>
-          <div class="vd-chips"><span class="vd-chip">시트 모의 데이터 붙여넣기</span><span class="vd-chip">응답 수 함께</span><span class="vd-chip">잘 된 점은 말하지 않기</span></div>
+          <p class="vd-lead">모의 운영 시트를 보고 <strong>‘몇 명 중 몇 명’</strong>으로 말하는 연습. 응답 수(몇 명이 답했는지)가 없는 숫자는 주장하지 않습니다.</p>
+          <div class="vd-chips"><span class="vd-chip">모의 데이터(연습용으로 친구들이 넣은 가상 신청 기록) 붙여넣기</span><span class="vd-chip">응답 수(몇 명이 답했나) 함께</span><span class="vd-chip">잘 된 점은 말하지 않기</span></div>
           <div class="vd-sgrid">
             <div class="vd-scol">
               <div class="vd-card">
@@ -1118,7 +1268,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
               <p>예) “스마트폰은 다들 어느 정도 쓰시겠지”</p>
             </div>
             <div class="vd-card">
-              <span class="vd-card__label">② AI 제안 중 기각한 1개</span>
+              <span class="vd-card__label">② AI 제안 중 버린 1개(기각)</span>
               <p>예) “QR만 안내” → 문자 링크 병행으로 바꿈</p>
             </div>
             <div class="vd-card vd-card--accent">
@@ -1130,11 +1280,11 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             <div class="vd-scol">
               <div class="vd-card">
                 <span class="vd-card__label">언제 쓰나</span>
-                <p>3회차 마지막. 3분 피칭 자료와 함께 내릴 포트폴리오 1장</p>
+                <p>3회차 마지막. 3분 피칭(짧은 발표) 자료와 함께 낼 포트폴리오 1장</p>
               </div>
               <div class="vd-card vd-card--accent">
                 <span class="vd-card__label">확인 1줄</span>
-                <p>제3자가 30초 안에 ‘누가·무엇을·어떤 판단·다음’을 말할 수 있는가</p>
+                <p>처음 보는 사람(제3자)이 30초 안에 ‘누가·무엇을·어떤 판단·다음’을 말할 수 있는가</p>
               </div>
             </div>
             <div class="vd-scol">
@@ -1142,7 +1292,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             <div class="vd-promptwrap__head"><span class="vd-tag vd-tag--rose">첫 한 줄 · 그대로 복사</span></div>
             <pre class="vd-prompt" id="prompt-s8">오늘 대화 내용을 바탕으로 공개 포트폴리오 1장을 구성해 줘.
 AI가 대신 쓴 설명만 나열하지 말고, 내 판단 흔적 3줄을 맨 앞에 둬:
-① 처음 틀렸던 가정 ② 내가 기각한 AI 제안 1개와 이유 ③ 데이터를 보고 바꿀 1개.
+① 처음 틀렸던 가정 ② 내가 버린(기각한) AI 제안 1개와 이유 ③ 데이터를 보고 바꿀 1개.
 전문 용어는 쉬운 말로 풀고, 확인 안 된 숫자는 빈칸으로 남겨.</pre>
           </div>
           <div class="vd-copyrow">
@@ -1170,13 +1320,13 @@ AI가 대신 쓴 설명만 나열하지 말고, 내 판단 흔적 3줄을 맨 �
                   <tr><th>결과물</th><td><strong>25</strong></td><td>미니앱·기획 카드·운영 웹앱·포트폴리오가 열리고 필수 칸이 있는가</td></tr>
                   <tr><th>데이터 설계·축적</th><td><strong>25</strong></td><td>운영의 4칸이 실제로 시트에 쌓이는가</td></tr>
                   <tr><th>판단 흔적</th><td><strong>25</strong></td><td>고른 것·버린 것과 그 이유가 남았는가</td></tr>
-                  <tr><th>윤리·접근성</th><td><strong>15</strong></td><td>가상 데이터, 최소 수집, 큰 글씨·큰 버튼</td></tr>
-                  <tr><th>피칭·재현성</th><td><strong>10</strong></td><td>3분 안에 설명하고, 다른 사람이 다시 굴릴 수 있는가</td></tr>
+                  <tr><th>윤리·접근성</th><td><strong>15</strong></td><td>가상 데이터, 최소 수집(꼭 필요한 것만), 큰 글씨·큰 버튼(누구나 쓰기 쉽게)</td></tr>
+                  <tr><th>피칭(발표)·재현성</th><td><strong>10</strong></td><td>3분 안에 설명하고, 다른 사람이 다시 굴릴 수 있는가</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="vd-rules">
-              <div class="vd-rule"><span class="vd-rule__n">01</span><div><h3>예산 0원은 진짜 0원인가요?</h3><p>조달처 이름·무엇을·언제까지가 적혀 있어야 답이 됩니다.</p></div></div>
+              <div class="vd-rule"><span class="vd-rule__n">01</span><div><h3>예산 0원은 진짜 0원인가요?</h3><p>조달처(어디서 빌리거나 받는지) 이름·무엇을·언제까지가 적혀 있어야 답이 됩니다.</p></div></div>
               <div class="vd-rule"><span class="vd-rule__n">02</span><div><h3>어르신이 혼자 신청할 수 있나요?</h3><p>큰 글씨·큰 버튼, 문자 링크, 대리입력으로 답합니다.</p></div></div>
               <div class="vd-rule"><span class="vd-rule__n">03</span><div><h3>끝나면 무엇이 남나요?</h3><p>시트 데이터·포트폴리오·다음 사업의 근거 1줄.</p></div></div>
             </div>
@@ -1191,7 +1341,7 @@ AI가 대신 쓴 설명만 나열하지 말고, 내 판단 흔적 3줄을 맨 �
           <h2 class="vd-punch">9시간 뒤에 남는 4가지<span class="vd-punch__sub">팀원 0명이 끝나도, 내 무기는 남습니다.</span></h2>
           <div class="vd-grid vd-grid--4">
             <div class="vd-card"><span class="vd-card__label">① 프롬프트 카드</span><p>언제 쓰나 · 첫 한 줄 · 받아치기 · 확인 1줄</p></div>
-            <div class="vd-card"><span class="vd-card__label">② 데이터 4칸 시트</span><p>유입 · 참여·이탈 · 욕구·변화 · 절감 시간</p></div>
+            <div class="vd-card"><span class="vd-card__label">② 데이터 4칸 시트</span><p>어디서 알았나(유입) · 참여·이탈 · 욕구·변화 · 아낀 시간(절감)</p></div>
             <div class="vd-card"><span class="vd-card__label">③ 운영 웹앱 템플릿</span><p>소개 · 신청 · 대리입력 · 시트 · 확인 메일</p></div>
             <div class="vd-card vd-card--accent"><span class="vd-card__label">④ 공개 포트폴리오</span><p>내 판단 흔적 3줄이 앞에 선 1장</p></div>
           </div>
