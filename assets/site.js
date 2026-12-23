@@ -2,6 +2,25 @@
 (function () {
   'use strict';
 
+  /* ---------- 스크롤 타임라인 등장 효과 (data-reveal) ---------- */
+  var rvItems = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if (rvItems.length) {
+    document.documentElement.classList.add('js-rv');
+    window.setTimeout(function () { document.documentElement.classList.add('rv-all'); }, 3000);
+    if ('IntersectionObserver' in window) {
+      var rvObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('is-in');
+          rvObserver.unobserve(en.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      rvItems.forEach(function (el) { rvObserver.observe(el); });
+    } else {
+      document.documentElement.classList.add('rv-all');
+    }
+  }
+
   /* ---------- 모바일 메뉴 ---------- */
   var nav = document.querySelector('.nav');
   var toggle = document.querySelector('.nav__toggle');

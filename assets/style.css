@@ -2095,4 +2095,50 @@ table.idx td.t-date { font-variant-numeric: tabular-nums; white-space: nowrap; c
   }
 }
 
+/* -------------------------------------------------------------- 스크롤 타임라인 (vibe-forum 스타일) — DX 여정·달무리 */
+
+/* 스크롤에 따라 차례로 켜지는 등장 효과 */
+.js-rv [data-reveal] { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .7s var(--ease, ease) var(--d, 0s), transform .7s var(--ease, ease) var(--d, 0s); }
+.js-rv [data-reveal].is-in, .rv-all [data-reveal] { opacity: 1; transform: none; }
+
+/* DX 여정 연표: 세로 레일·점 타임라인 */
+.dx-list { position: relative; }
+.dx-row { position: relative; grid-template-columns: 132px 1fr; column-gap: 40px; row-gap: 0; padding: 0 0 30px; border-bottom: 0; align-items: start; }
+.dx-row:last-child { padding-bottom: 0; }
+.dx-row::before { content: ""; position: absolute; left: 152px; top: 9px; bottom: -9px; width: 2px; background: var(--line); }
+.dx-row:last-child::before { display: none; }
+.dx-row::after { content: ""; position: absolute; left: 145px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); border: 3px solid var(--rose); box-shadow: 0 0 0 4px var(--card); z-index: 1; }
+.dx-row__date { font-size: 13px; font-weight: 700; letter-spacing: .01em; color: var(--rose); padding-top: 2px; }
+.dx-row__title { margin-top: -2px; }
+
+/* 달무리 단계·영향: 카드 → 세로 레일 타임라인 */
+.dm-stage-grid { grid-template-columns: 1fr; gap: 0; }
+.dm-stage { position: relative; display: grid; grid-template-columns: 168px 1fr; column-gap: 44px; row-gap: 0; padding: 0 0 34px; border: 0; background: transparent; border-radius: 0; align-items: start; }
+.dm-stage:last-child { padding-bottom: 0; }
+.dm-stage::before { content: ""; position: absolute; left: 189px; top: 9px; bottom: -9px; width: 2px; background: var(--line); }
+.dm-stage:last-child::before { display: none; }
+.dm-stage::after { content: ""; position: absolute; left: 182px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); border: 3px solid var(--rose); box-shadow: 0 0 0 4px var(--card); z-index: 1; }
+.dm-stage--accent { background: transparent; border-color: transparent; }
+.dm-stage--accent::after { background: var(--rose); }
+.dm-stage__badge { grid-column: 1; grid-row: 1; align-self: start; justify-self: start; margin-top: 2px; padding: 4px 12px; background: var(--card); }
+.dm-stage > :not(.dm-stage__badge) { grid-column: 2; }
+.dm-stage__title { margin: 0 0 4px; }
+
+@media (max-width: 900px) {
+  .dm-stage { grid-template-columns: 1fr; padding: 0 0 28px 30px; row-gap: 4px; }
+  .dm-stage::before { left: 7px; top: 9px; bottom: -9px; }
+  .dm-stage::after { left: 0; top: 4px; }
+  .dm-stage > :not(.dm-stage__badge) { grid-column: 1; }
+  .dm-stage__badge { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 720px) {
+  .dx-row { grid-template-columns: 1fr; padding: 0 0 26px 30px; }
+  .dx-row::before { left: 7px; top: 9px; bottom: -9px; }
+  .dx-row::after { left: 0; top: 4px; }
+  .dx-row__date { padding-top: 0; margin-bottom: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-rv [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
 
