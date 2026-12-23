@@ -4,26 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 동국대 강의 — AI 에이전트 활용 사회복지 실무 — 화엄세계</title>
-<meta name="description" content="2027학년도 동국대학교 사회복지학과 「AI 에이전트 활용 사회복지 실무」 3시간×3회 30명 수업 안내. 0막 첫 대화 시작법, 4겹 평가 루브릭, 실습 자료 HTML을 한곳에 정리했습니다.">
-<meta name="keywords" content="화엄세계, 동국대, 사회복지학과, AI 에이전트, 사회복지 실무, 바이브코딩, 무예산 프로포절, 0막, 4겹 루브릭, 선주, 대치노인복지관">
+<meta name="description" content="2027학년도 동국대학교 사회복지학과 「AI 에이전트 활용 사회복지 실무」 — 3시간×3회 30명. 3주 뒤 남는 것 네 가지와 AI에게 일 시키는 5단계, 실습 자료를 수업 순서대로 정리했습니다.">
 <link rel="canonical" href="https://bachteardc-rgb.github.io/hwaeom/dongguk.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2027 동국대 강의 — AI 에이전트 활용 사회복지 실무 — 화엄세계">
-<meta property="og:description" content="기획서에서 끝내지 않습니다. 내 손으로 띄우고, 내 이름으로 남기는 사회복지 실무 — 3시간×3회, 30명.">
+<meta property="og:description" content="복지 프로그램 하나를 3주 만에 끝까지 — 기획·홍보·접수·기록.">
 <meta property="og:url" content="https://bachteardc-rgb.github.io/hwaeom/dongguk.html">
-<meta property="og:image" content="https://bachteardc-rgb.github.io/hwaeom/assets/monk-training/lantern-poster.jpg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Course",
-  "name": "AI 에이전트 활용 사회복지 실무",
-  "description": "2027학년도 동국대학교 사회복지학과 수업 — 0원으로 기획하고, 링크로 알리고, 기록으로 남기는 9시간 실습",
-  "provider": { "@type": "Organization", "name": "동국대학교 사회복지학과" },
-  "instructor": { "@type": "Person", "name": "선주" },
-  "url": "https://bachteardc-rgb.github.io/hwaeom/dongguk.html",
-  "isPartOf": { "@type": "WebSite", "name": "화엄세계 — 복지계 DX·AX 경험 공유", "url": "https://bachteardc-rgb.github.io/hwaeom/" }
-}
-</script>
 <link rel="stylesheet" href="assets/style.css?v=20261223a">
 <link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
@@ -575,48 +561,34 @@ body.mt-lb-open { overflow: hidden; }
 }
 </style>
 <style>
-/* ===== 동국대 강의 전용 ===== */
-.dg-tl{list-style:none;margin:22px 0 0;padding:0;position:relative}
-.dg-tl .slot{position:relative;display:grid;grid-template-columns:minmax(84px,120px) 1fr;column-gap:clamp(18px,3vw,40px);padding:0 0 clamp(22px,3vw,36px)}
-.dg-tl .slot:last-child{padding-bottom:0}
-.dg-tl .slot::before{content:"";position:absolute;left:calc(120px + clamp(18px,3vw,40px) - 1px);top:0;bottom:0;width:2px;background:rgba(31,26,27,.10)}
-.dg-tl .slot:last-child::before{display:none}
-.dg-tl .time{font-weight:800;color:var(--rose);font-size:15px;font-variant-numeric:tabular-nums;line-height:1.4}
-.dg-tl .time small{display:block;font-weight:600;color:#7C6F72;font-size:12px;margin-top:2px}
-.dg-tl .slot-body{position:relative;padding-left:28px}
-.dg-tl .slot-body::before{content:"";position:absolute;left:-8px;top:.45em;width:14px;height:14px;border-radius:50%;background:#FFFCFD;border:3px solid var(--rose);box-shadow:0 0 0 4px #FFFCFD;z-index:1}
-.dg-tl .s-title{margin:0 0 6px;font-weight:800;font-size:clamp(19px,2.2vw,25px);line-height:1.36;letter-spacing:-.02em}
-.dg-tl .s-body{margin:0;color:#5E5457;font-size:clamp(14px,1.5vw,16px);line-height:1.75}
-.dg-tl .s-body b{color:#1F1A1B}
-.dg-tag{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:999px;background:#FBEFF1;color:var(--rose);font-weight:800;font-size:12px;letter-spacing:.02em}
-.js [data-reveal]{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s var(--ease, cubic-bezier(.22,.61,.36,1)) var(--d,0s),transform .7s var(--ease, cubic-bezier(.22,.61,.36,1)) var(--d,0s)}
-.js [data-reveal].is-in{opacity:1;transform:none}
-@media (max-width:720px){
-  .dg-tl .slot{grid-template-columns:1fr;row-gap:4px;padding-left:24px}
-  .dg-tl .slot::before{left:6px;top:8px}
-  .dg-tl .slot-body{padding-left:0}
-  .dg-tl .slot-body::before{left:-24px;top:.28em}
-}
-@media (prefers-reduced-motion:reduce){
-  .js [data-reveal]{opacity:1!important;transform:none!important}
-}
-.dg-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-@media (max-width:720px){.dg-links{grid-template-columns:1fr}}
-.dg-tile{display:block;text-decoration:none;color:inherit;background:#FFFCFD;border:1px solid rgba(31,26,27,.12);padding:16px 18px;transition:border-color .2s}
-.dg-tile:hover{border-color:var(--rose)}
-.dg-tile b{display:block;font-size:clamp(16px,1.8vw,19px);font-weight:800;letter-spacing:-.01em;margin-bottom:2px}
-.dg-tile span{display:block;color:#7C6F72;font-size:13.5px;line-height:1.6}
-.dg-tile.hub{border-color:var(--rose);background:#FBF1F3}
+/* ===== 동국대 강의 — 단순화 판 ===== */
+.dg-lead{max-width:760px;margin:0 auto;text-align:left}
+.dg-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media (max-width:820px){.dg-days{grid-template-columns:1fr}}
+.dg-day{background:#FFFCFD;border:1px solid rgba(31,26,27,.12);border-top:4px solid var(--rose);padding:20px 20px 22px}
+.dg-day .yr{display:block;font-weight:800;color:var(--rose);font-size:13px;letter-spacing:.04em;margin-bottom:6px}
+.dg-day b{display:block;font-weight:900;font-size:clamp(19px,2.1vw,24px);letter-spacing:-.02em;line-height:1.35;margin-bottom:6px}
+.dg-day p{margin:0;color:#5E5457;font-size:15px;line-height:1.72}
+.dg-day .out{display:block;margin-top:10px;padding-top:10px;border-top:1px solid rgba(31,26,27,.10);font-weight:700;color:#1F1A1B;font-size:14px}
+.dg-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px;counter-reset:dg}
+@media (max-width:900px){.dg-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.dg-steps{grid-template-columns:1fr}}
+.dg-step{position:relative;background:#FFFCFD;border:1px solid rgba(31,26,27,.12);padding:18px 16px 18px}
+.dg-step .no{display:block;font-weight:900;color:var(--rose);font-size:13px;letter-spacing:.06em;margin-bottom:4px}
+.dg-step b{display:block;font-size:clamp(17px,1.8vw,20px);font-weight:900;margin-bottom:4px}
+.dg-step p{margin:0;font-size:14px;color:#5E5457;line-height:1.65}
 .dg-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:clamp(13.5px,1.5vw,15.5px);background:#FFFCFD}
-.dg-table th,.dg-table td{border:1px solid rgba(31,26,27,.12);padding:9px 11px;text-align:left;vertical-align:top}
+.dg-table th,.dg-table td{border:1px solid rgba(31,26,27,.12);padding:10px 12px;text-align:left;vertical-align:middle}
 .dg-table th{background:#F6EAEC;font-weight:800;color:#3a2a2d}
-.dg-list{margin:10px 0 0;padding:0;list-style:none}
-.dg-list li{position:relative;padding-left:22px;margin:7px 0;font-size:clamp(14.5px,1.55vw,16.5px);line-height:1.7}
+.dg-table td a{color:var(--rose);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.dg-table .when{font-weight:800;white-space:nowrap;color:#3a2a2d}
+.dg-list{margin:8px 0 0;padding:0;list-style:none}
+.dg-list li{position:relative;padding-left:22px;margin:6px 0;font-size:clamp(14.5px,1.55vw,16px);line-height:1.7}
 .dg-list li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--rose)}
-.dg-sub{font-weight:800;font-size:clamp(17px,2vw,21px);margin:28px 0 4px}
-@media print{
-  .js [data-reveal]{opacity:1!important;transform:none!important}
-}
+.dg-sub{font-weight:800;font-size:clamp(17px,2vw,21px);margin:24px 0 4px}
+.dg-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.dg-links a{display:inline-block;padding:10px 16px;border:1px solid var(--rose);border-radius:2px;color:var(--rose);font-weight:800;text-decoration:none;font-size:14.5px}
+.dg-links a:hover{background:var(--rose);color:#FFFCFD}
 </style>
 </head>
 <body data-page-id="dongguk">
@@ -625,12 +597,12 @@ body.mt-lb-open { overflow: hidden; }
   <div class="nav__inner mt-nav__inner">
     <a class="brand mt-nav__brand" href="#top"><span class="brand__mark">2027 동국대 강의</span></a>
     <nav class="nav__links mt-nav__links" aria-label="동국대 강의 메뉴">
-      <a class="nav__link mt-nav__link" href="#about">수업 안내</a>
-      <a class="nav__link mt-nav__link" href="#flow">3회차 흐름</a>
+      <a class="nav__link mt-nav__link" href="#about">수업 한 줄</a>
+      <a class="nav__link mt-nav__link" href="#flow">3회차</a>
+      <a class="nav__link mt-nav__link" href="#skill">배우는 것</a>
       <a class="nav__link mt-nav__link" href="#materials">실습 자료</a>
-      <a class="nav__link mt-nav__link" href="#eval">평가·준비</a>
-      <a class="nav__link mt-nav__link" href="#instructor">강사 소개</a>
-      <a class="nav__link mt-nav__link" href="#faq">자주 묻는 질문</a>
+      <a class="nav__link mt-nav__link" href="#eval">준비·평가</a>
+      <a class="nav__link mt-nav__link" href="#instructor">강사</a>
       <a class="nav__link mt-nav__link mt-nav__cta" href="dongguk/index.html">실습 자료 열기</a>
     </nav>
   </div>
@@ -643,159 +615,107 @@ body.mt-lb-open { overflow: hidden; }
       <div class="mt-hero__inner">
         <div class="mt-hero__eyebrows">
           <span class="eyebrow">11 — 동국대 강의 · 2027</span>
-          <span class="eyebrow mt-hero__kicker">AI AGENT · SOCIAL WELFARE · NO-CODE</span>
+          <span class="eyebrow mt-hero__kicker">AI AGENT · SOCIAL WELFARE</span>
         </div>
-        <h1 class="mt-hero__title">기획서에서<br><em>끝내지 않습니다.</em></h1>
+        <h1 class="mt-hero__title">복지 프로그램 하나를,<br><em>3주 만에 끝까지.</em></h1>
         <p class="mt-hero__sub">2027학년도 동국대학교 사회복지학과 「AI 에이전트 활용 사회복지 실무」 · 3시간 × 3회 · 30명</p>
-        <p class="mt-hero__note">내 손으로 띄우고, 내 이름으로 남기는 사회복지 실무 — 무예산·설치 0 기본 트랙 위에서 AI와 대화하며 기획·제작·접수·기록을 9시간 안에 한 번 끝까지 해 봅니다. GitHub·Vercel은 원하는 사람만.</p>
+        <p class="mt-hero__note">1회차에 기획서를 쓰고, 2회차에 홍보물과 신청 페이지를 만들어 실제로 신청을 받고, 3회차에 결과보고서와 기록 페이지를 남깁니다. 기획서에서 끝내지 않습니다.</p>
       </div>
       <span class="mt-hero__seal" aria-hidden="true"><b>2027</b><span>동국대 강의</span></span>
     </div>
   </section>
 
-  <section class="mt-why" id="about">
+  <section class="mt-sec" id="about">
     <div class="wrap">
-      <span class="eyebrow">ABOUT THE CLASS</span>
-      <h2 class="mt-why__title">사회복지 현장은 사람을 잇는 일인데,<br>실무 시간의 절반은 행정입니다.</h2>
-      <p class="mt-why__lead">AI는 마음을 대신하는 도구가 아니라, 반복 행정을 덜어 현장에 집중하게 돕는 실무 도구입니다. 3회차 동안 조별로 하나의 복지 프로그램을 실제로 기획하고, 홍보·접수하고, 기록으로 남깁니다.</p>
-      <div class="mt-why__grid">
-        <div class="mt-why__card"><b>코딩 없이도 됩니다</b><p>자연어로 설명하고, AI가 만든 결과를 내가 확인·수정합니다. 코드를 외우는 수업이 아닙니다.</p></div>
-        <div class="mt-why__card"><b>설치 0 · 무예산</b><p>피클(Pickle)과 구글 도구만으로 완주합니다. GitHub·Vercel은 원하는 조만 심화로.</p></div>
-        <div class="mt-why__card"><b>결과물 너머 4겹</b><p>결과물 · 과정 · 판단·태도 · 지속·자산. 무엇을 만들었는지보다 <b>어떻게 만들었는지</b>를 봅니다.</p></div>
+      <span class="eyebrow">WHAT YOU LEAVE WITH</span>
+      <h2 class="mt-sec__title">3주 뒤 손에 남는 것</h2>
+      <p class="mt-sec__lead">보고서 한 장으로 끝나지 않습니다. 실제로 열리는 링크와 숫자로 남습니다.</p>
+      <div class="dg-days">
+        <div class="dg-day"><span class="yr">1회차</span><b>0원 프로포절 1쪽</b><p>공식 통계로 지역 문제를 찾고, 대상·활동·0원 예산까지 1쪽으로 씁니다.</p><span class="out">남는 것 · 프로포절 1쪽 + 1분 피칭 대본</span></div>
+        <div class="dg-day"><span class="yr">2회차</span><b>홍보물과 신청 페이지</b><p>포스터 1장, 신청 폼, 신청 페이지를 만들고 실제로 신청 1건을 받습니다.</p><span class="out">남는 것 · 홍보물 + 신청 폼 + 신청 페이지 링크</span></div>
+        <div class="dg-day"><span class="yr">3회차</span><b>결과보고서와 기록 페이지</b><p>신청·참여 숫자로 성과와 한계를 정리해 결과보고 1쪽과 아카이빙 링크를 남깁니다.</p><span class="out">남는 것 · 결과보고 1쪽 + 아카이빙 페이지 링크</span></div>
       </div>
-
-      <div class="mt-steps" style="margin-top:28px">
-        <div class="mt-step"><div class="mt-step__num">목표 01</div><b>근거 기반 기획</b><p>공식 통계로 지역을 읽고, 0원으로 프로포절을 씁니다.</p></div>
-        <div class="mt-step"><div class="mt-step__num">목표 02</div><b>제작과 공개</b><p>홍보물·신청 폼·신청 페이지를 만들어 링크로 띄웁니다.</p></div>
-        <div class="mt-step"><div class="mt-step__num">목표 03</div><b>기록과 포트폴리오</b><p>결과보고서와 개인 아카이빙 페이지로 남깁니다.</p></div>
-        <div class="mt-step"><div class="mt-step__num">목표 04</div><b>윤리·최종 검증</b><p>출처·개인정보·저작권·사실검증·최종 책임, 전 회차.</p></div>
-      </div>
-      <p class="mt-sec__note" style="margin-top:18px">한 줄 슬로건 — “기획서에서 끝내지 않습니다. 내 손으로 띄우고, 내 이름으로 남기는 사회복지 실무.”</p>
+      <p class="mt-sec__note" style="margin-top:20px">이 결과물들을 만드는 동안 — 한 가지를 배웁니다. 아래 ‘AI에게 일 시키는 5단계’입니다.</p>
     </div>
   </section>
 
-  <section class="mt-sec mt-journey" id="flow">
+  <section class="mt-sec" id="flow">
     <div class="wrap">
-      <span class="eyebrow">3 SESSIONS · 180 MIN EACH</span>
-      <h2 class="mt-sec__title">3회차 흐름 — 9시간이 이렇게 이어집니다.</h2>
-      <p class="mt-sec__lead">매 회차 3시간 공식: 여는 회고 10분 + 이론·데모 15~30분 + 실습 100~120분 + 정리 10분, 가운데 브레이크 10분.</p>
-      <ol class="dg-tl">
-        <li class="slot" data-reveal>
-          <div class="time">1회차<small>180분</small></div>
-          <div class="slot-body">
-            <span class="dg-tag">기획 · 0원 프로포절</span>
-            <h3 class="s-title">지역을 읽고, 0원으로 기획하다</h3>
-            <p class="s-body">오리 10 · <b>0막 30</b> · 이론 15 · 휴식 10 · <b>사례 시연 10</b> · <b>주제 확정 10</b> · 통계 30 · 프로포절 35 · 1분 피칭 15 · 정리 15<br><b>산출물</b> 0원 프로포절 1쪽 + 1분 피칭 대본 + 내 프롬프트 카드</p>
-          </div>
-        </li>
-        <li class="slot" data-reveal>
-          <div class="time">2회차<small>180분</small></div>
-          <div class="slot-body">
-            <span class="dg-tag">홍보 · 접수</span>
-            <h3 class="s-title">알리고, 받고, 배포하다</h3>
-            <p class="s-body">회고 10 · 데모 15 · <b>신청 폼 35</b> · 휴식 10 · 포스터 30 · 신청 페이지 35 · 페르소나 신청·수정 25 · 실행 결정 10 · 정리 10<br><b>산출물</b> 홍보물 1장 + 신청 폼(테스트 제출 1건) + 신청 페이지 링크</p>
-          </div>
-        </li>
-        <li class="slot" data-reveal>
-          <div class="time">3회차<small>180분</small></div>
-          <div class="slot-body">
-            <span class="dg-tag">기록 · 아카이빙</span>
-            <h3 class="s-title">남기는 힘, 기록이 사업이 된다</h3>
-            <p class="s-body">회고 10 · 이론 15 · 데이터 30 · 휴식 10 · 결과보고 35 · 아카이빙 35 · 3분 피칭(6조) 25 · <b>AI 윤리 토론 10</b> · 정리 10<br><b>산출물</b> 결과보고 1쪽(또는 슬라이드 3장) + 아카이빙 페이지 링크</p>
-          </div>
-        </li>
-      </ol>
-      <p class="mt-sec__note">6조(5~6명) 유지 + 조 안 2인 짝꿍 · 2회차는 <b>폼 먼저</b> — 잠정안이며 확정 전 조정합니다.</p>
+      <span class="eyebrow">WHAT HAPPENS IN CLASS</span>
+      <h2 class="mt-sec__title">3회차에 하는 일</h2>
+      <div class="dg-days">
+        <div class="dg-day"><span class="yr">1회차 · 기획</span><b>지역을 읽고, 0원으로 기획합니다</b><p>0막에서 AI에게 질문하는 법을 익히고, 공식 통계로 주제를 정해 프로포절을 씁니다. 조별 1분 피칭으로 서로 점검합니다.</p></div>
+        <div class="dg-day"><span class="yr">2회차 · 홍보·접수</span><b>알리고, 실제로 신청을 받습니다</b><p>신청 폼을 먼저 만들고, 포스터와 신청 페이지를 링크로 띄웁니다. 다른 조가 신청자가 되어 신청 1건을 넣어 봅니다.</p></div>
+        <div class="dg-day"><span class="yr">3회차 · 기록</span><b>숫자로 정리하고, 남깁니다</b><p>신청·참여·만족도를 정리해 결과보고 1쪽을 쓰고, 아카이빙 페이지에 링크를 모읍니다. 3분 피칭으로 마칩니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-sec section--cream" id="skill">
+    <div class="wrap">
+      <span class="eyebrow">THE ONE SKILL</span>
+      <h2 class="mt-sec__title">무엇을 배우나 — AI에게 일 시키는 5단계</h2>
+      <p class="mt-sec__lead">도구 이름을 외우는 수업이 아닙니다. 이 다섯 단계를 세 회차 내내 같은 방식으로 씁니다.</p>
+      <div class="dg-steps">
+        <div class="dg-step"><span class="no">STEP 01</span><b>조건</b><p>누구·상황·자료·원하는 것·형식을 적는다 (0막 4칸 틀)</p></div>
+        <div class="dg-step"><span class="no">STEP 02</span><b>근거</b><p>공식 통계에 출처와 기준일을 붙인다</p></div>
+        <div class="dg-step"><span class="no">STEP 03</span><b>빈칸</b><p>확인하지 못한 숫자는 비운다. 지어내지 않는다</p></div>
+        <div class="dg-step"><span class="no">STEP 04</span><b>허점</b><p>심사위원·독자 입장의 반론 3개를 쓰게 한다</p></div>
+        <div class="dg-step"><span class="no">STEP 05</span><b>규칙 고정</b><p>다음에도 쓰게 프롬프트·규칙으로 남긴다</p></div>
+      </div>
     </div>
   </section>
 
   <section class="mt-sec" id="materials">
     <div class="wrap">
       <span class="eyebrow">CLASS MATERIALS · HTML</span>
-      <h2 class="mt-sec__title">실습 자료 — 한 파일로 끝나는 HTML</h2>
-      <p class="mt-sec__lead">인쇄(A4)도 됩니다. 각 자료는 새 창에서 열리고, 복사 버튼과 스크롤 타임라인이 들어 있습니다.</p>
+      <h2 class="mt-sec__title">실습 자료 — 수업 순서대로 여섯 개</h2>
+      <p class="mt-sec__lead">모두 한 파일로 끝나는 HTML이고 인쇄(A4)도 됩니다.</p>
+      <table class="dg-table">
+        <tr><th style="width:17%">때</th><th style="width:40%">자료</th><th>무엇에 쓰나</th></tr>
+        <tr><td class="when">1회차 전</td><td><a href="dongguk/00_0막_첫대화시작법.html" target="_blank" rel="noopener">00 · 0막 — 첫 대화 시작법</a></td><td>AI에게 첫 메시지 보내는 법 (30분)</td></tr>
+        <tr><td class="when">1회차</td><td><a href="dongguk/01_프롬프트_4칸_카드.html" target="_blank" rel="noopener">01 · 프롬프트 4칸 카드</a></td><td>0막을 책상 위에 두는 A4 카드</td></tr>
+        <tr><td class="when">1회차</td><td><a href="dongguk/02_아이디어_6선.html" target="_blank" rel="noopener">02 · 0원 아이디어 6선</a></td><td>우리 조 주제 정하기</td></tr>
+        <tr><td class="when">1회차</td><td><a href="dongguk/03_예시_프로포절_1쪽.html" target="_blank" rel="noopener">03 · 예시 프로포절 1쪽</a></td><td>잘 쓴 프로포절의 구조 보기</td></tr>
+        <tr><td class="when">1회차 도입</td><td><a href="dongguk/04_4겹_평가_루브릭.html" target="_blank" rel="noopener">04 · 4겹 평가 루브릭</a></td><td>배점(100점)과 자기 점검표</td></tr>
+        <tr><td class="when">2회차 선택</td><td><a href="dongguk/05_확인메일_자동발송.html" target="_blank" rel="noopener">05 · 신청 확인 메일 자동 발송</a></td><td>신청자에게 접수 확인 메일 보내기</td></tr>
+      </table>
       <div class="dg-links">
-        <a class="dg-tile" href="dongguk/00_0막_첫대화시작법.html" target="_blank" rel="noopener"><b>00 · 0막 — 첫 대화 시작법</b><span>30분 5단계 · 4칸 틀 → 역질문 → 세 번에 주문 → 빈칸·출처 → 인수인계</span></a>
-        <a class="dg-tile" href="dongguk/01_프롬프트_4칸_카드.html" target="_blank" rel="noopener"><b>01 · 프롬프트 4칸 카드</b><span>A4 1장 · 첫 메시지 4칸 + 자주 쓰는 한 줄 5개 + 금지 3</span></a>
-        <a class="dg-tile" href="dongguk/02_아이디어_6선.html" target="_blank" rel="noopener"><b>02 · 0원 아이디어 6선</b><span>1회차 주제 확정용 · 6선 카드 + 고르는 4기준</span></a>
-        <a class="dg-tile" href="dongguk/03_예시_프로포절_1쪽.html" target="_blank" rel="noopener"><b>03 · 예시 프로포절 1쪽</b><span>대치 사례 「동네에서 다시 잇는 봄」 구조 예시</span></a>
-        <a class="dg-tile" href="dongguk/04_4겹_평가_루브릭.html" target="_blank" rel="noopener"><b>04 · 4겹 평가 루브릭</b><span>A4 1장 · 결과물 30 / 과정 30 / 판단·태도 25 / 지속·자산 15</span></a>
-        <a class="dg-tile" href="dongguk/05_확인메일_자동발송.html" target="_blank" rel="noopener"><b>05 · 신청 확인 메일 자동 발송</b><span>2회차 보충 10분 또는 숙제 · GAS MailApp 4단계</span></a>
-        <a class="dg-tile hub" href="dongguk/index.html" target="_blank" rel="noopener" style="grid-column:1/-1"><b>실습 자료 모음(허브) 열기 →</b><span>자료 목록 · 잠정 칸표 · 새로 만든 것 한눈에 보기</span></a>
+        <a href="dongguk/index.html" target="_blank" rel="noopener">실습 자료 모음(허브) 열기 →</a>
       </div>
     </div>
   </section>
 
   <section class="mt-sec" id="eval">
     <div class="wrap">
-      <span class="eyebrow">RUBRIC &amp; PREP</span>
-      <h2 class="mt-sec__title">평가와 준비 — 수업 전에 딱 세 가지</h2>
-      <h3 class="dg-sub">수업 전 (사전 과제, 약 30분)</h3>
+      <span class="eyebrow">PREP &amp; RUBRIC</span>
+      <h2 class="mt-sec__title">준비와 평가 — 세 줄</h2>
+      <h3 class="dg-sub">수업 전</h3>
       <ul class="dg-list">
-        <li><b>릴레이 초대</b> — 피클 30명 릴레이 초대 가입으로 초기화 티켓 확보 (수업 전 공지로 안내)</li>
-        <li><b>조 편성</b> — 6조(5~6명), 조장 6명·조 안 2인 짝꿍</li>
-        <li><b>준비물</b> — 노트북·충전기·크롬(2인 1대 이상) · 구글 계정 로그인 · 강의실 와이파이 30명 동시 접속 테스트</li>
-        <li><b>금지 약속</b> — 실제 어르신 이름·연락처·주민등록번호는 쓰지 않습니다. 가상 신청자 명단만 배포</li>
+        <li><b>피클 릴레이 초대 가입</b> — 30명 가입으로 초기화 티켓 확보 (수업 전 공지로 안내)</li>
+        <li><b>준비물</b> — 6조(5~6명)·조 안 2인 짝꿍 · 노트북·크롬·구글 계정 로그인</li>
+        <li><b>금지</b> — 실제 어르신 이름·연락처·주민등록번호는 쓰지 않습니다. 가상 신청자 명단만</li>
       </ul>
-      <h3 class="dg-sub">4겹 평가 (100점, 절대평가)</h3>
+      <h3 class="dg-sub">평가 — 4겹 100점 (절대평가)</h3>
       <table class="dg-table">
-        <tr><th style="width:22%">4겹</th><th style="width:12%">배점</th><th>보는 것</th></tr>
-        <tr><td><b>결과물</b></td><td>30</td><td>0원 프로포절 · 홍보물 · 신청 폼/페이지 · 결과보고 · 아카이빙이 실제로 열리고 필수 칸·출처가 있는가</td></tr>
-        <tr><td><b>과정</b></td><td>30</td><td>5단계(조건→근거→빈칸→허점→규칙 고정)를 말로 설명 · 프롬프트와 수정 흔적</td></tr>
-        <tr><td><b>판단·태도</b></td><td>25</td><td>출처·기준일 확인 · 실제 이름·연락처·주민번호 0건 · 지어낸 수치 걸러내기 · 최종 책임</td></tr>
-        <tr><td><b>지속·자산</b></td><td>15</td><td>내 프롬프트 카드·규칙·템플릿을 다음에 다시 쓸 수 있게 정리</td></tr>
-        <tr><td><b>합계</b></td><td><b>100</b></td><td>최종 제출: 회차별 링크 3개 + 자기 점검표</td></tr>
+        <tr><th>결과물</th><th>과정</th><th>판단·태도</th><th>지속·자산</th></tr>
+        <tr><td>30점 · 실제로 열리는 산출물</td><td>30점 · 5단계를 말로 설명</td><td>25점 · 출처·개인정보·책임</td><td>15점 · 다시 쓸 프롬프트·규칙</td></tr>
       </table>
-      <p class="mt-sec__note" style="margin-top:14px">자세한 기준과 자기 점검 5문항은 <a href="dongguk/04_4겹_평가_루브릭.html" target="_blank" rel="noopener">4겹 평가 루브릭</a>에 있습니다.</p>
+      <p class="mt-sec__note" style="margin-top:14px">세부 기준과 자기 점검 5문항은 <a href="dongguk/04_4겹_평가_루브릭.html" target="_blank" rel="noopener" style="color:var(--rose);font-weight:700">4겹 평가 루브릭</a>에 있습니다.</p>
     </div>
   </section>
 
   <section class="mt-sec mt-instructor" id="instructor">
     <div class="wrap">
       <span class="eyebrow">INSTRUCTOR</span>
-      <h2 class="mt-sec__title">강사 소개</h2>
+      <h2 class="mt-sec__title">강사</h2>
       <div class="mt-instructor-box">
         <div class="mt-instructor__avatar" aria-hidden="true">선주</div>
         <div class="mt-instructor__body">
           <h3>선주</h3>
-          <p>강남구립대치노인복지관 관장. 현장의 문제를 발견하고, AI와 디지털 도구로 직접 해결 방법을 만들어가는 실천형 강사입니다. 2026년 기관의 디지털전환과 통합운영시스템 「달무리」를 이끌었습니다.</p>
-          <a class="btn btn--ghost" href="index.html">강사 소개와 활동 보기</a>
+          <p>강남구립대치노인복지관 관장. 현장의 문제를 AI와 디지털 도구로 직접 해결해 온 실천형 강사입니다.</p>
+          <a class="btn btn--ghost" href="index.html">활동 보기</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="mt-sec mt-faq-sec" id="faq">
-    <div class="wrap">
-      <span class="eyebrow">Q &amp; A</span>
-      <h2 class="mt-sec__title">자주 묻는 질문</h2>
-      <p class="mt-sec__lead">수업 전에 궁금한 점을 확인해 보세요.</p>
-      <div class="mt-faq">
-        <details><summary>코딩을 전혀 몰라도 되나요?</summary><p>네. 코드를 외워서 쓰는 수업이 아닙니다. 만들고 싶은 것을 자연어로 설명하고, AI가 만든 결과를 내 눈으로 확인·수정합니다.</p></details>
-        <details><summary>무엇으로 실습하나요?</summary><p>기본은 피클(Pickle)과 구글 계정(문서·시트·폼)입니다. 설치는 없습니다. GitHub·Vercel은 원하는 사람만 하는 보너스 트랙입니다.</p></details>
-        <details><summary>노트북과 계정이 필요한가요?</summary><p>노트북·충전기·크롬을 준비해 주세요(2인 1대 이상 권장). 구글 계정 로그인을 미리 확인하고, 사전 과제로 피클 릴레이 초대 가입을 마쳐야 초기화 티켓을 받습니다.</p></details>
-        <details><summary>AI 사용량이 모자라면 어떡하나요?</summary><p>사전 과제로 30명 릴레이 초대 가입 → 전체 초기화 티켓을 확보합니다. 수업 당일 오전에 내 사용량(%)을 확인하고, 40% 이상 쓴 사람은 조장이 미리 파악합니다.</p></details>
-        <details><summary>실제 어르신 정보를 써도 되나요?</summary><p>절대 안 됩니다. 실제 어르신의 이름·연락처·주민등록번호는 쓰지 않고, 가상 신청자 명단으로 실습합니다. 개인정보·저작권·사실검증·최종 책임의 4원칙을 매 회차 확인합니다.</p></details>
-        <details><summary>최종 결과물은 무엇인가요?</summary><p>0원 프로포절 1쪽, 홍보물 1장, 신청 폼과 신청 페이지, 결과보고서 1쪽, 아카이빙 페이지까지 — 링크로 제출합니다.</p></details>
-        <details><summary>수업이 끝나도 혼자 할 수 있을까요?</summary><p>그래서 4겹 중 ‘지속·자산’을 봅니다. 내 프롬프트 카드·규칙·템플릿을 남겨 다음에 다시 쓸 수 있게 정리합니다.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="mt-apply" id="start">
-    <div class="wrap">
-      <div class="mt-apply__head">
-        <span class="eyebrow">START · FIRST CONVERSATION</span>
-        <h2 class="h2">이제, 첫 대화를<br>시작해 보세요.</h2>
-        <p class="lead">AI를 배우는 데서 그치지 않고, 내 손으로 기획·제작·기록을 끝내는 첫걸음.</p>
-      </div>
-      <div class="mt-apply__card">
-        <div class="mt-apply__card-main">
-          <span class="mt-case-tag">실습 자료 · 한 파일 HTML</span>
-          <h3 class="mt-apply__card-title">0막부터 4겹 루브릭까지, 실습 자료 모음</h3>
-          <p class="mt-apply__card-desc">스크롤 타임라인과 복사 버튼이 들어 있는 HTML 자료입니다.<br>인쇄(A4)도 됩니다. 새 창에서 열립니다.</p>
-        </div>
-        <a class="btn mt-apply__btn" href="dongguk/index.html" target="_blank" rel="noopener">실습 자료 모음 열기 →</a>
       </div>
     </div>
   </section>
