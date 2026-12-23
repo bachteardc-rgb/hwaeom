@@ -27,11 +27,11 @@
   var UNLOCK_PREFIX = 'hwaeom_ctrl_unlocked_';
   var RELOAD_GUARD_KEY = 'hwaeom_ctrl_reload_guard';
   var DEFAULT_MASTER_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
-  var LOCK_KEYS = ['temple', 'index', 'media', 'journey', 'dalmuri', 'apps', 'guestbook', 'slides', 'manual', 'monk', 'general'];
+  var LOCK_KEYS = ['temple', 'index', 'media', 'journey', 'dalmuri', 'apps', 'guestbook', 'slides', 'manual', 'monk', 'general', 'dongguk'];
   var DEFAULT_LOCKS = {
     temple: false, index: false, media: false, journey: false, dalmuri: false,
     apps: true, guestbook: false,
-    slides: true, manual: true, monk: true, general: true
+    slides: true, manual: true, monk: true, general: true, dongguk: true
   };
   var PAGES = {
     temple: { num: '01', label: '조용한 산사', file: 'temple.html', group: 'menu' },
@@ -47,6 +47,7 @@
     manual: { num: '자료', label: '실습 매뉴얼 (바이브코딩 매뉴얼)', file: 'gas-manual.html', group: 'resource' },
     monk: { num: '자료', label: '승려연수 바이브코딩 수업자료', file: 'vibecoding-monk.html', group: 'resource' },
     general: { num: '자료', label: '범용 왕초보 바이브코딩 수업자료', file: 'vibecoding-general.html', group: 'resource' },
+    dongguk: { num: '11', label: '동국대 강의', file: 'dongguk.html', group: 'resource' },
     'class-kit': { num: '도구', label: '수업 도구', file: 'class-kit.html', group: 'always' }
   };
   var REVOKED_MSG = '이 수업 QR은 관리자가 삭제(폐기)했습니다.';
