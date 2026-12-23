@@ -355,6 +355,10 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
 .vd-toc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 960px) { .vd-toc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .vd-toc-grid { grid-template-columns: 1fr; } }
+/* 상단 좌측 링크 묶음 + 새 슬라이드 탭 링크 */
+.vd-backlinks { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.vd-back.vd-tablink { color: var(--rose-deep); border: 1px solid rgba(143, 74, 84, 0.38); border-radius: 999px; padding: 2px 12px; background: var(--cream); }
+.vd-back.vd-tablink:hover { color: var(--rose-deep); border-color: var(--rose); background: #fdf4f6; }
 </style>
 <link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
@@ -388,7 +392,10 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
       <div class="vd-progress" aria-hidden="true"><span class="vd-progress__bar" id="vdProgressBar"></span></div>
 
       <div class="vd-topbar">
-        <a class="vd-back" href="apps.html">← 앱과 도구</a>
+        <span class="vd-backlinks">
+          <a class="vd-back" href="apps.html">← 앱과 도구</a>
+          <a class="vd-back vd-tablink" href="dongguk-partner-slides.html">파트너 대화 레시피 →</a>
+        </span>
         <span class="vd-hint"><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>F</kbd> 전체화면 · <kbd>Home</kbd> 처음 · <kbd>End</kbd> 끝</span>
       </div>
 
