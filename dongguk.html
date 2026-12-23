@@ -562,6 +562,35 @@ body.mt-lb-open { overflow: hidden; }
 }
 </style>
 <style>
+/* 실습 자료 탭 패널 */
+.dg-5{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.dg-5 li{display:grid;grid-template-columns:30px 1fr;column-gap:8px;border-top:1px solid rgba(31,26,27,.09);padding-top:10px}
+.dg-5 .n{font-weight:900;color:var(--rose);font-size:15px;line-height:1.5}
+.dg-5 b{display:block;font-size:16.5px;line-height:1.45}
+.dg-5 p{margin:2px 0 0;font-size:14px;line-height:1.65;color:#5E5457}
+.dg-quotebox{margin-top:8px;background:#FBEFF1;border-left:4px solid var(--rose);padding:10px 12px;font-size:13.5px;line-height:1.7;white-space:pre-line}
+.dg-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media (max-width:640px){.dg-quad{grid-template-columns:1fr}}
+.dg-q{border:1.5px solid var(--rose);background:#FFFCFD;padding:12px 14px}
+.dg-q b{display:block;font-size:15.5px;line-height:1.4}
+.dg-q span{display:block;margin-top:2px;font-size:13px;color:#7C6F72;line-height:1.55}
+.dg-ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media (max-width:640px){.dg-ideas{grid-template-columns:1fr}}
+.dg-idea{border-top:3px solid var(--rose);background:#FFFCFD;padding:10px 12px}
+.dg-idea b{display:block;font-size:15.5px}
+.dg-idea span{display:block;margin-top:2px;font-size:13px;color:#5E5457;line-height:1.55}
+.dg-mini{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;background:#FFFCFD}
+.dg-mini th,.dg-mini td{border:1px solid rgba(31,26,27,.12);padding:8px 10px;vertical-align:top;text-align:left;line-height:1.6}
+.dg-mini th{width:20%;background:#F6EAEC;font-weight:800;color:#3a2a2d}
+.dg-panel-foot{margin:16px 0 0;font-size:13.5px;color:#7C6F72}
+.dg-panel-foot a{color:var(--rose);font-weight:800}
+.dg-note-line{margin:10px 0 0;font-size:13.5px;font-weight:700;color:#3a2a2d}
+@media (max-width:700px){
+  .mt-nav .nav__inner{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px}
+  .mt-nav__links{flex-wrap:wrap;gap:8px 12px;justify-content:flex-start}
+  .mt-nav__link{font-size:13px}
+}
+
 /* ===== 동국대 강의 — 단순화 판 ===== */
 .dg-lead{max-width:760px;margin:0 auto;text-align:left}
 .dg-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
@@ -590,6 +619,13 @@ body.mt-lb-open { overflow: hidden; }
 .dg-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .dg-links a{display:inline-block;padding:10px 16px;border:1px solid var(--rose);border-radius:2px;color:var(--rose);font-weight:800;text-decoration:none;font-size:14.5px}
 .dg-links a:hover{background:var(--rose);color:#FFFCFD}
+
+.dg-deck{margin-top:14px;outline:none}
+.dg-deck__img{display:block;width:100%;height:auto;border:1px solid rgba(31,26,27,.12);background:#fff}
+.dg-deck__bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.dg-deck__btn{border:1px solid var(--rose);background:#FFFCFD;color:var(--rose);font-weight:800;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:13.5px}
+.dg-deck__btn:hover{background:var(--rose);color:#FFFCFD}
+.dg-deck__num{font-size:13px;color:#7C6F72;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body data-page-id="dongguk">
@@ -667,24 +703,212 @@ body.mt-lb-open { overflow: hidden; }
     </div>
   </section>
 
-  <section class="mt-sec" id="materials">
+  <section class="section section--cream mt-showcase" id="materials">
     <div class="wrap">
-      <span class="eyebrow">CLASS MATERIALS · HTML</span>
-      <h2 class="mt-sec__title">실습 자료 — 수업 순서대로 여섯 개</h2>
-      <p class="mt-sec__lead">모두 한 파일로 끝나는 HTML이고 인쇄(A4)도 됩니다.</p>
-      <table class="dg-table">
-        <tr><th style="width:17%">때</th><th style="width:40%">자료</th><th>무엇에 쓰나</th></tr>
-        <tr><td class="when">1회차 전</td><td><a href="dongguk/00_0막_첫대화시작법.html" target="_blank" rel="noopener">00 · 0막 — 첫 대화 시작법</a></td><td>AI에게 첫 메시지 보내는 법 (30분)</td></tr>
-        <tr><td class="when">1회차</td><td><a href="dongguk/01_프롬프트_4칸_카드.html" target="_blank" rel="noopener">01 · 프롬프트 4칸 카드</a></td><td>0막을 책상 위에 두는 A4 카드</td></tr>
-        <tr><td class="when">1회차</td><td><a href="dongguk/02_아이디어_6선.html" target="_blank" rel="noopener">02 · 0원 아이디어 6선</a></td><td>우리 조 주제 정하기</td></tr>
-        <tr><td class="when">1회차</td><td><a href="dongguk/03_예시_프로포절_1쪽.html" target="_blank" rel="noopener">03 · 예시 프로포절 1쪽</a></td><td>잘 쓴 프로포절의 구조 보기</td></tr>
-        <tr><td class="when">1회차 도입</td><td><a href="dongguk/04_4겹_평가_루브릭.html" target="_blank" rel="noopener">04 · 4겹 평가 루브릭</a></td><td>배점(100점)과 자기 점검표</td></tr>
-        <tr><td class="when">2회차 선택</td><td><a href="dongguk/05_확인메일_자동발송.html" target="_blank" rel="noopener">05 · 신청 확인 메일 자동 발송</a></td><td>신청자에게 접수 확인 메일 보내기</td></tr>
-      </table>
-      <div class="dg-links">
-        <a href="dongguk/index.html" target="_blank" rel="noopener">실습 자료 모음(허브) 열기 →</a>
+      <div class="section-head">
+        <div class="section-head__title">
+          <span class="eyebrow">CLASS MATERIALS · 6</span>
+          <h2 class="h2">실습 자료 <em>여섯 개</em></h2>
+          <p class="lead">자료 이름을 누르면 내용이 펼쳐집니다. 각 자료는 이 페이지의 디자인으로 다시 담았고, 인쇄용 A4 페이지도 있습니다.</p>
+        </div>
+        <div class="section-head__aside"><span class="mark mark--quiet">00 — 05</span></div>
       </div>
-    </div>
+
+      <div class="mt-tabs" role="tablist" aria-label="실습 자료 고르기">
+        <button type="button" class="mt-tab" role="tab" id="tab-m00" aria-selected="true" aria-controls="panel-m00" data-app="m00"><span class="mt-tab__num">00</span>0막 · 첫 대화</button>
+        <button type="button" class="mt-tab" role="tab" id="tab-m01" aria-selected="false" aria-controls="panel-m01" data-app="m01" tabindex="-1"><span class="mt-tab__num">01</span>프롬프트 4칸 카드</button>
+        <button type="button" class="mt-tab" role="tab" id="tab-m02" aria-selected="false" aria-controls="panel-m02" data-app="m02" tabindex="-1"><span class="mt-tab__num">02</span>0원 아이디어 6선</button>
+        <button type="button" class="mt-tab" role="tab" id="tab-m03" aria-selected="false" aria-controls="panel-m03" data-app="m03" tabindex="-1"><span class="mt-tab__num">03</span>예시 프로포절</button>
+        <button type="button" class="mt-tab" role="tab" id="tab-m04" aria-selected="false" aria-controls="panel-m04" data-app="m04" tabindex="-1"><span class="mt-tab__num">04</span>4겹 평가 루브릭</button>
+        <button type="button" class="mt-tab" role="tab" id="tab-m05" aria-selected="false" aria-controls="panel-m05" data-app="m05" tabindex="-1"><span class="mt-tab__num">05</span>확인 메일</button>
+        <button type="button" class="mt-tab" role="tab" id="tab-m06" aria-selected="false" aria-controls="panel-m06" data-app="m06" tabindex="-1"><span class="mt-tab__num">1회차</span>수업 슬라이드</button>
+        <button type="button" class="mt-tab" role="tab" id="tab-m07" aria-selected="false" aria-controls="panel-m07" data-app="m07" tabindex="-1"><span class="mt-tab__num">2회차</span>수업 슬라이드</button>
+        <button type="button" class="mt-tab" role="tab" id="tab-m08" aria-selected="false" aria-controls="panel-m08" data-app="m08" tabindex="-1"><span class="mt-tab__num">3회차</span>수업 슬라이드</button>
+      </div>
+
+      <!-- 00 0막 -->
+      <article class="mt-panel" id="panel-m00" role="tabpanel" aria-labelledby="tab-m00" data-app="m00" tabindex="0">
+        <div class="mt-panel__head">
+          <div class="mt-panel__main">
+            <span class="mt-case-tag">1회차 전 · 30분</span>
+            <h3 class="mt-panel__title">0막 — 첫 대화 시작법</h3>
+            <p class="mt-panel__desc">AI에게 일을 시키는 첫 문장을 만드는 30분. 특별한 프롬프트보다 <b>틀</b>이 이깁니다. 오늘의 모든 실습이 여기서 시작합니다.</p>
+            <ul class="mt-features">
+              <li><b>4칸 틀</b> — 나는 누구·상황 / 어떤 자료를 준다 / 원하는 결과물 / 조건과 형식</li>
+              <li><b>역질문</b> — 조건이 부족하면 먼저 3가지만 묻게 합니다</li>
+              <li><b>세 번에 주문</b> — 큰 그림 → 고르기 → 하나씩</li>
+            </ul>
+          </div>
+          <span class="mt-badge">0막 · 30분</span>
+        </div>
+        <ol class="dg-5">
+          <li><span class="n">01</span><div><b>한 줄 4칸 틀</b><p>첫 메시지는 네 칸을 채우면 됩니다.</p><div class="dg-quotebox">나는 [대치4동 70세 이상 1인가구를 돕는 복지과 조원이야].
+자료는 [첨부한 공식 통계 표]야.
+원하는 것은 [우리 조 사업의 필요성 6줄].
+조건은 [출처와 기준일을 괄호로 붙이고, 확인 못 한 숫자는 빈칸으로].</div></div></li>
+          <li><span class="n">02</span><div><b>조건이 부족하면 먼저 3가지 질문</b><p>“조건이 부족하면 지금 만들지 말고, 먼저 3가지만 물어봐 줘.” — 답을 주는 AI보다 질문하는 AI가 결과가 좋습니다.</p></div></li>
+          <li><span class="n">03</span><div><b>세 번에 나눠 주문</b><p>① 아이디어 5개 → ② 하나 고르기 → ③ 고른 것만 6칸으로. 한 번에 완성하지 않습니다.</p></div></li>
+          <li><span class="n">04</span><div><b>모르는 숫자는 빈칸, 출처 아는 것만</b><p>“출처를 확인하지 못한 숫자는 빈칸으로 두고, 아는 것만 써 줘. 지어내지 마.”</p></div></li>
+          <li><span class="n">05</span><div><b>길어지면 요약 → 새 창으로</b><p>정한 것·남은 일·다음 한 줄을 뽑아 새 대화에 붙입니다. 그게 인수인계입니다.</p></div></li>
+        </ol>
+        <p class="dg-panel-foot"><a href="dongguk/00_0막_첫대화시작법.html" target="_blank" rel="noopener">인쇄용 페이지 열기 →</a></p>
+      </article>
+
+      <!-- 01 4칸 카드 -->
+      <article class="mt-panel" id="panel-m01" role="tabpanel" aria-labelledby="tab-m01" data-app="m01" tabindex="0" hidden>
+        <div class="mt-panel__head">
+          <div class="mt-panel__main">
+            <span class="mt-case-tag">1회차 · A4 1장</span>
+            <h3 class="mt-panel__title">프롬프트 4칸 카드</h3>
+            <p class="mt-panel__desc">첫 대화용 틀 네 칸과 실습 중 자주 쓰는 한 줄. 대괄호 [ ] 안만 우리 조 내용으로 바꿉니다.</p>
+          </div>
+          <span class="mt-badge">A4 1장</span>
+        </div>
+        <div class="dg-quad">
+          <div class="dg-q"><b>1. 나는 누구·상황</b><span>예: 나는 대치4동 70세 이상 1인가구를 돕는 복지과 조원이야.</span></div>
+          <div class="dg-q"><b>2. 어떤 자료를 준다</b><span>예: 자료는 첨부한 공식 통계 표야. (출처·기준일 포함)</span></div>
+          <div class="dg-q"><b>3. 원하는 결과물</b><span>예: 우리 조 사업의 필요성 6줄.</span></div>
+          <div class="dg-q"><b>4. 조건과 형식</b><span>예: 출처와 기준일을 괄호로 붙이고, 확인 못 한 숫자는 빈칸으로.</span></div>
+        </div>
+        <p class="dg-note-line">자주 쓰는 한 줄 — ① 조건 부족하면 3가지 질문 ② 모르는 숫자는 빈칸 ③ 허점 3개 ④ 출처·기준일 괄호 ⑤ 정한 것·남은 일·다음 한 줄</p>
+        <p class="dg-panel-foot"><a href="dongguk/01_프롬프트_4칸_카드.html" target="_blank" rel="noopener">인쇄용 A4 페이지 열기 →</a></p>
+      </article>
+
+      <!-- 02 아이디어 6선 -->
+      <article class="mt-panel" id="panel-m02" role="tabpanel" aria-labelledby="tab-m02" data-app="m02" tabindex="0" hidden>
+        <div class="mt-panel__head">
+          <div class="mt-panel__main">
+            <span class="mt-case-tag">1회차 · 주제 확정 10분</span>
+            <h3 class="mt-panel__title">0원 아이디어 6선</h3>
+            <p class="mt-panel__desc">예산 0원으로 실제 실행이 가능한 6가지. 중요한 것은 아이디어가 아니라 <b>‘0원이 되는 구조’</b>입니다.</p>
+          </div>
+          <span class="mt-badge">6선</span>
+        </div>
+        <div class="dg-ideas">
+          <div class="dg-idea"><b>① 손끝 선생님</b><span>어르신 10명 + 대학생 10명 · 1:1 스마트폰 교실 8회</span></div>
+          <div class="dg-idea"><b>② 저녁 산책반</b><span>1인가구 주민 8~12명 · 주 1회 40분 산책 + 20분 차</span></div>
+          <div class="dg-idea"><b>③ 3시의 찻잔</b><span>경로당 어르신 8~15명 · 주 1회 방문, 차와 대화</span></div>
+          <div class="dg-idea"><b>④ 줍깅 데이</b><span>청년·주민 15~20명 · 월 1회 90분 플로깅</span></div>
+          <div class="dg-idea"><b>⑤ 한 장의 안부</b><span>독거어르신 8명 + 학생 8명 · 4주간 편지 2통 + 전화 2회</span></div>
+          <div class="dg-idea"><b>⑥ 복지 카드</b><span>지역 주민 전체 · 주 1회 카드뉴스 5장</span></div>
+        </div>
+        <p class="dg-note-line">고르는 4기준 — 0원 조달 · 2주 내 접수 · 안전·동의 · 숫자로 남는가</p>
+        <p class="dg-panel-foot"><a href="dongguk/02_아이디어_6선.html" target="_blank" rel="noopener">인쇄용 페이지 열기 →</a></p>
+      </article>
+
+      <!-- 03 예시 프로포절 -->
+      <article class="mt-panel" id="panel-m03" role="tabpanel" aria-labelledby="tab-m03" data-app="m03" tabindex="0" hidden>
+        <div class="mt-panel__head">
+          <div class="mt-panel__main">
+            <span class="mt-case-tag">1회차 · 사례</span>
+            <h3 class="mt-panel__title">예시 프로포절 — 「동네에서 다시 잇는 봄」</h3>
+            <p class="mt-panel__desc">강사가 실제 신청한 사업의 1쪽 구조. 신청액 800만 원짜리 실제 사례라, 우리 조 실습에서는 예산을 <b>0원 버전</b>으로 바꿔 씁니다.</p>
+          </div>
+          <span class="mt-badge">1쪽 예시</span>
+        </div>
+        <table class="dg-mini">
+          <tr><th>사업명</th><td>동네에서 다시 잇는 봄 — 노인 1인가구와 일반가구가 문화예술로 만나는 9개월 · 20명</td></tr>
+          <tr><th>필요성</th><td>강남구 65세 이상 18.0%(5년 전 14.6%) · 독거노인 가구 6.9% · 대치4동 70세 이상 1인가구 384세대 · 수급자 7.88% · 독거노인 중 수급권자 25.9% <span style="color:#7C6F72">(2026.12 확인 · 제출 전 원자료 재확인)</span></td></tr>
+          <tr><th>목표</th><td>20명 중 15명 이상 6회 이상 참여 · 교류 만족도 · 9개월 뒤 스스로 모임 1회</td></tr>
+          <tr><th>활동 3단계</th><td>만나기(짝꿍) → 함께하기(문화예술 교류) → 남기기(결과 나눔·기록)</td></tr>
+          <tr><th>예산</th><td>이 예시는 800만 원 → 0원 버전은 “누가 무엇을 무상으로 주는가”로 적습니다</td></tr>
+          <tr><th>평가·홍보</th><td>신청·참여·수료 수, 만족도(응답 수 병기) · 복지관 게시판·지역 카페·QR</td></tr>
+        </table>
+        <p class="dg-panel-foot"><a href="dongguk/03_예시_프로포절_1쪽.html" target="_blank" rel="noopener">인쇄용 1쪽 페이지 열기 →</a></p>
+      </article>
+
+      <!-- 04 루브릭 -->
+      <article class="mt-panel" id="panel-m04" role="tabpanel" aria-labelledby="tab-m04" data-app="m04" tabindex="0" hidden>
+        <div class="mt-panel__head">
+          <div class="mt-panel__main">
+            <span class="mt-case-tag">1회차 도입 · 100점</span>
+            <h3 class="mt-panel__title">4겹 평가 루브릭</h3>
+            <p class="mt-panel__desc">결과물만 보지 않습니다. <b>결과물 · 과정 · 판단·태도 · 지속·자산</b> 네 겹으로 100점, 절대평가입니다.</p>
+          </div>
+          <span class="mt-badge">A4 1장</span>
+        </div>
+        <table class="dg-mini">
+          <tr><th>① 결과물 · 30</th><td>프로포절·홍보물·신청 폼/페이지·결과보고·아카이빙이 실제로 열리고 필수 칸·출처가 있는가</td></tr>
+          <tr><th>② 과정 · 30</th><td>5단계(조건→근거→빈칸→허점→규칙 고정)를 말로 설명 · 프롬프트와 수정 흔적</td></tr>
+          <tr><th>③ 판단·태도 · 25</th><td>출처·기준일 확인 · 실제 이름·연락처·주민번호 0건 · 지어낸 수치 걸러내기 · 최종 책임</td></tr>
+          <tr><th>④ 지속·자산 · 15</th><td>프롬프트 카드·규칙·템플릿을 다음에 다시 쓸 수 있게 정리</td></tr>
+        </table>
+        <p class="dg-panel-foot"><a href="dongguk/04_4겹_평가_루브릭.html" target="_blank" rel="noopener">인쇄용 A4 페이지 열기 →</a></p>
+      </article>
+
+      <!-- 05 확인 메일 -->
+      <article class="mt-panel" id="panel-m05" role="tabpanel" aria-labelledby="tab-m05" data-app="m05" tabindex="0" hidden>
+        <div class="mt-panel__head">
+          <div class="mt-panel__main">
+            <span class="mt-case-tag">2회차 선택 · GAS MailApp</span>
+            <h3 class="mt-panel__title">신청 확인 메일 자동 발송</h3>
+            <p class="mt-panel__desc">신청을 마친 사람에게 제목·이름·접수번호가 담긴 확인 메일을 자동으로. 새 도구 없이 구글 Apps Script의 MailApp만으로 됩니다.</p>
+          </div>
+          <span class="mt-badge">10분 · 선택</span>
+        </div>
+        <ol class="dg-5">
+          <li><span class="n">01</span><div><b>Code.gs에 sendConfirm(d) 붙여넣기</b><p>이메일이 비면 보내지 않고, 실패해도 신청 저장은 그대로.</p></div></li>
+          <li><span class="n">02</span><div><b>저장 직후 호출</b><p>“신청이 저장되면 신청자 이메일로 접수 확인 메일을 자동으로 보내 줘.”</p></div></li>
+          <li><span class="n">03</span><div><b>새 버전으로 다시 배포</b><p>[배포] → [배포 관리] → 수정 → [새 버전].</p></div></li>
+          <li><span class="n">04</span><div><b>내 이메일로 신청 1번</b><p>받은편지함에서 제목·접수번호 확인, 안 오면 스팸함도.</p></div></li>
+        </ol>
+        <p class="dg-panel-foot"><a href="dongguk/05_확인메일_자동발송.html" target="_blank" rel="noopener">프롬프트·코드가 있는 페이지 열기 →</a></p>
+      </article>
+
+      <article class="mt-panel" id="panel-m06" role="tabpanel" aria-labelledby="tab-m06" data-app="m06" tabindex="0" hidden>
+        <div class="mt-panel__head">
+          <div class="mt-panel__main">
+            <span class="mt-case-tag">1회차 · 수업 슬라이드</span>
+            <h3 class="mt-panel__title">1회차 슬라이드 — 지역을 읽고, 0원으로 기획하다</h3>
+            <p class="mt-panel__desc">수업 중 화면에 띄우는 1회차 슬라이드 16장입니다. ← → 버튼으로 넘깁니다.</p>
+          </div>
+          <span class="mt-badge">16장</span>
+        </div>
+        <div class="dg-deck" data-deck="r1" data-count="16" data-base="dongguk/slides/r1/" tabindex="0">
+          <img class="dg-deck__img" src="dongguk/slides/r1/01.jpg" alt="1회차 슬라이드 — 지역을 읽고, 0원으로 기획하다 — 1장" loading="lazy">
+          <div class="dg-deck__bar">
+            <button type="button" class="dg-deck__btn" data-dir="-1" aria-label="이전 슬라이드">← 이전</button>
+            <span class="dg-deck__num">1 / 16</span>
+            <button type="button" class="dg-deck__btn" data-dir="1" aria-label="다음 슬라이드">다음 →</button>
+          </div>
+        </div>
+      </article>
+      <article class="mt-panel" id="panel-m07" role="tabpanel" aria-labelledby="tab-m07" data-app="m07" tabindex="0" hidden>
+        <div class="mt-panel__head">
+          <div class="mt-panel__main">
+            <span class="mt-case-tag">2회차 · 수업 슬라이드</span>
+            <h3 class="mt-panel__title">2회차 슬라이드 — 알리고, 받고, 배포하다</h3>
+            <p class="mt-panel__desc">수업 중 화면에 띄우는 2회차 슬라이드 16장입니다. ← → 버튼으로 넘깁니다.</p>
+          </div>
+          <span class="mt-badge">16장</span>
+        </div>
+        <div class="dg-deck" data-deck="r2" data-count="16" data-base="dongguk/slides/r2/" tabindex="0">
+          <img class="dg-deck__img" src="dongguk/slides/r2/01.jpg" alt="2회차 슬라이드 — 알리고, 받고, 배포하다 — 1장" loading="lazy">
+          <div class="dg-deck__bar">
+            <button type="button" class="dg-deck__btn" data-dir="-1" aria-label="이전 슬라이드">← 이전</button>
+            <span class="dg-deck__num">1 / 16</span>
+            <button type="button" class="dg-deck__btn" data-dir="1" aria-label="다음 슬라이드">다음 →</button>
+          </div>
+        </div>
+      </article>
+      <article class="mt-panel" id="panel-m08" role="tabpanel" aria-labelledby="tab-m08" data-app="m08" tabindex="0" hidden>
+        <div class="mt-panel__head">
+          <div class="mt-panel__main">
+            <span class="mt-case-tag">3회차 · 수업 슬라이드</span>
+            <h3 class="mt-panel__title">3회차 슬라이드 — 남기는 힘, 기록이 사업이 된다</h3>
+            <p class="mt-panel__desc">수업 중 화면에 띄우는 3회차 슬라이드 16장입니다. ← → 버튼으로 넘깁니다.</p>
+          </div>
+          <span class="mt-badge">16장</span>
+        </div>
+        <div class="dg-deck" data-deck="r3" data-count="16" data-base="dongguk/slides/r3/" tabindex="0">
+          <img class="dg-deck__img" src="dongguk/slides/r3/01.jpg" alt="3회차 슬라이드 — 남기는 힘, 기록이 사업이 된다 — 1장" loading="lazy">
+          <div class="dg-deck__bar">
+            <button type="button" class="dg-deck__btn" data-dir="-1" aria-label="이전 슬라이드">← 이전</button>
+            <span class="dg-deck__num">1 / 16</span>
+            <button type="button" class="dg-deck__btn" data-dir="1" aria-label="다음 슬라이드">다음 →</button>
+          </div>
+        </div>
+      </article>    </div>
   </section>
 
   <section class="mt-sec" id="eval">
@@ -759,6 +983,63 @@ body.mt-lb-open { overflow: hidden; }
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#materials .mt-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('#materials .mt-panel'));
+  function selectTab(tab, focus){
+    var app = tab.getAttribute('data-app');
+    tabs.forEach(function(t){
+      var on = (t === tab);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function(p){
+      if (p.getAttribute('data-app') === app) p.removeAttribute('hidden');
+      else p.setAttribute('hidden','');
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ selectTab(tab); });
+    tab.addEventListener('keydown', function(ev){
+      var k = ev.key, next = null;
+      if (k === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (k === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (k === 'Home') next = 0;
+      else if (k === 'End') next = tabs.length - 1;
+      if (next !== null){ ev.preventDefault(); selectTab(tabs[next], true); }
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  document.querySelectorAll('.dg-deck').forEach(function(deck){
+    var base = deck.getAttribute('data-base');
+    var n = parseInt(deck.getAttribute('data-count'), 10) || 0;
+    var img = deck.querySelector('.dg-deck__img');
+    var num = deck.querySelector('.dg-deck__num');
+    var i = 0;
+    function show(k){
+      if (!n) return;
+      i = ((k % n) + n) % n;
+      img.src = base + (i + 1 < 10 ? '0' + (i + 1) : (i + 1)) + '.jpg';
+      if (num) num.textContent = (i + 1) + ' / ' + n;
+      img.alt = img.alt.replace(/(— ).*?$/, '$1' + (i + 1) + '장');
+    }
+    deck.querySelectorAll('[data-dir]').forEach(function(btn){
+      btn.addEventListener('click', function(){ show(i + parseInt(btn.getAttribute('data-dir'), 10)); });
+    });
+    deck.addEventListener('keydown', function(ev){
+      if (ev.key === 'ArrowRight'){ ev.preventDefault(); show(i + 1); }
+      else if (ev.key === 'ArrowLeft'){ ev.preventDefault(); show(i - 1); }
+    });
+  });
+})();
+</script>
 <script src="assets/site.js?v=20261222b"></script>
 <script src="assets/control.js?v=20261222b"></script>
 <script src="assets/site-gate.js?v=20261223a" data-title="2027 동국대 강의"></script>
