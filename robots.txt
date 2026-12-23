@@ -7,8 +7,6 @@ Disallow: /class-kit.html
 Disallow: /gas-manual.html
 Disallow: /monk-training.html
 Disallow: /dongguk.html
-Disallow: /dongguk-partner-slides.html
-Disallow: /dongguk/
 Disallow: /vibecoding-monk.html
 Disallow: /vibecoding-general.html
 Disallow: /vibecoding-slides.html
