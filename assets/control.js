@@ -457,10 +457,18 @@
       document.body.appendChild(el);
     }
   }
+  var EXCLUDE_PV_KEY = 'hw_exclude_pv';
+  function isDeviceExcluded() {
+    try { return localStorage.getItem(EXCLUDE_PV_KEY) === '1'; } catch (e) { return false; }
+  }
+  function setDeviceExcluded(on) {
+    try { localStorage.setItem(EXCLUDE_PV_KEY, on ? '1' : '0'); } catch (e) {}
+  }
   function grantAdmin(hex) {
     try {
       sessionStorage.setItem(ADMIN_OK_KEY, '1');
       sessionStorage.setItem('hwaeom_apps_unlocked', '1');
+      if (localStorage.getItem(EXCLUDE_PV_KEY) === null) localStorage.setItem(EXCLUDE_PV_KEY, '1');
     } catch (e) {}
     if (hex) { try { sessionStorage.setItem(ADMIN_HASH_KEY, String(hex).toLowerCase()); } catch (e) {} }
     renderAdminBar();
@@ -483,6 +491,8 @@
     grantAdmin: grantAdmin,
     logoutAdmin: logoutAdmin,
     syncAdminBar: renderAdminBar,
+    isDeviceExcluded: isDeviceExcluded,
+    setDeviceExcluded: setDeviceExcluded,
     VAULT_OK_KEY: VAULT_OK_KEY,
     GAS_URL: GAS_URL,
     PAGES: PAGES,
@@ -534,6 +544,7 @@
   function trackView() {
     try {
       if (navigator.webdriver) return;
+      if (isDeviceExcluded()) return;
       if (PAGE_ID === 'control') return;
       var path = (location.pathname || '').split('/').pop() || '';
       var slug = (path.replace(/\.html$/i, '') || 'index').toLowerCase();

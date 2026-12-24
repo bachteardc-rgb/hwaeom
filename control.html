@@ -395,6 +395,14 @@
         <div class="ct-card">
           <h2 class="ct-card__title">페이지별 방문 통계</h2>
           <p class="ct-card__desc">브라우저 탭당 하루 1회만 집계 · 관리자 페이지(09) 제외 · 개인정보 미수집</p>
+          <label class="ct-sw" style="margin:0 0 16px;">
+            <div class="ct-sw__body">
+              <span class="ct-sw__label">내 기기 방문 집계 제외</span>
+              <span class="ct-sw__file" data-pv-exclude-status>이 브라우저에서 열 때 방문수에 넣지 않습니다. (관리자 로그인 시 자동 켜짐)</span>
+            </div>
+            <input type="checkbox" data-pv-exclude>
+            <span class="ct-sw__track" aria-hidden="true"></span>
+          </label>
           <div class="ct-tablewrap">
             <table class="ct-table" data-view-table>
               <thead>
@@ -479,7 +487,7 @@
   </div>
 </footer>
 
-<script src="assets/control.js?v=20261224log"></script>
+<script src="assets/control.js?v=20261224log2"></script>
 <script src="assets/qrcode.js"></script>
 <script>
 (function () {
@@ -1222,6 +1230,22 @@
     var reloadBtn = $('[data-log-reload]');
     if (reloadBtn) reloadBtn.addEventListener('click', function () { loadLogs(); });
     var csvBtn = $('[data-log-csv]');
+    var exToggle = $('[data-pv-exclude]');
+    var exStatus = $('[data-pv-exclude-status]');
+    function syncExUI() {
+      var on = C && C.isDeviceExcluded ? C.isDeviceExcluded() : false;
+      if (exToggle) exToggle.checked = on;
+      if (exStatus) exStatus.textContent = on
+        ? '켜짐 — 이 브라우저의 방문은 집계하지 않습니다.'
+        : '꺼짐 — 이 브라우저의 방문도 집계에 포함됩니다.';
+    }
+    if (exToggle) {
+      syncExUI();
+      exToggle.addEventListener('change', function () {
+        if (C && C.setDeviceExcluded) C.setDeviceExcluded(!!exToggle.checked);
+        syncExUI();
+      });
+    }
     if (csvBtn) csvBtn.addEventListener('click', downloadCsv);
     var chips = $all('[data-logcat]');
     chips.forEach(function (chip) {
