@@ -12,6 +12,7 @@ Disallow: /dongguk-github.html
 Disallow: /dongguk-gas.html
 Disallow: /dongguk-vercel.html
 Disallow: /dongguk-supabase.html
+Disallow: /gas-practice.html
 Disallow: /vibecoding-monk.html
 Disallow: /vibecoding-general.html
 Disallow: /vibecoding-slides.html

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GAS 활용법 6가지 · 실습 튜토리얼 — 화엄세계</title>
+<meta name="description" content="실습 키트 2단계 — Google Apps Script 활용법 6가지를 더미 시트 하나로 따라 하는 스텝형 튜토리얼. 신청 접수·확인 메일, 수료증 PDF, 자동 알림 트리거, HtmlService 미니 웹앱, 중복·누락 집계, 외부 API 연결까지 모범 코드와 성공 기준, 오류 해결을 담았습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;600;700;800&family=Noto+Serif+KR:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
+<link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=20261222c">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261222c">
+<style>
+
+html, body { background: #FCF5F6; }
+body { margin: 0; color: #1F1A1B; font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 500; letter-spacing: -0.01em; }
+[hidden] { display: none !important; }
+.lp { white-space: nowrap; }
+
+/* 상단 바 */
+.gp-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: clamp(12px, 2vh, 18px) clamp(16px, 3vw, 40px); font-size: clamp(12.5px, .95vw, 14px); color: #7C6F72; }
+.gp-top a { color: #7C6F72; text-decoration: none; white-space: nowrap; }
+.gp-top a:hover { color: #6E3540; }
+.gp-top__title { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(13px, 1.05vw, 15.5px); color: #1F1A1B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+.gp-wrap { max-width: 980px; margin: 0 auto; padding: clamp(8px, 1.6vh, 18px) clamp(16px, 4vw, 32px) 34px; display: flex; flex-direction: column; gap: clamp(14px, 2vh, 20px); word-break: keep-all; }
+.gp-kicker { margin: 0; display: flex; align-items: center; gap: 12px; font-size: clamp(12px, 1vw, 14px); letter-spacing: .14em; font-weight: 700; color: #8F4A54; }
+.gp-kicker::before { content: ""; width: 26px; height: 1px; background: #8F4A54; flex: 0 0 auto; }
+.gp-title { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 900; font-size: clamp(30px, 4.5vw, 52px); line-height: 1.15; letter-spacing: -.035em; color: #1F1A1B; }
+.gp-lead { margin: 0; font-size: clamp(14.5px, 1.3vw, 18px); line-height: 1.62; color: #4A4143; }
+.gp-lead a { color: #6E3540; }
+
+.gp-wrap code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: rgba(31, 26, 27, .06); border: 1px solid rgba(31, 26, 27, .07); padding: 1px 5px; border-radius: 3px; color: #1F1A1B; overflow-wrap: anywhere; }
+.gp-wrap strong { color: #1F1A1B; font-weight: 700; }
+
+/* 시작 전 공통 10초 준비 (접힘) */
+.gp-prep { border: 1px solid rgba(31, 26, 27, .12); background: #FFFCFD; }
+.gp-prep > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 15px; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(15.5px, 1.35vw, 19px); color: #1F1A1B; }
+.gp-prep > summary::-webkit-details-marker { display: none; }
+.gp-prep > summary::after { content: "펼치기"; margin-left: auto; flex: 0 0 auto; font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 12px; color: #8F4A54; border: 1px solid rgba(143, 74, 84, .35); padding: 2px 9px; border-radius: 999px; }
+.gp-prep[open] > summary::after { content: "접기"; }
+.gp-prep__body { padding: 2px 15px 16px; display: flex; flex-direction: column; gap: 11px; font-size: clamp(13.5px, 1.1vw, 15.5px); line-height: 1.65; color: #4A4143; border-top: 1px solid rgba(31, 26, 27, .07); padding-top: 13px; }
+.gp-prep__body ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.gp-prep__body li::marker { color: #8F4A54; font-weight: 700; }
+.gp-prep__body p { margin: 0; }
+
+/* 코드 상자 */
+.gp-code { border: 1px solid rgba(31, 26, 27, .12); background: #FFFCFD; display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
+.gp-code__bar { display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 12px; background: #FAF0F2; border-bottom: 1px solid rgba(31, 26, 27, .12); }
+.gp-code__name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; color: #1F1A1B; white-space: nowrap; flex: 0 0 auto; }
+.gp-code__note { font-size: 11.5px; color: #7C6F72; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gp-copy { margin-left: auto; flex: 0 0 auto; appearance: none; border: 1px solid #8F4A54; background: #8F4A54; color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 12px; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s; }
+.gp-copy:hover { background: #6E3540; border-color: #6E3540; }
+.gp-copy:focus-visible { outline: 2px solid #8F4A54; outline-offset: 2px; }
+.gp-copy.is-copied { background: #2F5E4E; border-color: #2F5E4E; }
+.gp-code pre { margin: 0; padding: 13px 14px 15px; overflow-x: auto; max-width: 100%; background: #1F1A1B; color: #F2E8E9; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.6px; line-height: 1.6; tab-size: 2; -webkit-overflow-scrolling: touch; }
+.gp-code pre code { display: block; min-width: max-content; background: none; border: 0; padding: 0; border-radius: 0; color: inherit; font: inherit; white-space: pre; overflow-wrap: normal; word-break: normal; }
+
+/* 탭 */
+.gp-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.gp-tab { appearance: none; text-align: left; border: 1px solid rgba(31, 26, 27, .12); background: #FFFCFD; color: #1F1A1B; padding: 9px 10px 8px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; gap: 2px; min-width: 0; transition: border-color .15s, background .15s; }
+.gp-tab:hover { border-color: #8F4A54; }
+.gp-tab:focus-visible { outline: 2px solid #8F4A54; outline-offset: 2px; }
+.gp-tab.is-active { border-color: #8F4A54; background: #fdf4f6; box-shadow: inset 0 2px 0 #8F4A54; }
+.gp-tab__num { font-family: "Noto Serif KR", serif; font-size: 15px; font-weight: 900; color: #8F4A54; line-height: 1.1; }
+.gp-tab__title { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.gp-tab__sub { font-size: 11px; color: #7C6F72; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 패널 */
+.gp-panel { border: 1px solid rgba(31, 26, 27, .12); background: #FFFCFD; padding: clamp(15px, 2.2vw, 26px); display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.gp-panel__head { display: flex; flex-direction: column; gap: 8px; padding-bottom: 13px; border-bottom: 1px solid rgba(31, 26, 27, .12); }
+.gp-panel__kicker { margin: 0; font-size: 12px; letter-spacing: .12em; font-weight: 700; color: #8F4A54; }
+.gp-panel__title { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 900; font-size: clamp(20px, 2.4vw, 29px); line-height: 1.28; letter-spacing: -.025em; color: #1F1A1B; }
+.gp-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.gp-badge { font-size: 12px; font-weight: 600; color: #6E3540; border: 1px solid rgba(143, 74, 84, .3); background: #fdf4f6; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.gp-sec { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.gp-sec__label { margin: 0; display: flex; align-items: center; gap: 9px; font-size: 12.5px; letter-spacing: .06em; font-weight: 700; color: #8F4A54; }
+.gp-sec__label::after { content: ""; flex: 1; height: 1px; background: rgba(31, 26, 27, .07); }
+.gp-text { margin: 0; font-size: clamp(14px, 1.15vw, 16px); line-height: 1.65; color: #4A4143; }
+.gp-list, .gp-steps { margin: 0; padding-left: 19px; display: flex; flex-direction: column; gap: 5px; font-size: clamp(13.5px, 1.1vw, 15.5px); line-height: 1.65; color: #4A4143; }
+.gp-steps { padding-left: 21px; }
+.gp-list li::marker, .gp-steps li::marker { color: #8F4A54; font-weight: 700; }
+.gp-ok { border-left: 3px solid #8F4A54; background: #fdf4f6; padding: 10px 13px 10px 30px; }
+.gp-err { margin: 0; border-left: 3px solid #8F4A54; background: #FAF0F2; padding: 9px 13px; font-size: clamp(13.5px, 1.1vw, 15.5px); line-height: 1.6; color: #4A4143; }
+.gp-note { margin: 6px 0 0; border-left: 3px solid #8F4A54; background: #FAF0F2; padding: 9px 13px; font-size: clamp(13px, 1.05vw, 15px); line-height: 1.6; color: #4A4143; }
+.gp-sub { margin: 10px 0 0; font-size: clamp(13.5px, 1.1vw, 15.5px); font-weight: 700; color: #1F1A1B; }
+
+/* 선택 확장 접힘 */
+.gp-more { border: 1px dashed rgba(31, 26, 27, .22); background: #FFFCFD; margin-top: 10px; }
+.gp-more > summary { list-style: none; cursor: pointer; padding: 11px 13px; font-size: clamp(13.5px, 1.15vw, 15.5px); font-weight: 700; color: #1F1A1B; display: flex; align-items: center; gap: 8px; }
+.gp-more > summary::-webkit-details-marker { display: none; }
+.gp-more > summary::before { content: "＋"; color: #8F4A54; font-weight: 700; }
+.gp-more[open] > summary::before { content: "－"; }
+.gp-more__body { padding: 0 13px 14px; display: flex; flex-direction: column; gap: 10px; font-size: clamp(13.5px, 1.1vw, 15.5px); line-height: 1.65; color: #4A4143; }
+.gp-more__body p { margin: 0; }
+
+.gp-foot { font-size: clamp(12px, .95vw, 13.5px); color: #7C6F72; padding-top: 4px; }
+.gp-foot a { color: #7C6F72; text-decoration: none; border-bottom: 1px solid transparent; }
+.gp-foot a:hover { color: #6E3540; border-bottom-color: currentColor; }
+
+@media (max-width: 860px) {
+  .gp-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .gp-tab__sub { display: none; }
+  .gp-tab { padding: 8px 9px 7px; }
+  .gp-tab__title { font-size: 12.5px; }
+  .gp-code__note { display: none; }
+}
+@media (max-width: 420px) {
+  .gp-tab { padding: 7px 7px 6px; }
+  .gp-tab__title { font-size: 12px; }
+  .gp-tab__num { font-size: 13.5px; }
+  .gp-code pre { font-size: 12px; }
+  .gp-panel { padding: 13px 12px; }
+}
+
+</style>
+</head>
+<body data-page-id="dongguk">
+<main>
+
+  <section class="gate" data-apps-gate>
+    <div class="gate__card">
+      <span class="gate__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      <span class="eyebrow">실습 키트 — GAS 활용법 6가지</span>
+      <h1 class="gate__title">GAS 활용법 6가지 · 실습 튜토리얼</h1>
+      <p class="gate__desc">더미 시트로 ①~⑥ 여섯 가지 활용법을 직접 돌려 보는 스텝형 따라 하기 튜토리얼입니다. 앱과 도구와 같은 진입 코드를 사용합니다.</p>
+      <form class="gate__form">
+        <div class="field">
+          <label class="field__label" for="appsPw">진입 코드</label>
+          <input id="appsPw" type="password" autocomplete="off" placeholder="진입 코드를 입력해 주세요">
+        </div>
+        <span class="gate__err" role="status"></span>
+        <button class="btn btn--block" type="submit">튜토리얼 열기</button>
+      </form>
+      <span class="gate__hint">앱과 도구에서 먼저 열었다면 다시 입력하지 않아도 됩니다.</span>
+    </div>
+  </section>
+
+  <div data-apps-content hidden>
+
+    <div class="gp-top">
+      <a href="dongguk.html">← 강의 목록</a>
+      <span class="gp-top__title">GAS 활용법 6가지 · 실습 튜토리얼</span>
+    </div>
+
+    <div class="gp-wrap">
+      <header class="gp-head">
+        <p class="gp-kicker">실습 키트 2단계 · GAS 활용법 6가지</p>
+        <h1 class="gp-title">GAS 활용법 <span class="lp">6가지 · 실습</span> 튜토리얼</h1>
+        <p class="gp-lead">더미 시트 <code>실습_GAS_신청명단_더미</code> 하나로 신청 접수부터 외부 API 연결까지 6가지 실습을 차례로 직접 돌려 봅니다. 위 탭을 누르면 그 실습만 보입니다. 처음이라면 <a href="dongguk-gas.html">GAS 필수 입문</a>을 먼저 훑어보세요.</p>
+      </header>
+
+      <details class="gp-prep">
+        <summary>시작 전 공통 10초 준비</summary>
+        <div class="gp-prep__body">
+          <ol>
+            <li><strong>시트 ID 복사</strong> — <code>실습_GAS_신청명단_더미</code> 시트를 열고 주소창 <code>docs.google.com/spreadsheets/d/</code> 와 <code>/edit</code> <strong>사이</strong> 문자열이 시트 ID입니다. 통째로 복사해 둡니다.</li>
+            <li><strong>새 프로젝트에 붙여넣기</strong> — <code>script.google.com</code> → <strong>새 프로젝트</strong> → <code>Code.gs</code>의 기본 내용을 지우고 각 탭의 코드를 붙여넣은 뒤, 맨 위 <code>SPREADSHEET_ID</code>에 시트 ID를 넣습니다. (<code>openById</code>로 그 시트만 콕 집어 연결하므로 시트에 묶지 않아도 됩니다)</li>
+            <li><strong>처음 한 번 권한 승인</strong> — <strong>실행</strong>을 누르면 <code>권한 검토 → 본인 계정 → 고급 → 안전하지 않음으로 이동 → 계속 → 허용</code>. 구글 검증을 받지 않은 개인용 스크립트라 나오는 경고입니다.</li>
+          </ol>
+          <p><strong>(선택) AI에 맞춤 요청 — 커스터마이즈 프롬프트</strong> — <code>[ ]</code> 안만 내 시트에 맞게 바꿔 붙여넣으면 내 탭·열 이름에 맞춘 코드를 받을 수 있습니다.</p>
+          <div class="gp-code" style="margin-top:4px;"><div class="gp-code__bar"><span class="gp-code__name">커스터마이즈 프롬프트</span><button class="gp-copy" type="button" data-copy="gp-prompt">프롬프트 복사</button></div><pre><code id="gp-prompt">아래는 Google Apps Script 모범 코드입니다. 내 스프레드시트에 맞게 고쳐 주세요.
+- 시트 ID는 코드의 SPREADSHEET_ID 자리에 이미 넣었습니다.
+- 내 시트 탭 이름: [신청명단]
+- 내 열 이름(첫 줄): [id, name, phone, email, program, applied_at, status, memo]
+- 바꿀 조건: [예: status 값이 '신청완료'면 접수로 처리]
+열 번호가 아니라 열 이름으로 접근하는 방식과 대책 6가지(getValues/setValues, LockService, CacheService, Trigger 분리, 열 이름 매핑, 남은 메일 한도 확인)는 그대로 유지해 주세요.
+바뀐 부분만 짧게 설명하고, 전체 코드를 보여 주세요.
+
+[여기에 해당 탭의 모범 코드를 붙여넣기]</code></pre></div>
+        </div>
+      </details>
+
+      <div class="gp-tabs" role="tablist" aria-label="GAS 활용법 6가지 실습 탭">
+        <button class="gp-tab is-active" type="button" role="tab" id="gp-tab-1" aria-selected="true" aria-controls="gp-panel-1" data-gp-tab="1" tabindex="0"><span class="gp-tab__num">①</span><span class="gp-tab__title">신청 접수 + 메일</span><span class="gp-tab__sub">MailApp</span></button><button class="gp-tab" type="button" role="tab" id="gp-tab-2" aria-selected="false" aria-controls="gp-panel-2" data-gp-tab="2" tabindex="-1"><span class="gp-tab__num">②</span><span class="gp-tab__title">수료증 PDF</span><span class="gp-tab__sub">DocumentApp</span></button><button class="gp-tab" type="button" role="tab" id="gp-tab-3" aria-selected="false" aria-controls="gp-panel-3" data-gp-tab="3" tabindex="-1"><span class="gp-tab__num">③</span><span class="gp-tab__title">자동 알림</span><span class="gp-tab__sub">Trigger</span></button><button class="gp-tab" type="button" role="tab" id="gp-tab-4" aria-selected="false" aria-controls="gp-panel-4" data-gp-tab="4" tabindex="-1"><span class="gp-tab__num">④</span><span class="gp-tab__title">미니 웹앱</span><span class="gp-tab__sub">HtmlService</span></button><button class="gp-tab" type="button" role="tab" id="gp-tab-5" aria-selected="false" aria-controls="gp-panel-5" data-gp-tab="5" tabindex="-1"><span class="gp-tab__num">⑤</span><span class="gp-tab__title"><span class="lp">중복·누락</span> 집계</span><span class="gp-tab__sub">SpreadsheetApp</span></button><button class="gp-tab" type="button" role="tab" id="gp-tab-6" aria-selected="false" aria-controls="gp-panel-6" data-gp-tab="6" tabindex="-1"><span class="gp-tab__num">⑥</span><span class="gp-tab__title">외부 API 연결</span><span class="gp-tab__sub">UrlFetchApp</span></button>
+      </div>
+      
+    <section class="gp-panel" id="gp-panel-1" role="tabpanel" aria-labelledby="gp-tab-1">
+      <div class="gp-panel__head">
+        <p class="gp-panel__kicker">실습 ① — 신청 접수 + 확인 메일</p>
+        <h2 class="gp-panel__title">신청이 들어오면 시트에 한 줄, <span class="lp">신청자에게</span> 확인 메일 한 통</h2>
+        <div class="gp-badges"><span class="gp-badge">MailApp</span><span class="gp-badge">LockService</span><span class="gp-badge">setValues()</span></div>
+      </div>
+      <div class="gp-sec"><p class="gp-sec__label">① 무엇을 만드나</p><p class="gp-text">테스트 신청 <strong>1건</strong>을 <code>신청명단</code> 끝에 추가하고, <code>MailApp</code>으로 본인 메일 주소에 확인 메일 <strong>1통</strong>을 보냅니다.</p></div>
+      <div class="gp-sec"><p class="gp-sec__label">② 준비물</p><ul class="gp-list"><li>시트 탭: <code>신청명단</code> — 열 <code>id · name · phone · email · program · applied_at · status · memo</code></li><li>바꿀 상수 2개: <code>SPREADSHEET_ID</code>에 시트 ID, <code>TEST_EMAIL</code>에 본인 메일 주소</li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">③ 따라 하기</p><ol class="gp-steps"><li><code>script.google.com</code>에서 <strong>새 프로젝트</strong>를 열고, <code>Code.gs</code>의 기본 내용을 모두 지운 뒤 아래 <strong>모범 코드</strong>를 붙여넣습니다.</li><li><code>SPREADSHEET_ID</code>에 시트 ID를, <code>TEST_EMAIL</code>에 본인 메일 주소를 넣고 저장(<code>Ctrl+S</code>)합니다.</li><li>위쪽 함수 선택 칸에서 <code>applyAndNotify</code>를 고르고 <strong>실행</strong>. 처음이면 <code>권한 검토 → 고급 → 안전하지 않음으로 이동 → 계속 → 허용</code>.</li><li><code>신청명단</code> 맨 끝(헤더 아래)에 1줄이 생겼는지, 받은편지함에 제목 <code>[신청 완료] 기초 디지털 활용교실</code> 메일이 왔는지 봅니다.</li></ol></div>
+      <div class="gp-sec"><p class="gp-sec__label">④ 모범 코드</p><div class="gp-code"><div class="gp-code__bar"><span class="gp-code__name">Code.gs</span><span class="gp-code__note">대책 반영: openById · 열 이름 매핑 · getValues/setValues · LockService · 남은 메일 한도</span><button class="gp-copy" type="button" data-copy="gp-code-1">모범 코드 복사</button></div><pre><code id="gp-code-1">// ① 신청 접수 + 확인 메일 — MailApp
+const SPREADSHEET_ID = '여기에_시트_ID';
+const TEST_EMAIL = '본인테스트메일@example.com'; // 확인 메일 받을 본인 주소로 바꿔 주세요
+
+function applyAndNotify() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = ss.getSheetByName('신청명단');
+
+  // 열 이름으로 찾기 — 열 순서가 바뀌어도 안 깨집니다
+  const values = sheet.getDataRange().getValues();
+  const headers = values[0];
+
+  const now = new Date();
+  const row = {
+    id: 'T-' + Utilities.formatDate(now, 'Asia/Seoul', 'MMdd-HHmmss'),
+    name: '테스트 신청자',
+    phone: '010-0000-XXXX', // 테스트용 자리표시자 (숫자면 아무 번호나 괜찮습니다)
+    email: TEST_EMAIL,
+    program: '기초 디지털 활용교실',
+    applied_at: Utilities.formatDate(now, 'Asia/Seoul', 'yyyy-MM-dd HH:mm'),
+    status: '접수',
+    memo: '①번 실습 테스트'
+  };
+  const out = headers.map(function (h) { return row[h] !== undefined ? row[h] : ''; });
+
+  // 동시 신청이 겹치지 않게 잠그고 → 한 줄 추가 → 잠금 해제
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    sheet.getRange(sheet.getLastRow() + 1, 1, 1, out.length).setValues([out]);
+  } finally {
+    lock.releaseLock();
+  }
+
+  // 오늘 남은 메일 한도부터 확인 (소비자 계정 하루 100명)
+  const quota = MailApp.getRemainingDailyQuota();
+  if (quota &lt;= 0) {
+    Logger.log('오늘 남은 메일 한도가 없습니다.');
+    return;
+  }
+  MailApp.sendEmail({
+    to: TEST_EMAIL,
+    subject: '[신청 완료] ' + row.program,
+    body: row.name + '님, 신청이 접수되었습니다.\n'
+      + '접수 번호: ' + row.id + '\n'
+      + '신청일: ' + row.applied_at
+  });
+  Logger.log('접수 1건 저장 · 메일 1통 발송 · 남은 한도 ' + quota);
+}</code></pre></div></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑤ 이렇게 보이면 성공</p><ul class="gp-list gp-ok"><li><code>신청명단</code> 맨 끝에 1행 추가 — <code>id</code>는 <code>T-…</code>, <code>status</code>는 <code>접수</code>, <code>memo</code>는 <code>①번 실습 테스트</code></li><li>받은편지함에 <code>[신청 완료] 기초 디지털 활용교실</code> 메일 1통 — 본문에 접수 번호와 신청일</li><li>실행 기록에 <code>접수 1건 저장 · 메일 1통 발송 · 남은 한도 99</code> (남은 한도 숫자는 오늘 보낸 양에 따라 달라집니다. 소비자 계정은 하루 100명)</li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑥ 자주 나는 오류</p><p class="gp-err"><code>Invalid email</code>이 나오거나 메일이 없다 → <code>TEST_EMAIL</code>을 본인 주소로 바꿨는지 확인하고, 보낸편지함에서도 찾아봅니다.</p></div>
+    </section>
+    <section class="gp-panel" id="gp-panel-2" role="tabpanel" aria-labelledby="gp-tab-2" hidden>
+      <div class="gp-panel__head">
+        <p class="gp-panel__kicker">실습 ② — 문서 · 수료증 PDF</p>
+        <h2 class="gp-panel__title">수료 대기 3건 → 수료증 PDF 3장 → <span class="lp">시트에 링크와</span> 완료 표시</h2>
+        <div class="gp-badges"><span class="gp-badge">DocumentApp</span><span class="gp-badge">DriveApp</span><span class="gp-badge">getAs(MimeType.PDF)</span></div>
+      </div>
+      <div class="gp-sec"><p class="gp-sec__label">① 무엇을 만드나</p><p class="gp-text"><code>수료대상</code> 탭에서 <code>status</code>가 <code>대기</code>인 3건을 한 번에 읽어, <code>실습2_수료증_양식</code> 사본에 발급번호·이름·과정명·수료일을 넣고 PDF로 만들어 <code>실습2_생성된_수료증</code> 폴더에 저장합니다. 임시 사본은 휴지통으로 보내고, 시트의 <code>pdf_url</code>과 <code>status</code>를 <code>완료</code>로 바꿉니다.</p></div>
+      <div class="gp-sec"><p class="gp-sec__label">② 준비물</p><ul class="gp-list"><li>시트 탭: <code>수료대상</code> — <code>cert_no · name · course · completed_at · pdf_url · status</code> (대기 3건: <code>2026-001</code>~<code>2026-003</code>, 과정 <code>기초 디지털 활용교실</code>, 수료일 <code>2026-12-24</code>)</li><li>양식 문서: <code>실습2_수료증_양식</code> — 치환자 <code>{{발급번호}}</code> <code>{{이름}}</code> <code>{{과정명}}</code> <code>{{수료일}}</code></li><li>저장 폴더: <code>실습2_생성된_수료증</code></li><li>바꿀 상수 3개: <code>SPREADSHEET_ID</code>, <code>TEMPLATE_DOC_ID</code>, <code>OUTPUT_FOLDER_ID</code> (문서는 주소 <code>/d/</code>와 <code>/edit</code> 사이, 폴더는 <code>/folders/</code> 뒤 문자열)</li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">③ 따라 하기</p><ol class="gp-steps"><li>새 프로젝트 <code>Code.gs</code>에 코드를 붙여넣고 상수 3개를 채웁니다. 양식 문서에 치환자가 <code>{{이름}}</code>처럼 영문 중괄호 두 겹으로 들어 있는지 먼저 봅니다.</li><li>함수 선택에서 <code>makeCertificates</code> → <strong>실행</strong> → 권한 허용.</li><li><code>실습2_생성된_수료증</code> 폴더에 <code>수료증_2026-001_….pdf</code> 3개가 생겼는지 확인하고, 한 장을 열어 발급번호·이름·과정명·수료일을 봅니다.</li><li><code>수료대상</code> 3행의 <code>pdf_url</code>이 채워지고 <code>status</code>가 <code>완료</code>로 바뀌었는지 확인합니다. 다시 실행해도 <code>대기</code>인 행이 없으면 아무것도 만들지 않습니다.</li></ol></div>
+      <div class="gp-sec"><p class="gp-sec__label">④ 모범 코드</p><div class="gp-code"><div class="gp-code__bar"><span class="gp-code__name">Code.gs</span><span class="gp-code__note">대책 반영: openById · 열 이름 매핑 · getValues/setValues · PDF는 임시 사본 삭제</span><button class="gp-copy" type="button" data-copy="gp-code-2">모범 코드 복사</button></div><pre><code id="gp-code-2">// ② 문서·수료증 PDF — DocumentApp · DriveApp
+const SPREADSHEET_ID = '여기에_시트_ID';
+const TEMPLATE_DOC_ID = '여기에_수료증양식_문서_ID'; // 주소 /d/ 와 /edit 사이 문자열
+const OUTPUT_FOLDER_ID = '여기에_PDF저장폴더_ID';      // 주소 /folders/ 뒤 문자열
+
+function makeCertificates() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = ss.getSheetByName('수료대상');
+  const values = sheet.getDataRange().getValues();
+  const headers = values[0];
+  const col = function (name) { return headers.indexOf(name); };
+
+  const template = DriveApp.getFileById(TEMPLATE_DOC_ID);
+  const folder = DriveApp.getFolderById(OUTPUT_FOLDER_ID);
+  const done = []; // '대기'였던 행의 결과를 모읍니다
+
+  for (let r = 1; r &lt; values.length; r++) {
+    const row = values[r];
+    if (row[col('status')] !== '대기') continue;
+    const certNo = row[col('cert_no')];
+
+    // 1) 양식 사본 → 치환자 4종 교체 → PDF로 저장
+    const copy = template.makeCopy('수료증_임시_' + certNo, folder);
+    const doc = DocumentApp.openById(copy.getId());
+    const body = doc.getBody();
+    // {{ }} 는 정규식 기호로 읽히므로 \{ \} 로 이스케이프합니다
+    body.replaceText('\\{\\{발급번호\\}\\}', certNo);
+    body.replaceText('\\{\\{이름\\}\\}', row[col('name')]);
+    body.replaceText('\\{\\{과정명\\}\\}', row[col('course')]);
+    body.replaceText('\\{\\{수료일\\}\\}', row[col('completed_at')]);
+    doc.saveAndClose();
+
+    const pdf = DriveApp.getFileById(copy.getId()).getAs(MimeType.PDF);
+    const saved = folder.createFile(pdf)
+      .setName('수료증_' + certNo + '_' + row[col('name')] + '.pdf');
+
+    // 2) 임시 사본은 휴지통으로 (드라이브에 쌓이지 않게)
+    copy.setTrashed(true);
+    done.push({ rowIndex: r, url: saved.getUrl() });
+  }
+
+  // 3) pdf_url · status('완료')를 setValues로 한꺼번에 갱신
+  //    대기 3건(2~4행)이 연속이고 pdf_url 오른쪽에 status가 붙어 있는 기준입니다.
+  //    행이 듬성듬성하면 행마다 setValues로 나눠 쓰세요.
+  if (done.length &gt; 0) {
+    const startRow = done[0].rowIndex + 1;
+    const urlCol = col('pdf_url') + 1;
+    const width = col('status') - col('pdf_url') + 1;
+    const block = done.map(function (d) { return [d.url, '완료']; });
+    sheet.getRange(startRow, urlCol, done.length, width).setValues(block);
+  }
+  Logger.log('수료증 ' + done.length + '건 생성 · 완료');
+}</code></pre></div></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑤ 이렇게 보이면 성공</p><ul class="gp-list gp-ok"><li><code>실습2_생성된_수료증</code> 폴더에 PDF 3개 — 이름은 <code>수료증_2026-001_&lt;이름&gt;.pdf</code> 꼴</li><li><code>수료대상</code> 3행: <code>pdf_url</code> 채워짐 · <code>status</code> <code>대기</code> → <code>완료</code></li><li>드라이브에 임시 사본이 남지 않음 (휴지통으로 이동)</li><li>실행 기록: <code>수료증 3건 생성 · 완료</code></li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑥ 자주 나는 오류</p><p class="gp-err"><code>replaceText</code>로 치환자가 안 바뀐다 → 양식의 <code>{{이름}}</code>이 영문 반각 중괄호인지 확인하고, 코드의 <code>\{\{이름\}\}</code> 이스케이프를 지우지 않습니다.</p></div>
+    </section>
+    <section class="gp-panel" id="gp-panel-3" role="tabpanel" aria-labelledby="gp-tab-3" hidden>
+      <div class="gp-panel__head">
+        <p class="gp-panel__kicker">실습 ③ — 매일 · 매주 자동 알림</p>
+        <h2 class="gp-panel__title">정한 시각에 미제출 명단이 <span class="lp">메일로 알아서</span> 옵니다</h2>
+        <div class="gp-badges"><span class="gp-badge">Time-driven Trigger</span><span class="gp-badge">MailApp</span><span class="gp-badge">미제출 4건</span></div>
+      </div>
+      <div class="gp-sec"><p class="gp-sec__label">① 무엇을 만드나</p><p class="gp-text"><code>마감일정</code>의 <code>미제출</code> 2건과 <code>신청명단</code>의 <code>미제출</code> 2건을 한 통으로 묶어 본인 메일로 보내고, 이 함수를 시간 기반 트리거에 등록해 매주(또는 매일) 자동 실행되게 합니다.</p></div>
+      <div class="gp-sec"><p class="gp-sec__label">② 준비물</p><ul class="gp-list"><li>시트 탭: <code>마감일정</code> (열 <code>id · task · due_date · owner · status · note</code>, <code>미제출</code> 2건), <code>신청명단</code> (<code>미제출</code> 2건)</li><li>바꿀 상수 2개: <code>SPREADSHEET_ID</code>, <code>TEST_EMAIL</code></li><li>트리거 1개 (테스트가 끝나면 삭제)</li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">③ 따라 하기</p><ol class="gp-steps"><li>새 프로젝트 <code>Code.gs</code>에 코드를 붙여넣고 상수 2개를 채운 뒤, 함수 <code>sendReminder</code>를 먼저 <strong>한 번 직접 실행</strong>해 메일 모양을 확인합니다.</li><li>왼쪽 <strong>시계 아이콘(트리거)</strong> → 오른쪽 아래 <strong>트리거 추가</strong>.</li><li>실행할 함수 <code>sendReminder</code> / 실행할 이벤트 소스 <strong>시간 기반</strong> / 트리거 유형 <strong>주 단위 타이머</strong>(매주) 또는 <strong>일 단위 타이머</strong>(매일) → 요일·시간(예: 월요일 오전 8시) → 실패 알림 설정(즉시 알림) → <strong>저장</strong> → 권한 허용.</li><li>메일 제목 <code>[자동 알림] 미제출 4건 — 이번 주 확인</code> 1통이 왔는지, 본문에 일정 2건과 신청 2건이 찍혔는지 봅니다.</li><li>확인이 끝나면 트리거 목록에서 오른쪽 점 3개 → <strong>트리거 삭제</strong>. 테스트 주소로 정기 발송이 계속 나가지 않게 합니다. (운영 때는 <code>TEST_EMAIL</code>을 담당자 주소로 바꾸고 다시 등록)</li></ol></div>
+      <div class="gp-sec"><p class="gp-sec__label">④ 모범 코드</p><div class="gp-code"><div class="gp-code__bar"><span class="gp-code__name">Code.gs</span><span class="gp-code__note">대책 반영: openById · 열 이름 매핑 · getValues · 남은 메일 한도 · 미제출만 추림</span><button class="gp-copy" type="button" data-copy="gp-code-3">모범 코드 복사</button></div><pre><code id="gp-code-3">// ③ 매일·매주 자동 알림 — Time-driven Trigger + MailApp
+const SPREADSHEET_ID = '여기에_시트_ID';
+const TEST_EMAIL = '본인테스트메일@example.com'; // 확인 메일 받을 본인 주소로 바꿔 주세요
+
+function sendReminder() {
+  const quota = MailApp.getRemainingDailyQuota();
+  if (quota &lt;= 0) {
+    Logger.log('오늘 남은 메일 한도가 없습니다.');
+    return;
+  }
+
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const dstr = function (v) {
+    return (v instanceof Date)
+      ? Utilities.formatDate(v, 'Asia/Seoul', 'yyyy-MM-dd')
+      : String(v);
+  };
+
+  // ① 마감일정 → status가 '미제출'인 행
+  const sched = ss.getSheetByName('마감일정').getDataRange().getValues();
+  const sh = sched[0];
+  const sc = function (name) { return sh.indexOf(name); };
+  const late = sched.slice(1).filter(function (r) { return r[sc('status')] === '미제출'; });
+
+  // ② 신청명단 → status가 '미제출'인 행
+  const apps = ss.getSheetByName('신청명단').getDataRange().getValues();
+  const ah = apps[0];
+  const ac = function (name) { return ah.indexOf(name); };
+  const missed = apps.slice(1).filter(function (r) { return r[ac('status')] === '미제출'; });
+
+  const lines = [];
+  lines.push('■ 마감일정 미제출 ' + late.length + '건');
+  late.forEach(function (r) {
+    lines.push('- ' + r[sc('task')] + ' / 마감 ' + dstr(r[sc('due_date')]) + ' / 담당 ' + r[sc('owner')]);
+  });
+  lines.push('');
+  lines.push('■ 신청명단 미제출 ' + missed.length + '건');
+  missed.forEach(function (r) {
+    lines.push('- ' + r[ac('id')] + ' ' + r[ac('name')] + ' / ' + r[ac('program')]);
+  });
+
+  MailApp.sendEmail({
+    to: TEST_EMAIL,
+    subject: '[자동 알림] 미제출 ' + (late.length + missed.length) + '건 — 이번 주 확인',
+    body: lines.join('\n')
+  });
+  Logger.log('알림 발송: 일정 ' + late.length + ' + 신청 ' + missed.length + '건');
+}</code></pre></div></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑤ 이렇게 보이면 성공</p><ul class="gp-list gp-ok"><li>메일 1통 — 제목 <code>[자동 알림] 미제출 4건 — 이번 주 확인</code></li><li>본문: <code>■ 마감일정 미제출 2건</code> → <code>■ 신청명단 미제출 2건</code></li><li>실행 기록: <code>알림 발송: 일정 2 + 신청 2건</code></li><li>트리거 목록에 <code>sendReminder</code>가 보이고, 확인 후 삭제됨</li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑥ 자주 나는 오류</p><p class="gp-err">트리거를 걸었는데 메일이 없다 → 트리거의 <code>마지막 실행</code>이 <code>시작 실패</code>면 권한 승인이 안 된 것이니 함수를 직접 한 번 실행해 승인부터 끝냅니다.</p></div>
+    </section>
+    <section class="gp-panel" id="gp-panel-4" role="tabpanel" aria-labelledby="gp-tab-4" hidden>
+      <div class="gp-panel__head">
+        <p class="gp-panel__kicker">실습 ④ — 1화면 미니 웹앱</p>
+        <h2 class="gp-panel__title">링크·QR 하나로 여는 신청 화면 — <span class="lp">파일은 2개뿐</span></h2>
+        <div class="gp-badges"><span class="gp-badge">HtmlService</span><span class="gp-badge">/exec</span><span class="gp-badge">CacheService</span><span class="gp-badge">LockService</span></div>
+      </div>
+      <div class="gp-sec"><p class="gp-sec__label">① 무엇을 만드나</p><p class="gp-text"><code>Code.gs</code>(서버)와 <code>index.html</code>(화면) 두 파일로 신청 화면을 만들고 <code>/exec</code> 주소로 배포합니다. 프로그램 목록은 5분 캐시로 불러오고, 같은 전화번호는 두 번 접수되지 않게 막습니다.</p></div>
+      <div class="gp-sec"><p class="gp-sec__label">② 준비물</p><ul class="gp-list"><li>시트 탭: <code>신청명단</code> — 프로그램 목록과 중복 확인에 씁니다. 이미 중복 전화번호(끝자리 <code>0003</code>)가 2건 있어 중복 차단을 바로 시험해 볼 수 있습니다.</li><li>새 프로젝트에 파일 2개: <code>Code.gs</code>(기본 파일), <code>index.html</code>(왼쪽 파일 <code>+</code> → HTML)</li><li>바꿀 상수 1개: <code>SPREADSHEET_ID</code></li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">③ 따라 하기</p><ol class="gp-steps"><li>새 프로젝트 <code>Code.gs</code>를 모두 지우고 아래 <strong>Code.gs 복사</strong> 버튼으로 붙여넣은 뒤 <code>SPREADSHEET_ID</code>를 채웁니다.</li><li>왼쪽 파일 <code>+</code> → <strong>HTML</strong> → 파일 이름에 소문자 <strong><code>index</code></strong>만 입력해 <code>index.html</code>을 만들고, <strong>index.html 복사</strong> 버튼으로 붙여넣은 뒤 저장(<code>Ctrl+S</code>)합니다.</li><li>오른쪽 위 <strong>배포 → 새 배포</strong> → 왼쪽 톱니(유형 선택)에서 <strong>웹 앱</strong> → 실행 계정 <code>나</code> / 액세스 권한 <code>모든 사용자</code> → <strong>배포</strong> → 권한 허용 → <code>/exec</code> 주소를 복사합니다.</li><li>주소를 새 창(또는 휴대폰 브라우저)에서 열어 신청해 봅니다. <code>신청명단</code>에 두 번 나오는 전화번호(끝자리 <code>0003</code>)를 그대로 넣으면 중복 안내가 나와야 정상입니다.</li><li>코드를 고친 뒤에는 새 배포가 아니라 <strong><code>배포 관리 → 편집(연필) → 버전: 새 버전</code> → 배포</strong>로 올립니다. 새 배포를 누르면 주소가 새로 생깁니다.</li></ol></div>
+      <div class="gp-sec"><p class="gp-sec__label">④ 모범 코드</p><div class="gp-code"><div class="gp-code__bar"><span class="gp-code__name">Code.gs</span><span class="gp-code__note">대책 반영: openById · CacheService 5분 · LockService · 열 이름 매핑 · getValues/setValues · 중복 차단</span><button class="gp-copy" type="button" data-copy="gp-code-4a">Code.gs 복사</button></div><pre><code id="gp-code-4a">// ④ 1화면 미니 웹앱 — Code.gs (서버)
+const SPREADSHEET_ID = '여기에_시트_ID';
+const SHEET_NAME = '신청명단';
+const CACHE_KEY = 'public_programs';
+
+// 1) 화면(index.html)을 /exec 주소로 내보내기
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('index')
+    .setTitle('프로그램 신청')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+// 2) 프로그램 목록 — 자주 바뀌지 않으니 5분 캐시
+function getPublicPrograms() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get(CACHE_KEY);
+  if (hit) return JSON.parse(hit);
+
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
+  const values = sheet.getDataRange().getValues();
+  const headers = values[0];
+  const pi = headers.indexOf('program');
+
+  const seen = {};
+  const list = [];
+  values.slice(1).forEach(function (r) {
+    const p = String(r[pi] || '').trim();
+    if (p &amp;&amp; !seen[p]) { seen[p] = true; list.push({ program: p }); }
+  });
+  cache.put(CACHE_KEY, JSON.stringify(list), 300); // 300초 = 5분
+  return list;
+}
+
+// 3) 신청 저장 — 잠금 + 열 이름 매핑 + 중복 전화번호 차단
+function submitApplication(form) {
+  const name = String((form &amp;&amp; form.name) || '').trim();
+  const phone = String((form &amp;&amp; form.phone) || '').trim();
+  const program = String((form &amp;&amp; form.program) || '').trim();
+  if (!name || !phone || !program) {
+    return { ok: false, message: '이름 · 연락처 · 프로그램을 모두 적어 주세요.' };
+  }
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
+    const values = sheet.getDataRange().getValues();
+    const headers = values[0];
+    const ci = function (n) { return headers.indexOf(n); };
+    const digits = function (s) { return String(s || '').replace(/[^0-9]/g, ''); };
+
+    const dup = values.slice(1).some(function (r) {
+      return digits(r[ci('phone')]) === digits(phone);
+    });
+    if (dup) {
+      return { ok: false, message: '이미 신청한 연락처입니다. 복지관으로 문의해 주세요.' };
+    }
+
+    const now = new Date();
+    const rec = {
+      id: 'W-' + Utilities.formatDate(now, 'Asia/Seoul', 'MMdd-HHmmss'),
+      name: name,
+      phone: phone,
+      email: '',
+      program: program,
+      applied_at: Utilities.formatDate(now, 'Asia/Seoul', 'yyyy-MM-dd HH:mm'),
+      status: '접수',
+      memo: '웹앱 신청'
+    };
+    const out = headers.map(function (h) { return rec[h] !== undefined ? rec[h] : ''; });
+    sheet.getRange(values.length + 1, 1, 1, out.length).setValues([out]);
+    return { ok: true, message: name + '님, 신청이 접수되었습니다.' };
+  } finally {
+    lock.releaseLock();
+  }
+}</code></pre></div><p class="gp-sub">index.html (화면)</p><div class="gp-code"><div class="gp-code__bar"><span class="gp-code__name">index.html</span><span class="gp-code__note">미색·먹색 모바일 화면 · google.script.run 호출</span><button class="gp-copy" type="button" data-copy="gp-code-4b">index.html 복사</button></div><pre><code id="gp-code-4b">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;base target="_top"&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;style&gt;
+    body { margin: 0; background: #FCF5F6; color: #1F1A1B; font-family: "Pretendard", "Noto Sans KR", sans-serif; }
+    main { max-width: 520px; margin: 0 auto; padding: 28px 20px 40px; }
+    h1 { font-family: "Noto Serif KR", serif; font-size: 26px; margin: 0 0 6px; word-break: keep-all; }
+    p.lead { margin: 0 0 20px; color: #4A4143; font-size: 15px; line-height: 1.55; }
+    label { display: block; font-size: 13.5px; font-weight: 700; margin: 14px 0 6px; }
+    input, select { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid rgba(31, 26, 27, .2); background: #FFFCFD; color: #1F1A1B; }
+    button { width: 100%; margin-top: 20px; padding: 14px; font-size: 16px; font-weight: 700; background: #8F4A54; color: #fff; border: 0; cursor: pointer; }
+    button:disabled { opacity: .6; }
+    #msg { margin-top: 14px; font-size: 14.5px; min-height: 1.4em; color: #4A4143; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;프로그램 신청&lt;/h1&gt;
+    &lt;p class="lead"&gt;아래 칸을 채우고 신청해 주세요. 접수 후 복지관에서 연락드립니다.&lt;/p&gt;
+    &lt;form id="f"&gt;
+      &lt;label for="name"&gt;이름&lt;/label&gt;
+      &lt;input id="name" name="name" required&gt;
+      &lt;label for="phone"&gt;연락처&lt;/label&gt;
+      &lt;input id="phone" name="phone" type="tel" placeholder="010-0000-XXXX" required&gt;
+      &lt;label for="program"&gt;프로그램&lt;/label&gt;
+      &lt;select id="program" name="program" required&gt;&lt;/select&gt;
+      &lt;button id="go" type="submit"&gt;신청하기&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;p id="msg" role="status"&gt;&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;script&gt;
+    var msg = document.getElementById('msg');
+    var go = document.getElementById('go');
+
+    google.script.run.withSuccessHandler(function (list) {
+      var sel = document.getElementById('program');
+      (list || []).forEach(function (p) {
+        var o = document.createElement('option');
+        o.value = p.program;
+        o.textContent = p.program;
+        sel.appendChild(o);
+      });
+    }).getPublicPrograms();
+
+    document.getElementById('f').addEventListener('submit', function (e) {
+      e.preventDefault();
+      go.disabled = true;
+      msg.textContent = '보내는 중…';
+      google.script.run
+        .withSuccessHandler(function (res) {
+          msg.textContent = res.message;
+          go.disabled = false;
+        })
+        .withFailureHandler(function (err) {
+          msg.textContent = '오류: ' + err.message;
+          go.disabled = false;
+        })
+        .submitApplication({
+          name: document.getElementById('name').value,
+          phone: document.getElementById('phone').value,
+          program: document.getElementById('program').value
+        });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><p class="gp-note"><strong>카카오톡 인앱 브라우저 주의</strong> — 카톡으로 받은 링크는 화면이 비거나 열리지 않을 수 있습니다. 오른쪽 위 <code>…</code> → <code>다른 브라우저로 열기</code>(크롬·사파리)로 열도록 안내하세요.</p></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑤ 이렇게 보이면 성공</p><ul class="gp-list gp-ok"><li><code>/exec</code> 주소를 열면 신청 화면이 뜨고, 프로그램 선택 칸에 <code>신청명단</code>의 프로그램 이름이 채워짐 (5분 캐시)</li><li>새 전화번호로 신청 → <code>신청명단</code> 맨 끝에 1행 추가 (<code>status</code> <code>접수</code>, <code>memo</code> <code>웹앱 신청</code>) · 화면에 <code>○○님, 신청이 접수되었습니다.</code></li><li>중복 전화번호(끝자리 <code>0003</code>)로 신청 → <code>이미 신청한 연락처입니다. 복지관으로 문의해 주세요.</code> · 시트에 새 행 없음</li><li>코드 수정 후 <code>새 버전</code>으로 배포하면 같은 주소에서 새 화면이 바로 보임</li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑥ 자주 나는 오류</p><p class="gp-err"><code>google is not defined</code> → HTML 파일 이름이 <code>index</code>인지 확인하고, 고친 뒤에는 <code>배포 관리 → 편집 → 버전: 새 버전</code>으로 다시 배포합니다.</p></div>
+    </section>
+    <section class="gp-panel" id="gp-panel-5" role="tabpanel" aria-labelledby="gp-tab-5" hidden>
+      <div class="gp-panel__head">
+        <p class="gp-panel__kicker">실습 ⑤ — 중복 · 누락 정리와 집계</p>
+        <h2 class="gp-panel__title">신청명단 12건을 한 번 읽어 <span class="lp">이상한 행과</span> 건수를 한 번에 기록</h2>
+        <div class="gp-badges"><span class="gp-badge">SpreadsheetApp</span><span class="gp-badge">getValues()</span><span class="gp-badge">setValues()</span></div>
+      </div>
+      <div class="gp-sec"><p class="gp-sec__label">① 무엇을 만드나</p><p class="gp-text"><code>신청명단</code> 12건을 <code>getValues()</code>로 한 번에 읽어 ① 중복 전화번호 ② 누락(email·phone 빈칸) ③ <code>미제출</code> ④ 프로그램별·상태별 건수를 찾고, <code>집계결과</code> 탭에 <code>setValues()</code>로 한 번에 기록합니다.</p></div>
+      <div class="gp-sec"><p class="gp-sec__label">② 준비물</p><ul class="gp-list"><li>읽을 탭: <code>신청명단</code> — 12건</li><li>쓸 탭: <code>집계결과</code> — 헤더만 있음: <code>checked_at · check_type · target_id · name · detail</code></li><li>바꿀 상수 1개: <code>SPREADSHEET_ID</code></li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">③ 따라 하기</p><ol class="gp-steps"><li>새 프로젝트 <code>Code.gs</code>에 코드를 붙여넣고 <code>SPREADSHEET_ID</code>를 채웁니다.</li><li>함수 선택에서 <code>auditApplications</code> → <strong>실행</strong> → 권한 허용.</li><li><code>집계결과</code> 탭 2행부터 결과가 채워졌는지, <code>check_type</code>이 <code>중복전화</code>·<code>누락</code>·<code>미제출</code>·<code>프로그램별</code>·<code>상태별</code>로 나뉘었는지 봅니다.</li><li>다시 실행해도 이전 결과를 지우고 새로 씁니다.</li></ol></div>
+      <div class="gp-sec"><p class="gp-sec__label">④ 모범 코드</p><div class="gp-code"><div class="gp-code__bar"><span class="gp-code__name">Code.gs</span><span class="gp-code__note">대책 반영: openById · getValues/setValues 한 번에 · 열 이름 매핑</span><button class="gp-copy" type="button" data-copy="gp-code-5">모범 코드 복사</button></div><pre><code id="gp-code-5">// ⑤ 중복·누락 정리와 집계 — SpreadsheetApp
+const SPREADSHEET_ID = '여기에_시트_ID';
+
+function auditApplications() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const src = ss.getSheetByName('신청명단').getDataRange().getValues(); // 한 번에 읽기
+  const headers = src[0];
+  const ci = function (n) { return headers.indexOf(n); };
+  const rows = src.slice(1);
+  const now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
+
+  const out = []; // checked_at | check_type | target_id | name | detail
+  const add = function (type, r, detail) {
+    out.push([now, type, r[ci('id')], r[ci('name')], detail]);
+  };
+  const digits = function (s) { return String(s || '').replace(/[^0-9]/g, ''); };
+  const blank = function (v) { return String(v || '').trim() === ''; };
+
+  // ① 중복 전화번호 — 숫자만 남겨 비교
+  const byPhone = {};
+  rows.forEach(function (r) {
+    const key = digits(r[ci('phone')]);
+    if (!key) return;
+    (byPhone[key] = byPhone[key] || []).push(r);
+  });
+  Object.keys(byPhone).forEach(function (key) {
+    if (byPhone[key].length &gt; 1) {
+      byPhone[key].forEach(function (r) {
+        const masked = key.replace(/(\d{3})(\d{4})(\d{4})/, '$1-****-$3'); // 번호는 가운데를 가려 기록
+        add('중복전화', r, masked + ' · ' + byPhone[key].length + '건 겹침');
+      });
+    }
+  });
+
+  // ② 누락 — email 빈칸, phone 빈칸
+  rows.forEach(function (r) {
+    if (blank(r[ci('email')])) add('누락', r, 'email 빈칸');
+    if (blank(r[ci('phone')])) add('누락', r, 'phone 빈칸');
+  });
+
+  // ③ 미제출
+  rows.forEach(function (r) {
+    if (r[ci('status')] === '미제출') add('미제출', r, '상태 ' + r[ci('status')]);
+  });
+
+  // ④ 프로그램별 · 상태별 건수
+  const countBy = function (colName, label) {
+    const m = {};
+    rows.forEach(function (r) {
+      const k = String(r[ci(colName)] || '(빈칸)').trim();
+      m[k] = (m[k] || 0) + 1;
+    });
+    Object.keys(m).forEach(function (k) {
+      out.push([now, label, '', '', k + ' ' + m[k] + '건']);
+    });
+  };
+  countBy('program', '프로그램별');
+  countBy('status', '상태별');
+
+  // ⑤ 집계결과 탭에 한꺼번에 기록 (이전 결과는 지우고 다시)
+  const dst = ss.getSheetByName('집계결과');
+  if (dst.getLastRow() &gt; 1) {
+    dst.getRange(2, 1, dst.getLastRow() - 1, 5).clearContent();
+  }
+  if (out.length &gt; 0) {
+    dst.getRange(2, 1, out.length, 5).setValues(out);
+  }
+  Logger.log('집계 ' + out.length + '행 기록');
+}</code></pre></div></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑤ 이렇게 보이면 성공</p><ul class="gp-list gp-ok"><li><code>중복전화</code> 2행 — 같은 번호가 두 번 나온 두 행 (detail <code>010-****-0003 · 2건 겹침</code> — 코드가 가운데를 가려 기록)</li><li><code>누락</code> 2행 — <code>email 빈칸</code> 1행 · <code>phone 빈칸</code> 1행</li><li><code>미제출</code> 2행 — <code>status</code>가 <code>미제출</code>인 신청 2건</li><li><code>프로그램별</code>·<code>상태별</code> 건수 행 — 합계가 12건</li><li>실행 기록: <code>집계 N행 기록</code></li><li>①번 실습에서 테스트 행 1건을 넣었다면 <code>신청명단</code>이 13건이라 결과도 1건 늘어납니다.</li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑥ 자주 나는 오류</p><p class="gp-err"><code>집계결과</code>에 아무것도 없다 → 탭 이름이 정확히 <code>집계결과</code>인지(공백 없음) 확인하고, 실행 기록의 마지막 <code>Logger.log</code> 줄을 봅니다.</p></div>
+    </section>
+    <section class="gp-panel" id="gp-panel-6" role="tabpanel" aria-labelledby="gp-tab-6" hidden>
+      <div class="gp-panel__head">
+        <p class="gp-panel__kicker">실습 ⑥ — 외부 · AI API 연결</p>
+        <h2 class="gp-panel__title">무료 날씨 API로 서울 기온을 시트에 한 줄 — <span class="lp">키 없이,</span> 결제 0원</h2>
+        <div class="gp-badges"><span class="gp-badge">UrlFetchApp</span><span class="gp-badge">Open-Meteo</span><span class="gp-badge">PropertiesService</span></div>
+      </div>
+      <div class="gp-sec"><p class="gp-sec__label">① 무엇을 만드나</p><p class="gp-text">키도 결제도 필요 없는 Open-Meteo 무료 API에서 서울의 현재 기온·습도·바람을 받아 <code>외부API기록</code> 탭에 1행을 추가합니다. AI 요약 API를 붙일 때는 API 키를 코드가 아닌 스크립트 속성에 저장합니다.</p></div>
+      <div class="gp-sec"><p class="gp-sec__label">② 준비물</p><ul class="gp-list"><li>시트 탭: <code>외부API기록</code> — 헤더만: <code>logged_at · location · temp_c · wind_kmh · humidity_pct · raw_summary</code></li><li>바꿀 상수 1개: <code>SPREADSHEET_ID</code> (기본 주소는 서울 기준이라 그대로 써도 됩니다. 다른 지역은 <code>latitude</code>·<code>longitude</code>만 바꾸면 됩니다)</li><li>(선택 확장) AI API를 붙일 때만: 프로젝트 설정 → 스크립트 속성 → <code>AI_API_KEY</code></li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">③ 따라 하기</p><ol class="gp-steps"><li>새 프로젝트 <code>Code.gs</code>에 아래 기본 코드를 붙여넣고 <code>SPREADSHEET_ID</code>를 채웁니다.</li><li>함수 선택에서 <code>logSeoulWeather</code> → <strong>실행</strong> → 권한 허용 (<code>UrlFetchApp</code> 외부 호출 권한 추가).</li><li><code>외부API기록</code> 탭에 1행이 추가됐는지 확인합니다. <code>temp_c</code>·<code>wind_kmh</code>·<code>humidity_pct</code>가 숫자이고, <code>raw_summary</code>에 한 줄 요약이 들어갑니다.</li><li>(선택) AI 요약 API: 왼쪽 톱니 <strong>프로젝트 설정 → 스크립트 속성 → 속성 추가</strong>(이름 <code>AI_API_KEY</code>, 값 내 API 키) → 저장 → 아래 접힌 칸의 예시 코드를 새 함수로 붙여넣고 실행합니다. 키는 코드·화면·깃허브에 적지 않습니다.</li></ol></div>
+      <div class="gp-sec"><p class="gp-sec__label">④ 모범 코드</p><div class="gp-code"><div class="gp-code__bar"><span class="gp-code__name">Code.gs</span><span class="gp-code__note">대책 반영: openById · 열 이름 매핑 · getValues/setValues · try/catch · HTTP 200 확인</span><button class="gp-copy" type="button" data-copy="gp-code-6">모범 코드 복사</button></div><pre><code id="gp-code-6">// ⑥ 외부 API 연결 — UrlFetchApp (Open-Meteo · 무료 · 키 없음 · 결제 0원)
+const SPREADSHEET_ID = '여기에_시트_ID';
+const API_URL = 'https://api.open-meteo.com/v1/forecast?latitude=37.5665&amp;longitude=126.9780&amp;current=temperature_2m,relative_humidity_2m,wind_speed_10m&amp;timezone=Asia%2FSeoul';
+
+function logSeoulWeather() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = ss.getSheetByName('외부API기록');
+  const values = sheet.getDataRange().getValues();
+  const headers = values[0];
+  const now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
+
+  try {
+    const res = UrlFetchApp.fetch(API_URL, { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) {
+      Logger.log('실패: HTTP ' + res.getResponseCode());
+      return;
+    }
+    const cur = JSON.parse(res.getContentText()).current;
+    const summary = 'Open-Meteo ' + cur.time + ' / 기온 ' + cur.temperature_2m + '°C'
+      + ' · 습도 ' + cur.relative_humidity_2m + '%'
+      + ' · 바람 ' + cur.wind_speed_10m + ' km/h';
+
+    // 열 이름으로 매핑해 1행 추가 (setValues)
+    const rec = {
+      logged_at: now,
+      location: '서울',
+      temp_c: cur.temperature_2m,
+      wind_kmh: cur.wind_speed_10m,
+      humidity_pct: cur.relative_humidity_2m,
+      raw_summary: summary
+    };
+    const out = headers.map(function (h) { return rec[h] !== undefined ? rec[h] : ''; });
+    sheet.getRange(values.length + 1, 1, 1, out.length).setValues([out]);
+    Logger.log('기록 완료: ' + cur.temperature_2m + '°C');
+  } catch (e) {
+    Logger.log('오류: ' + e.message);
+  }
+}</code></pre></div>
+    <details class="gp-more">
+      <summary>선택 확장 — AI 요약 API (키는 스크립트 속성에)</summary>
+      <div class="gp-more__body">
+        <p>AI API를 붙일 때는 키를 코드·화면·깃허브 어디에도 적지 않습니다. <strong>프로젝트 설정(왼쪽 톱니) → 스크립트 속성 → 속성 추가</strong>에서 이름 <code>AI_API_KEY</code>, 값 본인 키를 저장하고, 코드에서는 <code>PropertiesService.getScriptProperties()</code>로 꺼내 씁니다.</p>
+        <div class="gp-code"><div class="gp-code__bar"><span class="gp-code__name">Code.gs</span><span class="gp-code__note">AI_API_KEY는 스크립트 속성에서만 읽음</span><button class="gp-copy" type="button" data-copy="gp-code-6ai">예시 코드 복사</button></div><pre><code id="gp-code-6ai">// 선택 확장 — AI 요약 API (Gemini 예시)
+// 준비: 프로젝트 설정(왼쪽 톱니) → 스크립트 속성 → 속성 추가
+//       이름 AI_API_KEY / 값 본인 API 키 → 저장. 키를 코드에 적지 않습니다.
+function askAiSummary(text) {
+  const key = PropertiesService.getScriptProperties().getProperty('AI_API_KEY');
+  if (!key) throw new Error('스크립트 속성에 AI_API_KEY를 먼저 저장하세요.');
+
+  // 모델 이름(gemini-2.5-flash)은 바뀔 수 있어요. 오류가 나면 최신 모델 이름을 확인하세요.
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+  const res = UrlFetchApp.fetch(url, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { 'x-goog-api-key': key }, // 키는 헤더로만 보냅니다
+    payload: JSON.stringify({
+      contents: [{ parts: [{ text: '아래 글을 두 문장으로 요약해 줘:\n' + text }] }]
+    }),
+    muteHttpExceptions: true
+  });
+  if (res.getResponseCode() !== 200) {
+    Logger.log('AI 호출 실패: HTTP ' + res.getResponseCode());
+    return '';
+  }
+  const json = JSON.parse(res.getContentText());
+  return json.candidates[0].content.parts[0].text;
+}</code></pre></div>
+      </div>
+    </details></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑤ 이렇게 보이면 성공</p><ul class="gp-list gp-ok"><li><code>외부API기록</code>에 1행 — 2026-12-24 10:45(KST) 실제 응답 기준: <code>location</code> <code>서울</code> · <code>temp_c</code> <code>-0.4</code> · <code>wind_kmh</code> <code>1.1</code> · <code>humidity_pct</code> <code>82</code> · <code>raw_summary</code> <code>Open-Meteo 2026-12-24T10:45 / 기온 -0.4°C · 습도 82% · 바람 1.1 km/h</code></li><li>실행 기록: <code>기록 완료: -0.4°C</code> (값은 시각에 따라 달라집니다)</li><li>응답 코드가 200일 때만 기록하고, 아니면 실행 기록에 <code>실패: HTTP …</code>가 남습니다</li></ul></div>
+      <div class="gp-sec"><p class="gp-sec__label">⑥ 자주 나는 오류</p><p class="gp-err">응답은 200인데 값이 빈칸 → <code>json.current</code> 안 필드 이름(<code>temperature_2m</code>·<code>relative_humidity_2m</code>·<code>wind_speed_10m</code>)을 실행 기록에서 확인합니다.</p></div>
+    </section>
+
+      <footer class="gp-foot"><a href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a></footer>
+    </div>
+
+  </div>
+</main>
+<script src="assets/control.js?v=20261224a"></script>
+<script>
+(function () {
+  var gate = document.querySelector('[data-apps-gate]');
+  var content = document.querySelector('[data-apps-content]');
+  if (gate && content) {
+    try { if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('dongguk') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') { gate.setAttribute('hidden', ''); content.removeAttribute('hidden'); } } catch (ex) {}
+    var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+    function allowedHash(hex) {
+      if (!hex) return false;
+      if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+      if (window.HWAEOM_CTRL) return window.HWAEOM_CTRL.acceptCode(hex);
+      return hex === TARGET_HASH;
+    }
+    var input = gate.querySelector('#appsPw');
+    var err = gate.querySelector('.gate__err');
+    function reveal() {
+      gate.setAttribute('hidden', '');
+      content.removeAttribute('hidden');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        var buf = new TextEncoder().encode(str);
+        return window.crypto.subtle.digest('SHA-256', buf).then(function (hashBuf) {
+          return Array.prototype.map.call(new Uint8Array(hashBuf), function (b) { return ('00' + b.toString(16)).slice(-2); }).join('');
+        });
+      }
+      return Promise.resolve('');
+    }
+    gate.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = (input.value || '').trim();
+      if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
+      sha256Hex(val).then(function (hex) {
+        if (!allowedHash(hex)) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+        try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
+        reveal();
+      });
+    });
+    input.addEventListener('input', function () { err.textContent = ''; });
+  }
+})();
+
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.gp-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.gp-panel'));
+  if (!tabs.length) return;
+  function show(n) {
+    n = String(n);
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-gp-tab') === n;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) {
+      if (p.id === 'gp-panel-' + n) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
+    });
+    try { history.replaceState(null, '', '#tab-' + n); } catch (e) {}
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-gp-tab')); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+      e.preventDefault();
+      var n = i;
+      if (k === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (k === 'Home') n = 0;
+      if (k === 'End') n = tabs.length - 1;
+      tabs[n].focus();
+      show(tabs[n].getAttribute('data-gp-tab'));
+    });
+  });
+  var m = /^#tab-([1-6])$/.exec(location.hash || '');
+  show(m ? m[1] : '1');
+  window.addEventListener('hashchange', function () {
+    var h = /^#tab-([1-6])$/.exec(location.hash || '');
+    if (h) show(h[1]);
+  });
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.gp-copy')).forEach(function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if (!el) return;
+      copyText(el.textContent).then(function (ok) {
+        if (!ok) { btn.textContent = '복사 권한 필요'; return; }
+        btn.textContent = '복사됨';
+        btn.classList.add('is-copied');
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () { btn.textContent = label; btn.classList.remove('is-copied'); }, 1800);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
