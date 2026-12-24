@@ -9,6 +9,7 @@ Disallow: /monk-training.html
 Disallow: /dongguk.html
 Disallow: /dongguk-lecture.html
 Disallow: /dongguk-github.html
+Disallow: /dongguk-gas.html
 Disallow: /dongguk-vercel.html
 Disallow: /dongguk-supabase.html
 Disallow: /vibecoding-monk.html
