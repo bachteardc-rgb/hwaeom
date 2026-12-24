@@ -530,6 +530,39 @@
   };
   window.HWAEOM_CTRL = CTRL;
 
+  /* ───────── 방문 통계: 페이지 조회 1회 기록 (하루에 탭당 1회, 실패해도 조용히 무시) ───────── */
+  function trackView() {
+    try {
+      if (navigator.webdriver) return;
+      if (PAGE_ID === 'control') return;
+      var path = (location.pathname || '').split('/').pop() || '';
+      var slug = (path.replace(/\.html$/i, '') || 'index').toLowerCase();
+      if (slug === 'control') return;
+      if (!/^[a-z0-9_-]{1,40}$/.test(slug)) return;
+      var day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+      var key = 'hw_pv_' + day + '_' + slug;
+      try {
+        if (sessionStorage.getItem(key) === '1') return;
+        sessionStorage.setItem(key, '1');
+      } catch (e) {
+        try {
+          if (localStorage.getItem(key) === '1') return;
+          localStorage.setItem(key, '1');
+        } catch (e2) {}
+      }
+      setTimeout(function () {
+        try {
+          fetch(GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'trackView', page: slug }),
+            keepalive: true
+          }).catch(function () {});
+        } catch (e) {}
+      }, 1500);
+    } catch (e) {}
+  }
+
   /* 초기: 캐시 기준으로 바로 잠금 화면 적용, 관리자 모드 표시바, 이어서 서버 최신 설정 확인 */
   if (document.body) {
     applyOverlay();
@@ -538,4 +571,5 @@
   } else {
     document.addEventListener('DOMContentLoaded', function () { applyOverlay(); renderAdminBar(); fetchConfig(); });
   }
+  trackView();
 })();
