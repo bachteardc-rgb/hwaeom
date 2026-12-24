@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>바이브코딩 초보 특강 — 화엄세계</title>
-<meta name="description" content="바이브코딩 초보 특강 전체화면 발표 슬라이드 61장. DX·AX 정의와 3층 구조·역질문(그릴미)·하네스 엔지니어링·복사해서 쓰는 프롬프트 6종·체크리스트·핵심 용어 사전 31개.">
+<meta name="description" content="바이브코딩 초보 특강 전체화면 발표 슬라이드 62장. DX·AX 정의와 3층 구조·역질문(그릴미)·하네스 엔지니어링·복사해서 쓰는 프롬프트 6종·GAS 대책 6가지·체크리스트·핵심 용어 사전 31개.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
@@ -352,6 +352,23 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
   .vd-chips--4 { flex-wrap: wrap; }
   .vd-chips--4 .vd-chip { flex: 1 1 42%; }
 }
+#s3-gas-fixes .vd-inner { gap: clamp(8px, 1.3vh, 14px); }
+#s3-gas-fixes .fixes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, .8vw, 10px); }
+#s3-gas-fixes .fix-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: start; background: var(--cream); border: 1px solid var(--line); border-left: 3px solid var(--rose); padding: clamp(7px, .85vw, 11px) clamp(10px, 1vw, 14px); word-break: keep-all; }
+#s3-gas-fixes .fix-card__n { font-family: Georgia, serif; font-weight: 700; font-size: clamp(16px, 1.35vw, 20px); color: var(--rose-deep); line-height: 1.15; }
+#s3-gas-fixes .fix-card h3 { margin: 0 0 2px; font-size: clamp(13.5px, 1.05vw, 16px); line-height: 1.3; color: var(--ink); }
+#s3-gas-fixes .fix-card p { margin: 0; font-size: clamp(12px, .92vw, 14px); line-height: 1.38; color: var(--ink-soft); }
+#s3-gas-fixes .fixes-prompt { margin-top: 2px; padding: clamp(8px, .9vw, 12px) clamp(11px, 1.1vw, 16px); }
+#s3-gas-fixes .fixes-prompt .vd-prompt { font-size: clamp(11px, .86vw, 13px); line-height: 1.38; }
+#s3-gas-fixes .fixes-prompt .vd-copy-row { margin-top: 6px; }
+#s3-gas-fixes .vd-tag--rose { color: #f6d3d9; border-color: rgba(246, 211, 217, 0.58); background: rgba(246, 211, 217, 0.10); }
+#s3-gas-fixes .vd-feedback { color: #a8e6c4; }
+@media (max-width: 820px) {
+  #s3-gas-fixes .fixes-grid { grid-template-columns: 1fr; }
+  #s3-gas-fixes .fix-card h3 { font-size: 14.5px; }
+  #s3-gas-fixes .fix-card p { font-size: 13px; }
+  #s3-gas-fixes .fixes-prompt .vd-prompt { font-size: 11.5px; }
+}
 </style>
 <link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
@@ -421,7 +438,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
           <h1 class="vd-cover-title">바이브코딩<br>초보 특강</h1>
           <p class="vd-cover-quote">“코딩 몰라도 됩니다, 단 주도권은 놓지 마세요”</p>
           <div class="vd-cover-meta">
-            <span>61장</span>
+            <span>62장</span>
             <span>복사해서 쓰는 프롬프트 6종</span>
             <span>핵심 용어 31개</span>
             <span>전체화면 발표</span>
@@ -443,7 +460,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             <button class="vd-toc-card" type="button" data-vd-go="s5"><span class="vd-toc-card__num">06</span><strong>10초 만에 털리지 않는 보안 5계명</strong><span>보안 5계명 · 정식 용어 · 10초 점검 질문</span></button>
             <button class="vd-toc-card" type="button" data-vd-go="checklist"><span class="vd-toc-card__num">마무리</span><strong>체크리스트 7가지 · 핵심 용어 사전 31</strong><span>혼자 만들 때 그대로 펴 보는 점검표</span></button>
           </div>
-          <p class="vd-sub">한 곳을 누르면 그 교시 첫 장으로 바로 갑니다. 전체 61장 목록은 아래 <kbd>목차</kbd> 버튼에서 언제든 열 수 있습니다.</p>
+          <p class="vd-sub">한 곳을 누르면 그 교시 첫 장으로 바로 갑니다. 전체 62장 목록은 아래 <kbd>목차</kbd> 버튼에서 언제든 열 수 있습니다.</p>
         </div>
       </section>
 
@@ -1045,6 +1062,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
 저장할 항목(데이터베이스): <span class="vd-var">[저장할 항목(데이터베이스)]</span>
 권한·규칙(백엔드): <span class="vd-var">[권한·규칙(백엔드): 누가 보고/수정/삭제하는지, 중복·초과 차단 기준]</span>
 제외할 것 / 가짜 예시 데이터 기준: <span class="vd-var">[제외할 것 / 가짜 예시 데이터 기준]</span>
+Google Apps Script 사용 시: <span class="vd-var">[느려짐·충돌 대책 6가지 적용 — getValues()/setValues(), CacheService, LockService, 시트 분리, Trigger, 열 이름 접근]</span>
 
 위 기준으로 구현 계획과 파일 구조를 먼저 보여 주고, 내가 OK하면 코드를 작성해 줘. 완료되면 확인 체크리스트 3가지도 알려 줘.</pre>
           </div>
@@ -1243,6 +1261,38 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
             </table>
           </div>
           <p class="vd-quote">기본 원리를 한 줄만 알아도 지시가 달라집니다. 중간 저장(커밋)으로 이력을 남기고, 버셀 같은 서비스와 연결하면 <strong>푸시만으로 자동 배포</strong>됩니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="s3-gas-fixes" data-group="04 · 내 첫 웹앱: 시트 · 코드 · 배포" data-title="GAS 느려짐·충돌을 막는 대책 6가지 + 복사 프롬프트" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">3교시 · 느려짐·충돌 예방</p>
+          <h2 class="vd-title">느려짐·충돌을 막는 실제 대책 6가지</h2>
+          <p class="vd-lead">구글 시트 + Apps Script로 만들 때 <strong>아래 여섯 가지</strong>를 조건으로 넣으면 훨씬 튼튼한 코드가 나옵니다.</p>
+          <div class="fixes-grid">
+            <div class="fix-card"><span class="fix-card__n">1</span><div><h3><span class="vd-code">getValues()</span> · <span class="vd-code">setValues()</span>로 한꺼번에</h3><p>효과 최대. 공식 예시 10,000셀 기준 약 70초 → 약 1초.</p></div></div>
+            <div class="fix-card"><span class="fix-card__n">2</span><div><h3>자주 안 바뀌는 목록은 <span class="vd-code">CacheService</span></h3><p>공지·코드 목록은 임시 저장소에 올려 두고 꺼내 씁니다.</p></div></div>
+            <div class="fix-card"><span class="fix-card__n">3</span><div><h3>동시 신청은 <span class="vd-code">LockService</span>로 줄 세우기</h3><p>웹앱은 <span class="vd-code">getScriptLock()</span>으로 잠금 → 쓰기 → 해제.</p></div></div>
+            <div class="fix-card"><span class="fix-card__n">4</span><div><h3>지난 연도·완료 건은 다른 시트로 분리</h3><p>지금 쓰는 표를 가볍게 유지하고 읽기용 코드는 그대로 둡니다.</p></div></div>
+            <div class="fix-card"><span class="fix-card__n">5</span><div><h3>PDF·대량 메일은 <span class="vd-code">Trigger</span>로 뒤에서</h3><p>1회 실행 6분 한도를 넘길 일은 시간차 예약으로 나눕니다.</p></div></div>
+            <div class="fix-card"><span class="fix-card__n">6</span><div><h3>동시 수백 명·수만 행이면 2단계로 이사</h3><p>GitHub → Vercel → Supabase. 한계를 겪은 뒤 옮기면 쉽습니다.</p></div></div>
+          </div>
+          <div class="vd-promptwrap fixes-prompt">
+            <div class="vd-promptwrap__head"><span class="vd-tag vd-tag--rose">대책 6가지 그대로 넣기 · 복사</span></div>
+            <pre class="vd-prompt" id="promptGasFixes">Google Apps Script 코드를 느려짐·충돌 없이 안전하게 만들어 줘(또는 기존 코드를 점검·수정해 줘).
+아래 6가지 대책을 꼭 적용해 줘:
+1) 한 칸·한 줄씩 읽고 쓰지 말고 getValues() · setValues()로 한꺼번에 처리
+2) 자주 안 바뀌는 공지·목록은 CacheService에 임시 저장
+3) 동시 신청이 겹치지 않게 LockService.getScriptLock()으로 잠그고 쓰기·해제
+4) 지난 연도·완료 데이터는 별도 시트로 분리할 수 있게 설계
+5) PDF 생성·대량 메일 등 오래 걸리는 작업(1회 6분 한도)은 Trigger로 나눠 실행
+6) 나중에 Supabase 등 2단계로 옮기기 쉽게 열 번호 대신 열 이름으로 데이터 접근
+각 대책을 어느 함수에 넣었는지 주석과 짧은 요약표로 알려 줘.</pre>
+            <div class="vd-copy-row">
+              <button class="vd-copybtn" type="button" data-vd-copy="#promptGasFixes">복사</button>
+              <span class="vd-feedback" role="status"></span>
+            </div>
+          </div>
         </div>
       </section>
 
