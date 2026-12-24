@@ -178,26 +178,11 @@ body.vc-deck-on .gcm-top { display: none !important; }
         </div>
         <ol class="gl-step__list">
           <li>스프레드시트 상단 메뉴에서 <strong>[확장 프로그램] &gt; [Apps Script]</strong>를 클릭합니다.</li>
-          <li>왼쪽 아래 톱니바퀴 <strong>[프로젝트 설정]</strong>에서 <strong>[“appsscript.json” 매니페스트 파일 표시]</strong>를 켭니다. 왼쪽 파일 목록에 <code>appsscript.json</code>이 나타납니다.</li>
-          <li><code>appsscript.json</code>을 열어 기존 내용을 모두 지우고(<code>Ctrl+A</code> → <code>Delete</code>), 아래 <strong>[appsscript.json 복사]</strong> 버튼을 눌러 붙여넣습니다(<code>Ctrl+V</code>).</li>
-          <li><code>Code.gs</code>를 열어 기존 내용을 모두 지우고, <strong>[Code.gs 복사]</strong> 버튼으로 붙여넣습니다. 이어서 맨 위의 <code>const SPREADSHEET_ID = '여기에_시트_ID';</code> 한 줄에서 <code>'여기에_시트_ID'</code>를 1단계에서 복사한 <strong>내 시트 ID</strong>로 바꿉니다(따옴표는 그대로 둡니다).</li>
+          <li><code>Code.gs</code>를 열어 기존 내용을 모두 지우고(<code>Ctrl+A</code> → <code>Delete</code>), 아래 <strong>[Code.gs 복사]</strong> 버튼으로 붙여넣습니다(<code>Ctrl+V</code>). 이어서 맨 위의 <code>const SPREADSHEET_ID = '여기에_시트_ID';</code> 한 줄에서 <code>'여기에_시트_ID'</code>를 1단계에서 복사한 <strong>내 시트 ID</strong>로 바꿉니다(따옴표는 그대로 둡니다).</li>
           <li>HTML 파일 추가: 왼쪽 <strong>+(파일 추가)</strong> 버튼을 눌러 <strong>[HTML]</strong>을 선택하고, 파일 이름에 소문자 <code>index</code>만 입력해 <code>index.html</code>을 만듭니다.</li>
           <li>생성된 <code>index.html</code>의 기존 내용을 모두 지운 뒤(<code>Ctrl+A</code> → <code>Delete</code>), 아래 <strong>[index.html 복사]</strong> 버튼을 눌러 붙여넣고 저장(<code>Ctrl+S</code>)합니다.</li>
           <li><code>setupAll()</code> 최초 1회 실행: 편집기 위쪽 함수 선택 칸에서 <code>setupAll</code>을 고르고 <strong>[실행]</strong>을 누릅니다. 시트 접근 권한을 묻는 창이 뜨면 <strong>[권한 검토]</strong> → 내 구글 계정 → <strong>고급</strong> → <strong>안전하지 않음으로 이동</strong> → <strong>계속</strong> → <strong>허용</strong> 순서로 통과합니다(최초 1회만). 실행 기록에 새로 만든 탭 이름이 보이면 시트에 탭이 생긴 것을 확인합니다.</li>
         </ol>
-
-        <div class="gl-code-box">
-          <div class="gl-code-box__bar">
-            <span class="gl-code-box__name">appsscript.json</span>
-            <span class="gl-code-box__note">웹 앱 설정 · 프로젝트 설정에서 “매니페스트 표시”를 켜야 보입니다</span>
-            <button class="gl-btn gl-btn--accent" type="button" id="glCopyJson">appsscript.json 복사</button>
-            <span class="gl-copy-status" id="glJsonStatus" role="status"></span>
-          </div>
-          <details class="gl-code-view">
-            <summary id="glMetaJson">전체 보기</summary>
-            <pre><code id="glCodeJson">불러오는 중…</code></pre>
-          </details>
-        </div>
 
         <div class="gl-code-box">
           <div class="gl-code-box__bar">
@@ -228,7 +213,7 @@ body.vc-deck-on .gcm-top { display: none !important; }
           <video controls playsinline preload="metadata" style="width:100%;max-width:760px;border-radius:12px;border:1px solid rgba(30,41,59,0.14);background:#162134;display:block;box-shadow:0 6px 20px rgba(0,0,0,0.08);">
             <source src="assets/gas-lab/videos/step2_code.mp4?v=20261221" type="video/mp4">
           </video>
-          <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;">따라하기 영상 (확대 편집 · 예시 코드는 다르지만 붙여넣기 과정은 모든 앱이 동일합니다 · appsscript.json은 프로젝트 설정에서 표시를 켠 뒤 붙여넣습니다)</figcaption>
+          <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;">따라하기 영상 (확대 편집 · 예시 코드는 다르지만 붙여넣기 과정은 모든 앱이 동일합니다)</figcaption>
         </figure>
         <div class="gl-step-pager">
           <button class="gl-btn gl-btn--ghost" type="button" data-go-step="1">이전: 1단계</button>
@@ -472,11 +457,6 @@ body.vc-deck-on .gcm-top { display: none !important; }
     var app = APPS[key];
     var base = app.base;
     try {
-      var json = await fetchAsset(base + 'appsscript.json' + ASSET_V);
-      el('glCodeJson').textContent = json;
-      el('glMetaJson').textContent = '전체 보기 · ' + fmtLen(json.length) + '자';
-    } catch (e) { el('glCodeJson').textContent = e.message; }
-    try {
       var gs = await fetchAsset(base + 'Code.gs' + ASSET_V);
       el('glCodeGs').textContent = gs;
       el('glMetaGs').textContent = '전체 코드 미리보기 (펼쳐서 스크롤) · ' + fmtLen(gs.length) + '자';
@@ -505,13 +485,10 @@ body.vc-deck-on .gcm-top { display: none !important; }
     el('glEditPrompt').textContent = app.editPrompt;
     setStatus('glPromptStatus', '', '');
     setStatus('glSheetStatus', '', '');
-    setStatus('glJsonStatus', '', '');
     setStatus('glCodeStatus', '', '');
     setStatus('glEditStatus', '', '');
-    el('glCodeJson').textContent = '불러오는 중…';
     el('glCodeGs').textContent = '불러오는 중…';
     el('glCodeHtml').textContent = '불러오는 중…';
-    el('glMetaJson').textContent = '전체 보기';
     el('glMetaGs').textContent = '전체 코드 미리보기 (펼쳐서 스크롤)';
     el('glMetaHtml').textContent = '전체 코드 미리보기 (펼쳐서 스크롤)';
     loadCode(key);
@@ -546,17 +523,6 @@ body.vc-deck-on .gcm-top { display: none !important; }
       flashBtn(this, '복사됨', '시트 이름 복사');
       setStatus('glSheetStatus', '복사 완료', 'is-ok');
     }
-  });
-  el('glCopyJson').addEventListener('click', async function () {
-    var btn = this;
-    setStatus('glJsonStatus', '불러오는 중...', '');
-    try {
-      var txt = await fetchAsset(APPS[currentKey].base + 'appsscript.json' + ASSET_V);
-      if (await copyText(txt)) {
-        flashBtn(btn, 'appsscript.json 복사됨', 'appsscript.json 복사');
-        setStatus('glJsonStatus', 'appsscript.json 복사 완료', 'is-ok');
-      } else setStatus('glJsonStatus', '복사 권한이 필요합니다.', 'is-err');
-    } catch (e) { setStatus('glJsonStatus', e.message, 'is-err'); }
   });
   el('glCopyCode').addEventListener('click', async function () {
     var btn = this;
