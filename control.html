@@ -283,11 +283,12 @@
             </div>
           </div>
           <div class="ct-items-head">
-            <span class="ct-label">오늘 쓸 항목 (앱과 도구 12개)</span>
+            <span class="ct-label">오늘 쓸 항목 (앱과 도구 18개)</span>
             <div class="ct-chips">
               <button type="button" class="ct-chip" data-qpick="all">전체</button>
               <button type="button" class="ct-chip" data-qpick="page">화엄세계 자료만</button>
               <button type="button" class="ct-chip" data-qpick="app">외부 앱만</button>
+              <button type="button" class="ct-chip" data-qpick="none">선택 해제</button>
             </div>
           </div>
           <div id="ctQrItems" class="ct-items"></div>
@@ -390,6 +391,12 @@
   var currentView = null; /* { qr, code } */
 
   var ITEMS = [
+    { num: '18', title: 'GAS 활용법 6가지 · 실습 튜토리얼', href: 'gas-practice.html', kind: 'page' },
+    { num: '17', title: 'GAS 필수 입문 · 왜 배우고 어디까지 되나', href: 'dongguk-gas.html', kind: 'page' },
+    { num: '16', title: 'Supabase 가입 · DB 만들기', href: 'dongguk-supabase.html', kind: 'page' },
+    { num: '15', title: 'Vercel 가입 · 첫 웹앱 배포하기', href: 'dongguk-vercel.html', kind: 'page' },
+    { num: '14', title: 'GitHub 가입 · 저장소 만들기', href: 'dongguk-github.html', kind: 'page' },
+    { num: '13', title: '실전 전환 최종 체크리스트', href: 'checklist.html', kind: 'page' },
     { num: '12', title: '바이브코딩 2탄 · AI 에이전트 피클편', href: 'vibecoding-pickle-slides.html', kind: 'page' },
     { num: '11', title: '바이브코딩 초보 특강 슬라이드', href: 'vibecoding-slides.html', kind: 'page' },
     { num: '10', title: '범용 왕초보 바이브코딩 수업자료', href: 'vibecoding-general.html', kind: 'page' },
@@ -602,7 +609,7 @@
     if (!box) return;
     var html = '';
     ITEMS.forEach(function (it) {
-      var on = checked ? checked.indexOf(it.num) !== -1 : true;
+      var on = checked ? checked.indexOf(it.num) !== -1 : false;
       html += '<label class="ct-item' + (on ? ' is-on' : '') + '">' +
         '<input type="checkbox" data-qnum="' + it.num + '" data-qkind="' + it.kind + '"' + (on ? ' checked' : '') + '>' +
         '<span class="ct-num">' + it.num + '</span>' +
@@ -646,7 +653,7 @@
         var pick = chip.getAttribute('data-qpick');
         $all('#ctQrItems input[type=checkbox]').forEach(function (cb) {
           var kind = cb.getAttribute('data-qkind');
-          cb.checked = pick === 'all' ? true : (pick === kind);
+          cb.checked = pick === 'all' ? true : (pick === 'none' ? false : pick === kind);
           cb.closest('.ct-item').classList.toggle('is-on', cb.checked);
         });
       });

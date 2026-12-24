@@ -167,11 +167,12 @@
           </div>
 
           <div class="ck-items-head">
-            <span class="ck-label">오늘 쓸 항목 (앱과 도구 12개)</span>
+            <span class="ck-label">오늘 쓸 항목 (앱과 도구 18개)</span>
             <div class="ck-chips">
               <button type="button" class="ck-chip" data-pick="all">전체</button>
               <button type="button" class="ck-chip" data-pick="page">화엄세계 자료만</button>
               <button type="button" class="ck-chip" data-pick="app">외부 앱만</button>
+              <button type="button" class="ck-chip" data-pick="none">선택 해제</button>
             </div>
           </div>
           <div id="ckItems" class="ck-items"></div>
@@ -289,6 +290,12 @@
   'use strict';
   var LS_KEY = 'hwaeom_class_kit_v1';
   var ITEMS = [
+    { num: '18', title: 'GAS 활용법 6가지 · 실습 튜토리얼', href: 'gas-practice.html', kind: 'page' },
+    { num: '17', title: 'GAS 필수 입문 · 왜 배우고 어디까지 되나', href: 'dongguk-gas.html', kind: 'page' },
+    { num: '16', title: 'Supabase 가입 · DB 만들기', href: 'dongguk-supabase.html', kind: 'page' },
+    { num: '15', title: 'Vercel 가입 · 첫 웹앱 배포하기', href: 'dongguk-vercel.html', kind: 'page' },
+    { num: '14', title: 'GitHub 가입 · 저장소 만들기', href: 'dongguk-github.html', kind: 'page' },
+    { num: '13', title: '실전 전환 최종 체크리스트', href: 'checklist.html', kind: 'page' },
     { num: '12', title: '바이브코딩 2탄 · AI 에이전트 피클편', href: 'vibecoding-pickle-slides.html', kind: 'page' },
     { num: '11', title: '바이브코딩 초보 특강 슬라이드', href: 'vibecoding-slides.html', kind: 'page' },
     { num: '10', title: '범용 왕초보 바이브코딩 수업자료', href: 'vibecoding-general.html', kind: 'page' },
@@ -360,7 +367,7 @@
   function renderItems(checked) {
     var html = '';
     ITEMS.forEach(function (it) {
-      var on = checked ? checked.indexOf(it.num) !== -1 : true;
+      var on = checked ? checked.indexOf(it.num) !== -1 : false;
       html += '<label class="ck-item' + (on ? ' is-on' : '') + '">' +
         '<input type="checkbox" data-num="' + it.num + '" data-kind="' + it.kind + '"' + (on ? ' checked' : '') + '>' +
         '<span class="ck-num">' + it.num + '</span>' +
@@ -383,7 +390,7 @@
   el.date.value = (saved && /^\d{4}-\d{2}-\d{2}$/.test(saved.date || '')) ? saved.date : todayIso;
   el.name.value = saved && saved.name ? saved.name : '';
   el.code.value = saved && saved.code ? saved.code : el.date.value.slice(5, 7) + el.date.value.slice(8, 10);
-  renderItems(saved && saved.nums && saved.nums.length ? saved.nums : null);
+  renderItems(null);
 
   el.date.addEventListener('change', function () {
     if (!el.date.value) el.date.value = todayIso;
@@ -413,7 +420,7 @@
       var pick = chip.getAttribute('data-pick');
       Array.prototype.forEach.call(el.items.querySelectorAll('input[type=checkbox]'), function (cb) {
         var kind = cb.getAttribute('data-kind');
-        cb.checked = pick === 'all' ? true : (pick === kind);
+        cb.checked = pick === 'all' ? true : (pick === 'none' ? false : pick === kind);
         cb.closest('.ck-item').classList.toggle('is-on', cb.checked);
       });
       saveState();
