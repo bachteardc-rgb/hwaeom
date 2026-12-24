@@ -5,6 +5,7 @@ Disallow: /control.html
 Disallow: /apps.html
 Disallow: /class-kit.html
 Disallow: /gas-manual.html
+Disallow: /campus-gas-manual.html
 Disallow: /monk-training.html
 Disallow: /dongguk.html
 Disallow: /dongguk-lecture.html

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>실생활 GAS 웹앱 2종 · 따라 만들기 — 화엄세계</title>
+<meta name="description" content="감정 소비 가계부와 조별과제 역할·기여도 보드를 단계별로 따라 만드는 GAS 웹앱 실습 매뉴얼.">
+<link rel="stylesheet" href="assets/style.css?v=20261224m">
+<link rel="stylesheet" href="assets/vc-deck.css?v=20261224m">
+<link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=20261222c">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261222c">
+<style>
+.gcm-top { padding: 14px clamp(16px, 3vw, 40px); }
+body.vc-deck-on .gcm-top { display: none !important; }
+.gcm-top a { color: var(--muted); text-decoration: none; font-size: 13.5px; }
+.gcm-top a:hover { color: var(--accent, #8e3b46); }
+.gl-tabs--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) { .gl-tabs--two { grid-template-columns: 1fr; } }
+.gl-code-box { border: 1px solid var(--line); background: var(--cream); margin: 14px 0; }
+.gl-code-box__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--line); }
+.gl-code-box__name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.gl-code-box__note { flex: 1 1 180px; min-width: 0; font-size: 12.5px; color: var(--ink-soft); word-break: keep-all; }
+.gl-code-box__bar .gl-copy-status { flex-basis: 100%; margin: 0; }
+.gl-code-view > summary { cursor: pointer; list-style: none; padding: 9px 14px; font-size: 13px; font-weight: 600; color: var(--accent, #8e3b46); background: var(--card); user-select: none; }
+.gl-code-view > summary::-webkit-details-marker { display: none; }
+.gl-code-view > summary::before { content: "\25B8  "; }
+.gl-code-view[open] > summary::before { content: "\25BE  "; }
+.gl-code-view[open] > summary { border-bottom: 1px solid var(--line); }
+.gl-code-view pre { margin: 0; max-height: 340px; overflow: auto; padding: 12px 14px; background: #fffdfd; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.55; color: var(--ink); white-space: pre; tab-size: 2; -webkit-overflow-scrolling: touch; }
+.gl-code-view code { font-family: inherit; white-space: pre; }
+.gl-warn-box { margin-top: 14px; padding: 13px 16px; border: 1px solid #e9c7cd; border-left: 4px solid var(--accent, #8e3b46); background: #fdf6f7; font-size: 14px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+.gl-warn-box code { font-size: 0.95em; }
+.gl-edit-box { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); background: var(--cream); }
+.gl-edit-box pre { margin: 0 0 10px; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+.gl-edit-box__note { display: block; margin-top: 8px; font-size: 12.5px; color: var(--muted); word-break: keep-all; }
+.gcm-foot { max-width: 1140px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px) 28px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+.gcm-foot a { color: var(--muted); text-decoration: underline; }
+</style>
+</head>
+<body data-page-id="dongguk">
+<main>
+
+  <section class="gate" data-apps-gate>
+    <div class="gate__card">
+      <span class="gate__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      <span class="eyebrow">실습 매뉴얼 — 실생활 GAS 웹앱 2종</span>
+      <h1 class="gate__title">실생활 GAS 웹앱 2종</h1>
+      <p class="gate__desc">
+        감정 소비 가계부와 조별과제 역할·기여도 보드를 단계별로 따라 만드는 매뉴얼입니다.
+        앱과 도구와 같은 진입 코드를 사용합니다.
+      </p>
+      <form class="gate__form">
+        <div class="field">
+          <label class="field__label" for="appsPw">진입 코드</label>
+          <input id="appsPw" type="password" autocomplete="off" placeholder="진입 코드를 입력해 주세요">
+        </div>
+        <span class="gate__err" role="status"></span>
+        <button class="btn btn--block" type="submit">매뉴얼 열기</button>
+      </form>
+      <span class="gate__hint">앱과 도구에서 먼저 열었다면 다시 입력하지 않아도 됩니다.</span>
+    </div>
+  </section>
+
+  <div data-apps-content hidden>
+  <div class="gcm-top"><a href="apps.html">← 앱과 도구</a></div>
+  <section class="page-head">
+    <div class="wrap page-head__inner">
+      <div>
+        <span class="eyebrow">실습 매뉴얼 — 실생활 GAS 웹앱 2종</span>
+        <h1 class="page-head__title">실생활 GAS 웹앱 2종 · 따라 만들기</h1>
+      </div>
+      <div class="page-head__index">
+        <a href="apps.html" style="color:inherit;text-decoration:underline;">앱과 도구로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="vc-bar" role="group" aria-label="매뉴얼 조작">
+        <div class="vc-progress" aria-hidden="true"><span class="vc-progress__bar" id="vcProgressBar"></span></div>
+        <div class="vc-bar__row">
+          <a class="vc-back" href="apps.html">← 앱과 도구</a>
+          <span class="vc-sep" aria-hidden="true"></span>
+          <span class="vc-title">실생활 GAS 웹앱 2종 · 따라 만들기</span>
+          <span class="vc-step-label" id="vcStepLabel" aria-live="polite"><span id="vcStepNum">1단계 / 4</span><span class="vc-step-sub" id="vcStepSub"></span></span>
+          <span class="vc-grow"></span>
+          <span class="vc-links"><a href="apps.html">앱과 도구</a></span>
+          <span class="vc-hint"><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>F</kbd> 전체화면</span>
+          <span class="vc-nav">
+            <button class="vc-btn" type="button" data-vc-nav="prev" aria-label="이전 단계">← 이전</button>
+            <button class="vc-btn vc-btn--accent" type="button" data-vc-nav="next" aria-label="다음 단계">다음 →</button>
+            <button class="vc-btn" type="button" data-vc-nav="fs" aria-pressed="false">전체화면</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="gl-tabs gl-tabs--two" role="tablist" aria-label="실습할 앱 선택">
+        <button class="gl-tab is-active" type="button" role="tab" aria-selected="true" data-gl-app="emotion-ledger">
+          <span class="gl-tab__num">01</span>
+          <span class="gl-tab__title">감정 소비 가계부</span>
+          <span class="gl-tab__sub">금액·감정 3초 기록 · 충동 비율</span>
+        </button>
+        <button class="gl-tab" type="button" role="tab" aria-selected="false" data-gl-app="team-project-board">
+          <span class="gl-tab__num">02</span>
+          <span class="gl-tab__title">조별과제 역할·기여도 보드</span>
+          <span class="gl-tab__sub">할 일 · 회의 출석 · 기여도 누적</span>
+        </button>
+      </div>
+
+      <div class="gl-app-bar">
+        <div>
+          <strong id="glSelTitle" style="font-family:var(--serif);font-size:19px;color:var(--ink);">감정 소비 가계부</strong>
+          <span id="glSelSub" style="display:block;font-size:13.5px;color:var(--ink-soft);margin-top:2px;">금액과 감정을 3초 만에 기록하고, 이번 달 감정별 소비 패턴과 충동 비율을 확인하는 웹앱</span>
+        </div>
+        <div class="gl-app-bar__meta">
+          <button class="gl-btn gl-btn--accent" type="button" id="glCopyPrompt">프롬프트 복사</button>
+          <a class="gl-btn gl-btn--ghost" id="glLiveLink" href="https://script.google.com/macros/s/AKfycbzrS9VfSzSn5o16-zBOP16xebvLqyTrryztbSn6R-2c_ryA_FCBW8WEtsJY88tj8Aw/exec" target="_blank" rel="noopener">완성본 열기</a>
+          <span class="gl-copy-status" id="glPromptStatus" role="status"></span>
+        </div>
+      </div>
+
+      <div class="gl-step-nav" role="tablist" aria-label="단계 선택">
+        <button class="gl-step-tab is-active" type="button" role="tab" aria-selected="true" data-gl-step="1">
+          <strong>1단계</strong>구글 스프레드시트 준비하기
+        </button>
+        <button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="2">
+          <strong>2단계</strong>스크립트 에디터 · 코드 붙여넣기
+        </button>
+        <button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="3">
+          <strong>3단계</strong>웹앱으로 배포하기
+        </button>
+        <button class="gl-step-tab" type="button" role="tab" aria-selected="false" data-gl-step="4">
+          <strong>4단계</strong>운영 · 수정 · 시범판 주의점
+        </button>
+      </div>
+
+      <article class="gl-step gl-step-panel" data-step-panel="1">
+        <div class="gl-step__head">
+          <span class="gl-step__num">1단계</span>
+          <h2 class="gl-step__title">구글 스프레드시트 준비하기</h2>
+        </div>
+        <ol class="gl-step__list">
+          <li><strong>구글 드라이브</strong>에서 새 구글 스프레드시트를 만듭니다.</li>
+          <li>파일 이름을 아래 권장 이름으로 수정합니다. 탭 이름(<code>시트1</code> / <code>Sheet1</code>)은 수정하지 않고 기본 상태 그대로 둡니다.</li>
+          <li>시트 주소창에서 <strong>시트 ID</strong>를 복사해 둡니다. 주소 <code>https://docs.google.com/spreadsheets/d/&lt;시트 ID&gt;/edit</code> 에서 <code>/d/</code>와 <code>/edit</code> 사이의 긴 영문·숫자 문자열이 시트 ID입니다. 2단계에서 <code>Code.gs</code>의 한 줄에 붙여넣습니다.</li>
+          <li>아래 “자동으로 만들어지는 탭”은 <code>setupAll()</code>을 실행하면 채워지므로 시트 안은 비워 둔 채로 진행합니다.</li>
+        </ol>
+        <div class="gl-copy-row">
+          <span style="font-size:13.5px;color:var(--ink-soft);">권장 시트 이름: <strong id="glSheetName">감정소비_가계부</strong></span>
+          <button class="gl-btn gl-btn--ghost" type="button" id="glCopySheet">시트 이름 복사</button>
+          <span class="gl-copy-status" id="glSheetStatus" role="status"></span>
+        </div>
+        <div class="gl-note" id="glSetupTabs">
+          <strong>자동으로 만들어지는 탭</strong> <code>setupAll()</code>을 실행하면 <strong>소비기록</strong>(가상 예시 18건)과 <strong>예산설정</strong>(월예산 300,000원) 탭이 자동으로 만들어집니다.
+        </div>
+        <figure class="gl-video-box" style="margin:20px 0 6px;">
+          <video controls playsinline preload="metadata" style="width:100%;max-width:760px;border-radius:12px;border:1px solid rgba(30,41,59,0.14);background:#162134;display:block;box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+            <source src="assets/gas-lab/videos/step1_sheets.mp4?v=20261221" type="video/mp4">
+          </video>
+          <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;">따라하기 영상 (확대 편집 · 어떤 앱을 만들어도 구글 시트 준비 과정은 동일합니다)</figcaption>
+        </figure>
+        <div class="gl-step-pager">
+          <span style="font-size:13px;color:var(--muted);">1 / 4</span>
+          <button class="gl-btn gl-btn--accent" type="button" data-go-step="2">다음: 2단계 코드 붙여넣기</button>
+        </div>
+      </article>
+
+      <article class="gl-step gl-step-panel" data-step-panel="2" hidden>
+        <div class="gl-step__head">
+          <span class="gl-step__num">2단계</span>
+          <h2 class="gl-step__title">스크립트 에디터 접속 및 코드 붙여넣기</h2>
+        </div>
+        <ol class="gl-step__list">
+          <li>스프레드시트 상단 메뉴에서 <strong>[확장 프로그램] &gt; [Apps Script]</strong>를 클릭합니다.</li>
+          <li>왼쪽 아래 톱니바퀴 <strong>[프로젝트 설정]</strong>에서 <strong>[“appsscript.json” 매니페스트 파일 표시]</strong>를 켭니다. 왼쪽 파일 목록에 <code>appsscript.json</code>이 나타납니다.</li>
+          <li><code>appsscript.json</code>을 열어 기존 내용을 모두 지우고(<code>Ctrl+A</code> → <code>Delete</code>), 아래 <strong>[appsscript.json 복사]</strong> 버튼을 눌러 붙여넣습니다(<code>Ctrl+V</code>).</li>
+          <li><code>Code.gs</code>를 열어 기존 내용을 모두 지우고, <strong>[Code.gs 복사]</strong> 버튼으로 붙여넣습니다. 이어서 맨 위의 <code>const SPREADSHEET_ID = '여기에_시트_ID';</code> 한 줄에서 <code>'여기에_시트_ID'</code>를 1단계에서 복사한 <strong>내 시트 ID</strong>로 바꿉니다(따옴표는 그대로 둡니다).</li>
+          <li>HTML 파일 추가: 왼쪽 <strong>+(파일 추가)</strong> 버튼을 눌러 <strong>[HTML]</strong>을 선택하고, 파일 이름에 소문자 <code>index</code>만 입력해 <code>index.html</code>을 만듭니다.</li>
+          <li>생성된 <code>index.html</code>의 기존 내용을 모두 지운 뒤(<code>Ctrl+A</code> → <code>Delete</code>), 아래 <strong>[index.html 복사]</strong> 버튼을 눌러 붙여넣고 저장(<code>Ctrl+S</code>)합니다.</li>
+          <li><code>setupAll()</code> 최초 1회 실행: 편집기 위쪽 함수 선택 칸에서 <code>setupAll</code>을 고르고 <strong>[실행]</strong>을 누릅니다. 시트 접근 권한을 묻는 창이 뜨면 <strong>[권한 검토]</strong> → 내 구글 계정 → <strong>고급</strong> → <strong>안전하지 않음으로 이동</strong> → <strong>계속</strong> → <strong>허용</strong> 순서로 통과합니다(최초 1회만). 실행 기록에 새로 만든 탭 이름이 보이면 시트에 탭이 생긴 것을 확인합니다.</li>
+        </ol>
+
+        <div class="gl-code-box">
+          <div class="gl-code-box__bar">
+            <span class="gl-code-box__name">appsscript.json</span>
+            <span class="gl-code-box__note">웹 앱 설정 · 프로젝트 설정에서 “매니페스트 표시”를 켜야 보입니다</span>
+            <button class="gl-btn gl-btn--accent" type="button" id="glCopyJson">appsscript.json 복사</button>
+            <span class="gl-copy-status" id="glJsonStatus" role="status"></span>
+          </div>
+          <details class="gl-code-view">
+            <summary id="glMetaJson">전체 보기</summary>
+            <pre><code id="glCodeJson">불러오는 중…</code></pre>
+          </details>
+        </div>
+
+        <div class="gl-code-box">
+          <div class="gl-code-box__bar">
+            <span class="gl-code-box__name">Code.gs</span>
+            <span class="gl-code-box__note">붙여넣은 뒤 <code>SPREADSHEET_ID</code> 한 줄을 내 시트 ID로 교체</span>
+            <button class="gl-btn gl-btn--accent" type="button" id="glCopyCode">Code.gs 복사</button>
+            <span class="gl-copy-status" id="glCodeStatus" role="status"></span>
+          </div>
+          <details class="gl-code-view">
+            <summary id="glMetaGs">전체 코드 미리보기 (펼쳐서 스크롤)</summary>
+            <pre><code id="glCodeGs">불러오는 중…</code></pre>
+          </details>
+        </div>
+
+        <div class="gl-code-box">
+          <div class="gl-code-box__bar">
+            <span class="gl-code-box__name">index.html</span>
+            <span class="gl-code-box__note">화면 파일 · 파일 이름은 소문자 <code>index</code></span>
+            <button class="gl-btn gl-btn--accent" type="button" id="glCopyHtml">index.html 복사</button>
+          </div>
+          <details class="gl-code-view">
+            <summary id="glMetaHtml">전체 코드 미리보기 (펼쳐서 스크롤)</summary>
+            <pre><code id="glCodeHtml">불러오는 중…</code></pre>
+          </details>
+        </div>
+
+        <figure class="gl-video-box" style="margin:20px 0 6px;">
+          <video controls playsinline preload="metadata" style="width:100%;max-width:760px;border-radius:12px;border:1px solid rgba(30,41,59,0.14);background:#162134;display:block;box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+            <source src="assets/gas-lab/videos/step2_code.mp4?v=20261221" type="video/mp4">
+          </video>
+          <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;">따라하기 영상 (확대 편집 · 예시 코드는 다르지만 붙여넣기 과정은 모든 앱이 동일합니다 · appsscript.json은 프로젝트 설정에서 표시를 켠 뒤 붙여넣습니다)</figcaption>
+        </figure>
+        <div class="gl-step-pager">
+          <button class="gl-btn gl-btn--ghost" type="button" data-go-step="1">이전: 1단계</button>
+          <span style="font-size:13px;color:var(--muted);">2 / 4</span>
+          <button class="gl-btn gl-btn--accent" type="button" data-go-step="3">다음: 3단계 웹앱으로 배포하기</button>
+        </div>
+      </article>
+
+      <article class="gl-step gl-step-panel" data-step-panel="3" hidden>
+        <div class="gl-step__head">
+          <span class="gl-step__num">3단계</span>
+          <h2 class="gl-step__title">웹앱으로 배포하기 (가장 중요)</h2>
+        </div>
+        <ol class="gl-step__list">
+          <li>오른쪽 상단 <strong>[배포]</strong> 버튼을 누르고 <strong>[새 배포]</strong>를 클릭합니다.</li>
+          <li>유형 선택(톱니바퀴 아이콘)에서 <strong>[웹 앱]</strong>을 선택합니다.</li>
+          <li><strong>다음 사용자 권한으로 실행:</strong> 나 (본인 이메일 계정) / <strong>액세스 권한이 있는 사용자:</strong> 모든 사용자 (Anyone)</li>
+          <li><strong>[배포]</strong> 버튼을 누르고 팝업창이 뜨면 <strong>[권한 검토]</strong>를 눌러 본인의 구글 계정을 선택합니다.</li>
+          <li>보안 경고 팝업이 뜨면 내가 직접 만든 코드이므로 아래 사진 순서대로(최초 1회만 발생) 눌러 통과합니다.</li>
+          <li>배포가 끝나면 나오는 <strong>웹 앱 주소</strong>(<code>https://script.google.com/macros/s/.../exec</code>)를 복사해 둡니다. 이 주소가 내 웹앱의 <strong>완성본 열기</strong> 주소입니다.</li>
+        </ol>
+        <div class="gl-warn-grid">
+          <figure class="gl-warn-card">
+            <img src="assets/gas-lab/images/gas-warning-1.png" alt="Google에서 확인하지 않은 앱 경고창에서 고급 버튼" data-gl-zoom>
+            <figcaption><strong>1. 고급 클릭</strong>여기에서 <code>고급</code>(Advanced)을 누릅니다.</figcaption>
+          </figure>
+          <figure class="gl-warn-card">
+            <img src="assets/gas-lab/images/gas-warning-2.png" alt="프로젝트 이름으로 이동 링크" data-gl-zoom>
+            <figcaption><strong>2. 맨 아래줄 링크 클릭</strong><code>제목 없는 프로젝트(내가 설정한 앱 이름)(으)로 이동</code>을 선택합니다.</figcaption>
+          </figure>
+          <figure class="gl-warn-card">
+            <img src="assets/gas-lab/images/gas-warning-3.png" alt="구글 계정 액세스 요청 화면 계속 버튼" data-gl-zoom>
+            <figcaption><strong>3. 계속 클릭</strong>오른쪽 아래 <code>계속</code>(Continue)을 선택하면 완료됩니다.</figcaption>
+          </figure>
+        </div>
+        <div class="gl-note">
+          <strong>왜 이런 팝업이 뜰까요?</strong> 스크립트가 내 구글 시트를 수정하는 권한을 가지기 때문에 무단 실행을 막기 위함입니다. 최초 1회만 승인해 두면 다음부터는 뜨지 않습니다. (사진을 누르면 크게 보입니다.)
+        </div>
+        <div class="gl-warn-box">
+          <strong>코드를 고쳤다면 반드시 새 버전으로 다시 배포</strong><br>
+          <strong>[배포] &gt; [배포 관리] &gt; 연필(편집) &gt; 버전: <code>새 버전</code> &gt; [배포]</strong> 순서로 다시 배포해야 <code>/exec</code> 주소에 바뀐 코드가 반영됩니다. 새 버전을 고르지 않으면 예전 코드가 계속 실행됩니다.
+        </div>
+        <figure class="gl-video-box" style="margin:20px 0 6px;">
+          <video controls playsinline preload="metadata" style="width:100%;max-width:760px;border-radius:12px;border:1px solid rgba(30,41,59,0.14);background:#162134;display:block;box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+            <source src="assets/gas-lab/videos/step3_warning.mp4?v=20261221c" type="video/mp4">
+          </video>
+          <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;">보안 경고창 통과 따라하기 영상 (확대 편집 · 이메일은 가림 처리됨 · 최초 1회만 · 영문 화면: 고급 = Advanced, 계속 = Continue)</figcaption>
+        </figure>
+        <figure class="gl-video-box" style="margin:20px 0 6px;">
+          <video controls playsinline preload="metadata" style="width:100%;max-width:760px;border-radius:12px;border:1px solid rgba(30,41,59,0.14);background:#162134;display:block;box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+            <source src="assets/gas-lab/videos/step3_deploy.mp4?v=20261221" type="video/mp4">
+          </video>
+          <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;">따라하기 영상 (확대 편집 · 이메일은 가림 처리됨 · 배포 과정은 모든 앱이 동일합니다)</figcaption>
+        </figure>
+        <figure class="gl-video-box" style="margin:20px 0 6px;">
+          <video controls playsinline preload="metadata" style="width:100%;max-width:760px;border-radius:12px;border:1px solid rgba(30,41,59,0.14);background:#162134;display:block;box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+            <source src="assets/gas-lab/videos/step4_redeploy.mp4?v=20261221b" type="video/mp4">
+          </video>
+          <figcaption style="font-size:12.5px;color:var(--muted);margin-top:8px;">코드 수정 후 재배포 따라하기 영상 (확대 편집 · [배포] → [배포 관리] → 연필(수정) → 버전 [새 버전] → [배포] · 어떤 앱이든 동일)</figcaption>
+        </figure>
+        <div class="gl-step-pager">
+          <button class="gl-btn gl-btn--ghost" type="button" data-go-step="2">이전: 2단계</button>
+          <span style="font-size:13px;color:var(--muted);">3 / 4</span>
+          <button class="gl-btn gl-btn--accent" type="button" data-go-step="4">다음: 4단계 운영 · 수정</button>
+        </div>
+      </article>
+
+      <article class="gl-step gl-step-panel" data-step-panel="4" hidden>
+        <div class="gl-step__head">
+          <span class="gl-step__num">4단계</span>
+          <h2 class="gl-step__title">운영 · 수정 · 시범판 주의점</h2>
+        </div>
+        <ol class="gl-step__list">
+          <li><strong>시범판 주의 — 개인정보 입력 금지:</strong> 완성본은 주소를 아는 누구나 기록·삭제할 수 있는 익명 앱입니다. 실명·카드번호·연락처 같은 실제 개인정보는 입력하지 말고, 닉네임과 가상 예시만 쓰세요.</li>
+          <li><strong>시트는 비공개 그대로:</strong> 내 사본을 <strong>실행: 나</strong>로 배포하면 시트를 다른 사람에게 공유하지 않아도(<code>USER_DEPLOYING</code>) 앱이 정상 작동합니다. 시트의 공유 설정은 비공개로 유지하세요.</li>
+          <li><strong>카톡 인앱 브라우저에서 안 열릴 때:</strong> 오른쪽 위 <code>⋯</code> 메뉴에서 <strong>[다른 브라우저로 열기]</strong>(크롬·Safari)를 누르거나, 주소를 길게 눌러 복사한 뒤 브라우저 주소창에 붙여넣어 엽니다.</li>
+          <li><strong>AI에 말로 고치기:</strong> 아래 예시 프롬프트를 복사해 AI 대화방에 붙여넣고, 둘째 줄을 원하는 수정 내용으로 바꿔 보냅니다. AI가 준 <code>Code.gs</code>·<code>index.html</code>을 다시 붙여넣은 뒤 3단계의 <strong>[새 버전으로 다시 배포]</strong>를 합니다.</li>
+        </ol>
+        <div class="gl-edit-box">
+          <pre id="glEditPrompt">지금 만든 감정 소비 가계부 웹앱을 아래처럼 고쳐 줘.
+이번 달 주별 지출 막대그래프를 요약 화면에 추가해 줘.
+바꾼 Code.gs와 index.html 전체 코드를 보여 주고, 다시 배포해야 하는지도 알려 줘.</pre>
+          <button class="gl-btn gl-btn--accent" type="button" id="glCopyEdit">수정 프롬프트 복사</button>
+          <span class="gl-copy-status" id="glEditStatus" role="status"></span>
+          <span class="gl-edit-box__note">둘째 줄(예시 수정 내용)을 내가 원하는 말로 바꿔 보내면 됩니다.</span>
+        </div>
+        <div class="gl-note" id="glExtraTip">
+          <strong>참고</strong> 완성본은 예시 18건이 들어 있는 시범판입니다. 기록·수정·삭제한 내용은 내 시트에 저장됩니다.
+        </div>
+        <div class="gl-step-pager">
+          <button class="gl-btn gl-btn--ghost" type="button" data-go-step="3">이전: 3단계</button>
+          <span style="font-size:13px;color:var(--muted);">4 / 4</span>
+          <a class="gl-btn gl-btn--ghost" href="apps.html">앱과 도구로 돌아가기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <a class="vc-credit" href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
+  </div>
+</main>
+
+<div class="gcm-foot">
+  <a href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
+  <span>제작일 2026.12.24 · 피클(Pickle)로 만듦</span>
+</div>
+
+<div class="gl-modal" id="glZoomModal" role="dialog" aria-modal="true" aria-label="보안 경고창 크게 보기">
+  <div class="gl-modal__inner">
+    <img id="glZoomImg" src="" alt="">
+    <div class="gl-modal__bar">
+      <span id="glZoomCap"></span>
+      <button class="gl-btn gl-btn--ghost" type="button" id="glZoomClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/control.js?v=20261224a"></script>
+<script src="assets/vc-deck.js?v=20261224m"></script>
+<script>
+(function () {
+  var gate = document.querySelector('[data-apps-gate]');
+  var content = document.querySelector('[data-apps-content]');
+  if (!gate || !content) return;
+  var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+  function allowedHash(hex) {
+    if (!hex) return false;
+    if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+    if (window.HWAEOM_CTRL) return window.HWAEOM_CTRL.acceptCode(hex);
+    return hex === TARGET_HASH;
+  }
+  function reveal() {
+    gate.setAttribute('hidden', '');
+    content.removeAttribute('hidden');
+    if (window.VCDECK) window.VCDECK.enter();
+  }
+  try { if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('dongguk') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') reveal(); } catch (ex) {}
+  var input = gate.querySelector('#appsPw');
+  var err = gate.querySelector('.gate__err');
+  function sha256Hex(str) {
+    if (window.crypto && window.crypto.subtle) {
+      var buf = new TextEncoder().encode(str);
+      return window.crypto.subtle.digest('SHA-256', buf).then(function (hashBuf) {
+        return Array.prototype.map.call(new Uint8Array(hashBuf), function (b) { return ('00' + b.toString(16)).slice(-2); }).join('');
+      });
+    }
+    return Promise.resolve('');
+  }
+  gate.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var val = (input.value || '').trim();
+    if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
+    sha256Hex(val).then(function (hex) {
+      if (!allowedHash(hex)) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+      try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
+      reveal();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+  });
+  input.addEventListener('input', function () { err.textContent = ''; });
+})();
+</script>
+<script>
+(function () {
+  var ASSET_V = '?v=20261224m';
+  var APPS = {
+    'emotion-ledger': {
+      title: '감정 소비 가계부',
+      sub: '금액과 감정을 3초 만에 기록하고, 이번 달 감정별 소비 패턴과 충동 비율을 확인하는 웹앱',
+      sheetName: '감정소비_가계부',
+      setupTabs: '<strong>자동으로 만들어지는 탭</strong> <code>setupAll()</code>을 실행하면 <strong>소비기록</strong>(가상 예시 18건)과 <strong>예산설정</strong>(월예산 300,000원) 탭이 자동으로 만들어집니다.',
+      liveUrl: 'https://script.google.com/macros/s/AKfycbzrS9VfSzSn5o16-zBOP16xebvLqyTrryztbSn6R-2c_ryA_FCBW8WEtsJY88tj8Aw/exec',
+      tip: '<strong>참고</strong> 완성본은 예시 18건이 들어 있는 시범판입니다. 기록·수정·삭제한 내용은 내 시트에 저장됩니다.',
+      editPrompt: '지금 만든 감정 소비 가계부 웹앱을 아래처럼 고쳐 줘.\n이번 달 주별 지출 막대그래프를 요약 화면에 추가해 줘.\n바꾼 Code.gs와 index.html 전체 코드를 보여 주고, 다시 배포해야 하는지도 알려 줘.',
+      base: 'assets/gas-lab/real-life/emotion-ledger/'
+    },
+    'team-project-board': {
+      title: '조별과제 역할·기여도 보드',
+      sub: '링크 하나로 할 일·회의 출석·팀원별 기여도를 누적하고 발표용 요약을 복사하는 웹앱',
+      sheetName: '조별과제_기여도보드',
+      setupTabs: '<strong>자동으로 만들어지는 탭</strong> <code>setupAll()</code>을 실행하면 <strong>조정보</strong> · <strong>팀원</strong>(가상 예시 4명) · <strong>할일</strong>(가상 예시 12건) · <strong>회의록</strong>(가상 예시 4건) 탭이 자동으로 만들어집니다.',
+      liveUrl: 'https://script.google.com/macros/s/AKfycbxxIpPP2aTfHGcvpgNXguvtJbI1-qtGhYL4SaXLuo1tlbol_l_fKEx3PsCWIBsSUxw/exec',
+      tip: '<strong>참고</strong> 팀원은 실명 대신 닉네임으로 등록하고, 발표용 요약은 [현황] 탭에서 복사할 수 있습니다.',
+      editPrompt: '지금 만든 조별과제 역할·기여도 보드 웹앱을 아래처럼 고쳐 줘.\n할 일 목록에서 마감이 지난 항목을 빨간 글씨로 표시해 줘.\n바꾼 Code.gs와 index.html 전체 코드를 보여 주고, 다시 배포해야 하는지도 알려 줘.',
+      base: 'assets/gas-lab/real-life/team-project-board/'
+    }
+  };
+
+  var currentKey = 'emotion-ledger';
+  var cache = {};
+  function el(id) { return document.getElementById(id); }
+  function fmtLen(n) { return Number(n).toLocaleString('ko-KR'); }
+  function setStatus(id, msg, cls) {
+    var node = el(id);
+    if (!node) return;
+    node.textContent = msg;
+    node.className = 'gl-copy-status' + (cls ? ' ' + cls : '');
+  }
+  function flashBtn(btn, label, restore) {
+    btn.classList.add('is-copied');
+    btn.textContent = label;
+    setTimeout(function () {
+      btn.classList.remove('is-copied');
+      btn.textContent = restore;
+    }, 1600);
+  }
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    }
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  async function fetchAsset(path) {
+    if (Object.prototype.hasOwnProperty.call(cache, path)) return cache[path];
+    var res = await fetch(path);
+    if (!res.ok) throw new Error('불러오기 실패 (' + res.status + ')');
+    var txt = await res.text();
+    cache[path] = txt;
+    return txt;
+  }
+  function showStep(step) {
+    document.querySelectorAll('.gl-step-tab').forEach(function (t) {
+      var active = t.getAttribute('data-gl-step') === String(step);
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.gl-step-panel').forEach(function (p) {
+      p.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      if (p.getAttribute('data-step-panel') === String(step)) p.removeAttribute('hidden');
+      else p.setAttribute('hidden', '');
+    });
+  }
+  async function loadCode(key) {
+    var app = APPS[key];
+    var base = app.base;
+    try {
+      var json = await fetchAsset(base + 'appsscript.json' + ASSET_V);
+      el('glCodeJson').textContent = json;
+      el('glMetaJson').textContent = '전체 보기 · ' + fmtLen(json.length) + '자';
+    } catch (e) { el('glCodeJson').textContent = e.message; }
+    try {
+      var gs = await fetchAsset(base + 'Code.gs' + ASSET_V);
+      el('glCodeGs').textContent = gs;
+      el('glMetaGs').textContent = '전체 코드 미리보기 (펼쳐서 스크롤) · ' + fmtLen(gs.length) + '자';
+    } catch (e) { el('glCodeGs').textContent = e.message; }
+    try {
+      var html = await fetchAsset(base + 'index.html' + ASSET_V);
+      el('glCodeHtml').textContent = html;
+      el('glMetaHtml').textContent = '전체 코드 미리보기 (펼쳐서 스크롤) · ' + fmtLen(html.length) + '자';
+    } catch (e) { el('glCodeHtml').textContent = e.message; }
+  }
+  function selectApp(key) {
+    if (!APPS[key]) return;
+    currentKey = key;
+    var app = APPS[key];
+    document.querySelectorAll('.gl-tab').forEach(function (t) {
+      var active = t.getAttribute('data-gl-app') === key;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    el('glSelTitle').textContent = app.title;
+    el('glSelSub').textContent = app.sub;
+    el('glSheetName').textContent = app.sheetName;
+    el('glSetupTabs').innerHTML = app.setupTabs;
+    el('glLiveLink').href = app.liveUrl;
+    el('glExtraTip').innerHTML = app.tip;
+    el('glEditPrompt').textContent = app.editPrompt;
+    setStatus('glPromptStatus', '', '');
+    setStatus('glSheetStatus', '', '');
+    setStatus('glJsonStatus', '', '');
+    setStatus('glCodeStatus', '', '');
+    setStatus('glEditStatus', '', '');
+    el('glCodeJson').textContent = '불러오는 중…';
+    el('glCodeGs').textContent = '불러오는 중…';
+    el('glCodeHtml').textContent = '불러오는 중…';
+    el('glMetaJson').textContent = '전체 보기';
+    el('glMetaGs').textContent = '전체 코드 미리보기 (펼쳐서 스크롤)';
+    el('glMetaHtml').textContent = '전체 코드 미리보기 (펼쳐서 스크롤)';
+    loadCode(key);
+  }
+
+  document.querySelectorAll('.gl-tab').forEach(function (t) {
+    t.addEventListener('click', function () { selectApp(t.getAttribute('data-gl-app')); });
+  });
+  document.querySelectorAll('.gl-step-tab').forEach(function (t) {
+    t.addEventListener('click', function () { showStep(t.getAttribute('data-gl-step')); });
+  });
+  document.querySelectorAll('[data-go-step]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      showStep(b.getAttribute('data-go-step'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  el('glCopyPrompt').addEventListener('click', async function () {
+    var btn = this;
+    setStatus('glPromptStatus', '불러오는 중...', '');
+    try {
+      var txt = await fetchAsset(APPS[currentKey].base + 'prompt.txt' + ASSET_V);
+      if (await copyText(txt)) {
+        flashBtn(btn, '복사됨', '프롬프트 복사');
+        setStatus('glPromptStatus', '복사 완료', 'is-ok');
+      } else setStatus('glPromptStatus', '복사 권한이 필요합니다.', 'is-err');
+    } catch (e) { setStatus('glPromptStatus', e.message, 'is-err'); }
+  });
+  el('glCopySheet').addEventListener('click', async function () {
+    if (await copyText(APPS[currentKey].sheetName)) {
+      flashBtn(this, '복사됨', '시트 이름 복사');
+      setStatus('glSheetStatus', '복사 완료', 'is-ok');
+    }
+  });
+  el('glCopyJson').addEventListener('click', async function () {
+    var btn = this;
+    setStatus('glJsonStatus', '불러오는 중...', '');
+    try {
+      var txt = await fetchAsset(APPS[currentKey].base + 'appsscript.json' + ASSET_V);
+      if (await copyText(txt)) {
+        flashBtn(btn, 'appsscript.json 복사됨', 'appsscript.json 복사');
+        setStatus('glJsonStatus', 'appsscript.json 복사 완료', 'is-ok');
+      } else setStatus('glJsonStatus', '복사 권한이 필요합니다.', 'is-err');
+    } catch (e) { setStatus('glJsonStatus', e.message, 'is-err'); }
+  });
+  el('glCopyCode').addEventListener('click', async function () {
+    var btn = this;
+    setStatus('glCodeStatus', '불러오는 중...', '');
+    try {
+      var txt = await fetchAsset(APPS[currentKey].base + 'Code.gs' + ASSET_V);
+      if (await copyText(txt)) {
+        flashBtn(btn, 'Code.gs 복사됨', 'Code.gs 복사');
+        setStatus('glCodeStatus', 'Code.gs 복사 완료', 'is-ok');
+      } else setStatus('glCodeStatus', '복사 권한이 필요합니다.', 'is-err');
+    } catch (e) { setStatus('glCodeStatus', e.message, 'is-err'); }
+  });
+  el('glCopyHtml').addEventListener('click', async function () {
+    var btn = this;
+    setStatus('glCodeStatus', '불러오는 중...', '');
+    try {
+      var txt = await fetchAsset(APPS[currentKey].base + 'index.html' + ASSET_V);
+      if (await copyText(txt)) {
+        flashBtn(btn, 'index.html 복사됨', 'index.html 복사');
+        setStatus('glCodeStatus', 'index.html 복사 완료', 'is-ok');
+      } else setStatus('glCodeStatus', '복사 권한이 필요합니다.', 'is-err');
+    } catch (e) { setStatus('glCodeStatus', e.message, 'is-err'); }
+  });
+  el('glCopyEdit').addEventListener('click', async function () {
+    var btn = this;
+    if (await copyText(APPS[currentKey].editPrompt)) {
+      flashBtn(btn, '복사됨', '수정 프롬프트 복사');
+      setStatus('glEditStatus', '복사 완료', 'is-ok');
+    } else setStatus('glEditStatus', '복사 권한이 필요합니다.', 'is-err');
+  });
+
+  var modal = el('glZoomModal');
+  var modalImg = el('glZoomImg');
+  var modalCap = el('glZoomCap');
+  document.querySelectorAll('[data-gl-zoom]').forEach(function (img) {
+    img.addEventListener('click', function () {
+      modalImg.src = img.src; modalImg.alt = img.alt;
+      var fig = img.closest('figure');
+      modalCap.textContent = fig ? fig.querySelector('figcaption').textContent : img.alt;
+      modal.classList.add('is-open');
+    });
+  });
+  function closeModal() { modal.classList.remove('is-open'); }
+  el('glZoomClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  loadCode(currentKey);
+})();
+</script>
+</body>
+</html>
