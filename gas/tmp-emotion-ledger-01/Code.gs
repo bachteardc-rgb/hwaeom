@@ -630,7 +630,7 @@ function toDateTimeStr_(value) {
  * ========================================================================== */
 
 function openSS_() {
-  if (!SPREADSHEET_ID || SPREADSHEET_ID === '여기에_시트_ID') {
+  if (!SPREADSHEET_ID) {
     throw userErr_('Code.gs 맨 위의 SPREADSHEET_ID 에 시트 ID를 먼저 넣어 주세요.');
   }
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
