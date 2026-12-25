@@ -35,7 +35,7 @@ body.vd-deck-on .nav, body.vd-deck-on .footer { display: none; }
 
 .vd-slide { position: absolute; top: var(--vd-safe-top); right: 0; bottom: var(--vd-safe-bottom); left: 0; padding: clamp(12px, 2.2vh, 20px) var(--vd-pad-x); overflow-y: auto; overflow-x: hidden; display: flex; align-items: flex-start; justify-content: center; }
 .vd-slide:focus { outline: none; }
-.vd-slide--cover .vd-inner, #palette .vd-inner, #baseprompt .vd-inner, #tips .vd-inner, #fixprompt .vd-inner, #video-overview .vd-inner, #video-prompt .vd-inner, #video-terms .vd-inner, #video-check .vd-inner, #video-examples .vd-inner, #efficiency-tips .vd-inner { margin-top: auto; margin-bottom: auto; }
+.vd-slide--cover .vd-inner, #toc .vd-inner, #sec-html .vd-inner, #palette .vd-inner, #baseprompt .vd-inner, #tips .vd-inner, #fixprompt .vd-inner, #sec-video .vd-inner, #video-overview .vd-inner, #video-prompt .vd-inner, #video-terms .vd-inner, #video-check .vd-inner, #video-examples .vd-inner, #sec-efficiency .vd-inner, #efficiency-tips .vd-inner { margin-top: auto; margin-bottom: auto; }
 .vd-inner { width: 100%; max-width: 1640px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 1.75vh, 19px); word-break: keep-all; }
 body.vd-deck-on, .vd-deck { font-family: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif; font-weight: 500; }
 .vd-slide.is-active .vd-inner { animation: vdIn .32s var(--ease) both; }
@@ -196,6 +196,46 @@ body.vd-deck-on, .vd-deck { font-family: "Noto Sans KR", "Noto Sans CJK KR", "Ap
 .veff-table .veff-feat { color: var(--muted); }
 #efficiency-tips .ti-cards .vd-card p { font-size: clamp(14.5px, 1.2vw, 18px); }
 
+/* ---------- 목차 · 절 표지 ---------- */
+#toc .vd-inner, #sec-html .vd-inner, #sec-video .vd-inner, #sec-efficiency .vd-inner { gap: clamp(10px, 1.6vh, 18px); }
+.toc-cards { align-items: stretch; }
+.vd-card.toc-card { gap: clamp(7px, .8vw, 12px); padding: clamp(12px, 1.3vw, 20px) clamp(13px, 1.4vw, 22px); }
+.toc-card__top { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: clamp(6px, .7vw, 10px); }
+.toc-card__num { font-family: "Noto Serif KR", serif; font-weight: 900; font-size: clamp(30px, 2.9vw, 44px); line-height: 1; color: var(--rose); letter-spacing: -.03em; flex: 0 0 auto; }
+.toc-card__name { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.25; letter-spacing: -.02em; word-break: keep-all; }
+.toc-card p.toc-p { margin: 0; font-size: clamp(14.5px, 1.22vw, 17.5px); line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+.toc-links { display: flex; flex-direction: column; gap: clamp(4px, .5vw, 7px); margin-top: 2px; }
+.toc-link { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; text-align: left; display: flex; align-items: center; gap: 9px; width: 100%; padding: clamp(5px, .6vw, 9px) clamp(9px, .9vw, 13px); font-size: clamp(14px, 1.15vw, 16.5px); font-weight: 600; line-height: 1.3; cursor: pointer; word-break: keep-all; transition: border-color .15s, background .15s, color .15s; }
+.toc-link:hover { border-color: var(--rose); background: #fdf4f6; color: var(--rose-deep); }
+.toc-link:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.toc-link__n { flex: 0 0 auto; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: .82em; color: var(--rose); min-width: 1.2em; }
+.toc-link__arrow { margin-left: auto; color: var(--rose); font-weight: 700; flex: 0 0 auto; }
+.toc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.toc-chip { border: 1px solid rgba(143, 74, 84, 0.45); border-radius: 999px; padding: 3px 11px; font-size: clamp(12.5px, 1vw, 14.5px); font-weight: 600; color: var(--rose-deep); background: var(--cream); word-break: keep-all; }
+
+.part-head { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); }
+.part-num { font-family: "Noto Serif KR", serif; font-weight: 900; font-size: clamp(70px, 8.4vw, 128px); line-height: .82; letter-spacing: -.05em; color: var(--rose); flex: 0 0 auto; }
+.part-head__text { display: flex; flex-direction: column; gap: clamp(6px, 1vh, 12px); min-width: 0; }
+.part-title { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(34px, 4.2vw, 62px); line-height: 1.14; letter-spacing: -.03em; word-break: keep-all; }
+.part-head .vd-lead { font-size: clamp(16px, 1.5vw, 22px); }
+.part-flowlabel { margin: 0; font-size: clamp(12.5px, 1.02vw, 15px); letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+.part-flow { display: grid; gap: clamp(8px, .9vw, 14px); }
+.part-flow--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.part-flow--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.part-flow--1 { grid-template-columns: 1fr; }
+.part-step { appearance: none; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 5px; background: var(--cream); border: 1px solid var(--line); border-top: 3px solid var(--rose); padding: clamp(11px, 1.15vw, 18px) clamp(12px, 1.25vw, 18px); color: var(--ink); min-width: 0; word-break: keep-all; transition: background .15s, border-color .15s; }
+.part-step:hover { background: #fdf4f6; border-color: var(--rose); border-top-color: var(--rose-deep); }
+.part-step:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.part-step__n { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(15px, 1.2vw, 18px); color: var(--rose); line-height: 1; }
+.part-step__t { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(18px, 1.65vw, 24px); line-height: 1.25; letter-spacing: -.02em; }
+.part-step__d { font-size: clamp(13.5px, 1.12vw, 16px); line-height: 1.4; color: var(--muted); }
+.part-step__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }
+.part-step--wide { flex-direction: row; align-items: center; gap: clamp(12px, 1.4vw, 20px); border: 1px solid rgba(143, 74, 84, 0.42); border-left: 4px solid var(--rose); background: #fdf4f6; padding: clamp(14px, 1.5vw, 24px) clamp(16px, 1.7vw, 26px); }
+.part-step--wide:hover { background: #fbe9ed; }
+.part-step--wide .part-step__t { font-size: clamp(20px, 1.9vw, 28px); }
+.part-step--wide .part-step__d { font-size: clamp(14.5px, 1.2vw, 18px); color: var(--ink-soft); }
+.part-step--wide .part-step__go { margin-left: auto; flex: 0 0 auto; font-size: clamp(14px, 1.15vw, 17px); font-weight: 700; color: var(--rose-deep); white-space: nowrap; }
+
 /* ---------- 목차 오버레이 ---------- */
 .vd-toast { position: absolute; left: 50%; bottom: clamp(62px, 8.6vh, 82px); transform: translate(-50%, 10px); z-index: 45; background: var(--ink); color: #fdf6f4; padding: 9px 18px; font-size: clamp(12.5px, 1.02vw, 15.5px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100% - 40px); text-align: center; }
 .vd-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
@@ -205,8 +245,8 @@ body.vd-deck-on, .vd-deck { font-family: "Noto Sans KR", "Noto Sans CJK KR", "Ap
 .vd-toc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
 .vd-toc-head strong { font-family: var(--serif); font-size: 20px; font-weight: 600; }
 .vd-toc-list { overflow-y: auto; padding: 8px 12px 16px; display: flex; flex-direction: column; }
-.vd-toc-group { font-size: 11.5px; letter-spacing: .1em; color: var(--rose); font-weight: 600; padding: 13px 10px 3px; }
-.vd-toc-item { appearance: none; background: transparent; border: 0; text-align: left; font: inherit; font-size: 14.5px; line-height: 1.4; padding: 7px 10px; cursor: pointer; color: var(--ink); display: flex; align-items: baseline; gap: 8px; word-break: keep-all; }
+.vd-toc-group { font-size: 11.5px; letter-spacing: .1em; color: var(--rose); font-weight: 600; padding: 9px 10px 2px; }
+.vd-toc-item { appearance: none; background: transparent; border: 0; text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 5px 10px; cursor: pointer; color: var(--ink); display: flex; align-items: baseline; gap: 8px; word-break: keep-all; }
 .vd-toc-item:hover { background: var(--pink-1); color: var(--rose-deep); }
 .vd-toc-item.is-current { color: var(--rose); font-weight: 600; }
 .vd-tocclose { appearance: none; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font: inherit; font-size: 13px; padding: 6px 14px; cursor: pointer; }
@@ -264,6 +304,23 @@ body.vd-deck-on, .vd-deck { font-family: "Noto Sans KR", "Noto Sans CJK KR", "Ap
   .tip-fixrow__box .vd-prompt { font-size: clamp(13px, 3.5vw, 15.5px); }
   .vd-quote { font-size: clamp(13.5px, 3.7vw, 16px); }
   .vd-hint { display: none; }
+  .toc-card__num { font-size: 28px; }
+  .toc-card__name { font-size: 18px; }
+  .toc-card p.toc-p { font-size: 13.5px; }
+  .toc-link { font-size: 13.5px; padding: 8px 10px; }
+  .part-head { gap: 12px; align-items: flex-start; }
+  .part-num { font-size: 54px; }
+  .part-title { font-size: clamp(25px, 7.4vw, 34px); }
+  .part-head .vd-lead { font-size: 14px; }
+  .part-flowlabel { font-size: 11.5px; }
+  .part-flow--4, .part-flow--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .part-step { padding: 10px 12px; }
+  .part-step__t { font-size: 16.5px; }
+  .part-step__d { font-size: 12.5px; }
+  .part-step--wide { flex-wrap: wrap; }
+  .part-step--wide .part-step__t { font-size: 17px; }
+  .part-step--wide .part-step__d { font-size: 13px; }
+  .part-step--wide .part-step__go { margin-left: 0; font-size: 13px; }
   .vd-bar { bottom: 26px; padding: 4px; gap: 1px; max-width: calc(100% - 16px); }
   .vd-bar__btn { padding: 7px 9px; font-size: 12.5px; min-height: 36px; }
   .vd-credit { left: 0; right: 0; bottom: 6px; text-align: center; font-size: 10.5px; }
@@ -286,7 +343,7 @@ body.vd-deck-on, .vd-deck { font-family: "Noto Sans KR", "Noto Sans CJK KR", "Ap
     </div>
 
     <!-- 1장 · 표지 -->
-    <section class="vd-slide vd-slide--cover is-active" id="cover" data-group="표지" data-title="표지 — 파일 하나면 발표 자료가 됩니다">
+    <section class="vd-slide vd-slide--cover is-active" id="cover" data-group="표지" data-title="표지 — 유용한 자료 만들기 프롬프트">
       <div class="vd-inner">
         <p class="vd-kicker">HTML 슬라이드 · HTML → 무음 영상</p>
         <h1 class="tip-hero">유용한 자료<br>만들기 프롬프트</h1>
@@ -311,7 +368,81 @@ body.vd-deck-on, .vd-deck { font-family: "Noto Sans KR", "Noto Sans CJK KR", "Ap
       </div>
     </section>
 
-    <!-- 2장 · 기준표 -->
+    <!-- 2장 · 목차 -->
+    <section class="vd-slide" id="toc" data-group="표지" data-title="목차 — 한눈에 보기" hidden>
+      <div class="vd-inner">
+        <p class="vd-kicker">목차</p>
+        <h2 class="vd-title">한눈에 보기 — 세 갈래로 나뉩니다</h2>
+        <p class="vd-sub">카드나 항목을 누르면 그 장으로 바로 넘어갑니다.</p>
+        <div class="vd-grid vd-grid--3 toc-cards">
+          <div class="vd-card toc-card">
+            <div class="toc-card__top">
+              <span class="toc-card__num" aria-hidden="true">01</span>
+              <span class="toc-card__name">HTML 슬라이드</span>
+            </div>
+            <p class="toc-p">HTML 파일 하나로 발표용 슬라이드를 만들고, 수정·재사용하는 방법</p>
+            <div class="toc-links">
+              <button class="toc-link" type="button" data-vd-go="palette"><span class="toc-link__n" aria-hidden="true">1</span>색·글꼴·여백 기준표<span class="toc-link__arrow" aria-hidden="true">→</span></button>
+              <button class="toc-link" type="button" data-vd-go="baseprompt"><span class="toc-link__n" aria-hidden="true">2</span>기본 프롬프트<span class="toc-link__arrow" aria-hidden="true">→</span></button>
+              <button class="toc-link" type="button" data-vd-go="tips"><span class="toc-link__n" aria-hidden="true">3</span>실전 팁 5가지<span class="toc-link__arrow" aria-hidden="true">→</span></button>
+              <button class="toc-link" type="button" data-vd-go="fixprompt"><span class="toc-link__n" aria-hidden="true">4</span>한 줄 수정 프롬프트<span class="toc-link__arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="vd-card toc-card vd-card--accent">
+            <div class="toc-card__top">
+              <span class="toc-card__num" aria-hidden="true">02</span>
+              <span class="toc-card__name">HTML → 무음 영상</span>
+            </div>
+            <p class="toc-p">방금 만든 HTML 슬라이드를 1920×1080 무음 MP4 소개 영상으로 바꾸는 방법</p>
+            <div class="toc-links">
+              <button class="toc-link" type="button" data-vd-go="video-overview"><span class="toc-link__n" aria-hidden="true">1</span>준비물 — 자료와 무료 도구<span class="toc-link__arrow" aria-hidden="true">→</span></button>
+              <button class="toc-link" type="button" data-vd-go="video-prompt"><span class="toc-link__n" aria-hidden="true">2</span>영상 제작 프롬프트<span class="toc-link__arrow" aria-hidden="true">→</span></button>
+              <button class="toc-link" type="button" data-vd-go="video-terms"><span class="toc-link__n" aria-hidden="true">3</span>용어 · 주의사항 5가지<span class="toc-link__arrow" aria-hidden="true">→</span></button>
+              <button class="toc-link" type="button" data-vd-go="video-check"><span class="toc-link__n" aria-hidden="true">4</span>완성 검수 기준<span class="toc-link__arrow" aria-hidden="true">→</span></button>
+              <button class="toc-link" type="button" data-vd-go="video-examples"><span class="toc-link__n" aria-hidden="true">5</span>완성 예시 · 참고 영상<span class="toc-link__arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="vd-card toc-card">
+            <div class="toc-card__top">
+              <span class="toc-card__num" aria-hidden="true">03</span>
+              <span class="toc-card__name">효율적인 작업 방식</span>
+            </div>
+            <p class="toc-p">AI 사용량과 시간을 아끼면서 같은 결과물을 더 빠르고 정확하게 받는 순서</p>
+            <div class="toc-links">
+              <button class="toc-link" type="button" data-vd-go="efficiency-tips"><span class="toc-link__n" aria-hidden="true">1</span>효율 팁 — 비교표와 원칙 3가지<span class="toc-link__arrow" aria-hidden="true">→</span></button>
+            </div>
+            <div class="toc-chips">
+              <span class="toc-chip">큰 틀 먼저</span>
+              <span class="toc-chip">그 부분만 수정</span>
+              <span class="toc-chip">하나씩 순서대로</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3장 · 01 HTML 슬라이드 절 표지 -->
+    <section class="vd-slide vd-slide--part" id="sec-html" data-group="HTML 슬라이드" data-title="01. HTML 슬라이드 — 파일 하나로 발표 자료 만들기" hidden>
+      <div class="vd-inner">
+        <div class="part-head">
+          <span class="part-num" aria-hidden="true">01</span>
+          <div class="part-head__text">
+            <p class="vd-kicker">PART 01</p>
+            <h2 class="part-title">HTML 슬라이드</h2>
+            <p class="vd-lead">HTML 파일 하나로 발표용 슬라이드를 만들고, 수정·재사용하는 방법</p>
+          </div>
+        </div>
+        <p class="part-flowlabel">이 절의 4장 — 누르면 바로 넘어갑니다</p>
+        <div class="part-flow part-flow--4">
+          <button class="part-step" type="button" data-vd-go="palette"><span class="part-step__n" aria-hidden="true">1</span><strong class="part-step__t">기준표</strong><span class="part-step__d">색·글꼴·여백</span></button>
+          <button class="part-step" type="button" data-vd-go="baseprompt"><span class="part-step__n" aria-hidden="true">2</span><strong class="part-step__t">기본 프롬프트</strong><span class="part-step__d">복사해서 그대로</span></button>
+          <button class="part-step" type="button" data-vd-go="tips"><span class="part-step__n" aria-hidden="true">3</span><strong class="part-step__t">실전 팁</strong><span class="part-step__d">잘 뽑아내는 5가지</span></button>
+          <button class="part-step" type="button" data-vd-go="fixprompt"><span class="part-step__n" aria-hidden="true">4</span><strong class="part-step__t">한 줄 수정</strong><span class="part-step__d">증상별 프롬프트</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4장 · 기준표 -->
     <section class="vd-slide" id="palette" data-group="HTML 슬라이드" data-title="색·글꼴·여백 — 이 기준표 그대로" hidden>
       <div class="vd-inner">
         <p class="vd-kicker">기준표</p>
@@ -353,7 +484,7 @@ body.vd-deck-on, .vd-deck { font-family: "Noto Sans KR", "Noto Sans CJK KR", "Ap
       </div>
     </section>
 
-    <!-- 3장 · 기본 프롬프트 -->
+    <!-- 5장 · 기본 프롬프트 -->
     <section class="vd-slide" id="baseprompt" data-group="HTML 슬라이드" data-title="기본 프롬프트 — 복사해서 그대로 붙여 넣기" hidden>
       <div class="vd-inner">
         <p class="vd-kicker">기본 프롬프트</p>
@@ -388,7 +519,7 @@ HTML 파일 1개로 발표용 슬라이드를 만들어 줘. 아래 기준을 �
       </div>
     </section>
 
-    <!-- 4장 · 실전 팁 -->
+    <!-- 6장 · 실전 팁 -->
     <section class="vd-slide" id="tips" data-group="HTML 슬라이드" data-title="잘 뽑아내는 실전 팁 5가지" hidden>
       <div class="vd-inner">
         <p class="vd-kicker">실전 팁</p>
@@ -404,7 +535,7 @@ HTML 파일 1개로 발표용 슬라이드를 만들어 줘. 아래 기준을 �
       </div>
     </section>
 
-    <!-- 5장 · 오류 수정 프롬프트 -->
+    <!-- 7장 · 오류 수정 프롬프트 -->
     <section class="vd-slide" id="fixprompt" data-group="HTML 슬라이드" data-title="자주 망가지는 경우 &amp; 한 줄 수정 프롬프트" hidden>
       <div class="vd-inner">
         <p class="vd-kicker">수정 프롬프트</p>
@@ -442,7 +573,29 @@ HTML 파일 1개로 발표용 슬라이드를 만들어 줘. 아래 기준을 �
       </div>
     </section>
 
-    <!-- 6장 · 준비물 -->
+    <!-- 8장 · 02 HTML → 무음 영상 절 표지 -->
+    <section class="vd-slide vd-slide--part" id="sec-video" data-group="HTML → 영상" data-title="02. HTML → 무음 영상 — 슬라이드를 소개 영상으로" hidden>
+      <div class="vd-inner">
+        <div class="part-head">
+          <span class="part-num" aria-hidden="true">02</span>
+          <div class="part-head__text">
+            <p class="vd-kicker">PART 02</p>
+            <h2 class="part-title">HTML → 무음 영상</h2>
+            <p class="vd-lead">방금 만든 HTML 슬라이드를 1920×1080 무음 MP4 소개 영상으로 바꾸는 방법</p>
+          </div>
+        </div>
+        <p class="part-flowlabel">이 절의 5장 — 누르면 바로 넘어갑니다</p>
+        <div class="part-flow part-flow--5">
+          <button class="part-step" type="button" data-vd-go="video-overview"><span class="part-step__n" aria-hidden="true">1</span><strong class="part-step__t">준비물</strong><span class="part-step__d">자료와 무료 도구</span></button>
+          <button class="part-step" type="button" data-vd-go="video-prompt"><span class="part-step__n" aria-hidden="true">2</span><strong class="part-step__t">제작 프롬프트</strong><span class="part-step__d">복사해서 그대로</span></button>
+          <button class="part-step" type="button" data-vd-go="video-terms"><span class="part-step__n" aria-hidden="true">3</span><strong class="part-step__t">용어·주의사항</strong><span class="part-step__d">꼭 알아 둘 5가지</span></button>
+          <button class="part-step" type="button" data-vd-go="video-check"><span class="part-step__n" aria-hidden="true">4</span><strong class="part-step__t">완성 검수</strong><span class="part-step__d">기준과 수정 프롬프트</span></button>
+          <button class="part-step" type="button" data-vd-go="video-examples"><span class="part-step__n" aria-hidden="true">5</span><strong class="part-step__t">완성 예시</strong><span class="part-step__d">참고 영상 포함</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9장 · 준비물 -->
     <section class="vd-slide" id="video-overview" data-group="HTML → 영상" data-title="준비물 — 자료와 무료 도구" hidden>
       <div class="vd-inner">
         <p class="vd-kicker">준비물</p>
@@ -473,7 +626,7 @@ HTML 파일 1개로 발표용 슬라이드를 만들어 줘. 아래 기준을 �
       </div>
     </section>
 
-    <!-- 7장 · 영상 제작 프롬프트 -->
+    <!-- 10장 · 영상 제작 프롬프트 -->
     <section class="vd-slide" id="video-prompt" data-group="HTML → 영상" data-title="영상 제작 프롬프트 — 복사해서 그대로 붙여 넣기" hidden>
       <div class="vd-inner">
         <p class="vd-kicker">영상 제작 프롬프트</p>
@@ -510,7 +663,7 @@ HTML 파일 1개로 발표용 슬라이드를 만들어 줘. 아래 기준을 �
       </div>
     </section>
 
-    <!-- 8장 · 용어와 주의사항 -->
+    <!-- 11장 · 용어와 주의사항 -->
     <section class="vd-slide" id="video-terms" data-group="HTML → 영상" data-title="꼭 알아 둘 용어 · 주의사항 5가지" hidden>
       <div class="vd-inner">
         <p class="vd-kicker">용어 · 주의사항</p>
@@ -526,7 +679,7 @@ HTML 파일 1개로 발표용 슬라이드를 만들어 줘. 아래 기준을 �
       </div>
     </section>
 
-    <!-- 9장 · 완성 검수 기준 & 한 줄 수정 프롬프트 -->
+    <!-- 12장 · 완성 검수 기준 & 한 줄 수정 프롬프트 -->
     <section class="vd-slide" id="video-check" data-group="HTML → 영상" data-title="완성 검수 기준 &amp; 한 줄 수정 프롬프트" hidden>
       <div class="vd-inner">
         <p class="vd-kicker">완성 검수</p>
@@ -563,7 +716,7 @@ HTML 파일 1개로 발표용 슬라이드를 만들어 줘. 아래 기준을 �
       </div>
     </section>
 
-    <!-- 10장 · 완성 예시 · 참고 영상 -->
+    <!-- 13장 · 완성 예시 · 참고 영상 -->
     <section class="vd-slide" id="video-examples" data-group="HTML → 영상" data-title="완성 예시 · 참고 영상" hidden>
       <div class="vd-inner">
         <p class="vd-kicker">완성 예시 · 참고</p>
@@ -592,7 +745,32 @@ HTML 파일 1개로 발표용 슬라이드를 만들어 줘. 아래 기준을 �
       </div>
     </section>
 
-    <!-- 11장 · 효율 팁 -->
+    <!-- 14장 · 03 효율적인 작업 방식 절 표지 -->
+    <section class="vd-slide vd-slide--part" id="sec-efficiency" data-group="효율 팁" data-title="03. 효율적인 작업 방식 — HTML부터, 확정 후 변환" hidden>
+      <div class="vd-inner">
+        <div class="part-head">
+          <span class="part-num" aria-hidden="true">03</span>
+          <div class="part-head__text">
+            <p class="vd-kicker">PART 03</p>
+            <h2 class="part-title">효율적인 작업 방식</h2>
+            <p class="vd-lead">AI 사용량과 시간을 아끼면서 같은 결과물을 더 빠르고 정확하게 받는 순서</p>
+          </div>
+        </div>
+        <p class="part-flowlabel">이 절의 1장 — 누르면 바로 넘어갑니다</p>
+        <div class="part-flow part-flow--1">
+          <button class="part-step part-step--wide" type="button" data-vd-go="efficiency-tips">
+            <span class="part-step__n" aria-hidden="true">1</span>
+            <span class="part-step__body">
+              <strong class="part-step__t">토큰 비교표와 원칙 3가지</strong>
+              <span class="part-step__d">HTML 슬라이드 · PPT · HWP · HTML→영상 — 무엇을 먼저 만들고, 무엇을 마지막에 할지. 원칙은 큰 틀 먼저 · 그 부분만 수정 · 하나씩 순서대로.</span>
+            </span>
+            <span class="part-step__go">비교표 보기 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15장 · 효율 팁 -->
     <section class="vd-slide" id="efficiency-tips" data-group="효율 팁" data-title="효율적인 작업 방식 — HTML부터, 확정 후 변환" hidden>
       <div class="vd-inner">
         <p class="vd-kicker">효율 팁</p>
