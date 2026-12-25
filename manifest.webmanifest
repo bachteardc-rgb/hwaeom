@@ -1,0 +1,32 @@
+{
+  "name": "화엄세계 — 복지계 DX·AX 경험 공유",
+  "short_name": "화엄세계",
+  "description": "복지 현장과 사찰의 디지털전환·AI 활용 경험, 수업자료, 도구를 모아 둔 공간",
+  "lang": "ko",
+  "id": "/hwaeom/",
+  "start_url": "/hwaeom/",
+  "scope": "/hwaeom/",
+  "display": "standalone",
+  "background_color": "#FCF5F6",
+  "theme_color": "#8F4A54",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
