@@ -20,7 +20,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="화엄세계">
-<script>if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
+<script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();});if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
 <style>
 /* 동국대 강의 메뉴 — 화엄세계 미색·먹색·딥로즈·세리프 초미니멀 */
 html, body { background: #FCF5F6; }

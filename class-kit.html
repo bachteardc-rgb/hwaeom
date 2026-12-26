@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="화엄세계">
-<script>if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
+<script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();});if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
 <style>
   .ck-wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
   .ck-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 30px; margin: 26px 0; }

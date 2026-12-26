@@ -336,7 +336,7 @@ body.vd-deck-on, .vd-deck { font-family: "Noto Sans KR", "Noto Sans CJK KR", "Ap
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="화엄세계">
-<script>if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
+<script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();});if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
 </head>
 <body>
 <main>

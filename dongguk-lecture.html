@@ -517,7 +517,7 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="화엄세계">
-<script>if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
+<script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();});if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
 </head>
 <body data-page-id="dongguk">
 <main>
