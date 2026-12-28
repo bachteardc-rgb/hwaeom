@@ -628,6 +628,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--muted);
 }
 
+.footer__privacy { margin-top: 14px; font-size: 11.5px; letter-spacing: 0.06em; color: var(--muted); }
+
 /* -------------------------------------------------------------- 서브페이지 헤드 */
 
 .page-head {

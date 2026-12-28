@@ -11,7 +11,7 @@
 <meta property="og:description" content="내 앱 유형을 고르고, 6가지 점검 프롬프트를 하나씩 복사해 AI와 함께 점검하세요.">
 <meta property="og:url" content="https://bachteardc-rgb.github.io/hwaeom/checklist.html">
 <meta property="og:image" content="https://bachteardc-rgb.github.io/hwaeom/assets/icon-512.png">
-<link rel="stylesheet" href="assets/style.css?v=20261222b">
+<link rel="stylesheet" href="assets/style.css?v=20261228a">
 <link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=20261222c">
@@ -22,6 +22,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="화엄세계">
 <script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();});if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
+<script src="assets/ga4.js?v=20261228a"></script>
 <style>
 /* ==========================================================================
    실전 전환 최종 체크리스트 — 화엄세계 연분홍·딥 로즈 통일 (그라데이션 없음, 이모지 없음)
@@ -381,6 +382,7 @@
 }
 .cl-footer__link { color: var(--ink-soft); border-bottom: 1px solid transparent; transition: color 0.2s var(--ease), border-color 0.2s var(--ease); }
 .cl-footer__link:hover { color: var(--rose); border-color: var(--rose); }
+.cl-footer__privacy { flex-basis: 100%; }
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 860px) {
@@ -602,6 +604,7 @@
   <div class="cl-wrap cl-footer__inner">
     <span>제작일 2026.12.23 · 피클(Pickle)로 만듦</span>
     <a class="cl-footer__link" href="https://bachteardc-rgb.github.io/hwaeom/">화엄세계 — 복지계 DX·AX 경험 공유</a>
+    <span class="cl-footer__privacy">방문 통계(Google Analytics)를 사용하며 개인을 식별하지 않습니다.</span>
   </div>
 </footer>
 
