@@ -706,7 +706,7 @@ button.vd-linkbtn { font: inherit; cursor: pointer; }
             <button class="vd-toc-card" type="button" data-vd-go="ch4">
               <span class="vd-toc-card__num">제4강</span>
               <strong>각종 기도 접수·신청 관리</strong>
-              <span>구글 워크스페이스 무료 도구 9종 · 드라이브·독스·시트 · 주의점 · 사찰 행사 신청·관리 복사 자료</span>
+              <span>구글 워크스페이스 무료 도구 9종 · 드라이브·독스·시트 · 견본 앱 체험 · 내 시트 명단 · 주의점</span>
             </button>
             <button class="vd-toc-card" type="button" data-vd-go="ch5">
               <span class="vd-toc-card__num">제5강</span>
@@ -741,8 +741,8 @@ button.vd-linkbtn { font: inherit; cursor: pointer; }
             <span class="vd-flow__arrow" aria-hidden="true">→</span>
             <div class="vd-flow__step">
               <span class="vd-flow__num">02</span>
-              <h3>접수·신청 — 워크스페이스 폼·시트</h3>
-              <p>기도 접수 화면(구글 폼)을 만들고, 구글 시트에 자동으로 쌓이는 명단을 완성합니다.</p>
+              <h3>접수·신청 — 견본 앱·구글 시트</h3>
+              <p>견본 앱으로 기도 접수를 체험하고, 구글 시트에 자동으로 쌓이는 명단을 내 손으로 만듭니다.</p>
             </div>
             <span class="vd-flow__arrow" aria-hidden="true">→</span>
             <div class="vd-flow__step">
@@ -787,14 +787,14 @@ button.vd-linkbtn { font: inherit; cursor: pointer; }
               <h3 class="vd-term__name">클라우드 시스템</h3>
               <p class="vd-term__desc">내 컴퓨터나 USB 대신 인터넷 위의 ‘공동 저장소’에 자료를 두고, 휴대폰·노트북 어디서든 같은 자료를 열어 쓰는 방식입니다.</p>
               <p class="vd-term__like"><b>비유</b>내 가방 속 수첩 → 함께 쓰는 공용 서가</p>
-              <p class="vd-term__use">제4강 드라이브·폼·시트에서 다시 씁니다</p>
+              <p class="vd-term__use">제4강 드라이브·시트·견본 앱에서 다시 씁니다</p>
             </div>
             <div class="vd-term">
               <div class="vd-term__top"><span class="vd-term__no">용어 02 · 작업 공간</span><span class="vd-term__cat">Google Workspace</span></div>
               <h3 class="vd-term__name">워크스페이스</h3>
               <p class="vd-term__desc">구글 계정 하나로 메일·문서(독스)·시트·폼·드라이브가 한 묶음으로 이어지는 업무 도구 세트입니다. 계정 하나로 다섯 가지가 서로 오가며 연동됩니다.</p>
               <p class="vd-term__like"><b>비유</b>메일·문서·표·설문·서랍이 한 세트로 놓인 종무실 책상 한 벌</p>
-              <p class="vd-term__use">제4강 폼·시트 자동 정리에서 다시 씁니다</p>
+              <p class="vd-term__use">제4강 견본 앱·시트 자동 정리에서 다시 씁니다</p>
             </div>
             <div class="vd-term">
               <div class="vd-term__top"><span class="vd-term__no">용어 03 · AI의 원리</span><span class="vd-term__cat">대규모 언어모델 · LLM</span></div>
@@ -1112,7 +1112,7 @@ button.vd-linkbtn { font: inherit; cursor: pointer; }
               <p class="vd-lead">구글 워크스페이스(드라이브·폼·시트·문서)가 종이 장부를 대신하는 구조를 이해하고, 신도가 스마트폰으로 제출한 기도 접수가 자동 명단으로 정리되는 흐름을 완성한 뒤 모바일 웹앱 활용까지 체험합니다.</p>
             </div>
           </div>
-          <div class="vd-card vd-card--accent"><span class="vd-card__label">이 강에서 얻는 것</span><p>작동하는 기도 접수 화면(구글 폼)과 신청 관리 명단(구글 시트) 1종</p></div>
+          <div class="vd-card vd-card--accent"><span class="vd-card__label">이 강에서 얻는 것</span><p>견본 앱으로 체험한 기도 접수와 내가 만든 신청 관리 명단(구글 시트) 1종</p></div>
         </div>
       </section>
 
@@ -1286,6 +1286,136 @@ button.vd-linkbtn { font: inherit; cursor: pointer; }
         </div>
       </section>
 
+      <!-- 제4강 실습 1 — 견본 앱으로 기도 접수 체험 -->
+      <section class="vd-slide" id="ch4-p1" data-group="제4강 · 각종 기도 접수·신청 관리" data-title="실습 1 — 견본 앱으로 기도 접수 체험" data-chapter="ch4" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">제4강 · 실습 1 — 견본 앱으로 기도 접수 체험</p>
+          <h2 class="vd-title">견본 앱에 기도 신청 1건을 넣어 봅니다</h2>
+          <p class="vd-lead">완성 견본 <strong>‘사찰 행사 신청·관리(범용판)’</strong>의 기도·접수 신청서로, 신도가 폰으로 접수하는 순서를 그대로 따라 합니다.</p>
+          <div class="vd-flow">
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">1</span>
+              <h3>견본 열기</h3>
+              <p>폰으로 견본 앱을 열고 <strong>‘기도·접수 — 백중 기도 · 연등 접수’</strong> 고르기</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">2</span>
+              <h3>신청서 작성</h3>
+              <p>동의 → 성명·휴대폰 → 명단(동참·영가·가족) → 축원 문구 → 입금자명·입금일자</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">3</span>
+              <h3>제출 · 접수번호</h3>
+              <p>“신청이 접수되었습니다” 화면에서 <strong>접수번호</strong>를 봅니다</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">4</span>
+              <h3>관리자 화면</h3>
+              <p>함께 연 관리자 화면에 방금 신청이 떴는지 → <strong>‘입금확인’</strong>으로 상태 바꾸기</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">5</span>
+              <h3>내 신청 조회</h3>
+              <p>이름·휴대폰으로 방금 접수와 입금 확인을 다시 봅니다</p>
+            </div>
+          </div>
+          <p class="vd-quote">가상 정보만 씁니다 — <strong>‘홍길동 · 010-****-****’</strong>처럼. 실제 신도 이름·번호는 넣지 않습니다.</p>
+          <div class="vd-linkrow">
+            <a class="vd-linkbtn" href="https://temple-event-hub.vercel.app/" target="_blank" rel="noopener">견본 앱 열기 →</a>
+            <span class="vd-sub">temple-event-hub.vercel.app</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 제4강 실습 1 — 기도 신청서의 다섯 칸 -->
+      <section class="vd-slide" id="ch4-form5" data-group="제4강 · 각종 기도 접수·신청 관리" data-title="기도 신청서에는 다섯 칸이 있습니다 — 무엇을 받나" data-chapter="ch4" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">제4강 · 실습 1 — 신청서 읽기</p>
+          <h2 class="vd-title">기도 신청서에는 다섯 칸이 있습니다</h2>
+          <p class="vd-lead">‘백중 기도 · 연등 접수’ 신청서를 열어 보면, 받을 것을 <strong>다섯 묶음</strong>으로 나눠 둡니다.</p>
+          <div class="vd-rules">
+            <div class="vd-rule"><span class="vd-rule__n">1</span><div><h3>개인정보 수집·이용 동의 (필수)</h3><p>수집 항목·목적·보관 기간(행사 종료 후 파기)·거부할 권리 — 동의 체크</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">2</span><div><h3>신청자 정보</h3><p>신청자 성명 · 휴대폰 번호 (010- 뒤 8자리)</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">3</span><div><h3>명단 입력 — 동참 · 영가 · 가족 (필수)</h3><p>구분 · 성명 · 관계(비고) — 최소 1명 ~ 최대 20명. 영가는 성함 앞에 ‘故’</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">4</span><div><h3>축원 문구 (선택)</h3><p>기도 때 함께 올릴 축원 문구</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">5</span><div><h3>참가비 입금 정보</h3><p>총 참가비 · 입금 계좌 · 입금자명 · 입금일자</p></div></div>
+          </div>
+          <p class="vd-quote">계획서의 <strong>기도 종류(동참·영가·가족) · 법명(명단의 성명) · 입금자명 · 가상 연락처 · 개인정보 동의</strong>가 이 다섯 칸에 그대로 들어 있습니다.</p>
+        </div>
+      </section>
+
+      <!-- 제4강 실습 2 — 내 구글 시트로 기도 접수 명단 -->
+      <section class="vd-slide" id="ch4-p2" data-group="제4강 · 각종 기도 접수·신청 관리" data-title="실습 2 — 내 구글 시트로 기도 접수 명단 만들기" data-chapter="ch4" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">제4강 · 실습 2 — 내 구글 시트로 기도 접수 명단</p>
+          <h2 class="vd-title">내 시트에 ‘기도 접수 명단’을 만듭니다</h2>
+          <p class="vd-lead">새 스프레드시트를 열고 첫 줄에 <strong>열 이름(이름표)</strong>을 답니다. 이 이름표가 다음 강의 웹앱에서도 그대로 쓰입니다.</p>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl vd-tbl--compact">
+              <thead><tr><th style="width:8%">열</th><th style="width:24%">이름표</th><th>예시</th></tr></thead>
+              <tbody>
+                <tr><th>A</th><td><strong>접수일시</strong></td><td>2027-04-03 15:10</td></tr>
+                <tr><th>B</th><td><strong>기도 종류</strong></td><td>동참 · 영가 · 가족</td></tr>
+                <tr><th>C</th><td><strong>성명(법명)</strong></td><td>홍길동</td></tr>
+                <tr><th>D</th><td><strong>입금자명</strong></td><td>홍길동</td></tr>
+                <tr><th>E</th><td><strong>연락처(뒷자리)</strong></td><td>0000</td></tr>
+                <tr><th>F</th><td><strong>동의</strong></td><td>Y / N</td></tr>
+                <tr><th>G</th><td><strong>금액</strong></td><td>30,000</td></tr>
+                <tr><th>H</th><td><strong>입금 확인</strong></td><td>대기 · 확인</td></tr>
+                <tr><th>I</th><td><strong>진행 상태</strong></td><td>접수 · 완료 · 취소</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-quote">연락처는 <strong>뒷자리 4자리만</strong> — 꼭 필요한 만큼만 받는 것이 안전합니다.</p>
+        </div>
+      </section>
+
+      <!-- 제4강 실습 2 — 드롭다운·합계·필터 -->
+      <section class="vd-slide" id="ch4-p2b" data-group="제4강 · 각종 기도 접수·신청 관리" data-title="드롭다운·합계·필터 — 한 번 걸어 두면 손이 줄어듭니다" data-chapter="ch4" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">제4강 · 실습 2 — 이어서</p>
+          <h2 class="vd-title">드롭다운 · 합계 · 필터 — 한 번 걸어 두면 손이 줄어듭니다</h2>
+          <p class="vd-lead">시트에서 자주 쓰는 네 기능만 걸어 두면, 명단이 ‘관리되는 표’가 됩니다.</p>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">1 · 드롭다운 — 고르는 칸</span>
+              <h3>삽입 → 드롭다운 (또는 데이터 → 데이터 확인)</h3>
+              <ul class="vd-ul">
+                <li>기도 종류 — 동참 · 영가 · 가족</li>
+                <li>입금 확인 — 대기 · 확인</li>
+                <li>진행 상태 — 접수 · 완료 · 취소</li>
+              </ul>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">2 · 건수·금액 — COUNTIF · SUMIF</span>
+              <h3>세는 일은 시트가 합니다</h3>
+              <ul class="vd-ul">
+                <li>입금 확인 건수 — <span class="vd-code">=COUNTIF(H2:H,"확인")</span></li>
+                <li>확인된 금액 — <span class="vd-code">=SUMIF(H2:H,"확인",G2:G)</span></li>
+              </ul>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">3 · 조건부 서식 — 눈에 띄게</span>
+              <h3>서식 → 조건부 서식</h3>
+              <p>‘확인’이면 초록, ‘대기’면 분홍 — 입금된 줄이 한눈에 보입니다.</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">4 · 필터·틀 고정 — 찾기 쉽게</span>
+              <h3>데이터 → 필터 만들기</h3>
+              <ul class="vd-ul">
+                <li>보기 → 고정 → 첫 행</li>
+                <li>공유는 ‘제한됨’ — 링크 공유는 하지 않습니다</li>
+              </ul>
+            </div>
+          </div>
+          <p class="vd-quote">수식이 생각 안 나면 AI에게 — “H열 ‘확인’ 건수를 세는 수식”이라고 물어도 됩니다.</p>
+        </div>
+      </section>
+
       <!-- 27 제4강 복사 자료 — 사찰 행사 신청·관리 -->
       <section class="vd-slide" id="ch4-copy" data-group="제4강 · 각종 기도 접수·신청 관리" data-title="실습 자료 복사 — 사찰 행사 신청·관리 (프롬프트 · Code.gs · index.html)" data-chapter="ch4" hidden>
         <div class="vd-inner">
@@ -1348,13 +1478,13 @@ button.vd-linkbtn { font: inherit; cursor: pointer; }
             <a class="vd-linkcard" href="gas-manual.html">
               <span class="vd-linkcard__kind">단계별 매뉴얼</span>
               <span class="vd-linkcard__title">승려연수용 바이브코딩 매뉴얼</span>
-              <span class="vd-linkcard__desc">사찰 GAS 웹앱 4종을 단계별로 따라 만드는 실습 매뉴얼. ‘사찰 행사 신청·관리’ 편이 제4강의 폼·시트 흐름과 이어집니다.</span>
+              <span class="vd-linkcard__desc">사찰 GAS 웹앱 4종을 단계별로 따라 만드는 실습 매뉴얼. ‘사찰 행사 신청·관리’ 편이 제4강의 기도 접수·시트 흐름과 이어집니다.</span>
               <span class="vd-linkcard__go">매뉴얼 열기 →</span>
             </a>
             <a class="vd-linkcard vd-linkcard--wide" href="gas-practice.html">
               <span class="vd-linkcard__kind">실습 튜토리얼</span>
               <span class="vd-linkcard__title">GAS 활용법 6가지 · 실습 튜토리얼</span>
-              <span class="vd-linkcard__desc">① 신청 접수＋확인 메일부터 ⑥ 외부 API 연결까지. ①번이 제4강 ‘폼 응답 → 확인 메일’과 이어집니다.</span>
+              <span class="vd-linkcard__desc">① 신청 접수＋확인 메일부터 ⑥ 외부 API 연결까지. ①번이 제4강 ‘기도 접수 → 확인 메일’과 이어집니다.</span>
               <span class="vd-linkcard__go">튜토리얼 열기 →</span>
             </a>
           </div>
@@ -1989,6 +2119,131 @@ button.vd-linkbtn { font: inherit; cursor: pointer; }
         </div>
       </section>
 
+
+      <!-- 제6강 실습 1 — 링크 정리와 QR코드 -->
+      <section class="vd-slide" id="ch6-qr" data-group="제6강 · QR 배포와 점검" data-title="실습 1 — 신도용 링크만 골라 QR코드로" data-chapter="ch6" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">제6강 · 실습 1 — 링크 정리와 QR코드</p>
+          <h2 class="vd-title">신도용 링크만 골라 QR코드로 바꿉니다</h2>
+          <p class="vd-lead">QR코드는 링크를 종이·안내문으로 옮기는 도구입니다. <strong>신도용 링크 하나만</strong> 씁니다.</p>
+          <div class="vd-flow">
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">1</span>
+              <h3>링크 고르기</h3>
+              <p>신도용 링크만 남깁니다 — 제4강 기도 접수, 제5강 법당 연등 찾기. 관리자 링크는 뺍니다</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">2</span>
+              <h3>QR 만들기</h3>
+              <p>무료 QR 도구를 열고 링크를 붙여넣습니다 (검색: QR코드 만들기)</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">3</span>
+              <h3>이미지 저장</h3>
+              <p>QR 그림(PNG)을 내려받아 안내문·포스터에 넣습니다</p>
+            </div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step">
+              <span class="vd-flow__num">4</span>
+              <h3>스캔 확인</h3>
+              <p>다른 폰으로 찍어 <strong>신도용 화면</strong>이 열리는지 봅니다</p>
+            </div>
+          </div>
+          <p class="vd-quote">관리자 링크·비밀번호는 <strong>QR에도, 단체방에도</strong> 넣지 않습니다.</p>
+        </div>
+      </section>
+
+      <!-- 제6강 실습 2 — 현장 공지와 상호 스캔 점검 -->
+      <section class="vd-slide" id="ch6-field" data-group="제6강 · QR 배포와 점검" data-title="실습 2 — 공지 문구를 쓰고, 서로 스캔 점검" data-chapter="ch6" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">제6강 · 실습 2 — 현장 공지와 상호 스캔 점검</p>
+          <h2 class="vd-title">공지 문구를 쓰고, 옆자리 스님과 서로 스캔합니다</h2>
+          <p class="vd-lead">“카톡 안에서는 안 열립니다” 한 줄까지 넣으면, 전화 문의가 줄어듭니다.</p>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card">
+              <span class="vd-card__label">1 · 공지 문구 — 제1강 프롬프트 재활용</span>
+              <h3>법당 안내문 · 단체방 공지 한 통</h3>
+              <ul class="vd-ul">
+                <li>제1강 ‘신도 공지 문자’ 프롬프트에 날짜·장소만 바꿔 넣기</li>
+                <li>꼭 들어갈 것 — 기도 이름, 기간·마감일, 장소, 신청 링크·QR, 문의처</li>
+                <li>“카톡 안에서는 안 열립니다. 브라우저로 열어 주세요” 한 줄</li>
+              </ul>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">2 · 서로 스캔 점검 — 2인 1조</span>
+              <h3>옆자리 스님 폰으로 내 QR을 찍어 봅니다</h3>
+              <ul class="vd-ul">
+                <li>열림 — 다른 폰에서 화면이 열리는지</li>
+                <li>오타 — 이름·날짜·장소가 맞는지</li>
+                <li>접수 — 가상 신청 1건이 들어가는지</li>
+                <li>화면 분리 — 신도용과 관리자용이 나뉘었는지</li>
+              </ul>
+            </div>
+          </div>
+          <p class="vd-quote">관리자 링크가 공지 문구·QR에 섞여 있지 않은지, 서로 한 번 더 봐 줍니다.</p>
+        </div>
+      </section>
+
+      <!-- 제6강 실습 3 — 우리 절 적용 1장 -->
+      <section class="vd-slide" id="ch6-apply" data-group="제6강 · QR 배포와 점검" data-title="실습 3 — 우리 절 적용 1장" data-chapter="ch6" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">제6강 · 실습 3 — 우리 절 적용 1장</p>
+          <h2 class="vd-title">우리 절 적용 1장 — 첫 도입 1건부터 적습니다</h2>
+          <p class="vd-lead">빈칸 네 개를 우리 절 사정으로 채우면, 오늘 배운 것이 우리 절 계획이 됩니다.</p>
+          <div class="vd-grid vd-grid--4">
+            <div class="vd-card">
+              <span class="vd-card__label">1 · 첫 도입 1건</span>
+              <h3>무엇부터</h3>
+              <p>예: 다음 백중 기도 접수</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">2 · 담당</span>
+              <h3>누가 맡나</h3>
+              <p>스님 · 사무실 담당</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">3 · 시기</span>
+              <h3>언제부터</h3>
+              <p>예: 다음 기도 접수 시작 전</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">4 · 실사용 전 할 일</span>
+              <h3>두 가지</h3>
+              <p>가상 데이터 삭제 · 관리자 비밀번호 변경</p>
+            </div>
+          </div>
+          <p class="vd-quote">서로 나눔 — 완성한 적용 1장을 옆자리와 바꿔 읽고, <strong>서로 한 가지씩</strong> 조언합니다.</p>
+        </div>
+      </section>
+
+      <!-- 제6강 최종 확인 — 가져가는 것 -->
+      <section class="vd-slide" id="ch6-close" data-group="제6강 · QR 배포와 점검" data-title="최종 확인 — 오늘 가져가는 세 가지" data-chapter="ch6" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">제6강 · 최종 확인</p>
+          <h2 class="vd-title">챙겨 갈 세 가지를 마지막으로 봅니다</h2>
+          <div class="vd-grid vd-grid--3">
+            <div class="vd-card">
+              <span class="vd-card__label">하나 · 배포</span>
+              <h3>신도용 링크·QR 세트</h3>
+              <p>안내문·단체방·법당에 붙일 링크와 QR코드</p>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">둘 · 계획</span>
+              <h3>우리 절 적용 1장</h3>
+              <p>첫 도입 1건 · 담당 · 시기 · 실사용 전 할 일</p>
+            </div>
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">셋 · 앱</span>
+              <h3>4·5강에서 만든 앱</h3>
+              <p>기도 접수 화면과 법당 연등 찾기 — 주소를 메모해 둡니다</p>
+            </div>
+          </div>
+          <p class="vd-quote">이어지는 <strong>닫는 시간</strong> — 결과물 나눔 · 소감 · 회향으로 마무리합니다.</p>
+        </div>
+      </section>
+
       <!-- 54 공통 6대 점검 (checklist.html 원문) -->
       <section class="vd-slide" id="ch6-core" data-group="제6강 · QR 배포와 점검" data-title="실전 전환 최종 체크리스트 — 내 앱 유형과 공통 6대 점검" data-chapter="ch6" hidden>
         <div class="vd-inner">
@@ -2215,7 +2470,7 @@ button.vd-linkbtn { font: inherit; cursor: pointer; }
           <h2 class="vd-title">네 강을 한 줄로 — 용어 → 접수 → 제작 → 배포</h2>
           <div class="vd-grid vd-grid--4">
             <div class="vd-card"><span class="vd-card__label">제1강 · 묻는 법</span><h3>AI 필수 이론</h3><p>6대 용어와 질문 3요소, 확인 3단계</p></div>
-            <div class="vd-card"><span class="vd-card__label">제4강 · 접수</span><h3>워크스페이스 폼·시트</h3><p>기도 접수 화면과 자동 명단</p></div>
+            <div class="vd-card"><span class="vd-card__label">제4강 · 접수</span><h3>견본 앱·구글 시트</h3><p>기도 접수 체험과 내 명단</p></div>
             <div class="vd-card"><span class="vd-card__label">제5강 · 제작</span><h3>바이브코딩 웹앱</h3><p>연등·인등 찾기 모바일 웹앱</p></div>
             <div class="vd-card vd-card--accent"><span class="vd-card__label">제6강 · 배포</span><h3>링크·QR와 점검</h3><p>신도용 링크·QR 세트, 우리 절 적용 1장</p></div>
           </div>
