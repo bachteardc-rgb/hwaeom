@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4월 승려연수교육 강의자료 — 화엄세계</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="「전법에 바로 쓰는 AI 사용 설명서」 담당 네 강(제1·4·5·6강)을 챕터별로 묶은 강의자료. 6대 필수 용어, 강의 흐름, 기존 발표자료 요약과 실습 매뉴얼·견본 앱 링크.">
+<link rel="stylesheet" href="assets/style.css?v=20261228a">
+<link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=20261222c">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261222c">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8F4A54">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="화엄세계">
+<script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();});if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
+<script src="assets/ga4.js?v=20261228a"></script>
+<style>
+/* =====================================================================
+   4월 승려연수교육 강의자료 — 화엄세계 연분홍·딥 로즈 통일
+   (그라데이션 없음, 이모지 없음)
+   ===================================================================== */
+.ma-section { padding: 56px 0 100px; }
+.ma-wrap { max-width: 1120px; }
+
+/* ---------- 강 탭 (1줄, 5칸 균등) ---------- */
+.ma-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+.ma-tab { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 54px; padding: 10px 12px; text-align: left; }
+.ma-tab strong { margin-bottom: 0; }
+.ma-tab__sub { display: block; font-size: 14px; line-height: 1.35; word-break: keep-all; }
+.ma-tab.is-active strong { color: #F3C8CF; }
+.ma-tab.is-active .ma-tab__sub { color: var(--cream); }
+@media (max-width: 900px) {
+  .ma-tab { align-items: center; text-align: center; padding: 8px 4px; min-height: 46px; }
+  .ma-tab__sub { display: none; }
+  .ma-tab strong { font-size: 15px; letter-spacing: -0.02em; margin: 0; color: var(--muted); }
+  .ma-tab.is-active strong { color: var(--cream); }
+}
+
+/* ---------- 강 패널 공통 ---------- */
+.ma-panel { padding: 26px 26px 22px; word-break: keep-all; overflow-wrap: anywhere; }
+.ma-panel p, .ma-panel li, .ma-panel h3, .ma-panel h4, .ma-panel span { word-break: keep-all; overflow-wrap: anywhere; }
+.ma-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 8px; }
+.ma-head .gl-step__title { font-size: clamp(22px, 2.5vw, 29px); line-height: 1.35; }
+.ma-head .gl-step__num { font-size: 14px; }
+.ma-chip { display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid rgba(142, 59, 70, 0.24); background: #F7EDF0; color: var(--rose-deep); font-size: 14px; font-weight: 700; border-radius: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ma-panel .lead { font-size: 16.5px; line-height: 1.8; }
+
+.ma-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0 4px; }
+.ma-fact { border: 1px solid var(--line); background: var(--cream); padding: 13px 16px; border-radius: 10px; }
+.ma-fact span { display: block; font-size: 14px; color: var(--rose); font-weight: 700; letter-spacing: 0.02em; margin-bottom: 3px; }
+.ma-fact strong { display: block; font-size: 15.5px; line-height: 1.6; color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .ma-facts { grid-template-columns: 1fr; } }
+
+.ma-h3 { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); font-weight: 600; margin: 34px 0 6px; letter-spacing: -0.02em; line-height: 1.4; display: flex; align-items: center; gap: 10px; }
+.ma-h3::before { content: ""; width: 8px; height: 8px; background: var(--rose); border-radius: 50%; flex: none; }
+.ma-sub { margin: 0 0 14px; font-size: 15px; color: var(--muted); line-height: 1.7; }
+.ma-sub--note { margin-top: 10px; font-size: 14px; }
+
+/* ---------- 6대 필수 용어 카드 ---------- */
+.ma-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ma-term { border: 1px solid var(--line); background: var(--cream); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 8px; }
+.ma-term__top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ma-term__no { font-size: 14px; font-weight: 700; color: var(--rose); letter-spacing: 0.05em; }
+.ma-term__cat { font-size: 14px; color: var(--muted); }
+.ma-term__name { margin: 0; font-family: var(--serif); font-size: 21px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+.ma-term__en { display: block; font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0.01em; margin-top: 2px; }
+.ma-term__desc { margin: 0; font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); }
+.ma-term__like { margin: 0; padding: 8px 10px; background: #FDF6F7; border-left: 3px solid var(--rose); border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.ma-term__like b { display: block; font-size: 14px; color: var(--rose-deep); letter-spacing: 0.02em; margin-bottom: 1px; }
+.ma-term__use { margin: 0; font-size: 14px; font-weight: 700; color: var(--rose-deep); line-height: 1.5; }
+@media (max-width: 960px) { .ma-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ma-terms { grid-template-columns: 1fr; } }
+
+/* ---------- 강의 흐름 (단계 목록) ---------- */
+.ma-steps { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.ma-step { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line-soft); }
+.ma-step__no { width: 30px; height: 30px; border-radius: 8px; background: #F7EDF0; border: 1px solid rgba(142, 59, 70, 0.22); color: var(--rose-deep); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.ma-step--rest .ma-step__no { background: var(--card); color: var(--muted); border-style: dashed; border-color: var(--line); }
+.ma-step__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 3px; }
+.ma-step__head strong { font-size: 17px; color: var(--ink); font-weight: 600; line-height: 1.5; }
+.ma-min { font-size: 14px; color: var(--rose-deep); background: #F7EDF0; border: 1px solid rgba(142, 59, 70, 0.2); padding: 1px 8px; border-radius: 8px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ma-bullets { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.ma-bullets li { position: relative; padding-left: 13px; font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+.ma-bullets li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 5px; height: 5px; border-radius: 50%; background: var(--rose); opacity: 0.6; }
+.ma-bullets li b { color: var(--ink); font-weight: 600; }
+.ma-mt10 { margin-top: 10px; }
+
+/* ---------- 핵심 요약 모듈 카드 ---------- */
+.ma-mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.ma-mod { border: 1px solid var(--line); background: var(--cream); border-radius: 12px; padding: 18px; }
+.ma-mod--wide { grid-column: 1 / -1; }
+.ma-mod__label { display: inline-block; font-size: 14px; letter-spacing: 0.06em; color: var(--rose); font-weight: 700; margin-bottom: 4px; }
+.ma-mod h4 { margin: 0 0 8px; font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.42; color: var(--ink); }
+.ma-mod p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+.ma-mod p.ma-mod__foot { margin-top: 10px; font-size: 14.5px; font-weight: 600; color: var(--rose-deep); line-height: 1.65; }
+.ma-mod .ma-bullets li { font-size: 14.5px; }
+@media (max-width: 760px) { .ma-mods { grid-template-columns: 1fr; } }
+
+.ma-cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ma-cmp__col { border: 1px solid var(--line-soft); background: #FDF8F9; border-radius: 10px; padding: 12px 14px; }
+.ma-cmp__t { font-size: 14px; font-weight: 700; color: var(--rose-deep); margin-bottom: 4px; line-height: 1.45; }
+.ma-cmp__col .ma-bullets li { font-size: 14px; }
+@media (max-width: 640px) { .ma-cmp { grid-template-columns: 1fr; } }
+
+.ma-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+.ma-three__cell { border: 1px solid var(--line-soft); background: #FDF8F9; border-radius: 10px; padding: 12px 14px; }
+.ma-three__tag { display: inline-block; font-size: 14px; font-weight: 700; color: #fff; background: var(--rose); padding: 2px 9px; border-radius: 8px; margin-bottom: 5px; }
+.ma-three__cell b { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 3px; line-height: 1.45; }
+.ma-three__cell p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-soft); }
+@media (max-width: 640px) { .ma-three { grid-template-columns: 1fr; } }
+
+.ma-prompts { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.ma-prompt { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; background: var(--card); }
+.ma-prompt__t { display: block; font-size: 14px; font-weight: 700; color: var(--rose-deep); margin-bottom: 2px; }
+.ma-prompt p { margin: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.65; }
+
+.ma-ordered { counter-reset: maord; display: flex; flex-direction: column; gap: 5px; }
+.ma-ordered li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.65; color: var(--ink-soft); }
+.ma-ordered li::before { counter-increment: maord; content: counter(maord); position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 6px; background: #F7EDF0; border: 1px solid rgba(142, 59, 70, 0.25); color: var(--rose-deep); font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.ma-ordered li b { color: var(--ink); font-weight: 600; }
+.ma-mod .ma-ordered li { font-size: 14.5px; }
+
+.ma-record { margin-top: 10px; border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; }
+.ma-record__t { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.ma-record__cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ma-record__cells span { background: #FDF6F7; border: 1px solid var(--line-soft); border-radius: 8px; padding: 6px 6px; font-size: 14px; color: var(--ink-soft); text-align: center; line-height: 1.45; }
+@media (max-width: 640px) { .ma-record__cells { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.ma-checks { display: flex; flex-direction: column; gap: 2px; }
+.ma-checks li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.9; color: var(--ink); }
+.ma-checks li::before { content: ""; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border: 1.5px solid var(--rose); border-radius: 4px; background: var(--card); }
+
+/* ---------- 도구·루프·연결 목록 ---------- */
+.ma-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ma-tools--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ma-tool { border: 1px solid var(--line); background: var(--cream); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.ma-tool b { font-size: 15.5px; color: var(--ink); font-weight: 600; line-height: 1.45; }
+.ma-tool span { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+.ma-tool small { font-size: 14px; color: var(--rose-deep); font-weight: 700; }
+@media (max-width: 860px) { .ma-tools, .ma-tools--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ma-tools, .ma-tools--2 { grid-template-columns: 1fr; } }
+
+.ma-loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.ma-loop__step { border: 1px solid var(--line-soft); background: #FDF8F9; border-radius: 10px; padding: 12px; }
+.ma-loop__step span { display: inline-block; font-size: 14px; font-weight: 700; color: var(--rose); margin-bottom: 2px; }
+.ma-loop__step b { display: block; font-size: 15px; color: var(--ink); margin-bottom: 2px; line-height: 1.45; }
+.ma-loop__step p { margin: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; }
+@media (max-width: 860px) { .ma-loop { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .ma-loop { grid-template-columns: 1fr; } }
+
+.ma-chain { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.ma-chain span { border: 1px solid var(--line); background: #FDF8F9; border-radius: 10px; padding: 7px 11px; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+
+/* ---------- 전체 흐름 카드 · 한 줄기 ---------- */
+.ma-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.ma-card { font: inherit; color: inherit; text-align: left; cursor: pointer; border: 1px solid var(--line); background: var(--cream); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: border-color 0.15s ease; }
+.ma-card:hover { border-color: var(--rose); }
+.ma-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ma-card__no { font-size: 14px; font-weight: 700; color: var(--rose); letter-spacing: 0.05em; }
+.ma-card__time { font-size: 14px; font-weight: 700; color: var(--rose-deep); background: #F7EDF0; border: 1px solid rgba(142, 59, 70, 0.22); padding: 2px 9px; border-radius: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ma-card__title { font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.ma-card__goal { font-size: 15px; line-height: 1.65; color: var(--ink-soft); }
+.ma-card__out { font-size: 14px; color: var(--ink-soft); background: #FDF6F7; border-left: 3px solid var(--rose); padding: 8px 10px; line-height: 1.6; border-radius: 0 8px 8px 0; }
+.ma-card__out b { color: var(--rose-deep); }
+.ma-card__go { font-size: 14px; font-weight: 700; color: var(--rose-deep); margin-top: auto; padding-top: 2px; }
+@media (max-width: 760px) { .ma-cards { grid-template-columns: 1fr; } }
+
+.ma-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ma-flow--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ma-flow__step { border: 1px solid var(--line); background: var(--cream); border-radius: 12px; padding: 14px; }
+.ma-flow__tag { font-size: 14px; font-weight: 700; color: var(--rose); letter-spacing: 0.03em; }
+.ma-flow__name { font-family: var(--serif); font-size: 17px; font-weight: 600; margin: 2px 0 4px; line-height: 1.4; color: var(--ink); }
+.ma-flow__desc { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+@media (max-width: 860px) { .ma-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ma-flow--3 { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .ma-flow { grid-template-columns: 1fr; } }
+
+/* ---------- 연결 자료 링크 카드 ---------- */
+.ma-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+.ma-link { display: flex; flex-direction: column; gap: 5px; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 16px 18px; text-decoration: none; transition: border-color 0.15s ease; }
+.ma-link:hover { border-color: var(--rose); }
+.ma-link__kind { font-size: 14px; color: var(--rose); font-weight: 700; letter-spacing: 0.03em; }
+.ma-link__title { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.ma-link__desc { font-size: 14.5px; color: var(--ink-soft); line-height: 1.65; }
+.ma-link__go { margin-top: 2px; font-size: 14px; font-weight: 700; color: var(--rose-deep); }
+@media (max-width: 760px) { .ma-links { grid-template-columns: 1fr; } }
+
+.ma-pager__n { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 520px) {
+  .ma-section { padding: 36px 0 72px; }
+  .ma-panel { padding: 18px 16px 16px; }
+  .ma-step { grid-template-columns: 32px 1fr; gap: 8px; }
+}
+</style>
+</head>
+<body data-page-id="monk-april">
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">화엄세계</span>
+      <span class="brand__sub">복지계 DX·AX 경험 공유</span>
+    </a>
+    <nav class="nav__links" aria-label="주요 메뉴">
+      <a class="nav__link" href="temple.html"><span>01</span>조용한 산사</a>
+      <a class="nav__link" href="index.html"><span>02</span>걸어온 길</a>
+      <a class="nav__link" href="media.html"><span>03</span>대치노인복지관</a>
+      <a class="nav__link" href="journey.html"><span>04</span>DX 여정</a>
+      <a class="nav__link" href="dalmuri.html"><span>05</span>달무리</a>
+      <a class="nav__link" href="apps.html" aria-current="page"><span>06</span>앱과 도구</a>
+      <a class="nav__link" href="guestbook.html"><span>07</span>방문록</a>
+      <a class="nav__link" href="admin.html"><span>08</span>보관함</a>
+      <a class="nav__link" href="control.html"><span>09</span>관리자</a>
+      <a class="nav__link" href="monk-training.html"><span>10</span>승려연수교육</a>
+      <a class="nav__link" href="dongguk.html"><span>11</span>동국대 강의</a>
+    </nav>
+    <button class="nav__toggle" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+
+  <section class="gate" data-apps-gate>
+    <div class="gate__card">
+      <span class="gate__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      <span class="eyebrow">06 — April Monk Training</span>
+      <h1 class="gate__title">4월 승려연수교육 강의자료</h1>
+      <p class="gate__desc">앱과 도구와 같은 진입 코드를 사용합니다.</p>
+      <form class="gate__form">
+        <div class="field">
+          <label class="field__label" for="appsPw">진입 코드</label>
+          <input id="appsPw" type="password" autocomplete="off" placeholder="진입 코드를 입력해 주세요">
+        </div>
+        <span class="gate__err" role="status"></span>
+        <button class="btn btn--block" type="submit">강의자료 열기</button>
+      </form>
+      <span class="gate__hint">앱과 도구에서 먼저 열었다면 다시 입력하지 않아도 됩니다.</span>
+    </div>
+  </section>
+
+  <div data-apps-content hidden>
+
+    <section class="page-head">
+      <div class="wrap page-head__inner">
+        <div>
+          <span class="eyebrow">06 — April Monk Training</span>
+          <h1 class="page-head__title">4월 승려연수교육 강의자료</h1>
+          <p class="page-head__desc">「전법에 바로 쓰는 AI 사용 설명서」 중 담당 네 강(제1·4·5·6강)을 한 곳에 모았습니다. 기존 발표자료와 화엄세계 수업자료·견본 앱을 강별로 다시 엮은 조합 자료입니다.</p>
+        </div>
+        <div class="page-head__index">
+          제1·4·5·6강 · 4개 챕터<br>총 510분 · 조합 강의자료
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream ma-section">
+      <div class="wrap ma-wrap">
+
+        <div class="ma-tabs" role="tablist" aria-label="강별 강의자료 선택">
+          <button class="gl-step-tab ma-tab is-active" type="button" role="tab" id="ma-tab-1" aria-selected="true" aria-controls="ma-panel-1" data-step="1" title="전체 흐름"><strong>전체</strong><span class="ma-tab__sub">전체 흐름</span></button>
+          <button class="gl-step-tab ma-tab" type="button" role="tab" id="ma-tab-2" aria-selected="false" aria-controls="ma-panel-2" data-step="2" title="제1강 AI 필수 이론 · 90분"><strong>제1강</strong><span class="ma-tab__sub">AI 필수 이론 · 90분</span></button>
+          <button class="gl-step-tab ma-tab" type="button" role="tab" id="ma-tab-3" aria-selected="false" aria-controls="ma-panel-3" data-step="3" title="제4강 각종 기도 접수·신청 관리 · 180분"><strong>제4강</strong><span class="ma-tab__sub">각종 기도 접수·신청 관리 · 180분</span></button>
+          <button class="gl-step-tab ma-tab" type="button" role="tab" id="ma-tab-4" aria-selected="false" aria-controls="ma-panel-4" data-step="4" title="제5강 연등·인등 찾기 등 웹앱 제작 · 120분"><strong>제5강</strong><span class="ma-tab__sub">연등·인등 찾기 등 웹앱 제작 · 120분</span></button>
+          <button class="gl-step-tab ma-tab" type="button" role="tab" id="ma-tab-5" aria-selected="false" aria-controls="ma-panel-5" data-step="5" title="제6강 QR 배포와 점검 · 120분"><strong>제6강</strong><span class="ma-tab__sub">QR 배포와 점검 · 120분</span></button>
+        </div>
+
+        <!-- ============================== 전체 흐름 ============================== -->
+        <article class="gl-step ma-panel" id="ma-panel-1" role="tabpanel" aria-labelledby="ma-tab-1" data-step-panel="1">
+          <div class="ma-head">
+            <span class="gl-step__num">전체 흐름</span>
+            <h2 class="gl-step__title">담당 네 강 한눈에 보기</h2>
+            <span class="ma-chip">총 510분 · 8시간 30분</span>
+          </div>
+          <p class="lead">「전법에 바로 쓰는 AI 사용 설명서」 가운데 담당한 제1·4·5·6강을 챕터별로 묶었습니다. 새로 만든 글이 아니라 이미 만든 발표자료와 화엄세계 수업자료·견본 앱을 다시 엮었습니다. 위 탭을 눌러 강별로 볼 수 있습니다.</p>
+
+          <div class="ma-cards">
+            <button type="button" class="ma-card" data-go-step="2">
+              <span class="ma-card__top"><span class="ma-card__no">제1강</span><span class="ma-card__time">90분</span></span>
+              <span class="ma-card__title">AI 필수 이론</span>
+              <span class="ma-card__goal">6대 기본 용어와 생성형 AI의 원리를 쉬운 말로 익히고, 질문 구조(프롬프트)로 직접 결과를 얻은 뒤 사실 확인·안전 수칙까지 마칩니다.</span>
+              <span class="ma-card__out"><b>완성 결과물</b> · AI에게 질문해 생성하고 사실 검증까지 마친 자료 1건</span>
+              <span class="ma-card__go">제1강 자료 보기 →</span>
+            </button>
+            <button type="button" class="ma-card" data-go-step="3">
+              <span class="ma-card__top"><span class="ma-card__no">제4강</span><span class="ma-card__time">180분</span></span>
+              <span class="ma-card__title">각종 기도 접수·신청 관리</span>
+              <span class="ma-card__goal">구글 워크스페이스(드라이브·폼·시트·문서)가 종이 장부를 대신하는 구조를 이해하고, 기도 접수가 자동 명단으로 정리되는 흐름을 완성합니다.</span>
+              <span class="ma-card__out"><b>완성 결과물</b> · 작동하는 기도 접수 화면(구글 폼) 및 신청 관리 명단(구글 시트) 1종</span>
+              <span class="ma-card__go">제4강 자료 보기 →</span>
+            </button>
+            <button type="button" class="ma-card" data-go-step="4">
+              <span class="ma-card__top"><span class="ma-card__no">제5강</span><span class="ma-card__time">120분</span></span>
+              <span class="ma-card__title">연등·인등 찾기 등 웹앱 제작</span>
+              <span class="ma-card__goal">제미나이에게 원하는 화면을 설명(프롬프트·바이브코딩)해 모바일 웹앱의 기본 틀을 만들고, 가상 명단으로 조회·수정까지 마칩니다.</span>
+              <span class="ma-card__out"><b>완성 결과물</b> · 이름·구역으로 조회되는 연등·인등 찾기 등 모바일 웹앱 1종</span>
+              <span class="ma-card__go">제5강 자료 보기 →</span>
+            </button>
+            <button type="button" class="ma-card" data-go-step="5">
+              <span class="ma-card__top"><span class="ma-card__no">제6강</span><span class="ma-card__time">120분</span></span>
+              <span class="ma-card__title">QR 배포와 점검</span>
+              <span class="ma-card__goal">4·5강에서 완성한 링크·QR코드를 만들고, 신도용·관리자용 구분과 현장 오류 점검을 거쳐 우리 절 적용 계획까지 완성합니다.</span>
+              <span class="ma-card__out"><b>완성 결과물</b> · 신도용 링크·QR코드 세트 + 우리 절 적용 1장 계획</span>
+              <span class="ma-card__go">제6강 자료 보기 →</span>
+            </button>
+          </div>
+
+          <h3 class="ma-h3">네 강을 잇는 한 줄기</h3>
+          <p class="ma-sub">제1강에서 심어 둔 용어를 제4·5·6강에서 그대로 다시 꺼내 씁니다.</p>
+          <div class="ma-flow">
+            <div class="ma-flow__step"><span class="ma-flow__tag">제1강 · 90분</span><div class="ma-flow__name">용어 지도</div><p class="ma-flow__desc">클라우드·워크스페이스·LLM·프롬프트·바이브코딩·링크·QR — 여섯 용어를 먼저 심습니다.</p></div>
+            <div class="ma-flow__step"><span class="ma-flow__tag">제4강 · 180분</span><div class="ma-flow__name">워크스페이스 폼·시트</div><p class="ma-flow__desc">기도 접수 화면(구글 폼)을 만들고, 구글 시트에 자동으로 쌓이는 명단을 완성합니다.</p></div>
+            <div class="ma-flow__step"><span class="ma-flow__tag">제5강 · 120분</span><div class="ma-flow__name">바이브코딩 웹앱</div><p class="ma-flow__desc">말(프롬프트)로 연등·인등 찾기 모바일 웹앱을 만들고 가상 명단으로 조회·수정합니다.</p></div>
+            <div class="ma-flow__step"><span class="ma-flow__tag">제6강 · 120분</span><div class="ma-flow__name">링크·QR 배포와 점검</div><p class="ma-flow__desc">링크를 정리해 QR코드로 바꾸고, 서로 스캔 점검과 우리 절 적용 1장을 마무리합니다.</p></div>
+          </div>
+
+          <h3 class="ma-h3">바로 열어 볼 기존 자료 6종</h3>
+          <p class="ma-sub">화엄세계 안의 자료는 앱과 도구와 같은 진입 코드로 바로 열립니다. 외부 견본 앱은 새 창에서 열립니다.</p>
+          <div class="ma-links">
+            <a class="ma-link" href="https://monk-ai-training-hub.vercel.app/" target="_blank" rel="noopener">
+              <span class="ma-link__kind">실습 사이트</span>
+              <span class="ma-link__title">승려연수 AI 실습 사이트</span>
+              <span class="ma-link__desc">6강 탭마다 5단계 실습 순서와 복사 버튼이 붙은 38개 프롬프트. 4강 현수막·포스터·입간판 PNG 저장 메이커와 사찰 홍보 모션그래픽 특강도 있습니다.</span>
+              <span class="ma-link__go">새 창에서 열기 →</span>
+            </a>
+            <a class="ma-link" href="vibecoding-monk.html">
+              <span class="ma-link__kind">화엄세계 수업자료</span>
+              <span class="ma-link__title">승려연수 바이브코딩 수업자료</span>
+              <span class="ma-link__desc">승려연수 강의안과 4단계 GAS 실습 매뉴얼(코드·프롬프트 복사, 경고창 3컷)을 한 장씩 넘겨 보는 9장 HTML 수업자료입니다.</span>
+              <span class="ma-link__go">수업자료 열기 →</span>
+            </a>
+            <a class="ma-link" href="gas-manual.html">
+              <span class="ma-link__kind">단계별 매뉴얼</span>
+              <span class="ma-link__title">승려연수용 바이브코딩 매뉴얼</span>
+              <span class="ma-link__desc">사찰 GAS 웹앱 4종(법당 연등 찾기·신도대장 통합·불교 수행 챌린지 트래커·사찰 행사 신청·관리)을 단계별로 따라 만드는 실습 매뉴얼입니다.</span>
+              <span class="ma-link__go">매뉴얼 열기 →</span>
+            </a>
+            <a class="ma-link" href="vibecoding-slides.html">
+              <span class="ma-link__kind">발표 슬라이드</span>
+              <span class="ma-link__title">바이브코딩 초보 특강 슬라이드</span>
+              <span class="ma-link__desc">3시간 특강을 0~5교시로 담은 전체화면 발표자료 62장. DX·AX 정의와 웹앱 3층 구조, 프롬프트 6종, 핵심 용어 사전 31개.</span>
+              <span class="ma-link__go">슬라이드 열기 →</span>
+            </a>
+            <a class="ma-link" href="checklist.html">
+              <span class="ma-link__kind">체크리스트</span>
+              <span class="ma-link__title">실전 전환 최종 체크리스트</span>
+              <span class="ma-link__desc">내 앱 유형(내부 전용·공개 신청·공동 참여)을 고르고, 모든 앱에 공통된 6대 점검을 AI와 함께 하나씩 확인합니다. 그대로 복사해 쓰는 AI 점검 프롬프트 6종.</span>
+              <span class="ma-link__go">체크리스트 열기 →</span>
+            </a>
+            <a class="ma-link" href="gas-practice.html">
+              <span class="ma-link__kind">실습 튜토리얼</span>
+              <span class="ma-link__title">GAS 활용법 6가지 · 실습 튜토리얼</span>
+              <span class="ma-link__desc">신청 접수＋확인 메일, 수료증 PDF, 자동 알림, 미니 웹앱, 중복·누락 집계, 외부 API 연결을 ①~⑥ 탭으로 차례로 따라 합니다.</span>
+              <span class="ma-link__go">튜토리얼 열기 →</span>
+            </a>
+          </div>
+
+          <div class="gl-note"><strong>이 페이지의 구성</strong> 강별 발표자료(PPTX)는 화면에 요지와 순서만 옮겨 담고, 실습 페이지와 견본 앱은 버튼으로 바로 열 수 있게 했습니다. 각 강은 '강의 흐름 → 핵심 요약 → 이어지는 기존 자료' 순서입니다. 키보드 <strong>← / →</strong> 키로도 강을 넘길 수 있습니다.</div>
+
+          <div class="gl-step-pager">
+            <span class="ma-pager__n">1 / 5 · 전체 흐름</span>
+            <button class="gl-btn gl-btn--accent" type="button" data-go-step="2">제1강 보기 →</button>
+          </div>
+        </article>
+
+        <!-- ============================== 제1강 ============================== -->
+        <article class="gl-step ma-panel" id="ma-panel-2" role="tabpanel" aria-labelledby="ma-tab-2" data-step-panel="2" hidden>
+          <div class="ma-head">
+            <span class="gl-step__num">제1강</span>
+            <h2 class="gl-step__title">AI 필수 이론</h2>
+            <span class="ma-chip">90분</span>
+          </div>
+          <p class="lead">2박 3일 실습의 바탕이 되는 6대 기본 용어와 생성형 AI의 원리를 쉬운 말로 이해하고, 질문 구조(프롬프트)로 직접 결과를 얻은 뒤 사실 확인·안전 수칙을 익힙니다.</p>
+          <div class="ma-facts">
+            <div class="ma-fact"><span>실습 결과물</span><strong>AI에게 질문해 생성하고 사실 검증까지 마친 자료 1건</strong></div>
+            <div class="ma-fact"><span>준비물 · 보조</span><strong>스마트폰·노트북(충전 완료), 구글 계정 확인, 실습 질문지(종이/QR 1장), 보조강사(초기 로그인·기기 지원)</strong></div>
+          </div>
+
+          <h3 class="ma-h3">먼저 익힐 6대 필수 용어</h3>
+          <p class="ma-sub">한 장에 용어 하나 — 쉬운 설명·비유·어디에 다시 쓰이는지로 봅니다. 이 여섯 단어가 제4·5·6강에서 그대로 다시 나옵니다.</p>
+          <div class="ma-terms">
+            <div class="ma-term">
+              <div class="ma-term__top"><span class="ma-term__no">용어 01</span><span class="ma-term__cat">저장</span></div>
+              <h4 class="ma-term__name">클라우드 시스템<span class="ma-term__en">Cloud</span></h4>
+              <p class="ma-term__desc">내 컴퓨터나 USB 대신 인터넷 위의 '공동 저장소'에 자료를 두고, 휴대폰·노트북 어디서든 같은 자료를 열어 쓰는 방식입니다.</p>
+              <p class="ma-term__like"><b>비유</b>내 가방 속 수첩 → 함께 쓰는 공용 서가</p>
+              <p class="ma-term__use">제4강 드라이브·폼·시트에서 다시 씁니다</p>
+            </div>
+            <div class="ma-term">
+              <div class="ma-term__top"><span class="ma-term__no">용어 02</span><span class="ma-term__cat">작업 공간</span></div>
+              <h4 class="ma-term__name">워크스페이스<span class="ma-term__en">Google Workspace</span></h4>
+              <p class="ma-term__desc">구글 계정 하나로 메일·문서(독스)·시트·폼·드라이브가 한 묶음으로 이어지는 업무 도구 세트입니다. 계정 하나로 다섯 가지가 서로 오가며 연동됩니다.</p>
+              <p class="ma-term__like"><b>비유</b>메일·문서·표·설문·서랍이 한 세트로 놓인 종무실 책상 한 벌</p>
+              <p class="ma-term__use">제4강 폼·시트 자동 정리에서 다시 씁니다</p>
+            </div>
+            <div class="ma-term">
+              <div class="ma-term__top"><span class="ma-term__no">용어 03</span><span class="ma-term__cat">AI의 원리</span></div>
+              <h4 class="ma-term__name">LLM<span class="ma-term__en">대규모 언어모델 · Large Language Model</span></h4>
+              <p class="ma-term__desc">수많은 글을 읽고 '다음에 올 가장 자연스러운 말'을 이어 쓰는 AI의 두뇌입니다. 챗GPT·제미나이·클로드가 모두 이 원리로 답합니다. 검색엔진이 아니라 말을 짓는 비서라서 틀릴 수 있습니다.</p>
+              <p class="ma-term__like"><b>비유</b>세상의 글을 거의 다 읽은 새내기 행자 — 말솜씨는 좋지만 가끔 지어냅니다</p>
+              <p class="ma-term__use">제1강 질문 실습 · 제5강 제미나이에서 다시 씁니다</p>
+            </div>
+            <div class="ma-term">
+              <div class="ma-term__top"><span class="ma-term__no">용어 04</span><span class="ma-term__cat">질문</span></div>
+              <h4 class="ma-term__name">프롬프트<span class="ma-term__en">Prompt</span></h4>
+              <p class="ma-term__desc">AI에게 건네는 질문·요청 문장입니다. [역할] + [대상] + [형식] 세 칸을 채우면 결과가 확 달라집니다. 예: "너는 종무소 사무장이야. 60~70대 신도님께 보낼 문자야. 3문장으로 정중하게."</p>
+              <p class="ma-term__like"><b>비유</b>새내기 행자에게 일을 시키는 한 장짜리 업무 지시서</p>
+              <p class="ma-term__use">제1강 실습 · 제5강 바이브코딩에서 다시 씁니다</p>
+            </div>
+            <div class="ma-term">
+              <div class="ma-term__top"><span class="ma-term__no">용어 05</span><span class="ma-term__cat">만들기</span></div>
+              <h4 class="ma-term__name">바이브코딩<span class="ma-term__en">Vibe Coding</span></h4>
+              <p class="ma-term__desc">어려운 코딩 문법 대신 "이런 화면·버튼을 만들어 줘"라고 말(프롬프트)로 설명해 웹앱을 만드는 방식입니다. 코딩은 AI가 하고, 스님은 '무엇을 만들지'만 정합니다.</p>
+              <p class="ma-term__like"><b>비유</b>설계도를 그리는 대신 말로 주문하는 방식 — 말이 곧 설계도</p>
+              <p class="ma-term__use">제4강 견본 시연 · 제5강 웹앱 제작에서 다시 씁니다</p>
+            </div>
+            <div class="ma-term">
+              <div class="ma-term__top"><span class="ma-term__no">용어 06</span><span class="ma-term__cat">전달</span></div>
+              <h4 class="ma-term__name">링크(URL)·QR코드<span class="ma-term__en">Link · QR Code</span></h4>
+              <p class="ma-term__desc">인터넷 주소(링크)는 문자·안내문에 붙여 누르면 바로 열립니다. QR코드는 그 주소를 카메라로 한 번에 여는 네모난 그림표지입니다.</p>
+              <p class="ma-term__like"><b>비유</b>긴 주소를 적은 쪽지 → 카메라로 찍으면 바로 열리는 문</p>
+              <p class="ma-term__use">제4강 견본 앱 열기 · 제5강 배포 링크 · 제6강 QR 배포에서 다시 씁니다</p>
+            </div>
+          </div>
+
+          <h3 class="ma-h3">강의 흐름 — 90분, 7단계</h3>
+          <ol class="ma-steps">
+            <li class="ma-step">
+              <span class="ma-step__no">1</span>
+              <div>
+                <div class="ma-step__head"><strong>과정 열기 및 공감 형성</strong><span class="ma-min">8분</span></div>
+                <ul class="ma-bullets">
+                  <li>사찰 일상(안내문·기도 명단·연등 문의)에서 AI가 덜어 줄 업무 3가지 소개</li>
+                  <li>'코딩이 아닌 도구 활용' 관점으로 학습 부담 낮추기</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">2</span>
+              <div>
+                <div class="ma-step__head"><strong>기본 바탕 용어 — 저장과 작업공간</strong><span class="ma-min">12분</span></div>
+                <ul class="ma-bullets">
+                  <li><b>클라우드 시스템(Cloud)</b> — 인터넷 공동 저장소에 자료를 두고 기기 구분 없이 쓰는 방식</li>
+                  <li><b>워크스페이스(Google Workspace)</b> — 한 계정으로 메일·문서·시트·폼·드라이브가 연동되는 업무 도구 묶음</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">3</span>
+              <div>
+                <div class="ma-step__head"><strong>생성형 AI 원리 · 서비스 비교 · 질문 용어</strong><span class="ma-min">15분</span></div>
+                <ul class="ma-bullets">
+                  <li><b>LLM(대규모 언어모델)</b> — 수많은 글을 바탕으로 가장 자연스러운 다음 말을 이어 쓰는 원리(검색엔진과의 차이)</li>
+                  <li>챗GPT·제미나이·클로드 주요 특징과 무료 활용 범위 비교</li>
+                  <li><b>프롬프트(Prompt)</b> — AI에게 건네는 요청 문장의 기본 구조(역할·상황·원하는 결과·조건)</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">4</span>
+              <div>
+                <div class="ma-step__head"><strong>2·3일차 연결 용어 미리 보기</strong><span class="ma-min">10분</span></div>
+                <ul class="ma-bullets">
+                  <li><b>바이브코딩(Vibe Coding)</b> — 코딩 문법 대신 말(프롬프트)로 화면·기능을 설명해 웹앱을 만드는 방식</li>
+                  <li><b>링크(URL)·QR코드</b> — 웹 주소를 카메라 스캔으로 바로 여는 표지</li>
+                  <li>제4·5·6강 전체 실습 지도 안내</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">5</span>
+              <div>
+                <div class="ma-step__head"><strong>[실습] AI 질문 1건 직접 생성하기</strong><span class="ma-min">20분</span></div>
+                <ul class="ma-bullets">
+                  <li>기본 구조(역할·상황·원하는 결과)를 넣어 법회 안내문·초심자 설명 등 1건 작성</li>
+                  <li>분량·어조를 바꾸는 추가 수정 질문 1회 실습</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">6</span>
+              <div>
+                <div class="ma-step__head"><strong>AI 활용 시 반드시 지킬 점</strong><span class="ma-min">15분</span></div>
+                <ul class="ma-bullets">
+                  <li>환각(그럴듯한 거짓말) 개념과 경전·교리·공식 자료 교차검증</li>
+                  <li>개인정보 보호 — 신도 실명·연락처 등 입력 금지(가상 명단 원칙)</li>
+                  <li>저작권·초상권 유의사항</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">7</span>
+              <div>
+                <div class="ma-step__head"><strong>결과 점검 및 차시 연계</strong><span class="ma-min">10분</span></div>
+                <ul class="ma-bullets">
+                  <li>실습 결과 1건 사실 확인 점검 및 질의응답</li>
+                  <li>제2강 및 제4강(구글 워크스페이스 실전) 연결 안내</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+          <div class="gl-note"><strong>운영 유의사항</strong> ① 계정 로그인이 지연되는 참가자는 첫 용어 설명이 시작되기 전까지 보조강사가 개별 지원합니다. ② 실습은 가상 예시·가상 명단만 사용하며 실제 신도 정보는 입력하지 않습니다. ③ 핵심 용어는 '용어 1개 + 쉬운 비유 + 실제 쓰임' 중심의 큰 글씨로 봅니다.</div>
+
+          <h3 class="ma-h3">기존 발표자료에서 뽑은 핵심</h3>
+          <p class="ma-sub">승려연수 제1강 큰글자판 발표자료 20장의 요지를 카드로 다시 정리했습니다.</p>
+          <div class="ma-mods">
+            <div class="ma-mod">
+              <span class="ma-mod__label">원리</span>
+              <h4>AI는 새내기 행자와 닮았습니다</h4>
+              <ul class="ma-bullets">
+                <li><b>아는 게 많습니다</b> — 세상의 글을 거의 다 읽은 행자처럼 답합니다.</li>
+                <li><b>말솜씨가 좋습니다</b> — 틀린 답도 자신 있게, 그럴듯하게 씁니다.</li>
+                <li><b>가끔 지어냅니다</b> — 모르면 모른다 하기보다 없는 구절을 만듭니다.</li>
+                <li><b>확인이 필요합니다</b> — 마지막에 어른이 봐야 합니다. 그 어른이 스님입니다.</li>
+              </ul>
+            </div>
+            <div class="ma-mod">
+              <span class="ma-mod__label">비교</span>
+              <h4>검색은 '찾아 주고', 생성형 AI는 '써 줍니다'</h4>
+              <div class="ma-cmp">
+                <div class="ma-cmp__col">
+                  <div class="ma-cmp__t">검색 (네이버·구글)</div>
+                  <ul class="ma-bullets">
+                    <li>이미 있는 문서를 찾아 줍니다</li>
+                    <li>링크 목록으로 보여 줍니다</li>
+                    <li>없는 것은 나오지 않습니다</li>
+                  </ul>
+                </div>
+                <div class="ma-cmp__col">
+                  <div class="ma-cmp__t">생성형 AI (챗GPT)</div>
+                  <ul class="ma-bullets">
+                    <li>그 자리에서 새로 씁니다(문장·표·목록)</li>
+                    <li>출처를 안 보여 줄 때가 많습니다</li>
+                    <li>없는 것도 만들어 냅니다</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="ma-mod__foot">확인은 검색, 만들기는 AI — 둘을 같이 써야 안전합니다.</p>
+            </div>
+            <div class="ma-mod">
+              <span class="ma-mod__label">안 쓰면 손해</span>
+              <h4>세 가지 기능만 먼저 써 보세요</h4>
+              <ul class="ma-bullets">
+                <li><b>말로 묻기</b> — 타자 대신 마이크 버튼. "동지 법회 안내 문자 초안 써 줘." "이 공문, 세 줄로 요약해 줘."</li>
+                <li><b>사진으로 묻기</b> — 경전·한문, 안내문·공문, 영수증·견적서, 낯선 화면을 찍어서 질문합니다.</li>
+                <li><b>초안·요약·쉬운 말</b> — 초안 쓰기, 줄여 읽기, "70대 어르신이 읽으실 수 있게 쉬운 말로 고쳐 줘."</li>
+              </ul>
+              <p class="ma-mod__foot">AI가 쓴 것은 '초안'입니다. 고르고 고치는 일은 스님이 하십니다.</p>
+            </div>
+            <div class="ma-mod">
+              <span class="ma-mod__label">질문하는 법</span>
+              <h4>잘 묻는 공식은 세 칸뿐입니다</h4>
+              <div class="ma-three">
+                <div class="ma-three__cell"><span class="ma-three__tag">역할</span><b>누구에게 물어보는가</b><p>"너는 종무소 사무장이야."</p></div>
+                <div class="ma-three__cell"><span class="ma-three__tag">대상</span><b>누구에게 보여 줄 글인가</b><p>"60~70대 신도님께 보낼 문자야."</p></div>
+                <div class="ma-three__cell"><span class="ma-three__tag">형식</span><b>몇 문장, 어떤 모양인가</b><p>"3문장, 정중한 말투로."</p></div>
+              </div>
+              <p class="ma-mod__foot">[역할] + [대상] + [형식] — 두 칸만 채우셔도 결과가 달라집니다.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">그대로 복사해서 쓰세요</span>
+              <h4>사찰 일에 바로 쓰는 질문 3가지</h4>
+              <div class="ma-prompts">
+                <div class="ma-prompt"><span class="ma-prompt__t">① 어린이 법회 동화</span><p>"너는 어린이 불교 교육을 맡은 스님이야. 초등 1~3학년 20명, 5분 이야기. '화를 다스린 이야기'를 3장면 동화로 쓰고, 마지막에 따라 하는 한 문장을 넣어 줘."</p></div>
+                <div class="ma-prompt"><span class="ma-prompt__t">② 신도 공지 문자</span><p>"너는 사찰 종무소 사무장이야. 60~70대 신도님께 보내는 문자, 3문장 이내. 동지 법회 안내. 시간·장소·문의처를 꼭 넣어 줘."</p></div>
+                <div class="ma-prompt"><span class="ma-prompt__t">③ 불교대학 강의 개요</span><p>"너는 불교대학 강사야. 50~70대 신도 30명, 90분 강의, 주제 '사찰 예절'. 도입–본론 3–정리 순서로 개요를 만들고, 항목마다 할 말 한 문장을 붙여 줘."</p></div>
+              </div>
+              <p class="ma-mod__foot">대괄호 안만 우리 절 사정으로 바꿔 붙여넣으시면 됩니다. AI가 쓴 경전 구절은 그대로 인용하지 마세요. 원전에서 확인한 문장만 씁니다.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">주의점</span>
+              <h4>꼭 알아야 할 다섯 가지 주의점</h4>
+              <ol class="ma-ordered">
+                <li><b>지어냅니다</b> — 없는 경전 구절·연도를 그럴듯하게 만듭니다.</li>
+                <li><b>개인정보가 새어 나갑니다</b> — 신도 명단·연락처·후원 내역은 넣지 않습니다.</li>
+                <li><b>남의 것을 가져옵니다</b> — 저작권·초상권, 사진에 특히 조심합니다.</li>
+                <li><b>AI로 만들었다고 밝혀야 합니다</b> — 포스터·영상·글에 한 줄 표시합니다.</li>
+                <li><b>책임은 사람에게 있습니다</b> — 최종 판단과 책임은 스님에게 남습니다.</li>
+              </ol>
+              <p class="ma-mod__foot">AI를 안 쓰는 것이 답이 아닙니다. 알고 쓰는 것이 답입니다.</p>
+            </div>
+            <div class="ma-mod">
+              <span class="ma-mod__label">확인하는 습관</span>
+              <h4>원전 → 검색 → 사람, 세 단계로 확인합니다</h4>
+              <ol class="ma-ordered">
+                <li><b>원전에서 찾기</b> — 경전 원문·종단 공식 자료·규정집</li>
+                <li><b>검색으로 두 곳</b> — 같은 내용이 두 곳 이상인지. 한 곳뿐이면 미확인</li>
+                <li><b>사람에게 확인</b> — 스님·전문가·담당자</li>
+              </ol>
+              <p class="ma-mod__foot">AI에게 "네가 맞아?"라고 다시 묻는 것은 확인이 아닙니다.</p>
+              <div class="ma-record">
+                <span class="ma-record__t">검증 기록지 — 이 네 칸을 채우면 '검증까지 마친 자료'</span>
+                <div class="ma-record__cells"><span>질문</span><span>AI 답 요약</span><span>확인한 곳</span><span>최종 판단<br>(채택·수정·버림)</span></div>
+              </div>
+            </div>
+            <div class="ma-mod">
+              <span class="ma-mod__label">개인정보</span>
+              <h4>신도 정보는 AI에 넣지 않습니다</h4>
+              <div class="ma-cmp">
+                <div class="ma-cmp__col">
+                  <div class="ma-cmp__t">절대 넣지 않는 것</div>
+                  <ul class="ma-bullets">
+                    <li>신도 명단·연락처·주민번호</li>
+                    <li>후원금·회비·기부 내역</li>
+                    <li>상담·건강·질병 기록</li>
+                    <li>내부 회의록·인사 자료</li>
+                  </ul>
+                </div>
+                <div class="ma-cmp__col">
+                  <div class="ma-cmp__t">이렇게 바꿔서 묻기</div>
+                  <ul class="ma-bullets">
+                    <li>실제 이름 → '김○○ 신도'</li>
+                    <li>연락처 → 예시 번호로</li>
+                    <li>금액 → '약 O백만 원'</li>
+                    <li>절 이름 → 'A 사찰'</li>
+                  </ul>
+                </div>
+              </div>
+              <ul class="ma-bullets ma-mt10">
+                <li><b>쓰는 설정 두 가지</b> — 설정 → 데이터 제어 → '모델 개선' 끄기 / 민감한 이야기는 '임시 채팅'에서</li>
+                <li>임시 채팅도 만능 금고는 아닙니다. 신도 명단·상담 원본은 거기에도 넣지 않습니다. 붙여넣기 전에 3초만 멈추세요.</li>
+              </ul>
+            </div>
+            <div class="ma-mod">
+              <span class="ma-mod__label">약속</span>
+              <h4>스님의 AI 다섯 계명</h4>
+              <ul class="ma-checks">
+                <li>사실은 원전으로 확인했다</li>
+                <li>신도 정보는 넣지 않았다</li>
+                <li>남의 얼굴과 작품을 베끼지 않았다</li>
+                <li>AI로 만들었다고 밝혔다</li>
+                <li>최종 문장은 내가 읽고 고쳤다</li>
+              </ul>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">실습</span>
+              <h4>질문 1건, 검증까지 — 2인 1조</h4>
+              <ol class="ma-ordered">
+                <li><b>주제 고르기</b> — 법회 안내문·동화·공문 요약 중 하나</li>
+                <li><b>3요소로 질문</b> — 앞의 예시를 복사해 대괄호만 바꿉니다</li>
+                <li><b>확인할 것 두 개</b> — 날짜·인용 문장·숫자 중에서</li>
+                <li><b>확인하고 고치기</b> — 검색·원전으로 확인한 뒤 고칩니다</li>
+              </ol>
+              <p class="ma-mod__foot">제출물은 검증 기록지 1장 — 질문 / AI 답 요약 / 확인한 곳 / 바꾼 것</p>
+            </div>
+          </div>
+
+          <h3 class="ma-h3">이 강과 이어지는 기존 자료</h3>
+          <div class="ma-links">
+            <a class="ma-link" href="https://monk-ai-training-hub.vercel.app/" target="_blank" rel="noopener">
+              <span class="ma-link__kind">실습 사이트</span>
+              <span class="ma-link__title">승려연수 AI 실습 사이트</span>
+              <span class="ma-link__desc">제1강 탭에 5단계 실습 순서와 복사 버튼이 붙은 프롬프트가 있습니다. 6강 전체 38개 프롬프트를 한 곳에서 엽니다.</span>
+              <span class="ma-link__go">새 창에서 열기 →</span>
+            </a>
+            <a class="ma-link" href="vibecoding-slides.html">
+              <span class="ma-link__kind">화엄세계 수업자료</span>
+              <span class="ma-link__title">바이브코딩 초보 특강 슬라이드</span>
+              <span class="ma-link__desc">전체화면 발표자료 62장. DX·AX 정의와 웹앱 3층 구조, 프롬프트 6종, 핵심 용어 사전 31개.</span>
+              <span class="ma-link__go">슬라이드 열기 →</span>
+            </a>
+            <a class="ma-link" href="html-slide-tips.html">
+              <span class="ma-link__kind">프롬프트 기준표</span>
+              <span class="ma-link__title">유용한 자료 만들기 프롬프트</span>
+              <span class="ma-link__desc">HTML 슬라이드·무음 소개 영상(HTML→MP4) 제작 기준표, 복붙 프롬프트, 한 줄 수정 프롬프트, 효율 팁.</span>
+              <span class="ma-link__go">열기 →</span>
+            </a>
+          </div>
+
+          <div class="gl-step-pager">
+            <button class="gl-btn gl-btn--ghost" type="button" data-go-step="1">← 전체 흐름</button>
+            <span class="ma-pager__n">2 / 5 · 제1강</span>
+            <button class="gl-btn gl-btn--accent" type="button" data-go-step="3">다음 · 제4강 →</button>
+          </div>
+        </article>
+
+        <!-- ============================== 제4강 ============================== -->
+        <article class="gl-step ma-panel" id="ma-panel-3" role="tabpanel" aria-labelledby="ma-tab-3" data-step-panel="3" hidden>
+          <div class="ma-head">
+            <span class="gl-step__num">제4강</span>
+            <h2 class="gl-step__title">각종 기도 접수·신청 관리</h2>
+            <span class="ma-chip">180분 · 휴식 15분 포함</span>
+          </div>
+          <p class="lead">구글 워크스페이스(드라이브·폼·시트·문서)가 종이 장부를 대신하는 구조를 이해하고, 신도가 스마트폰으로 제출한 기도 접수가 자동 명단으로 정리되는 흐름을 완성한 뒤 모바일 웹앱 활용까지 체험합니다.</p>
+          <div class="ma-facts">
+            <div class="ma-fact"><span>실습 결과물</span><strong>작동하는 각종 기도 접수 화면(구글 폼) 및 신청 관리 명단(구글 시트) 1종</strong></div>
+            <div class="ma-fact"><span>준비물 · 보조</span><strong>노트북(필수), 스마트폰, 구글 계정, 가상 신도·기도 명단(20건), 완성 견본 링크·QR, 보조강사</strong></div>
+          </div>
+
+          <h3 class="ma-h3">강의 흐름 — 180분, 7단계</h3>
+          <ol class="ma-steps">
+            <li class="ma-step">
+              <span class="ma-step__no">1</span>
+              <div>
+                <div class="ma-step__head"><strong>종이 장부를 대신하는 디지털 구조</strong><span class="ma-min">15분</span></div>
+                <ul class="ma-bullets">
+                  <li>제1강 용어 복습(클라우드·워크스페이스)</li>
+                  <li>종이 접수 → 옮겨 적기 → 누락 문제와 드라이브·폼·시트·문서 연동 구조 이해</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">2</span>
+              <div>
+                <div class="ma-step__head"><strong>웹사이트 vs 웹앱 · 바이브코딩 · 견본 시연</strong><span class="ma-min">20분</span></div>
+                <ul class="ma-bullets">
+                  <li>단순 안내(웹사이트)와 입력·조회·관리(웹앱) 차이</li>
+                  <li>바이브코딩 완성 견본(사찰 행사 신청·관리) 시연</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">3</span>
+              <div>
+                <div class="ma-step__head"><strong>[실습 1] 신도용 기도 접수 화면 만들기(구글 폼)</strong><span class="ma-min">45분</span></div>
+                <ul class="ma-bullets">
+                  <li>기도 종류·법명·입금자명·가상 연락처·개인정보 동의 문항 배치</li>
+                  <li>필수 응답 설정 및 스마트폰 미리보기 점검</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step ma-step--rest">
+              <span class="ma-step__no">·</span>
+              <div>
+                <div class="ma-step__head"><strong>휴식 및 개별 지원</strong><span class="ma-min">15분</span></div>
+                <ul class="ma-bullets">
+                  <li>폼 문항 설정·계정 연동 지연 참가자를 보조강사가 집중 지원</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">4</span>
+              <div>
+                <div class="ma-step__head"><strong>[실습 2] 자동 명단 정리 및 상태 관리(구글 시트)</strong><span class="ma-min">45분</span></div>
+                <ul class="ma-bullets">
+                  <li>폼 응답 → 시트 자동 연결</li>
+                  <li>'입금 확인·진행 상태' 드롭다운 칸 추가, 신청 건수·합계 자동 계산</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">5</span>
+              <div>
+                <div class="ma-step__head"><strong>[실습 3] 모바일 웹앱 확장 체험</strong><span class="ma-min">25분</span></div>
+                <ul class="ma-bullets">
+                  <li>완성 견본 링크에 본인 스마트폰으로 가상 신청 1건 입력</li>
+                  <li>관리자 화면 실시간 반영 확인 및 제5강 제작 예고</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">6</span>
+              <div>
+                <div class="ma-step__head"><strong>결과 점검 · 신도 정보 보호 수칙</strong><span class="ma-min">15분</span></div>
+                <ul class="ma-bullets">
+                  <li>각자 만든 폼에 가상 테스트 1건 제출 → 시트 자동 기록 확인</li>
+                  <li>실제 신도 명단·계좌 정보 보호 주의사항 및 제5강 준비 안내</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+          <div class="gl-note"><strong>운영 유의사항</strong> ① 3시간 내 전원 완주를 위한 필수 목표는 '구글 폼 접수 화면 + 구글 시트 자동 명단'이며, 웹앱 코드 제작은 제5강에서 다룹니다. ② 모든 입력·제출 실습은 가상 명단으로만 진행하며, 실제 신도 개인정보는 사용하지 않습니다.</div>
+
+          <h3 class="ma-h3">구글 워크스페이스 — 계정 하나로 시작하는 무료 도구 9종</h3>
+          <p class="ma-sub">클라우드에 두고, 링크로 나누고, 휴대폰으로 이어 씁니다. 아홉 개 모두 구글 계정 하나로 시작합니다 — 카드 등록도, 설치도, 체험 기간도 없습니다.</p>
+          <div class="ma-tools">
+            <div class="ma-tool"><b>구글 드라이브</b><span>자료실 — 폴더·공유·검색</span><small>무료</small></div>
+            <div class="ma-tool"><b>구글 독스</b><span>공문·법문·회의록</span><small>무료</small></div>
+            <div class="ma-tool"><b>구글 시트</b><span>명단·시주·행사 접수</span><small>무료</small></div>
+            <div class="ma-tool"><b>구글 킵</b><span>메모·체크리스트·사진</span><small>무료</small></div>
+            <div class="ma-tool"><b>구글 슬라이드</b><span>법회·강의 발표자료</span><small>무료</small></div>
+            <div class="ma-tool"><b>구글 AI 스튜디오</b><span>프롬프트 실험실 — 긴 문서 요약·질문 비교</span><small>무료(한도)</small></div>
+            <div class="ma-tool"><b>구글 비즈(Vids)</b><span>안내·교육 영상 — 슬라이드를 영상으로</span><small>무료(한도)</small></div>
+            <div class="ma-tool"><b>노트북(노트북LM)</b><span>내 자료 요약·질문 — 출처를 보여 주는 AI</span><small>무료(한도)</small></div>
+            <div class="ma-tool"><b>제미나이</b><span>글·번역·이미지 AI — 구글 앱과 연결</span><small>무료(한도)</small></div>
+          </div>
+          <p class="ma-sub ma-sub--note">'무료(한도)'는 무료로 쓰다가 하루 사용량이 차면 잠시 기다리는 것 — 돈이 나가지는 않습니다. 요금제는 자주 바뀌니 쓸 때 한 번만 화면에서 확인하세요.</p>
+
+          <div class="ma-mods">
+            <div class="ma-mod">
+              <span class="ma-mod__label">왜 구글인가</span>
+              <h4>값의 차이가 아니라 '자리의 차이'입니다</h4>
+              <p>한글·MS 오피스는 내 컴퓨터 안에, 구글은 클라우드에 있습니다. 그래서 기기를 바꾸고 사람이 바뀌어도 문서가 그대로 이어집니다.</p>
+              <ul class="ma-bullets ma-mt10">
+                <li><b>값</b> — 계정 하나면 0원</li>
+                <li><b>자리</b> — 파일이 클라우드에</li>
+                <li><b>이음</b> — 사람·기기·AI가 연결</li>
+              </ul>
+            </div>
+            <div class="ma-mod">
+              <span class="ma-mod__label">다섯 가지</span>
+              <h4>워크스페이스가 주는 다섯 가지</h4>
+              <ol class="ma-ordered">
+                <li><b>실수해도 되돌릴 수 있습니다</b> — 누를 때마다 저장, 언제 누가 고쳤는지 남음</li>
+                <li><b>기기를 바꿔도 이어 씁니다</b> — PC·휴대폰·태블릿</li>
+                <li><b>사람이 바뀌어도 자료는 남습니다</b> — 폴더와 권한만 넘기면 인수인계 끝</li>
+                <li><b>사진 속 글자까지 찾고 잠급니다</b> — 보기 전용과 편집 허용을 따로</li>
+                <li><b>AI와 한 몸으로 움직입니다</b> — 제미나이와 노트북이 내 드라이브 문서를 재료로 답합니다</li>
+              </ol>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">사찰에서 쓰는 세 도구</span>
+              <h4>드라이브 · 독스 · 시트</h4>
+              <div class="ma-three">
+                <div class="ma-three__cell"><span class="ma-three__tag">드라이브</span><b>폴더째 나누고 권한으로 잠그기</b><p>'사찰 자료 / 법회 / 회계 / 신도' 네 폴더면 충분합니다. 권한은 뷰어(보기만)·댓글 작성자·편집자 세 단계. 찍어 둔 영수증·공문도 글자로 검색됩니다.</p></div>
+                <div class="ma-three__cell"><span class="ma-three__tag">독스</span><b>공문·법문·회의록은 '같이'</b><p>댓글로 묻고 버전 기록으로 되돌립니다. 휴대폰에서는 마이크를 눌러 말로 씁니다. 공문 초안 → 결재 → 수정이 한 파일 안에서 끝납니다.</p></div>
+                <div class="ma-three__cell"><span class="ma-three__tag">시트</span><b>명단·시주·접수는 표 하나로</b><p>필터로 '미납'만 골라 보고 합계는 자동. 접수대에서 휴대폰으로 바로 입력. 조건부 서식과 앱스 스크립트로 안내 문자를 자동으로 보낼 수 있습니다.</p></div>
+              </div>
+              <p class="ma-mod__foot">명단에 넣지 말 것 — 주민등록번호·상세 주소·신도 개인 사정. 이름·연락처·생신이면 충분합니다.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">링크로 나누고, 권한으로 잠근다</span>
+              <h4>편한 만큼, 세 가지만 조심하십시오</h4>
+              <ol class="ma-ordered">
+                <li><b>계정 보안 — 2단계 인증</b> — 가장 먼저 구글 계정 → 보안 → 2단계 인증 켜기. 비밀번호는 길게, 여러 곳에 같은 것 금지.</li>
+                <li><b>링크 공유 — '모든 사용자' 금지</b> — 공유 창의 '일반 액세스'는 '제한됨'이 기본. 사람을 이름으로 넣고 권한은 '뷰어'부터. 명단·회계는 링크 공유를 아예 쓰지 않기.</li>
+                <li><b>백업과 개인정보</b> — 1년에 한 번 폴더 통째로 내려받기. 신도 명단에 주민등록번호 넣지 않기. AI에는 실명 대신 '○○스님·신도 A'. 얼굴 사진은 본인 동의 뒤에 올리기.</li>
+              </ol>
+              <p class="ma-mod__foot">오늘 바로 하실 한 가지 — 구글 계정에서 2단계 인증을 켜십시오. 다른 모든 것보다 이 하나가 먼저입니다.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">하나로 이으면</span>
+              <h4>킵에서 시작해 비즈로 끝납니다 — 행사 준비 한 달</h4>
+              <div class="ma-chain">
+                <span>킵 · 준비물 메모</span>
+                <span>독스 · 공문·안내문</span>
+                <span>시트 · 접수 명단·시주</span>
+                <span>드라이브 · 폴더로 모아 권한</span>
+                <span>노트북·제미나이 · 근거로 다듬기</span>
+                <span>슬라이드·비즈 · 자료와 1분 안내 영상</span>
+              </div>
+              <p class="ma-mod__foot">자료를 옮겨 담지 않습니다 — 적은 곳에서 문서가 되고, 그 문서가 그대로 AI의 재료가 됩니다. 이번에는 두 칸만 해 보셔도 충분합니다 — 킵에 적고, 드라이브 폴더에 모으는 것.</p>
+            </div>
+          </div>
+
+          <h3 class="ma-h3">이 강과 이어지는 기존 자료</h3>
+          <div class="ma-links">
+            <a class="ma-link" href="https://temple-event-hub.vercel.app/" target="_blank" rel="noopener">
+              <span class="ma-link__kind">완성 견본 앱</span>
+              <span class="ma-link__title">사찰 행사 신청·관리 (범용판)</span>
+              <span class="ma-link__desc">1년 사찰 행사를 한곳에서 운영하는 신청·관리 웹앱. 공지·포스터, 신청서 4종(가족·아동 / 개인·성인 / 기도 / 버스), 내 신청 조회, 입금·출석 토글, 보관·주민번호 파기까지. 실습은 가상 신청으로만 하고, 실제 사용 전에는 예시 신청 정리와 관리자 비밀번호 변경을 잊지 마세요.</span>
+              <span class="ma-link__go">새 창에서 열기 →</span>
+            </a>
+            <a class="ma-link" href="https://temple-summer-school.vercel.app/" target="_blank" rel="noopener">
+              <span class="ma-link__kind">완성 견본 앱</span>
+              <span class="ma-link__title">여름불교학교 신청·관리</span>
+              <span class="ma-link__desc">보호자 신청, 입금 확인, 정원 마감·대기자 전환, 통계·인쇄까지 한 번에 처리하는 신청·관리 웹앱입니다.</span>
+              <span class="ma-link__go">새 창에서 열기 →</span>
+            </a>
+            <a class="ma-link" href="https://monk-ai-training-hub.vercel.app/" target="_blank" rel="noopener">
+              <span class="ma-link__kind">실습 사이트</span>
+              <span class="ma-link__title">승려연수 AI 실습 사이트</span>
+              <span class="ma-link__desc">제4강 탭에서 이론과 실습을 5단계로 따라 하고, 4강 현수막·포스터·입간판 PNG 저장 메이커도 써 봅니다.</span>
+              <span class="ma-link__go">새 창에서 열기 →</span>
+            </a>
+            <a class="ma-link" href="gas-manual.html">
+              <span class="ma-link__kind">단계별 매뉴얼</span>
+              <span class="ma-link__title">승려연수용 바이브코딩 매뉴얼</span>
+              <span class="ma-link__desc">사찰 GAS 웹앱 4종을 단계별로 따라 만드는 실습 매뉴얼. '사찰 행사 신청·관리' 편이 제4강의 폼·시트 흐름과 이어집니다.</span>
+              <span class="ma-link__go">매뉴얼 열기 →</span>
+            </a>
+            <a class="ma-link" href="gas-practice.html">
+              <span class="ma-link__kind">실습 튜토리얼</span>
+              <span class="ma-link__title">GAS 활용법 6가지 · 실습 튜토리얼</span>
+              <span class="ma-link__desc">① 신청 접수＋확인 메일부터 ⑥ 외부 API 연결까지. ①번이 제4강 '폼 응답 → 확인 메일'과 이어집니다.</span>
+              <span class="ma-link__go">튜토리얼 열기 →</span>
+            </a>
+          </div>
+
+          <div class="gl-step-pager">
+            <button class="gl-btn gl-btn--ghost" type="button" data-go-step="2">← 제1강</button>
+            <span class="ma-pager__n">3 / 5 · 제4강</span>
+            <button class="gl-btn gl-btn--accent" type="button" data-go-step="4">다음 · 제5강 →</button>
+          </div>
+        </article>
+
+        <!-- ============================== 제5강 ============================== -->
+        <article class="gl-step ma-panel" id="ma-panel-4" role="tabpanel" aria-labelledby="ma-tab-4" data-step-panel="4" hidden>
+          <div class="ma-head">
+            <span class="gl-step__num">제5강</span>
+            <h2 class="gl-step__title">연등·인등 찾기 등 웹앱 제작</h2>
+            <span class="ma-chip">120분 · 휴식 10분 포함</span>
+          </div>
+          <p class="lead">제미나이에게 원하는 화면을 설명(프롬프트·바이브코딩)해 연등·인등 찾기 모바일 웹앱의 기본 틀을 만들고, 가상 명단으로 조회·수정까지 마쳐 실제 작동하는 웹앱 1종을 완성합니다.</p>
+          <div class="ma-facts">
+            <div class="ma-fact"><span>실습 결과물</span><strong>이름·구역으로 조회되는 연등·인등 찾기 등 모바일 웹앱 1종</strong></div>
+            <div class="ma-fact"><span>준비물 · 보조</span><strong>노트북, 스마트폰, 구글 계정(제미나이), 가상 연등·인등 명단 시트(구역·번호 포함), 완성 견본, 복사용 단계별 프롬프트 페이지, 완성 코드(플랜 B), 보조강사</strong></div>
+          </div>
+
+          <h3 class="ma-h3">강의 흐름 — 120분, 6단계</h3>
+          <ol class="ma-steps">
+            <li class="ma-step">
+              <span class="ma-step__no">1</span>
+              <div>
+                <div class="ma-step__head"><strong>완성 견본 체험 및 화면 구성 이해</strong><span class="ma-min">15분</span></div>
+                <ul class="ma-bullets">
+                  <li>완성 견본(법당 연등 찾기)을 직접 눌러 보며 신도에게 편한 화면 기준(한 칸 검색·구역 표시·큰 글씨) 파악</li>
+                  <li>제1강 용어 복습(프롬프트·바이브코딩)</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">2</span>
+              <div>
+                <div class="ma-step__head"><strong>[실습 1] 제미나이로 기본 틀 만들기 및 배포</strong><span class="ma-min">30분</span></div>
+                <ul class="ma-bullets">
+                  <li>복사용 프롬프트로 원하는 화면을 설명해 코드 생성 → Apps Script 붙여넣기·배포</li>
+                  <li>플랜 B — 생성·복사가 지연되는 참가자는 준비된 완성 코드를 복붙해 바로 합류</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step ma-step--rest">
+              <span class="ma-step__no">·</span>
+              <div>
+                <div class="ma-step__head"><strong>휴식 및 개별 지원</strong><span class="ma-min">10분</span></div>
+                <ul class="ma-bullets">
+                  <li>"확인되지 않은 앱" 보안 경고 창 통과법 등 배포가 지연되는 참가자를 보조강사가 집중 지원</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">3</span>
+              <div>
+                <div class="ma-step__head"><strong>[실습 2] 가상 명단 연결 및 모바일 가독성 조정</strong><span class="ma-min">30분</span></div>
+                <ul class="ma-bullets">
+                  <li>가상 연등·인등 명단(이름·구역·번호) 시트 연결</li>
+                  <li>작은 스마트폰 화면에서도 글씨·버튼이 편하게 보이도록 크기·간격 조정</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">4</span>
+              <div>
+                <div class="ma-step__head"><strong>[실습 3] 가상 명단 테스트 및 AI 수정 1회</strong><span class="ma-min">20분</span></div>
+                <ul class="ma-bullets">
+                  <li>오타·없는 이름 입력 등 빠진 항목·불편한 점 찾기</li>
+                  <li>제미나이에게 수정 프롬프트 1회 요청해 안내 문구 등 보완·재반영</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">5</span>
+              <div>
+                <div class="ma-step__head"><strong>결과 점검 및 제6강 연계</strong><span class="ma-min">15분</span></div>
+                <ul class="ma-bullets">
+                  <li>완성 웹앱 링크(URL) 메모·저장 및 스마트폰 열림 확인</li>
+                  <li>오후 제6강(QR 배포와 점검) 준비 안내</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+          <div class="gl-note"><strong>운영 유의사항</strong> ① 실습에는 실제 신도 명단이 아닌 가상 연등·인등 명단만 사용합니다. ② "확인되지 않은 앱" 경고 화면은 실습 전 실제 캡처 1장으로 먼저 안내해 혼란을 줄입니다.</div>
+
+          <h3 class="ma-h3">기존 발표자료에서 뽑은 핵심</h3>
+          <p class="ma-sub">승려연수 바이브코딩 어린이불교학교 웹앱 발표자료 17장과 승려연수 바이브코딩 수업자료의 요지를 다시 정리했습니다.</p>
+          <div class="ma-mods">
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">바이브코딩이란</span>
+              <h4>코딩을 배우는 게 아니라, 말로 시키는 것입니다</h4>
+              <p>코딩은 AI가 하고, 스님은 '무엇을'만 정합니다. "아이 이름과 학년을 받고, 보낸 것은 시트에 쌓이게 해 줘" — 이 한 문장이 설계도가 됩니다. 1·2강에서 쓰던 챗GPT·제미나이를 그대로 씁니다.</p>
+              <div class="ma-loop">
+                <div class="ma-loop__step"><span>①</span><b>한 문장으로 말한다</b><p>"이런 화면을 만들어 줘" — 받을 것·할 일을 적어서</p></div>
+                <div class="ma-loop__step"><span>②</span><b>AI가 코드를 준다</b><p>Code.gs · Index.html 두 파일로 달라고 합니다</p></div>
+                <div class="ma-loop__step"><span>③</span><b>복사해 붙여넣는다</b><p>편집기 두 파일에 그대로 넣습니다</p></div>
+                <div class="ma-loop__step"><span>④</span><b>안 되면 다시 말한다</b><p>오류 문장을 그대로 복사해 붙여넣습니다</p></div>
+              </div>
+              <p class="ma-mod__foot">안 되는 것이 정상입니다. 화면에 뜬 빨간 글씨를 그대로 복사해 "이런 오류가 나"라고 붙여넣으면, AI가 대개 한 번에 고칩니다. 코드를 읽으실 필요는 없고, 오늘은 '무엇을 시킬지'만 보시면 됩니다.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">왜 구글 앱스 스크립트인가</span>
+              <h4>서버도, 결제도, 설치도 없습니다</h4>
+              <div class="ma-tools ma-tools--2">
+                <div class="ma-tool"><b>무료입니다</b><span>구글 계정만 있으면 비용이 들지 않습니다. 신청이 수백 건 쌓여도 같습니다. 카드 등록도 없습니다.</span></div>
+                <div class="ma-tool"><b>서버가 필요 없습니다</b><span>구글 서버에서 돌아갑니다. 절 컴퓨터를 켜 둘 필요가 없습니다. 24시간 저절로.</span></div>
+                <div class="ma-tool"><b>시트가 곧 데이터베이스</b><span>신청 한 건이 시트 한 줄로. 명단을 따로 만들지 않습니다. 엑셀처럼 바로 열림.</span></div>
+                <div class="ma-tool"><b>링크 하나로 배포</b><span>웹 앱으로 배포하면 주소 하나. 문자·카톡으로 보내면 끝. 설치·가입 없음.</span></div>
+              </div>
+              <p class="ma-mod__foot">설치할 프로그램 0개 · 결제할 것 0원 — 브라우저와 구글 계정만 있으면 오늘 안에 끝납니다. 무료 정책은 구글이 바꿀 수 있으니, 필요해지면 유료로 올리시면 됩니다.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">오늘 만드는 세 화면</span>
+              <h4>보내면 쌓이고, 쌓이면 찾아봅니다</h4>
+              <div class="ma-flow ma-flow--3">
+                <div class="ma-flow__step"><span class="ma-flow__tag">① 신청 화면 · 링크를 연 사람</span><div class="ma-flow__name">신도·학부모가 보는 화면</div><p class="ma-flow__desc">휴대폰에서 열어도 한 줄에 한 칸. 빈칸이 있으면 보내지지 않고, 보내면 '접수되었습니다'가 나옵니다.</p></div>
+                <div class="ma-flow__step"><span class="ma-flow__tag">② 구글 시트 · 보낸 것이 쌓이는 곳</span><div class="ma-flow__name">신청 한 건이 시트 한 줄로</div><p class="ma-flow__desc">저장 버튼이 없습니다. 시트가 곧 명단이고, 곧 데이터베이스입니다. 신청일시는 서버가 적습니다.</p></div>
+                <div class="ma-flow__step"><span class="ma-flow__tag">③ 관리자 화면 · 스님이 쓰는 곳</span><div class="ma-flow__name">주소 끝에 ?admin=1</div><p class="ma-flow__desc">PIN을 넣어야 명단이 보입니다. 이름·연락처 검색, 학년·납부 필터, 납부 상태 변경, CSV 내려받기.</p></div>
+              </div>
+              <p class="ma-mod__foot">세 화면을 따로 만드는 게 아닙니다. 코드 한 벌이 신청 화면과 관리자 화면을 함께 만듭니다 — 주소 끝에 ?admin=1 이 붙으면 관리자입니다.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">실습 7단계</span>
+              <h4>시트 만들기부터 기능 더하기까지</h4>
+              <ol class="ma-ordered">
+                <li><b>시트 만들기</b> — 새 스프레드시트를 만들고, 첫 줄(A1부터 오른쪽으로)에 이름표 아홉 칸: 신청일시 · 아동이름 · 나이 · 학년 · 소속 · 보호자이름 · 보호자연락처 · 참가비납부 · 입금자명. 띄어쓰기 없이. 이 앱은 '몇 번째 칸'이 아니라 '이름표'를 보고 값을 넣습니다.</li>
+                <li><b>코드 창 열기</b> — 시트에서 확장 프로그램 → Apps Script. 왼쪽 '파일'에 Code.gs 하나만 있습니다.</li>
+                <li><b>바이브코딩 프롬프트</b> — "구글 앱스 스크립트로 '어린이불교학교 참가 신청' 웹앱을 만들어 줘. 파일은 Code.gs와 Index.html 두 개로 나눠서 줘." [시트] [신청 화면] [관리자 화면] [모양] [동작] 순서로 원하는 것을 적어 챗GPT·제미나이에 통째로 붙여넣습니다.</li>
+                <li><b>붙여넣기</b> — Code.gs는 있던 글자를 지우고 붙여넣기, Index.html은 왼쪽 + → HTML → 이름 입력 → 붙여넣기. 두 파일 이름이 Code.gs · Index.html 과 정확히 같아야 합니다.</li>
+                <li><b>배포</b> — 배포 → 새 배포 → 유형 '웹 앱' → 실행 주체 '나' → 액세스 권한 '모든 사용자' → 배포 → 웹 앱 URL 복사. 처음 배포 때 한 번: 계정 선택 → 고급 → (안전하지 않음)으로 이동 → 허용.</li>
+                <li><b>'확인하지 않은 앱' 경고 통과</b> — 고급 → (안전하지 않음)으로 이동 → 허용. 주소가 script.google.com 인지 확인하고 누릅니다. 다른 주소면 누르지 않습니다.</li>
+                <li><b>기능 더하기 — 말로 고치기</b> — "관리자 화면 위쪽에 '납부 대기만 보기' 버튼을 추가해 줘." / "명단을 CSV로 내려받는 버튼을 넣어 줘." / "정원을 30명으로 정하고, 넘으면 '마감되었습니다'라고 보여 줘." 문장에 꼭 넣을 세 가지: 어디에 · 무엇을 · 어떻게.</li>
+              </ol>
+            </div>
+            <div class="ma-mod">
+              <span class="ma-mod__label">고친 뒤에는</span>
+              <h4>고쳤으면 새 버전으로 다시 배포합니다</h4>
+              <p>웹앱은 배포한 그 순간의 코드를 기억합니다. 저장만 해서는 바뀌지 않습니다.</p>
+              <ol class="ma-ordered ma-mt10">
+                <li>배포 → <b>배포 관리</b></li>
+                <li>수정(연필) → 버전 → <b>새 버전</b></li>
+                <li>배포 — 주소는 그대로, 내용만 새로</li>
+              </ol>
+              <p class="ma-mod__foot">주소는 그대로입니다 — 링크를 다시 보내지 않아도 됩니다.</p>
+            </div>
+            <div class="ma-mod">
+              <span class="ma-mod__label">안 되면 여기부터</span>
+              <h4>안 되면 여기부터 확인하세요</h4>
+              <ul class="ma-checks">
+                <li>시트 이름이 '신청명단'인지 — 아래 탭 이름까지 같아야 합니다</li>
+                <li>첫 줄 이름표에 오타가 없는지 — 띄어쓰기 없이</li>
+                <li>관리자 주소에 ?admin=1 이 있는지</li>
+                <li>시크릿 창에서 다시 열어 보기</li>
+              </ul>
+              <p class="ma-mod__foot">네 가지로도 안 되면 — 화면의 오류 문장을 그대로 복사해 AI에게 붙여넣으세요. 그게 가장 빠릅니다.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">주의점</span>
+              <h4>아이 이름과 보호자 연락처가 들어 있습니다 — 세 곳만 잠그면 됩니다</h4>
+              <ol class="ma-ordered">
+                <li><b>시트는 '비공개'</b> — 공유 창에 사람 이름이 하나도 없어야 합니다. '링크가 있는 모든 사용자'를 끄고, 공유는 정말 필요한 사람에게만.</li>
+                <li><b>관리자 문은 PIN</b> — ?admin=1 주소는 아무에게도 보내지 않습니다. PIN은 여섯 자리로 바꾸고, 절 전화번호·생일 뒤 네 자리는 피합니다. 코드를 남에게 보여 주지 않습니다.</li>
+                <li><b>끝나면 정리</b> — 행사 뒤에는 명단을 오래 들고 있지 않습니다. 엑셀(CSV)로 받아 두고 시트는 지웁니다. 신청서에 '안내에만 씁니다' 동의 한 줄, 문자 동의는 그 문자를 남겨 둡니다.</li>
+              </ol>
+              <p class="ma-mod__foot">'모든 사용자'로 배포해도 신도가 보는 것은 신청 화면뿐입니다. 명단은 ?admin=1 과 PIN 뒤에 있습니다.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">오늘 배운 여섯 줄</span>
+              <h4>말로 시키고, 마지막은 내가 잠근다</h4>
+              <ul class="ma-checks">
+                <li>시트에 이름표 아홉 칸을 달았다</li>
+                <li>확장 프로그램 → Apps Script 를 열었다</li>
+                <li>프롬프트로 코드 두 개를 받았다</li>
+                <li>Code.gs · Index.html 에 나눠 넣었다</li>
+                <li>웹 앱으로 배포해 링크를 받았다</li>
+                <li>PIN과 시트 공유를 잠갔다</li>
+              </ul>
+              <p class="ma-mod__foot">오늘 프롬프트는 꼭 저장해 두세요. 다음 신청(선명상·불교대학·템플스테이)에 이름만 바꿔 그대로 씁니다. 메모해 둘 네 가지 — 시트 주소 · 웹 앱 주소 · 관리자 주소(?admin=1) · PIN.</p>
+            </div>
+          </div>
+
+          <h3 class="ma-h3">이 강과 이어지는 기존 자료</h3>
+          <div class="ma-links">
+            <a class="ma-link" href="https://script.google.com/macros/s/AKfycbxct7MPEgqJcjcy9zoFJqxZOQgzkd7MfzgqRFYmUrf3nNix3pdnZDnLGDcqDwzLK0mZ/exec" target="_blank" rel="noopener">
+              <span class="ma-link__kind">완성 견본 앱</span>
+              <span class="ma-link__title">법당 연등 찾기</span>
+              <span class="ma-link__desc">연등 배치도에서 이름·구역으로 찾고, 같은 이름이 여러 곳에 있어도 한 번에 보여 주는 모바일 웹앱. 신도용 화면은 이름·연락처를 가려 보여 줍니다. 가상 예시 명단으로 만든 시범판입니다.</span>
+              <span class="ma-link__go">새 창에서 열기 →</span>
+            </a>
+            <a class="ma-link" href="vibecoding-monk.html">
+              <span class="ma-link__kind">화엄세계 수업자료</span>
+              <span class="ma-link__title">승려연수 바이브코딩 수업자료</span>
+              <span class="ma-link__desc">승려연수 강의안과 4단계 GAS 실습 매뉴얼(코드·프롬프트 복사, 경고창 3컷)을 한 장씩 넘겨 보는 9장 HTML 수업자료입니다.</span>
+              <span class="ma-link__go">수업자료 열기 →</span>
+            </a>
+            <a class="ma-link" href="gas-manual.html">
+              <span class="ma-link__kind">단계별 매뉴얼</span>
+              <span class="ma-link__title">승려연수용 바이브코딩 매뉴얼</span>
+              <span class="ma-link__desc">사찰 GAS 웹앱 4종을 단계별로 따라 만드는 실습 매뉴얼. '법당 연등 찾기' 편이 제5강과 똑같은 순서입니다.</span>
+              <span class="ma-link__go">매뉴얼 열기 →</span>
+            </a>
+            <a class="ma-link" href="vibecoding-slides.html">
+              <span class="ma-link__kind">발표 슬라이드</span>
+              <span class="ma-link__title">바이브코딩 초보 특강 슬라이드</span>
+              <span class="ma-link__desc">3시간 특강을 0~5교시로 담은 전체화면 발표자료 62장. 복사해서 쓰는 프롬프트 6종, GAS 대책 6가지, 핵심 용어 사전 31개.</span>
+              <span class="ma-link__go">슬라이드 열기 →</span>
+            </a>
+            <a class="ma-link" href="gas-practice.html">
+              <span class="ma-link__kind">실습 튜토리얼</span>
+              <span class="ma-link__title">GAS 활용법 6가지 · 실습 튜토리얼</span>
+              <span class="ma-link__desc">④번 'HtmlService 미니 웹앱'이 제5강의 기본 틀과 이어집니다. 모범 코드와 성공 기준, 오류 해결 수록.</span>
+              <span class="ma-link__go">튜토리얼 열기 →</span>
+            </a>
+            <a class="ma-link" href="https://monk-ai-training-hub.vercel.app/" target="_blank" rel="noopener">
+              <span class="ma-link__kind">실습 사이트</span>
+              <span class="ma-link__title">승려연수 AI 실습 사이트</span>
+              <span class="ma-link__desc">제5강 탭의 5단계 실습 순서와 복사 버튼이 붙은 프롬프트를 여기서 그대로 붙여넣습니다.</span>
+              <span class="ma-link__go">새 창에서 열기 →</span>
+            </a>
+          </div>
+
+          <div class="gl-step-pager">
+            <button class="gl-btn gl-btn--ghost" type="button" data-go-step="3">← 제4강</button>
+            <span class="ma-pager__n">4 / 5 · 제5강</span>
+            <button class="gl-btn gl-btn--accent" type="button" data-go-step="5">다음 · 제6강 →</button>
+          </div>
+        </article>
+
+        <!-- ============================== 제6강 ============================== -->
+        <article class="gl-step ma-panel" id="ma-panel-5" role="tabpanel" aria-labelledby="ma-tab-5" data-step-panel="5" hidden>
+          <div class="ma-head">
+            <span class="gl-step__num">제6강</span>
+            <h2 class="gl-step__title">QR 배포와 점검</h2>
+            <span class="ma-chip">120분 · 휴식 10분 포함</span>
+          </div>
+          <p class="lead">4·5강에서 완성한 기도 접수 화면과 웹앱의 링크·QR코드를 만들고, 신도용·관리자용 구분과 현장 오류 점검을 거쳐 우리 절 운영에 맞춘 적용 계획까지 완성합니다.</p>
+          <div class="ma-facts">
+            <div class="ma-fact"><span>실습 결과물</span><strong>현장에서 바로 쓰는 신도용 링크·QR코드 세트 + 우리 절 적용 1장 계획</strong></div>
+            <div class="ma-fact"><span>준비물 · 보조</span><strong>노트북, 스마트폰, 4·5강 완성 링크, 무료 QR 생성 안내, 현장 점검 체크리스트, 우리 절 적용 메모지(A4 1장), 보조강사</strong></div>
+          </div>
+
+          <h3 class="ma-h3">강의 흐름 — 120분, 6단계</h3>
+          <ol class="ma-steps">
+            <li class="ma-step">
+              <span class="ma-step__no">1</span>
+              <div>
+                <div class="ma-step__head"><strong>배포 전 점검 5기준 및 화면 분리 이해</strong><span class="ma-min">15분</span></div>
+                <ul class="ma-bullets">
+                  <li>① 열림(다른 기기 권한) ② 개인정보 ③ 큰 글씨 ④ 검색·접수 현황 확인 ⑤ 신도용 vs 관리자용 분리·비밀번호 잠금</li>
+                  <li>제1강 용어 복습(링크(URL)·QR코드)</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">2</span>
+              <div>
+                <div class="ma-step__head"><strong>[실습 1] 링크 정리 및 QR코드 생성·저장</strong><span class="ma-min">25분</span></div>
+                <ul class="ma-bullets">
+                  <li>신도용 링크만 골라 구분 — 관리자용 링크는 외부 공지 금지</li>
+                  <li>무료 도구로 QR코드 생성 및 안내문 삽입용 이미지 저장</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step ma-step--rest">
+              <span class="ma-step__no">·</span>
+              <div>
+                <div class="ma-step__head"><strong>휴식 및 개별 지원</strong><span class="ma-min">10분</span></div>
+                <ul class="ma-bullets">
+                  <li>QR 생성·이미지 저장·화면 분리 오류 참가자를 보조강사가 지원</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">3</span>
+              <div>
+                <div class="ma-step__head"><strong>[실습 2] 현장 공지 시뮬레이션 및 상호 점검</strong><span class="ma-min">30분</span></div>
+                <ul class="ma-bullets">
+                  <li>법당 안내문·단체방 공지 문구 작성(제1강 프롬프트 재활용)</li>
+                  <li>옆 자리 스님 스마트폰으로 서로 QR 스캔 → 열림·오타·검색·접수 현황 상호 점검</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">4</span>
+              <div>
+                <div class="ma-step__head"><strong>[실습 3] 완성작 나눔 및 우리 절 적용 정리</strong><span class="ma-min">25분</span></div>
+                <ul class="ma-bullets">
+                  <li>2~3분 완성작 사례 공유</li>
+                  <li>우리 절 적용 1장 빈칸 채우기 — 첫 도입 1건 · 담당 · 시기 · 실사용 전 가상 데이터 삭제 및 관리자 비밀번호 변경 수칙</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ma-step">
+              <span class="ma-step__no">5</span>
+              <div>
+                <div class="ma-step__head"><strong>최종 확인 및 회향 인계</strong><span class="ma-min">15분</span></div>
+                <ul class="ma-bullets">
+                  <li>신도용 링크·QR코드 세트 최종 점검</li>
+                  <li>닫는 시간(결과물 나눔·소감·회향)으로 인계</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+          <div class="gl-note"><strong>운영 유의사항</strong> ① 종이 인쇄 없이도 옆 자리와 폰 화면 QR을 맞바꿔 스캔하면 현장 점검이 빠릅니다(여력 시 법당 부착용 1장 출력 선택). ② 관리자 링크·비밀번호는 단체방에 올리지 않도록 다시 강조합니다.</div>
+
+          <h3 class="ma-h3">기존 발표자료에서 뽑은 핵심</h3>
+          <p class="ma-sub">승려연수 제6강 큰글자판 발표자료 16장과 실전 전환 최종 체크리스트의 요지를 다시 정리했습니다.</p>
+          <div class="ma-mods">
+            <div class="ma-mod">
+              <span class="ma-mod__label">배포 전 점검 5기준</span>
+              <h4>신도에게 내보내기 전에 다섯 가지만 봅니다</h4>
+              <ol class="ma-ordered">
+                <li><b>열림</b> — 다른 기기·다른 사람 권한에서도 열리는가</li>
+                <li><b>개인정보</b> — 신도 정보가 드러나지 않는가</li>
+                <li><b>큰 글씨</b> — 어르신이 스마트폰에서 읽을 수 있는가</li>
+                <li><b>검색·접수 현황</b> — 찾기와 신청이 맞게 작동하는가</li>
+                <li><b>화면 분리</b> — 신도용과 관리자용이 나뉘고 잠겨 있는가</li>
+              </ol>
+            </div>
+            <div class="ma-mod">
+              <span class="ma-mod__label">실전 전환 6대 점검</span>
+              <h4>모든 앱에 공통인 여섯 가지 점검</h4>
+              <ol class="ma-ordered">
+                <li><b>정보 최소화</b> — 받을 칸은 꼭 필요한 만큼만. 목적이 끝나면 정리</li>
+                <li><b>권한·비밀 관리</b> — 관리자 문은 따로 잠그고, 초기 비밀번호는 실제 사용 전에 바꾸기</li>
+                <li><b>백업·복구</b> — 시트 사본·CSV 내려받기로 되돌릴 자료를 남기기</li>
+                <li><b>실수·오남용 방지</b> — 빈칸·중복·정원 초과를 막고, 마감·대기 상태 두기</li>
+                <li><b>남의 폰·시크릿 창 테스트</b> — 로그인 안 된 시크릿 창 + 실제 스마트폰으로 열기 → 입력 → 관리자 확인까지 1회 완주</li>
+                <li><b>운영 지속성·긴급 대응</b> — 소유 계정 확인, 무료 한도·휴면 조건 파악, 문제 시 접수 잠시 닫는 방법 확인</li>
+              </ol>
+              <p class="ma-mod__foot">각 점검마다 그대로 복사해 쓰는 AI 점검 프롬프트 6종은 '실전 전환 최종 체크리스트'에 있습니다.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">절로 가는 보따리</span>
+              <h4>제6강 발표자료 핵심 — 오늘 네 가지를 담습니다</h4>
+              <div class="ma-tools ma-tools--2">
+                <div class="ma-tool"><b>다글로 — 받아쓰기</b><span>법회·종무 회의 녹음 파일을 올리면 글자가 되고 요약까지 나옵니다. 올리기 → 언어·화자 확인 → 기다리기(1시간 녹음에 약 10분) → 요약 → 복사. 녹음한다고 먼저 말하기, 신도 상담은 올리지 않기, 법명·한자는 눈으로 확인.</span></div>
+                <div class="ma-tool"><b>노트북LM — 듣는 요약</b><span>내 자료만 근거로 답하고 출처(몇 쪽)를 보여 줍니다. 오디오 개요(두 사람 대화처럼), 인포그래픽·마인드맵. 출력 언어를 '한국어'로. 무료로도 노트북 100개, 노트북당 자료 50개.</span></div>
+                <div class="ma-tool"><b>찍어 묻고, 말로 묻기</b><span>공문서·시행문(핵심 일정·제출 서류·마감일), 한자·경전 구절(뜻과 읽는 법 — 원전과 꼭 대조), 안내문·영수증(언제까지 무엇을). 찍기 전에 이름·전화번호·계좌번호는 가리고, 신도 명단 서류는 찍지 않습니다.</span></div>
+                <div class="ma-tool"><b>복붙 템플릿 4종</b><span>신도 공지 문자 · 회의록 정리 · 안내문 · 일정표. 공지 문자: "문자 3개를 써 줘. 각 90자 이내, 존댓말, 이모지 없이." 회의록: "① 개요 ② 안건별 결정사항 ③ 할 일(담당·기한) ④ 다음 회의. 녹취록에 없는 내용은 만들지 말고, 확인이 필요한 부분은 '확인 필요'라고 표시해 줘."</span></div>
+              </div>
+              <p class="ma-mod__foot">"녹취록에 없는 내용은 만들지 말고, 확인 필요라고 표시해 줘." 이 한 줄이 회의록 사고를 막습니다. 오늘은 저장까지만 — 실제 발송 판단은 스님이 하십니다.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">용도별 도구 보따리</span>
+              <h4>용도별로 이 열한 개면 충분합니다</h4>
+              <p>이름을 외우지 마시고, '이런 일엔 이 도구'만 기억하세요. 이 다섯만 쓰셔도 됩니다 — 챗GPT · 제미나이 · 노트북LM · 다글로 · 미리캔버스.</p>
+              <div class="ma-tools">
+                <div class="ma-tool"><b>글 · 자료</b><span>챗GPT · 제미나이 · 클로드 · 노트북LM</span></div>
+                <div class="ma-tool"><b>디자인 · 인쇄</b><span>미리캔버스 · 캔바 · 감마</span></div>
+                <div class="ma-tool"><b>음성 · 회의록</b><span>다글로 · 클로바노트</span></div>
+                <div class="ma-tool"><b>번역 · 교열</b><span>딥엘 · 파파고</span></div>
+                <div class="ma-tool"><b>무료로 어디까지 (2026년 12월 기준)</b><span>다글로 월 1,000크레딧·녹음 4시간 / 클로바노트 월 300분·AI 요약 15회 / 노트북LM 노트북 100개·5시간마다 충전</span></div>
+                <div class="ma-tool"><b>무료 한도 이어서</b><span>딥엘 텍스트 5만 자·파일 번역 월 1개 / 미리캔버스·캔바 무료 템플릿으로 충분 — '왕관' 표시만 피하기 / 챗GPT·제미나이 하루 사용량 제한</span></div>
+              </div>
+              <p class="ma-mod__foot">무료로도 충분합니다. 다만 '몰아서 쓰면' 한도가 빨리 닳습니다. 요금제는 자주 바뀌니 쓸 때 한 번만 확인하세요.</p>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">마지막 약속</span>
+              <h4>스님의 AI 다섯 계명 — 종무소 벽에 붙여 두셔도 좋습니다</h4>
+              <ul class="ma-checks">
+                <li>사실은 원전으로 — 경전·한자·연도는 AI가 지어냅니다</li>
+                <li>개인정보는 넣지 않기 — 신도 명단·연락처·후원 내역은 넣지 않습니다</li>
+                <li>남의 것을 그대로 쓰지 않기 — 얼굴·작품은 허락 없이 쓰지 않습니다</li>
+                <li>AI로 만들었으면 밝히기 — 글·그림·영상에 그 사실을 밝힙니다</li>
+                <li>책임은 사람에게 — 결정과 책임은 스님에게 남습니다</li>
+              </ul>
+            </div>
+            <div class="ma-mod ma-mod--wide">
+              <span class="ma-mod__label">오늘의 정리</span>
+              <h4>배운 것은 하나로 이어집니다 — 이번 주에 하나만</h4>
+              <div class="ma-flow">
+                <div class="ma-flow__step"><span class="ma-flow__tag">제1강 · 묻는 법</span><div class="ma-flow__name">AI 필수 이론</div><p class="ma-flow__desc">6대 용어와 질문 3요소, 확인 3단계</p></div>
+                <div class="ma-flow__step"><span class="ma-flow__tag">제4강 · 접수</span><div class="ma-flow__name">워크스페이스 폼·시트</div><p class="ma-flow__desc">기도 접수 화면과 자동 명단</p></div>
+                <div class="ma-flow__step"><span class="ma-flow__tag">제5강 · 제작</span><div class="ma-flow__name">바이브코딩 웹앱</div><p class="ma-flow__desc">연등·인등 찾기 모바일 웹앱</p></div>
+                <div class="ma-flow__step"><span class="ma-flow__tag">제6강 · 배포</span><div class="ma-flow__name">링크·QR와 점검</div><p class="ma-flow__desc">신도용 링크·QR 세트, 우리 절 적용 1장</p></div>
+              </div>
+              <p class="ma-mod__foot">완벽하게 하려 하지 마시고, 딱 하나만 — 이번 주: 법회 녹음 올려 보기·공지 문자 만들어 보기 / 이번 달: 회의록을 다글로 정리·템플릿 활용 / 계속: AI 다섯 계명 지키기·안 되면 다시 묻기.</p>
+            </div>
+          </div>
+
+          <h3 class="ma-h3">이 강과 이어지는 기존 자료</h3>
+          <div class="ma-links">
+            <a class="ma-link" href="checklist.html">
+              <span class="ma-link__kind">체크리스트</span>
+              <span class="ma-link__title">실전 전환 최종 체크리스트</span>
+              <span class="ma-link__desc">내 앱 유형(내부 전용·공개 신청·공동 참여)을 고르고, 공통 6대 점검을 AI와 함께 하나씩 확인합니다. 그대로 복사해 쓰는 AI 점검 프롬프트 6종.</span>
+              <span class="ma-link__go">체크리스트 열기 →</span>
+            </a>
+            <a class="ma-link" href="https://monk-ai-training-hub.vercel.app/" target="_blank" rel="noopener">
+              <span class="ma-link__kind">실습 사이트</span>
+              <span class="ma-link__title">승려연수 AI 실습 사이트</span>
+              <span class="ma-link__desc">제6강 탭의 5단계 실습과 복사 버튼. 4강 현수막·포스터·입간판 PNG 저장 메이커와 사찰 홍보 모션그래픽 특강도 있습니다.</span>
+              <span class="ma-link__go">새 창에서 열기 →</span>
+            </a>
+            <a class="ma-link" href="vibecoding-general.html">
+              <span class="ma-link__kind">화엄세계 수업자료</span>
+              <span class="ma-link__title">범용 왕초보 바이브코딩 수업자료</span>
+              <span class="ma-link__desc">GAS 단독 배포와 GitHub·Vercel·DB 확장 흐름을 4단계 매뉴얼과 함께 정리한 HTML 수업자료입니다.</span>
+              <span class="ma-link__go">수업자료 열기 →</span>
+            </a>
+            <a class="ma-link" href="vibecoding-monk.html">
+              <span class="ma-link__kind">화엄세계 수업자료</span>
+              <span class="ma-link__title">승려연수 바이브코딩 수업자료</span>
+              <span class="ma-link__desc">9장 HTML 수업자료 — 말로 고치기 · 실습 매뉴얼 · 확인 메일 보내기.</span>
+              <span class="ma-link__go">수업자료 열기 →</span>
+            </a>
+            <a class="ma-link" href="gas-manual.html">
+              <span class="ma-link__kind">단계별 매뉴얼</span>
+              <span class="ma-link__title">승려연수용 바이브코딩 매뉴얼</span>
+              <span class="ma-link__desc">4개 앱의 배포·관리·재배포 순서를 그대로 따라 하는 실습 매뉴얼. 고친 뒤 새 버전으로 다시 배포하는 순서가 제6강과 이어집니다.</span>
+              <span class="ma-link__go">매뉴얼 열기 →</span>
+            </a>
+          </div>
+
+          <div class="gl-step-pager">
+            <button class="gl-btn gl-btn--ghost" type="button" data-go-step="4">← 제5강</button>
+            <span class="ma-pager__n">5 / 5 · 제6강</span>
+            <button class="gl-btn gl-btn--accent" type="button" data-go-step="1">전체 흐름으로 →</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__wordmark">화엄세계</span>
+        <p class="footer__desc">복지계 DX·AX 경험 공유. 반복되는 일은 도구에 맡기고, 사람과 사람을 잇고 눈 맞출 시간을 지키는 기록입니다.</p>
+      </div>
+      <div class="footer__col">
+        <h4>사이트</h4>
+        <a href="temple.html">조용한 산사</a>
+        <a href="index.html">걸어온 길</a>
+        <a href="media.html">대치노인복지관</a>
+        <a href="journey.html">DX 여정</a>
+      </div>
+      <div class="footer__col">
+        <h4>더 보기</h4>
+        <a href="dalmuri.html">달무리</a>
+        <a href="apps.html">앱과 도구</a>
+        <a href="guestbook.html">방문록</a>
+        <a href="monk-training.html">승려연수교육</a>
+        <a href="dongguk.html">동국대 강의</a>
+      </div>
+      <div class="footer__col">
+        <h4>안내</h4>
+        <span>대치노인복지관 선주</span>
+        <a href="admin.html">관리자 보관함</a>
+        <span>2026</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>화엄세계 · 복지계 DX·AX 경험 공유 · 대치노인복지관 선주</span>
+      <span>제작일 2026.12.28 · 피클(Pickle)로 만듦</span>
+    </div>
+    <p class="footer__privacy"><a href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener" style="text-decoration:underline;">화엄세계 — 복지계 DX·AX 경험 공유</a> · 방문 통계(Google Analytics)를 사용하며 개인을 식별하지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=20261222b"></script>
+<script src="assets/control.js?v=20261222b"></script>
+<script src="assets/class-gate.js?v=20261222c"></script>
+<script>
+/* 진입 코드 잠금 — 앱과 도구와 같은 코드·같은 세션 열림 표시를 쓴다 */
+(function () {
+  var gate = document.querySelector('[data-apps-gate]');
+  var content = document.querySelector('[data-apps-content]');
+  if (!gate || !content) return;
+  try { if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('apps') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') { gate.setAttribute('hidden', ''); content.removeAttribute('hidden'); } } catch (ex) {}
+  var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+  function allowedHash(hex) {
+    if (!hex) return false;
+    if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+    if (window.HWAEOM_CTRL) return window.HWAEOM_CTRL.acceptCode(hex);
+    return hex === TARGET_HASH;
+  }
+  var input = gate.querySelector('#appsPw'), err = gate.querySelector('.gate__err');
+  async function sha256Hex(str) {
+    if (window.crypto && window.crypto.subtle) {
+      var buf = new TextEncoder().encode(str);
+      var hashBuf = await window.crypto.subtle.digest('SHA-256', buf);
+      return Array.prototype.map.call(new Uint8Array(hashBuf), function (b) { return ('00' + b.toString(16)).slice(-2); }).join('');
+    }
+    return '';
+  }
+  gate.querySelector('form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var val = (input.value || '').trim();
+    if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
+    var hex = await sha256Hex(val);
+    if (!allowedHash(hex)) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+    try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
+    gate.setAttribute('hidden', ''); content.removeAttribute('hidden');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+  input.addEventListener('input', function () { err.textContent = ''; });
+})();
+</script>
+<script>
+/* 강 탭 전환 — 전체 흐름 / 제1강 / 제4강 / 제5강 / 제6강, 키보드 ←/→ 지원 */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ma-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.ma-panel'));
+  if (!tabs.length || !panels.length) return;
+  var KEY = ['overview', 'ch1', 'ch4', 'ch5', 'ch6'];
+  var HASH = { overview: '1', ch1: '2', ch4: '3', ch5: '4', ch6: '5' };
+  var cur = '1';
+  function panelTop() {
+    var el = document.querySelector('.ma-tabs');
+    if (!el) return 0;
+    var nav = document.querySelector('.nav');
+    var navH = nav ? nav.getBoundingClientRect().height : 64;
+    return Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - navH - 14);
+  }
+  function show(n, opts) {
+    n = String(n);
+    if (!/^[1-5]$/.test(n)) n = '1';
+    cur = n;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-step') === n;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    panels.forEach(function (p) {
+      if (p.getAttribute('data-step-panel') === n) p.removeAttribute('hidden');
+      else p.setAttribute('hidden', '');
+    });
+    if (opts && opts.hash) { try { history.replaceState(null, '', '#' + KEY[parseInt(n, 10) - 1]); } catch (e) {} }
+    if (opts && opts.scroll) {
+      var top = panelTop();
+      if (window.pageYOffset > top + 40) window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-step'), { hash: true, scroll: true }); });
+    t.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(t), next = -1;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      show(tabs[next].getAttribute('data-step'), { hash: true, scroll: true });
+      tabs[next].focus();
+    });
+  });
+  document.querySelectorAll('[data-go-step]').forEach(function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-go-step'), { hash: true, scroll: true }); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    var content = document.querySelector('[data-apps-content]');
+    if (content && content.hasAttribute('hidden')) return;
+    var i = parseInt(cur, 10) - 1;
+    var next = e.key === 'ArrowRight' ? (i + 1) % 5 : (i + 4) % 5;
+    show(String(next + 1), { hash: true, scroll: true });
+  });
+  var start = '1';
+  var h = (location.hash || '').replace('#', '');
+  if (HASH[h]) start = HASH[h];
+  show(start, { hash: false, scroll: false });
+  window.addEventListener('hashchange', function () {
+    var k = (location.hash || '').replace('#', '');
+    if (HASH[k]) show(HASH[k], { hash: false, scroll: false });
+  });
+})();
+</script>
+</body>
+</html>
