@@ -48,6 +48,8 @@ body { margin: 0; color: #1F1A1B; font-family: "Pretendard", "Noto Sans KR", san
 .dg-foot { max-width: 980px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 40px) 30px; font-size: clamp(12px, .95vw, 13.5px); color: #7C6F72; }
 .dg-foot a { color: #7C6F72; text-decoration: none; border-bottom: 1px solid transparent; }
 .dg-foot a:hover { color: #6E3540; border-bottom-color: currentColor; }
+.dg-note { margin: 0; padding: 10px 16px; border: 1px solid rgba(143, 74, 84, 0.3); background: #FFF9FA; font-size: clamp(13.5px, 1.1vw, 16px); line-height: 1.55; color: #4A4143; word-break: keep-all; }
+.dg-note strong { color: #6E3540; }
 @media (max-width: 600px) {
   .dg-card { grid-template-columns: auto minmax(0, 1fr); }
   .dg-card__go { display: none; }
@@ -85,6 +87,8 @@ body { margin: 0; color: #1F1A1B; font-family: "Pretendard", "Noto Sans KR", san
       <p class="dg-kicker">DONGGUK · 동국대 강의</p>
       <h1 class="dg-title">동국대 강의</h1>
       <p class="dg-sub">AI로 0원 프로그램을 만들고, 직접 띄워 데이터로 남깁니다.</p>
+      <p class="dg-note"><strong>어느 AI 대화창이든 그대로</strong> — ChatGPT · Gemini · Claude 모두 프롬프트를 복사해 붙여넣으면 같은 방식으로 실습합니다. 화면과 버튼 이름만 다릅니다.</p>
+      <p class="dg-note"><strong>추천 학습 순서</strong> — 1인 복지관 프로젝트 → 바이브코딩 초보 특강 → GAS 필수 입문 → GAS 실습 → 실생활 GAS 앱 → GitHub → Vercel → Supabase. (아래 01~08 번호는 자료 목록 번호입니다.)</p>
       <nav class="dg-cards" aria-label="동국대 강의 자료">
       <a class="dg-card" href="dongguk-lecture.html">
         <span class="dg-card__num">01</span>

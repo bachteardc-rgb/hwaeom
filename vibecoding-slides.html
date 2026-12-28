@@ -938,11 +938,11 @@ body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-seri
           <p class="vd-kicker">2교시 · 토큰(사용량) 절약 5계명</p>
           <h2 class="vd-title">대화가 길어지면, 앞의 실수도 사용량도 함께 불어납니다</h2>
           <ol class="vd-numlist">
-            <li><span class="vd-numlist__n">1</span><div><strong>작업이 끝나면 새 대화 열기 (<span class="vd-code">/clear</span>)</strong><p>주제가 바뀌면 새 대화창. 대화가 길어질수록 같은 내용이 계속 오가 토큰이 기하급수적으로 늘어납니다.</p></div></li>
-            <li><span class="vd-numlist__n">2</span><div><strong>모델은 작업 난이도에 맞춰 고정</strong><p>어려운 작업은 성능 좋은 모델(소넷 고정), 가벼운 작업은 가벼운 모델. 결과가 안정적이고 사용량도 아낍니다.</p></div></li>
+            <li><span class="vd-numlist__n">1</span><div><strong>작업이 끝나면 새 대화 열기</strong><p>주제가 바뀌면 새 대화창(도구마다 ‘새 대화’ 버튼). 대화가 길어질수록 같은 내용이 계속 오가 토큰이 기하급수적으로 늘어납니다.</p></div></li>
+            <li><span class="vd-numlist__n">2</span><div><strong>모델은 작업 난이도에 맞춰 고정</strong><p>어려운 작업은 성능 좋은 모델, 가벼운 작업은 가벼운 모델. 결과가 안정적이고 사용량도 아낍니다.</p></div></li>
             <li><span class="vd-numlist__n">3</span><div><strong>범위를 콕 집어 요청</strong><p>“문서 10번째 줄 수정”처럼 어디를 어떻게 바꿀지 분명히 말하면 읽어야 할 양도, 실수도 줄어듭니다.</p></div></li>
-            <li><span class="vd-numlist__n">4</span><div><strong>한 세션 = 한 작업, 복잡한 건 계획 모드(플랜 모드) 먼저</strong><p>한 대화에 여러 일을 섞지 말고, 큰 작업은 설계부터 확인합니다.</p></div></li>
-            <li><span class="vd-numlist__n">5</span><div><strong>도구·하네스의 함정도 조심</strong><p>안 쓰는 외부 연결 도구(<span class="vd-code">MCP 서버</span>)는 끄기 · 보조 에이전트(<span class="vd-code">서브에이전트</span>) 남발 주의 — 최대 10배 · 규칙 문서(<span class="vd-code">CLAUDE.md</span>)는 <strong>200줄 이하.</strong></p></div></li>
+            <li><span class="vd-numlist__n">4</span><div><strong>한 세션 = 한 작업, 복잡한 건 계획부터</strong><p>한 대화에 여러 일을 섞지 말고, 큰 작업은 설계·계획을 먼저 확인합니다.</p></div></li>
+            <li><span class="vd-numlist__n">5</span><div><strong>도구·확장 기능의 함정도 조심</strong><p>안 쓰는 외부 연결(확장 기능·<span class="vd-code">MCP</span> 등)은 끄기 · 보조 에이전트 남발 주의 — 최대 10배 · 대화마다 읽히는 규칙 문서(‘프로젝트 지침’ 등)는 <strong>200줄 이하.</strong></p></div></li>
           </ol>
         </div>
       </section>
@@ -1123,7 +1123,7 @@ Google Apps Script 사용 시: <span class="vd-var">[느려짐·충돌 대책 6�
           <p class="vd-lead">오늘 집에 갈 때는 <strong>휴대폰에서 열리는 내 앱 주소</strong> 하나를 들고 갑니다. 설치 없음, 링크 하나.</p>
           <div class="vd-linkrow">
             <a class="vd-linkbtn" href="gas-manual.html" target="_blank" rel="noopener">실습 매뉴얼 바로 열기 →</a>
-            <span class="vd-sub">화엄세계 · 06 앱과 도구 · 승려연수용 바이브코딩 매뉴얼</span>
+            <span class="vd-sub">화엄세계 · 앱과 도구 · 바이브코딩 실습 매뉴얼</span>
           </div>
           <p class="vd-quote">실습 매뉴얼의 편집 영상 3편(<strong>1단계 0:46 · 2단계 1:23 · 3단계 1:11</strong>)을 보며 그대로 따라 합니다.</p>
         </div>
@@ -1425,15 +1425,15 @@ Google Apps Script 사용 시: <span class="vd-var">[느려짐·충돌 대책 6�
         </div>
       </section>
 
-      <section class="vd-slide" id="s4-examples" data-group="05 · 야생말에 마구 씌우기 (검증·하네스)" data-title="하네스 대표 예시 — CLAUDE.md · 프리커밋 훅" hidden>
+      <section class="vd-slide" id="s4-examples" data-group="05 · 야생말에 마구 씌우기 (검증·하네스)" data-title="하네스 대표 예시 — 규칙 문서 · 프리커밋 훅" hidden>
         <div class="vd-inner">
           <p class="vd-kicker">4교시 · 하네스의 대표 예시 2가지</p>
           <h2 class="vd-title">매 대화마다 읽는 규칙 · 저장 직전에 돌리는 자동 검사</h2>
           <div class="vd-grid vd-grid--2">
             <div class="vd-card vd-card--accent">
               <span class="vd-card__label">대표 예시 1 · 규칙 문서</span>
-              <h3><span class="vd-code">CLAUDE.md</span></h3>
-              <p>매 대화마다 AI가 가장 먼저 읽는 규칙 문서입니다. 꼭 지킬 규칙을 이 안에 적어 두면 매번 말로 부탁하지 않아도 됩니다. 단, <strong>200줄 이하로 짧게</strong> 유지하세요. 길면 매 대화마다 통째로 읽혀 토큰만 잡아먹습니다.</p>
+              <h3><span class="vd-code">규칙 문서</span> (프로젝트 지침)</h3>
+              <p>매 대화마다 AI가 가장 먼저 읽는 규칙 문서입니다 — 도구마다 이름만 다릅니다(프로젝트 지침·맞춤 지침 등). 꼭 지킬 규칙을 이 안에 적어 두면 매번 말로 부탁하지 않아도 됩니다. 단, <strong>200줄 이하로 짧게</strong> 유지하세요. 길면 매 대화마다 통째로 읽혀 토큰만 잡아먹습니다.</p>
             </div>
             <div class="vd-card">
               <span class="vd-card__label">대표 예시 2 · 자동 검사</span>
@@ -1658,11 +1658,11 @@ Google Apps Script 사용 시: <span class="vd-var">[느려짐·충돌 대책 6�
           <ul class="vd-check vd-check--2">
             <li><span class="vd-check__n">1</span><span><strong>계획</strong> — “만들어 줘” 전에 “어떤 단계로 할까?”부터 물었는가? (메타인지)</span></li>
             <li><span class="vd-check__n">2</span><span><strong>요청</strong> — 목적·대상·기능·제외 조건을 구체적으로 적었는가?</span></li>
-            <li><span class="vd-check__n">3</span><span><strong>대화 관리(토큰 절약)</strong> — 한 작업이 끝나면 새 대화창(/clear)을 열었는가? 안 쓰는 외부 연결 도구(MCP 서버)는 꺼 두었는가?</span></li>
+            <li><span class="vd-check__n">3</span><span><strong>대화 관리(토큰 절약)</strong> — 한 작업이 끝나면 새 대화창을 열었는가? 안 쓰는 외부 연결(확장 기능·MCP 등)은 꺼 두었는가?</span></li>
             <li><span class="vd-check__n">4</span><span><strong>검증</strong> — AI의 “완료” 말만 믿지 않고 휴대폰·PC에서 직접 눌러 봤는가?</span></li>
             <li><span class="vd-check__n">5</span><span><strong>주도권</strong> — 내 앱의 흐름을 내 입으로 두 줄 이상 설명할 수 있는가? (개발자 주도권 · Human Control)</span></li>
             <li><span class="vd-check__n">6</span><span><strong>보안</strong> — 비밀 열쇠(.env · API 키)와 실제 개인정보를 채팅창·공개 화면에 넣지 않았는가? (인가 · HTTPS · bcrypt)</span></li>
-            <li><span class="vd-check__n">7</span><span><strong>하네스</strong> — 같은 실수가 반복되면 말로만 부탁하지 않고, 규칙 문서(CLAUDE.md)나 자동 검사(프리커밋 훅)로 구조적으로 막았는가?</span></li>
+            <li><span class="vd-check__n">7</span><span><strong>하네스</strong> — 같은 실수가 반복되면 말로만 부탁하지 않고, 규칙 문서(프로젝트 지침 등)나 자동 검사(프리커밋 훅)로 구조적으로 막았는가?</span></li>
           </ul>
           <p class="vd-quote">소리 내어 한 번 훑고 오늘 수업을 마칩니다. 다음 장부터 핵심 용어 사전 31개.</p>
         </div>
@@ -1705,9 +1705,9 @@ Google Apps Script 사용 시: <span class="vd-var">[느려짐·충돌 대책 6�
           <div class="vd-gloss">
             <div class="vd-gloss__row"><span class="vd-gloss__term">투이슈스(작업 단위 분할)</span><span class="vd-gloss__desc">큰 일을 작은 할 일 조각으로 쪼개기</span><span class="vd-gloss__ch">2교시</span></div>
             <div class="vd-gloss__row"><span class="vd-gloss__term">핸드오프(세션 인수인계)</span><span class="vd-gloss__desc">다음 대화창으로 핵심 내용만 깔끔히 넘기기</span><span class="vd-gloss__ch">2교시</span></div>
-            <div class="vd-gloss__row"><span class="vd-gloss__term">토큰(사용량) · /clear</span><span class="vd-gloss__desc">AI가 읽고 쓰는 사용량. 작업이 끝나면 새 대화(/clear)로 비우기</span><span class="vd-gloss__ch">2교시</span></div>
-            <div class="vd-gloss__row"><span class="vd-gloss__term">MCP 서버 · 서브에이전트</span><span class="vd-gloss__desc">안 쓰는 외부 연결 도구는 끄고, 보조 에이전트 남발 주의(최대 10배)</span><span class="vd-gloss__ch">2교시</span></div>
-            <div class="vd-gloss__row"><span class="vd-gloss__term">CLAUDE.md</span><span class="vd-gloss__desc">매 대화마다 AI가 가장 먼저 읽는 규칙 문서, 200줄 이하 유지</span><span class="vd-gloss__ch">2교시 · 4교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">토큰(사용량) · 새 대화</span><span class="vd-gloss__desc">AI가 읽고 쓰는 사용량. 작업이 끝나면 새 대화로 비우기</span><span class="vd-gloss__ch">2교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">MCP · 서브에이전트</span><span class="vd-gloss__desc">안 쓰는 외부 연결(확장 기능·MCP)은 끄고, 보조 에이전트 남발 주의(최대 10배)</span><span class="vd-gloss__ch">2교시</span></div>
+            <div class="vd-gloss__row"><span class="vd-gloss__term">규칙 문서 (프로젝트 지침)</span><span class="vd-gloss__desc">매 대화마다 AI가 먼저 읽는 규칙 문서 — 도구마다 이름이 다르고, 200줄 이하 유지</span><span class="vd-gloss__ch">2교시 · 4교시</span></div>
           </div>
         </div>
       </section>
