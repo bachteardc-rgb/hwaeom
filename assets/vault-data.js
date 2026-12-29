@@ -1,5 +1,14 @@
 window.VAULT_DATA = [
   {
+    "cat": "강의안",
+    "folder": "화엄세계 · 앱과 도구",
+    "title": "불교 교리와 수행 통합 슬라이드 (222장)",
+    "fmt": "HTML",
+    "date": "2026-12-29",
+    "scope": "공개",
+    "url": "https://bachteardc-rgb.github.io/hwaeom/buddhism-slides.html"
+  },
+  {
     "cat": "문서",
     "folder": "원드라이브 · 피클 문서 생성",
     "title": "01_KTNG복지재단_2027_차량지원_신청서_유형1_가솔린.hwp",
