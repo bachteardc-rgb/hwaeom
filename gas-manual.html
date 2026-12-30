@@ -379,13 +379,12 @@
   var gate = document.querySelector('[data-apps-gate]');
   var content = document.querySelector('[data-apps-content]');
   if (!gate || !content) return;
-  try {
-    if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('manual') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') {
-      gate.setAttribute('hidden', '');
-      content.removeAttribute('hidden');
-      if (window.VCDECK) window.VCDECK.enter();
-    }
-  } catch (ex) {}
+  gate.setAttribute('hidden', '');
+  function ctrlUnlocked(){ try { return window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('manual') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1'; } catch (ex) { return false; } }
+  function ctrlApply(){ if (ctrlUnlocked()) { gate.setAttribute('hidden', ''); content.removeAttribute('hidden'); if (window.VCDECK) window.VCDECK.enter(); } else { gate.removeAttribute('hidden'); content.setAttribute('hidden', ''); } }
+  if (window.HWAEOM_CTRL && window.HWAEOM_CTRL.state && window.HWAEOM_CTRL.state.loaded && ctrlUnlocked()) { gate.setAttribute('hidden', ''); content.removeAttribute('hidden'); if (window.VCDECK) window.VCDECK.enter(); }
+  else if (window.HWAEOM_CTRL && window.HWAEOM_CTRL.ready && window.HWAEOM_CTRL.ready.then) { window.HWAEOM_CTRL.ready.then(ctrlApply); window.addEventListener('hwaeom:ctrl', ctrlApply); setTimeout(function(){ if (gate.hasAttribute('hidden') && content.hasAttribute('hidden')) ctrlApply(); }, 5000); }
+  else { ctrlApply(); }
   var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
   function allowedHash(hex) {
     if (!hex) return false;

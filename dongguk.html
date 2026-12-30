@@ -178,7 +178,13 @@ body { margin: 0; color: #1F1A1B; font-family: "Pretendard", "Noto Sans KR", san
     gate.setAttribute('hidden', '');
     content.removeAttribute('hidden');
   }
-  try { if (window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('dongguk') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1') reveal(); } catch (ex) {}
+  /* 잠금 상태를 확인하기 전에는 비밀번호 화면을 먼저 띄우지 않는다 */
+  gate.setAttribute('hidden', '');
+  function ctrlUnlocked(){ try { return window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('dongguk') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1'; } catch (ex) { return false; } }
+  function ctrlApply(){ if (ctrlUnlocked()) { reveal(); } else { gate.removeAttribute('hidden'); content.setAttribute('hidden', ''); } }
+  if (window.HWAEOM_CTRL && window.HWAEOM_CTRL.state && window.HWAEOM_CTRL.state.loaded && ctrlUnlocked()) { reveal(); }
+  else if (window.HWAEOM_CTRL && window.HWAEOM_CTRL.ready && window.HWAEOM_CTRL.ready.then) { window.HWAEOM_CTRL.ready.then(ctrlApply); window.addEventListener('hwaeom:ctrl', ctrlApply); setTimeout(function(){ if (gate.hasAttribute('hidden') && content.hasAttribute('hidden')) ctrlApply(); }, 5000); }
+  else { ctrlApply(); }
   var input = gate.querySelector('#appsPw');
   var err = gate.querySelector('.gate__err');
   function sha256Hex(str) {
