@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI로 만드는 홍보 자료 4종 — 화엄세계</title>
+<meta name="description" content="근거자료 준비부터 카드뉴스·인포그래픽·모션그래픽·참여형 퀴즈 제작, 내 웹앱·화엄세계 삽입과 최종 점검까지 — 어떤 AI를 써도 결과가 균일하도록 수치를 고정한 프롬프트 4종과 자기 검수표를 담은 슬라이드 22장.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;600;700;800&family=Noto+Serif+KR:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261228a">
+<style>
+/* =====================================================================
+   바이브코딩 초보 특강 · 전체화면 발표 슬라이드 (화엄세계 톤)
+   배경 미색·먹색·딥 로즈 / 그라데이션 없음 / 이모지 없음
+   ===================================================================== */
+:root {
+  --vd-pad-x: clamp(20px, 2.6vw, 44px);
+  --vd-pad-top: clamp(30px, 4.2vh, 46px);
+  --vd-pad-bottom: clamp(64px, 8.8vh, 84px);
+  /* 상·하단 고정 바를 피한 슬라이드 스크롤 영역: 상단 바(위 여백+높이 24px+여유 8px) · 하단 바(아래 여백+높이 52px+여유 10px) */
+  --vd-safe-top: calc(clamp(12px, 2vh, 20px) + 32px);
+  --vd-safe-bottom: calc(clamp(10px, 1.7vh, 18px) + 62px);
+}
+body.vd-deck-on { overflow: hidden; height: 100vh; height: 100svh; }
+body.vd-deck-on .nav, body.vd-deck-on .footer { display: none; }
+
+.vd-deck { position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--ink); overflow: hidden; }
+.vd-progress { position: absolute; left: 0; top: 0; right: 0; height: 4px; background: rgba(31, 26, 27, 0.08); z-index: 30; }
+.vd-progress__bar { display: block; width: 100%; height: 100%; background: var(--rose); transform-origin: 0 50%; transform: scaleX(0); transition: transform .35s var(--ease); }
+.vd-topbar { position: absolute; top: clamp(12px, 2vh, 20px); left: var(--vd-pad-x); right: var(--vd-pad-x); z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.vd-back { color: var(--muted); border-bottom: 1px solid transparent; padding-bottom: 1px; transition: color .15s, border-color .15s; }
+.vd-back:hover { color: var(--rose); border-color: var(--rose); }
+.vd-hint { white-space: nowrap; }
+.vd-deck kbd { font-family: inherit; font-size: .88em; border: 1px solid var(--line); background: var(--cream); padding: 1px 6px; border-radius: 3px; margin: 0 1px; color: var(--ink-soft); }
+
+.vd-slide { position: absolute; top: var(--vd-safe-top); right: 0; bottom: var(--vd-safe-bottom); left: 0; padding: clamp(12px, 2.2vh, 20px) var(--vd-pad-x); overflow-y: auto; overflow-x: hidden; display: flex; align-items: flex-start; justify-content: center; }
+.vd-slide:focus { outline: none; }
+/* 표지·마무리·각 교시 간지는 중앙 정렬 유지 (내용이 넘치면 위가 잘리지 않고 위에서부터 스크롤되도록 margin auto 사용) */
+.vd-slide--cover .vd-inner, #s0 .vd-inner, #s1 .vd-inner, #s2 .vd-inner, #s3 .vd-inner, #s4 .vd-inner, #s5 .vd-inner, #end .vd-inner { margin-top: auto; margin-bottom: auto; }
+.vd-inner { width: 100%; max-width: 1640px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2vh, 24px); word-break: keep-all; }
+/* 시안 B2 — 본문 서체(굵기 500) */
+body.vd-deck-on, .vd-deck { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 500; }
+.vd-slide.is-active .vd-inner { animation: vdIn .32s var(--ease) both; }
+@keyframes vdIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .vd-slide.is-active .vd-inner { animation: none; }
+  .vd-progress__bar { transition: none; }
+}
+
+/* ---------- 타이포 ---------- */
+.vd-kicker { margin: 0; display: flex; align-items: center; gap: 12px; font-size: clamp(12.5px, 1.05vw, 15px); letter-spacing: .14em; font-weight: 600; color: var(--rose); }
+.vd-kicker::before { content: ""; width: 26px; height: 1px; background: var(--rose); flex: 0 0 auto; }
+.vd-title { margin: 0 0 clamp(14px, 2.4vh, 28px); font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(29px, 3.4vw, 48px); line-height: 1.24; letter-spacing: -0.025em; text-wrap: balance; word-break: keep-all; }
+.vd-lead { margin: 0; font-size: clamp(20px, 1.9vw, 27px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-lead strong { color: var(--ink); font-weight: 800; }
+.vd-punch { margin: 0; font-family: "Noto Serif KR", serif; font-size: clamp(29px, 3.4vw, 50px); line-height: 1.3; letter-spacing: -0.025em; font-weight: 800; word-break: keep-all; }
+.vd-punch__sub { display: block; margin-top: .3em; font-size: .5em; color: var(--muted); letter-spacing: -0.01em; }
+.vd-sub { margin: 0; font-size: clamp(16px, 1.33vw, 19px); font-weight: 500; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+/* 시안 B2 — 강조 제목(Noto Serif KR 800) */
+.vd-title, .vd-punch, .vd-cover-title, .vd-cover-quote, .vd-diagram__big, .vd-vs__item strong, .vd-card h3, .vd-gloss__term { font-family: "Noto Serif KR", serif; font-weight: 800; letter-spacing: -0.025em; }
+/* 프롬프트 입력칸 [ … ] 강조 */
+.vd-var { color: #ffd166; font-weight: 700; }
+.vd-promptwrap--light .vd-var { color: #a62c3e; }
+.vd-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: rgba(31, 26, 27, 0.06); border: 1px solid var(--line-soft); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+
+/* ---------- 표지 ---------- */
+.vd-slide--cover .vd-inner { align-items: flex-start; gap: clamp(12px, 2vh, 26px); }
+.vd-cover-title { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 100px); line-height: 1.1; letter-spacing: -0.035em; }
+.vd-cover-quote { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(20px, 2.15vw, 34px); color: var(--rose-deep); line-height: 1.45; word-break: keep-all; letter-spacing: -0.025em; }
+.vd-cover-meta { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 4px; }
+.vd-cover-meta span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: clamp(12px, 1vw, 15px); color: var(--ink-soft); background: var(--cream); }
+
+/* ---------- 공통 그리드·카드 ---------- */
+.vd-grid { display: grid; gap: clamp(9px, 1.1vw, 18px); }
+.vd-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vd-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vd-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vd-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.vd-grid--5 .vd-card h3 { font-size: clamp(15px, 1.28vw, 19px); }
+.vd-grid--5 .vd-card p { font-size: clamp(13px, 1.06vw, 15.5px); }
+.vd-grid--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.vd-grid--6 .vd-card { padding: clamp(10px, 1vw, 16px) clamp(10px, 1.05vw, 18px); }
+.vd-grid--6 .vd-card__label { font-size: clamp(11px, .9vw, 13px); }
+.vd-grid--6 .vd-card h3 { font-size: clamp(14.5px, 1.16vw, 18px); }
+.vd-grid--6 .vd-card p { font-size: clamp(13px, 1.02vw, 15.5px); }
+
+.vd-card { background: var(--cream); border: 1px solid var(--line); padding: clamp(12px, 1.4vw, 22px) clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; gap: 6px; min-width: 0; word-break: keep-all; }
+.vd-card__label { font-size: clamp(11.5px, .95vw, 14px); letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.vd-card h3 { margin: 0; font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(18px, 1.62vw, 25px); line-height: 1.3; letter-spacing: -0.025em; word-break: keep-all; }
+.vd-card p { margin: 0; font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-card p strong { color: var(--ink); font-weight: 800; }
+.vd-card p.vd-card__note, .vd-card__note { margin: 0; font-size: clamp(16px, 1.33vw, 19px); font-weight: 500; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.vd-card--accent { border-color: rgba(143, 74, 84, 0.42); background: #fdf4f6; }
+.vd-card--ink { background: var(--ink); border-color: var(--ink); }
+.vd-card--ink h3 { color: #fbf5f4; }
+.vd-card--ink p { color: #e8d9da; }
+.vd-tag { display: inline-block; align-self: flex-start; border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px; font-size: clamp(11px, .92vw, 13.5px); letter-spacing: .06em; color: var(--muted); }
+.vd-tag--rose { color: var(--rose); border-color: rgba(143, 74, 84, 0.38); }
+.vd-before { border-top: 3px solid #b9adaf; }
+.vd-after { border-top: 3px solid var(--rose); background: var(--pink-1); }
+
+.vd-ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-ul li { position: relative; padding-left: 1.25em; font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+.vd-ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); }
+
+.vd-quote { margin: 0; border-left: 3px solid var(--rose); background: #fdf4f6; padding: clamp(9px, 1vw, 15px) clamp(13px, 1.4vw, 22px); font-size: clamp(18.5px, 1.58vw, 23px); font-weight: 500; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+.vd-quote strong { color: var(--ink); }
+.vd-bigquote { border-left: 3px solid var(--rose); padding-left: clamp(14px, 1.6vw, 24px); display: flex; flex-direction: column; gap: 5px; }
+.vd-bigquote p { margin: 0; font-family: var(--serif); font-size: clamp(21px, 2.05vw, 32px); line-height: 1.42; color: var(--ink); word-break: keep-all; }
+.vd-bigquote strong { color: var(--rose-deep); }
+.vd-bigquote span { font-size: clamp(12px, 1vw, 14.5px); color: var(--muted); }
+
+.vd-chips { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.vd-chip { display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid var(--line); background: var(--cream); padding: 6px 16px; font-size: clamp(14px, 1.2vw, 18px); color: var(--ink-soft); border-radius: 999px; word-break: keep-all; }
+.vd-chip strong { color: var(--rose-deep); font-weight: 600; }
+.vd-chips--4 .vd-chip { flex: 1 1 0; justify-content: center; border-radius: 0; border-color: rgba(143, 74, 84, 0.35); background: #fdf4f6; }
+.vd-chips--4 .vd-chip strong { display: block; text-align: center; }
+.vd-chips--4 .vd-chip { flex-direction: column; align-items: center; gap: 2px; }
+
+/* ---------- 표 ---------- */
+.vd-tblwrap { overflow-x: auto; }
+.vd-tbl { width: 100%; border-collapse: collapse; font-size: clamp(18.5px, 1.66vw, 24px); font-weight: 500; line-height: 1.46; word-break: keep-all; }
+.vd-tbl th, .vd-tbl td { border: 1px solid var(--line); padding: clamp(12px, 1.25vw, 19px) clamp(15px, 1.45vw, 25px); text-align: left; vertical-align: top; }
+.vd-tbl thead th { background: #f7edf0; color: var(--ink); font-weight: 800; }
+.vd-tbl tbody th { background: var(--cream); font-weight: 800; color: var(--ink); }
+.vd-tbl strong { color: var(--ink); font-weight: 800; }
+
+/* ---------- Before / After vs ---------- */
+.vd-vs { display: flex; align-items: stretch; gap: clamp(8px, 1.2vw, 20px); margin-top: 4px; }
+.vd-vs__item { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); background: var(--cream); padding: clamp(11px, 1.3vw, 20px) clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; gap: 4px; word-break: keep-all; }
+.vd-vs__item--old { border-left: 3px solid #b9adaf; }
+.vd-vs__item--new { border-left: 3px solid var(--rose); background: #fdf4f6; }
+.vd-vs__label { font-size: clamp(12px, 1vw, 15px); color: var(--muted); letter-spacing: .02em; }
+.vd-vs__item strong { font-family: "Noto Serif KR", serif; font-weight: 800; letter-spacing: -0.025em; font-size: clamp(19px, 1.95vw, 30px); line-height: 1.3; }
+.vd-vs__item--old strong { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--muted); }
+.vd-vs__arrow { align-self: center; flex: 0 0 auto; font-family: var(--serif); font-size: clamp(26px, 2.8vw, 46px); color: var(--rose); }
+
+/* ---------- 흐름 ---------- */
+.vd-flow { display: flex; align-items: stretch; gap: clamp(5px, .7vw, 12px); }
+.vd-flow__step { flex: 1 1 0; min-width: 0; background: var(--cream); border: 1px solid var(--line); padding: clamp(10px, 1.25vw, 20px); display: flex; flex-direction: column; gap: 5px; word-break: keep-all; }
+.vd-flow__num { font-family: var(--serif); font-size: clamp(20px, 1.9vw, 30px); line-height: 1; color: var(--rose); }
+.vd-flow__step h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(15.5px, 1.34vw, 20px); line-height: 1.3; letter-spacing: -0.01em; }
+.vd-flow__step p { margin: 0; font-size: clamp(13px, 1.08vw, 16.5px); line-height: 1.45; color: var(--ink-soft); }
+.vd-flow__arrow { flex: 0 0 auto; align-self: center; font-family: var(--serif); font-size: clamp(20px, 2.1vw, 34px); color: var(--rose); }
+
+/* ---------- 번호 목록 ---------- */
+.vd-numlist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-numlist li { display: flex; gap: 12px; align-items: flex-start; }
+.vd-numlist__n { flex: 0 0 auto; width: 1.7em; height: 1.7em; border: 1px solid var(--rose); border-radius: 50%; color: var(--rose); font-family: var(--serif); display: inline-flex; align-items: center; justify-content: center; font-size: clamp(14px, 1.2vw, 18px); margin-top: 1px; }
+.vd-numlist strong { display: block; font-size: clamp(19px, 1.63vw, 24px); line-height: 1.35; color: var(--ink); font-weight: 800; word-break: keep-all; }
+.vd-numlist p { margin: 2px 0 0; font-size: clamp(17px, 1.46vw, 21px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+
+/* ---------- 규칙 목록 (보안 5계명) ---------- */
+.vd-rules { display: flex; flex-direction: column; gap: clamp(5px, .65vw, 10px); }
+.vd-rule { display: flex; gap: 14px; align-items: flex-start; background: var(--cream); border: 1px solid var(--line); padding: clamp(7px, .85vw, 13px) clamp(11px, 1.3vw, 20px); word-break: keep-all; }
+.vd-rule__n { flex: 0 0 auto; min-width: 1.15em; font-family: var(--serif); font-size: clamp(21px, 1.95vw, 30px); line-height: 1.05; color: var(--rose); }
+.vd-rule h3 { margin: 0; font-size: clamp(19px, 1.63vw, 24px); line-height: 1.35; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+.vd-rule p { margin: 2px 0 0; font-size: clamp(17px, 1.46vw, 21px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); }
+
+/* ---------- 체크리스트 ---------- */
+.vd-check { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: clamp(5px, .65vw, 10px); }
+.vd-check--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vd-check li { display: flex; gap: 11px; align-items: flex-start; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+.vd-check__n { flex: 0 0 auto; width: 1.75em; height: 1.75em; border: 1px solid var(--rose); border-radius: 50%; color: var(--rose); font-family: var(--serif); display: inline-flex; align-items: center; justify-content: center; font-size: .9em; margin-top: 1px; }
+.vd-check strong { color: var(--ink); }
+
+/* ---------- 프롬프트 박스 · 복사 버튼 ---------- */
+.vd-promptwrap { background: var(--ink); color: #fdf6f4; border: 1px solid var(--ink); padding: clamp(13px, 1.55vw, 24px) clamp(16px, 1.9vw, 30px); }
+.vd-promptwrap__head { margin-bottom: 6px; }
+.vd-promptwrap__head .vd-card__label { color: #e6c3c9; }
+.vd-prompt { margin: 0; font-family: var(--sans); font-size: clamp(15px, 1.4vw, 21px); line-height: 1.58; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; letter-spacing: -0.005em; color: #fdf6f4; }
+.vd-promptwrap--light { background: var(--cream); color: var(--ink); border: 1px solid var(--line); padding: clamp(11px, 1.25vw, 18px) clamp(14px, 1.6vw, 24px); }
+.vd-promptwrap--light .vd-card__label { color: var(--muted); }
+.vd-promptwrap--light .vd-prompt { color: var(--ink); font-size: clamp(14.5px, 1.28vw, 19px); line-height: 1.55; }
+.vd-promptwrap--light .vd-copy-row { margin-top: 10px; }
+
+.vd-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.vd-copybtn { appearance: none; border: 1px solid #8e3b46; background: #8e3b46; color: #fff; padding: clamp(8px, .95vw, 13px) clamp(18px, 1.8vw, 28px); font: inherit; font-size: clamp(14.5px, 1.22vw, 18.5px); font-weight: 600; letter-spacing: .01em; cursor: pointer; transition: opacity .15s, background .15s, border-color .15s; }
+.vd-copybtn:hover { opacity: .9; }
+.vd-copybtn:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.vd-copybtn.is-copied { background: #2f5e4e; border-color: #2f5e4e; }
+.vd-copybtn--ghost { background: var(--cream); color: var(--ink); border-color: var(--line); }
+.vd-copybtn--ghost:hover { border-color: var(--ink); opacity: 1; }
+.vd-feedback { font-size: clamp(12.5px, 1.05vw, 15.5px); font-weight: 600; color: #2f5e4e; min-height: 1.2em; }
+
+/* ---------- 공식 칩 ---------- */
+.vd-formula { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.vd-formula span { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 34px); padding: 5px 16px; border: 1px solid rgba(143, 74, 84, 0.4); background: #fdf4f6; color: var(--rose-deep); }
+
+/* ---------- 하네스 도식 ---------- */
+.vd-diagram { display: flex; align-items: stretch; gap: clamp(6px, 1vw, 18px); }
+.vd-diagram__box { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); background: var(--cream); padding: clamp(12px, 1.7vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 5px; word-break: keep-all; }
+.vd-diagram__box--harness { border: 2px solid var(--rose); background: #fdf4f6; }
+.vd-diagram__box--target { background: var(--ink); border-color: var(--ink); color: #fbf5f4; }
+.vd-diagram__eyebrow { font-size: clamp(11.5px, .98vw, 15px); letter-spacing: .1em; font-weight: 600; color: var(--rose); }
+.vd-diagram__box--target .vd-diagram__eyebrow { color: #e2b9c0; }
+.vd-diagram__big { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(26px, 2.9vw, 46px); line-height: 1.12; letter-spacing: -0.025em; }
+.vd-diagram__box p { margin: 0; font-size: clamp(13px, 1.15vw, 18px); line-height: 1.45; color: var(--ink-soft); }
+.vd-diagram__box--target p { color: #e8d9da; }
+.vd-diagram__chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.vd-diagram__chips span { font-size: clamp(11.5px, .95vw, 14.5px); border: 1px solid rgba(143, 74, 84, 0.35); color: var(--rose-deep); padding: 2px 10px; border-radius: 999px; background: #fff; }
+.vd-diagram__op { flex: 0 0 auto; align-self: center; font-family: var(--serif); font-size: clamp(28px, 3.1vw, 52px); color: var(--rose); }
+
+/* ---------- 보안 경고창 3컷 ---------- */
+.vd-warn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 18px); }
+.vd-warn figure { margin: 0; border: 1px solid var(--line); background: var(--cream); padding: 10px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.vd-warn img { width: 100%; height: clamp(118px, 21vh, 205px); object-fit: contain; background: #fff; cursor: zoom-in; border: 1px solid var(--line-soft); }
+.vd-warn figcaption { font-size: clamp(12.5px, 1.04vw, 15.5px); line-height: 1.42; color: var(--ink-soft); word-break: keep-all; }
+.vd-warn figcaption strong { display: block; color: var(--ink); font-size: clamp(13.5px, 1.12vw, 17px); }
+
+/* ---------- 용어 사전 ---------- */
+.vd-gloss { display: flex; flex-direction: column; }
+.vd-gloss__row { display: grid; grid-template-columns: minmax(170px, .85fr) 1.5fr auto; gap: clamp(10px, 1.2vw, 22px); align-items: baseline; padding: clamp(7px, .85vw, 13px) 0; border-bottom: 1px solid var(--line-soft); }
+.vd-gloss__row:first-child { border-top: 1px solid var(--line); }
+.vd-gloss__term { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(19.5px, 1.68vw, 25px); line-height: 1.3; letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; }
+.vd-gloss__desc { font-size: clamp(17.5px, 1.5vw, 22px); font-weight: 500; line-height: 1.45; color: var(--ink-soft); word-break: keep-all; }
+.vd-gloss__ch { font-size: clamp(11px, .92vw, 13.5px); color: var(--muted); white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+
+/* ---------- 링크 버튼 ---------- */
+.vd-linkrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.vd-linkbtn { display: inline-flex; align-items: center; gap: 8px; background: #8e3b46; color: #fff; text-decoration: none; font-weight: 600; font-size: clamp(15px, 1.4vw, 20px); padding: clamp(9px, 1.05vw, 15px) clamp(17px, 1.8vw, 28px); border: 1px solid #8e3b46; transition: opacity .15s; word-break: keep-all; }
+.vd-linkbtn:hover { opacity: .88; }
+.vd-linkbtn--ghost { background: var(--cream); color: var(--ink); border-color: var(--line); }
+.vd-linkbtn--ghost:hover { border-color: var(--ink); opacity: 1; }
+
+/* ---------- 목차 슬라이드 ---------- */
+.vd-toc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, .7vw, 12px); }
+.vd-toc-card { appearance: none; text-align: left; font: inherit; color: var(--ink); background: var(--cream); border: 1px solid var(--line); padding: clamp(7px, .85vw, 15px) clamp(13px, 1.5vw, 22px); display: flex; flex-direction: column; gap: 2px; cursor: pointer; transition: background .16s, border-color .16s; word-break: keep-all; }
+.vd-toc-card:hover { background: #fdf4f6; border-color: rgba(143, 74, 84, 0.45); }
+.vd-toc-card:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.vd-toc-card__num { font-family: var(--serif); font-size: clamp(12.5px, 1.02vw, 15.5px); color: var(--rose); }
+.vd-toc-card strong { font-family: var(--serif); font-weight: 600; font-size: clamp(17px, 1.52vw, 23px); line-height: 1.3; letter-spacing: -0.015em; }
+.vd-toc-card > span:last-child { font-size: clamp(12px, .98vw, 14.5px); color: var(--muted); }
+
+/* ---------- 하단 컨트롤 · 진행 막대 · 크레딧 ---------- */
+.vd-bar { position: absolute; left: 50%; bottom: clamp(10px, 1.7vh, 18px); transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 3px; background: rgba(255, 252, 253, 0.94); border: 1px solid var(--line); padding: 5px 6px; box-shadow: 0 8px 24px -16px rgba(31, 26, 27, 0.45); }
+.vd-bar__btn { appearance: none; border: 1px solid transparent; background: transparent; color: var(--ink); font: inherit; font-size: clamp(12.5px, 1vw, 15px); font-weight: 500; padding: 8px 13px; min-height: 38px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+.vd-bar__btn:hover { background: var(--pink-1); color: var(--rose-deep); }
+.vd-bar__btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+.vd-bar__btn:disabled { opacity: .3; cursor: default; }
+.vd-bar__btn--accent { background: #8e3b46; color: #fff; }
+.vd-bar__btn--accent:hover { background: #7a303b; color: #fff; }
+.vd-bar__sep { width: 1px; height: 20px; background: var(--line); margin: 0 3px; }
+.vd-credit { position: absolute; left: var(--vd-pad-x); bottom: clamp(16px, 2.1vh, 22px); z-index: 40; font-size: clamp(11px, .88vw, 13px); color: var(--muted); white-space: nowrap; border-bottom: 1px solid transparent; }
+.vd-credit:hover { color: var(--rose); border-color: var(--rose); }
+
+/* ---------- 토스트 · 목차 오버레이 · 사진 확대 ---------- */
+.vd-toast { position: absolute; left: 50%; bottom: clamp(62px, 8.6vh, 82px); transform: translate(-50%, 10px); z-index: 45; background: var(--ink); color: #fdf6f4; padding: 9px 18px; font-size: clamp(12.5px, 1.02vw, 15.5px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100% - 40px); text-align: center; }
+.vd-toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+.vd-overlay { position: absolute; inset: 0; z-index: 60; background: rgba(31, 26, 27, 0.45); display: none; align-items: center; justify-content: center; padding: 22px; }
+.vd-overlay.is-open { display: flex; }
+.vd-toc-panel { width: min(760px, 100%); max-height: min(84vh, 720px); background: var(--cream); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.vd-toc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.vd-toc-head strong { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+.vd-toc-list { overflow-y: auto; padding: 8px 12px 16px; display: flex; flex-direction: column; }
+.vd-toc-group { font-size: 11.5px; letter-spacing: .1em; color: var(--rose); font-weight: 600; padding: 13px 10px 3px; }
+.vd-toc-item { appearance: none; background: transparent; border: 0; text-align: left; font: inherit; font-size: 14.5px; line-height: 1.4; padding: 7px 10px; cursor: pointer; color: var(--ink); display: flex; align-items: baseline; gap: 8px; word-break: keep-all; }
+.vd-toc-item:hover { background: var(--pink-1); color: var(--rose-deep); }
+.vd-toc-item.is-current { color: var(--rose); font-weight: 600; }
+.vd-tocclose { appearance: none; border: 1px solid var(--line); background: var(--cream); color: var(--ink); font: inherit; font-size: 13px; padding: 6px 14px; cursor: pointer; }
+.vd-tocclose:hover { border-color: var(--ink); }
+
+.vd-zoom { position: absolute; inset: 0; z-index: 70; background: rgba(20, 16, 17, 0.84); display: none; align-items: center; justify-content: center; padding: 22px; }
+.vd-zoom.is-open { display: flex; }
+.vd-zoom__inner { width: min(1100px, 100%); background: var(--cream); border: 1px solid var(--line); padding: 14px; }
+.vd-zoom__inner img { width: 100%; max-height: 78vh; object-fit: contain; background: #fff; display: block; }
+.vd-zoom__bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+
+.vd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 시안 B2 — 글씨 확대에 맞춘 장별 미세 조정(내용 삭제 없음) ---------- */
+#toc .vd-inner { gap: clamp(8px, 1.2vh, 14px); }
+#toc .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#toc .vd-toc-grid { gap: clamp(5px, .55vw, 9px); }
+#toc .vd-toc-card { padding: clamp(4px, .45vw, 8px) clamp(10px, 1.1vw, 16px); }
+#toc .vd-toc-card__num { font-size: clamp(11.5px, .95vw, 14px); }
+#toc .vd-toc-card strong { font-size: clamp(16px, 1.4vw, 21px); }
+#toc .vd-toc-card > span:last-child { font-size: clamp(11.5px, .9vw, 13.5px); }
+#toc .vd-sub { font-size: clamp(14px, 1.1vw, 16px); }
+#s2-3parts .vd-inner { gap: clamp(8px, 1.3vh, 14px); }
+#s2-3parts .vd-title { margin-bottom: 4px; }
+#s2-3parts .vd-tbl { font-size: clamp(16.5px, 1.45vw, 20px); }
+#s2-3parts .vd-tbl th, #s2-3parts .vd-tbl td { padding: clamp(7px, .7vw, 11px) clamp(11px, 1.1vw, 18px); }
+#s2-3parts .vd-quote { padding: clamp(6px, .65vw, 10px) clamp(11px, 1.1vw, 16px); }
+#s2-3parts .vd-promptwrap { padding: clamp(9px, 1vw, 15px) clamp(12px, 1.3vw, 20px); }
+#s2-3parts .vd-prompt { font-size: clamp(14.5px, 1.25vw, 18px); line-height: 1.45; }
+#s2-3parts .vd-copybtn { padding: 6px 16px; }
+#p6 .vd-inner { gap: clamp(10px, 1.5vh, 18px); }
+#p6 .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#s5-rules .vd-inner { gap: clamp(10px, 1.5vh, 18px); }
+#s5-rules .vd-title { margin-bottom: clamp(8px, 1.4vh, 16px); }
+#s5-rules .vd-rules { gap: clamp(4px, .55vw, 8px); }
+#s5-rules .vd-rule { padding: clamp(6px, .7vw, 11px) clamp(10px, 1.2vw, 18px); }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 960px) {
+  .vd-grid--4, .vd-grid--5, .vd-grid--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vd-diagram { flex-wrap: wrap; }
+  .vd-diagram__box { flex: 1 1 40%; }
+}
+@media (max-width: 720px) {
+  :root { --vd-pad-x: 17px; --vd-pad-top: 52px; --vd-pad-bottom: 100px; --vd-safe-top: 48px; --vd-safe-bottom: 82px; }
+  .vd-slide { align-items: flex-start; }
+  .vd-inner { justify-content: flex-start; gap: 12px; }
+  .vd-kicker { font-size: 11.5px; letter-spacing: .1em; }
+  .vd-title { font-size: clamp(24px, 6.6vw, 34px); }
+  .vd-punch { font-size: clamp(24px, 6.4vw, 34px); }
+  .vd-lead { font-size: clamp(15px, 4.1vw, 18.5px); }
+  .vd-cover-title { font-size: clamp(40px, 12vw, 60px); }
+  .vd-cover-quote { font-size: clamp(17px, 4.6vw, 23px); }
+  .vd-grid--2, .vd-grid--3, .vd-grid--4, .vd-grid--5, .vd-grid--6 { grid-template-columns: 1fr; }
+  .vd-card { padding: 12px 14px; }
+  .vd-card h3 { font-size: clamp(17px, 4.5vw, 21px); }
+  .vd-card p { font-size: clamp(14px, 3.8vw, 17px); }
+  .vd-tbl { font-size: clamp(12px, 3.3vw, 14.5px); }
+  .vd-tbl th, .vd-tbl td { padding: 6px 8px; }
+  .vd-flow { flex-direction: column; }
+  .vd-flow__arrow { transform: rotate(90deg); align-self: center; font-size: 20px; }
+  .vd-flow__step h3 { font-size: clamp(15px, 4vw, 18px); }
+  .vd-flow__step p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-diagram { flex-direction: column; }
+  .vd-diagram__op { align-self: center; }
+  .vd-diagram__big { font-size: clamp(24px, 7vw, 34px); }
+  .vd-vs { flex-direction: column; }
+  .vd-vs__arrow { transform: rotate(90deg); align-self: center; }
+  .vd-vs__item strong { font-size: clamp(18px, 5vw, 24px); }
+  .vd-warn { grid-template-columns: 1fr; }
+  .vd-warn img { height: auto; max-height: 180px; }
+  .vd-toc-grid { grid-template-columns: 1fr; }
+  .vd-check--2 { grid-template-columns: 1fr; }
+  .vd-gloss__row { grid-template-columns: 1fr auto; gap: 2px 10px; }
+  .vd-gloss__desc { grid-column: 1 / -1; font-size: clamp(13.5px, 3.7vw, 16px); }
+  .vd-gloss__term { font-size: clamp(15.5px, 4.2vw, 19px); }
+  .vd-prompt { font-size: clamp(13.5px, 3.7vw, 16.5px); line-height: 1.55; }
+  .vd-promptwrap--light .vd-prompt { font-size: clamp(13px, 3.6vw, 16px); }
+  .vd-copybtn { font-size: 14px; padding: 8px 16px; }
+  .vd-hint { display: none; }
+  .vd-numlist strong { font-size: clamp(14.5px, 3.9vw, 17.5px); }
+  .vd-numlist p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-rule h3 { font-size: clamp(14.5px, 3.9vw, 17.5px); }
+  .vd-rule p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  .vd-quote { font-size: clamp(13.5px, 3.7vw, 16px); }
+  .vd-bigquote p { font-size: clamp(19px, 5.2vw, 24px); }
+  .vd-bar { bottom: 26px; padding: 4px; gap: 1px; max-width: calc(100% - 16px); }
+  .vd-bar__btn { padding: 7px 9px; font-size: 12.5px; min-height: 36px; }
+  .vd-credit { left: 0; right: 0; bottom: 6px; text-align: center; font-size: 10.5px; }
+  .vd-toast { bottom: 78px; }
+  .vd-chips--4 { flex-wrap: wrap; }
+  .vd-chips--4 .vd-chip { flex: 1 1 42%; }
+}
+
+/* =====================================================================
+   실습 준비 덱 (GitHub · Vercel) — 추가 보정
+   ===================================================================== */
+.vd-promptwrap .vd-tag,
+.vd-promptwrap .vd-tag--rose { color: #f6d3d9; border-color: rgba(246, 211, 217, 0.58); background: rgba(246, 211, 217, 0.10); }
+.vd-promptwrap .vd-card__label { color: #e9c9cf; }
+.vd-promptwrap__head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.vd-inner { gap: clamp(10px, 1.75vh, 19px); }
+.vd-cover-badge { margin: 0; align-self: flex-start; display: inline-flex; align-items: center; padding: 6px 16px; font-size: clamp(14px, 1.2vw, 18px); font-weight: 700; letter-spacing: -.01em; color: var(--rose-deep); background: #fdf4f6; border: 1px solid rgba(143, 74, 84, 0.45); border-left: 4px solid var(--rose); word-break: keep-all; }
+.vd-copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.vd-copyrow .vd-copybtn { padding: clamp(7px, .8vw, 11px) clamp(14px, 1.5vw, 22px); font-size: clamp(13.5px, 1.1vw, 17px); }
+
+/* 카드 묶음 — 글자가 너무 커지지 않게 */
+.dg-cards .vd-card { padding: clamp(10px, 1.1vw, 17px) clamp(12px, 1.3vw, 20px); gap: 4px; }
+.dg-cards .vd-card__label { font-size: clamp(11.5px, .95vw, 14px); letter-spacing: .04em; color: var(--rose-deep); font-weight: 700; }
+.dg-cards .vd-card h3 { font-size: clamp(17px, 1.45vw, 22px); }
+.dg-cards .vd-card p { font-size: clamp(15.5px, 1.3vw, 19.5px); line-height: 1.5; }
+.dg-stack { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 14px); min-width: 0; }
+
+/* 그림 + 설명 2칸 */
+.dg-two { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: clamp(10px, 1.3vw, 22px); align-items: start; }
+.dg-two__main, .dg-two__side { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 14px); min-width: 0; }
+.dg-fig { margin: 0 auto; width: fit-content; max-width: 100%; border: 1px solid var(--line); background: var(--cream); padding: clamp(5px, .6vw, 9px); display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.dg-fig img { display: block; margin: 0 auto; width: auto; max-width: 100%; height: auto; max-height: 44vh; cursor: zoom-in; background: #fff; border: 1px solid var(--line-soft); }
+.dg-fig figcaption { font-size: clamp(12px, .98vw, 14.5px); line-height: 1.42; color: var(--ink-soft); word-break: keep-all; }
+.dg-fig figcaption strong { color: var(--ink); }
+
+/* 영어 단어 뜻 목록 */
+.dg-terms { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(5px, .7vh, 9px); }
+.dg-terms li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 9px; border-left: 3px solid var(--rose); border-top: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); background: var(--cream); padding: clamp(6px, .75vh, 10px) clamp(9px, .95vw, 14px); word-break: keep-all; }
+.dg-term__en { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(12.5px, 1.02vw, 15.5px); font-weight: 700; color: var(--rose-deep); white-space: nowrap; }
+.dg-term__ko { font-size: clamp(14.5px, 1.18vw, 18px); font-weight: 700; color: var(--ink); }
+.dg-term__detail { grid-column: 1 / -1; margin-top: 1px; font-size: clamp(13px, 1.02vw, 15.5px); line-height: 1.45; color: var(--ink-soft); }
+
+/* 코드/프롬프트 상자 — 코드는 조금 작게 */
+.dg-prompt--code { padding: clamp(9px, 1vw, 14px) clamp(11px, 1.2vw, 18px); }
+.dg-prompt--code .vd-prompt { font-size: clamp(11.5px, .96vw, 14.5px); line-height: 1.42; }
+
+.dg-tbl { font-size: clamp(15px, 1.28vw, 19px); }
+.dg-tbl th, .dg-tbl td { padding: clamp(7px, .75vw, 12px) clamp(10px, 1.05vw, 17px); }
+
+@media (max-width: 900px) {
+  .dg-two { grid-template-columns: 1fr; }
+  .dg-fig img { max-height: none; }
+}
+@media (max-width: 720px) {
+  .dg-cards .vd-card p { font-size: clamp(15px, 3.9vw, 17px); }
+  .dg-cards .vd-card h3 { font-size: clamp(16.5px, 4.3vw, 20px); }
+  .dg-term__en { font-size: clamp(12px, 3.2vw, 14.5px); }
+  .dg-term__ko { font-size: clamp(14.5px, 3.8vw, 17px); }
+  .dg-term__detail { font-size: clamp(13px, 3.45vw, 15.5px); }
+  .dg-tbl { font-size: clamp(12.5px, 3.3vw, 14.5px); }
+  .dg-tbl th, .dg-tbl td { padding: 6px 8px; }
+  .dg-prompt--code .vd-prompt { font-size: clamp(11.5px, 3vw, 13.5px); }
+}
+
+/* =====================================================================
+   Supabase 덱 추가 — 목차 카드(강의 덱과 동일) · 밝은 상자 라벨 대비 보정
+   ===================================================================== */
+.vd-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); }
+.vd-step { appearance: none; text-align: left; font: inherit; color: var(--ink); background: var(--cream); border: 1px solid var(--line); border-left: 4px solid var(--rose); padding: clamp(12px, 1.5vw, 24px) clamp(14px, 1.7vw, 28px); display: flex; flex-direction: column; gap: clamp(3px, .4vw, 7px); cursor: pointer; transition: background .16s, border-color .16s; word-break: keep-all; min-width: 0; }
+.vd-step:hover { background: #fdf4f6; border-color: rgba(143, 74, 84, 0.45); border-left-color: var(--rose-deep); }
+.vd-step:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.vd-step__num { font-family: var(--serif); font-size: clamp(13px, 1.05vw, 16px); font-weight: 700; letter-spacing: .06em; color: var(--rose); }
+.vd-step strong { font-family: "Noto Serif KR", serif; font-weight: 800; font-size: clamp(21px, 1.95vw, 32px); line-height: 1.25; letter-spacing: -0.025em; }
+.vd-step > span:last-child { font-size: clamp(14px, 1.18vw, 18px); line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 720px) {
+  .vd-steps { grid-template-columns: 1fr; gap: 9px; }
+  .vd-step { padding: 10px 12px 10px 14px; gap: 1px; }
+  .vd-step__num { font-size: 11.5px; }
+  .vd-step strong { font-size: clamp(18px, 5.2vw, 24px); }
+  .vd-step > span:last-child { font-size: clamp(12.5px, 3.4vw, 14.5px); }
+}
+.vd-promptwrap--light .vd-tag--rose { color: var(--rose-deep); border-color: rgba(143, 74, 84, 0.38); background: #fdf4f6; }
+.vd-promptwrap .vd-feedback { color: #a8e6c4; }
+/* 대책 6가지 한 화면 2×3 배치 + 프롬프트 */
+#fixes .vd-inner { gap: clamp(8px, 1.3vh, 14px); }
+#fixes .fixes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, .8vw, 10px); }
+#fixes .fix-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: start; background: var(--cream); border: 1px solid var(--line); border-left: 3px solid var(--rose); padding: clamp(7px, .85vw, 11px) clamp(10px, 1vw, 14px); word-break: keep-all; }
+#fixes .fix-card__n { font-family: Georgia, serif; font-weight: 700; font-size: clamp(16px, 1.35vw, 20px); color: var(--rose-deep); line-height: 1.15; }
+#fixes .fix-card h3 { margin: 0 0 2px; font-size: clamp(13.5px, 1.05vw, 16px); line-height: 1.3; color: var(--ink); }
+#fixes .fix-card p { margin: 0; font-size: clamp(12px, .92vw, 14px); line-height: 1.38; color: var(--ink-soft); }
+#fixes .fixes-prompt { margin-top: 2px; padding: clamp(8px, .9vw, 12px) clamp(11px, 1.1vw, 16px); }
+#fixes .fixes-prompt .vd-prompt { font-size: clamp(11px, .86vw, 13px); line-height: 1.38; }
+#fixes .fixes-prompt .vd-copyrow { margin-top: 6px; }
+@media (max-width: 820px) {
+  #fixes .fixes-grid { grid-template-columns: 1fr; }
+  #fixes .fix-card h3 { font-size: 14.5px; }
+  #fixes .fix-card p { font-size: 13px; }
+  #fixes .fixes-prompt .vd-prompt { font-size: 11.5px; }
+}
+
+
+/* =====================================================================
+   기준 틀 CSS — 기준 덱에서 이어짐
+   ===================================================================== */
+.gas-tbl { font-size: clamp(15.5px, 1.32vw, 19.5px); }
+.gas-tbl th, .gas-tbl td { padding: clamp(6px, .7vw, 11px) clamp(9px, 1vw, 16px); }
+.gas-tbl tbody th { white-space: nowrap; }
+.gas-tbl title { caption-side: top; }
+.gas-note { margin: 0; font-size: clamp(12.5px, 1.02vw, 15px); line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.gas-note strong { color: var(--ink); }
+.gas-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: rgba(31, 26, 27, 0.06); border: 1px solid var(--line-soft); padding: 0 5px; border-radius: 3px; white-space: nowrap; }
+.gas-two { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: clamp(10px, 1.3vw, 22px); align-items: start; }
+.gas-two__main, .gas-two__side { display: flex; flex-direction: column; gap: clamp(8px, 1vw, 14px); min-width: 0; }
+.gas-fig { margin: 0 auto; width: fit-content; max-width: 100%; border: 1px solid var(--line); background: var(--cream); padding: clamp(5px, .6vw, 9px); display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.gas-fig img { display: block; margin: 0 auto; width: auto; max-width: 100%; height: auto; max-height: 46vh; cursor: zoom-in; background: #fff; border: 1px solid var(--line-soft); }
+.gas-fig figcaption { font-size: clamp(12px, .98vw, 14.5px); line-height: 1.42; color: var(--ink-soft); word-break: keep-all; }
+.gas-fig figcaption strong { color: var(--ink); }
+.gas-warn { border: 1px solid rgba(143, 74, 84, 0.42); border-left: 4px solid var(--rose); background: #fdf4f6; padding: clamp(7px, .85vw, 13px) clamp(11px, 1.2vw, 18px); display: flex; flex-direction: column; gap: 2px; word-break: keep-all; }
+.gas-warn strong { font-size: clamp(14px, 1.15vw, 17.5px); font-weight: 800; color: var(--rose-deep); }
+.gas-warn span { font-size: clamp(13.5px, 1.1vw, 17px); line-height: 1.45; color: var(--ink-soft); }
+.gas-step { display: flex; gap: 10px; align-items: flex-start; }
+.gas-step__n { flex: 0 0 auto; min-width: 1.35em; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 26px); line-height: 1.1; color: var(--rose); }
+.gas-step strong { display: block; font-size: clamp(16px, 1.28vw, 19.5px); font-weight: 800; color: var(--ink); line-height: 1.35; }
+.gas-step p { margin: 1px 0 0; font-size: clamp(14.5px, 1.14vw, 17.5px); line-height: 1.45; color: var(--ink-soft); }
+@media (max-width: 900px) {
+  .gas-two { grid-template-columns: 1fr; }
+  .gas-fig img { max-height: none; }
+}
+@media (max-width: 720px) {
+  .gas-tbl { font-size: clamp(12px, 3.2vw, 14px); }
+  .gas-tbl th, .gas-tbl td { padding: 5px 7px; }
+}
+
+
+/* =====================================================================
+   AI로 만드는 홍보 자료 4종 덱 — 추가 보정
+   ===================================================================== */
+.vd-slide .vd-inner { margin-top: auto; margin-bottom: auto; }
+.def-slide .vd-inner { gap: clamp(9px, 1.35vh, 15px); }
+.tip-slide .vd-inner { gap: clamp(8px, 1.25vh, 14px); }
+.tip-slide .vd-title { font-size: clamp(24px, 2.2vw, 33px); margin-bottom: 0; }
+.tip-slide .vd-grid { gap: clamp(7px, .85vw, 13px); }
+.tip-slide .vd-grid .vd-card { padding: clamp(9px, 1vw, 16px) clamp(11px, 1.2vw, 19px); gap: 3px; }
+.tip-slide .vd-grid .vd-card__label { font-size: clamp(11.5px, .95vw, 14px); letter-spacing: .04em; color: var(--rose-deep); font-weight: 700; }
+.tip-slide .vd-grid .vd-card h3 { font-size: clamp(17px, 1.5vw, 22.5px); }
+.tip-slide .vd-grid .vd-card p { font-size: clamp(15px, 1.3vw, 19px); line-height: 1.46; }
+
+/* 프롬프트 슬라이드 공통 */
+.prompt-slide .vd-inner { gap: clamp(6px, .9vh, 10px); }
+.prompt-slide .vd-title { font-size: clamp(22px, 2.05vw, 30px); margin-bottom: 0; }
+.prompt-slide .vd-sub { font-size: clamp(12.5px, 1.02vw, 15px); }
+.prompt-slide .vd-promptwrap { padding: clamp(9px, 1vw, 14px) clamp(12px, 1.4vw, 21px); }
+.prompt-slide .vd-promptwrap__head { margin-bottom: 4px; }
+.prompt-slide .vd-prompt { font-size: clamp(12.4px, 1.08vw, 15px); line-height: 1.45; }
+.prompt-slide .vd-copyrow { margin-top: 6px; }
+.prompt-slide .vd-copybtn { padding: 7px 18px; font-size: clamp(13px, 1.05vw, 16px); }
+
+/* 05·06 공통 예시 근거자료 · 빈칸 틀 (복사 영역 · 2단) */
+.ev-ref { padding: clamp(8px, .95vw, 14px) clamp(11px, 1.2vw, 19px); }
+.ev-ref .vd-promptwrap__head { margin-bottom: 5px; }
+.ev-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(14px, 1.7vw, 28px); align-items: start; }
+.ev-cols .vd-prompt, .ev-ref .vd-prompt { white-space: pre-wrap; }
+.ev-ref .vd-copyrow { margin-top: 8px; }
+.ev-slide .vd-inner { gap: clamp(6px, .95vh, 11px); }
+.ev-slide .vd-title { font-size: clamp(22px, 2.05vw, 30px); margin-bottom: 0; }
+.ev-slide .vd-lead { font-size: clamp(12.5px, 1.05vw, 15px); }
+#evidence-example .ev-ref .vd-prompt { font-size: clamp(11.2px, .97vw, 12.9px); line-height: 1.4; }
+#evidence-blank .ev-ref .vd-prompt { font-size: clamp(12.5px, 1.12vw, 15.5px); line-height: 1.5; }
+.ev-slide .vd-ul { gap: clamp(3px, .45vw, 6px); }
+.ev-slide .vd-ul li { font-size: clamp(13.5px, 1.12vw, 16.5px); }
+
+/* 04 최소 필수 근거자료 5가지 */
+#evidence .vd-inner { gap: clamp(9px, 1.35vh, 15px); }
+#evidence .vd-grid--5 { gap: clamp(7px, .8vw, 12px); }
+#evidence .vd-card { padding: clamp(12px, 1.2vw, 20px) clamp(11px, 1.15vw, 19px); gap: 5px; }
+#evidence .vd-card__label { font-size: clamp(11.5px, 1vw, 15px); font-weight: 700; color: var(--rose-deep); letter-spacing: .03em; }
+#evidence .vd-card h3 { font-size: clamp(16px, 1.5vw, 21px); }
+#evidence .vd-card p { font-size: clamp(13.5px, 1.22vw, 17px); line-height: 1.46; }
+#evidence .vd-quote { font-size: clamp(15px, 1.32vw, 19.5px); }
+
+/* 03 균일 규칙 5가지 */
+#rules5 .vd-inner { gap: clamp(9px, 1.35vh, 15px); }
+#rules5 .vd-rules { gap: clamp(4px, .55vw, 8px); }
+#rules5 .vd-rule { padding: clamp(6px, .7vw, 11px) clamp(10px, 1.2vw, 18px); }
+
+/* 13 모션그래픽 정의 — 6장면 흐름 */
+#motion-def .vd-flow { gap: clamp(4px, .5vw, 9px); }
+#motion-def .vd-flow__step { padding: clamp(8px, .9vw, 14px); }
+#motion-def .vd-flow__step h3 { font-size: clamp(14px, 1.18vw, 17.5px); }
+#motion-def .vd-flow__step p { font-size: clamp(12px, .98vw, 14.5px); }
+#motion-def .vd-vs { gap: clamp(8px, 1vw, 16px); }
+#motion-def .vd-vs__item { padding: clamp(9px, 1vw, 15px) clamp(12px, 1.3vw, 20px); }
+#motion-def .vd-vs__item strong { font-size: clamp(17px, 1.65vw, 25px); }
+#motion-def .vd-vs__item p { margin: 0; font-size: clamp(13.5px, 1.14vw, 17px); line-height: 1.46; color: var(--ink-soft); }
+#motion-def .vd-vs__arrow { font-size: clamp(20px, 2vw, 32px); }
+/* 모션 포스터는 ‘틀린 것’이 아니라 ‘다른 것’ — 취소선·흐린 색 제거 */
+#motion-def .vd-vs__item--old { border-left: 3px solid #b9adaf; }
+#motion-def .vd-vs__item--old strong { text-decoration: none; color: var(--ink); }
+
+/* 받아치기 한 줄 박스 */
+.fix-box { padding: clamp(10px, 1.1vw, 16px) clamp(13px, 1.5vw, 22px); }
+.fix-box .vd-prompt { font-size: clamp(14.5px, 1.3vw, 19px); line-height: 1.45; }
+.fix-box .vd-copyrow { margin-top: 8px; }
+.fix-box .vd-copybtn { padding: 7px 18px; font-size: clamp(13px, 1.05vw, 16px); }
+.fix-box .vd-promptwrap__head { margin-bottom: 5px; }
+
+/* 19·20·21 삽입 파트 */
+#insert-3ways .vd-tbl { font-size: clamp(15px, 1.28vw, 19px); }
+#insert-3ways .vd-tbl th, #insert-3ways .vd-tbl td { padding: clamp(8px, .88vw, 14px) clamp(10px, 1.05vw, 17px); }
+#insert-3ways .vd-tbl tbody th { white-space: nowrap; }
+.plat-grid { align-items: start; }
+.plat-grid .vd-card { gap: 5px; padding: clamp(10px, 1.1vw, 17px) clamp(12px, 1.3vw, 20px); }
+.plat-grid .vd-card h3 { font-size: clamp(17px, 1.45vw, 22px); }
+.plat-grid .vd-card p, .plat-grid .vd-card .vd-ul li { font-size: clamp(13.5px, 1.1vw, 16.5px); line-height: 1.45; }
+.plat-code { padding: clamp(8px, .9vw, 13px) clamp(10px, 1.1vw, 16px); }
+.plat-code .vd-prompt { font-size: clamp(12px, 1.02vw, 15px); line-height: 1.4; }
+.plat-code .vd-copyrow { margin-top: 6px; }
+.plat-code .vd-copybtn { padding: 6px 15px; font-size: clamp(12.5px, 1vw, 15px); }
+.clash-grid { gap: clamp(7px, .85vw, 13px); }
+.clash-grid .vd-card { padding: clamp(9px, .95vw, 15px) clamp(11px, 1.2vw, 18px); }
+.clash-grid .vd-card h3 { font-size: clamp(15.5px, 1.3vw, 19.5px); }
+.clash-grid .vd-card p { font-size: clamp(13px, 1.06vw, 16px); line-height: 1.44; }
+
+/* 22 최종 점검 */
+#final-check .vd-inner { gap: clamp(8px, 1.2vh, 13px); }
+#final-check .vd-title { font-size: clamp(24px, 2.2vw, 33px); margin-bottom: 0; }
+#final-check .vd-check li { font-size: clamp(13.5px, 1.12vw, 16.5px); }
+#final-check .vd-check { gap: clamp(4px, .55vw, 8px); }
+#final-check .vd-linkrow { margin-top: 2px; }
+#final-check .vd-linkbtn { font-size: clamp(14px, 1.22vw, 18px); padding: clamp(8px, .9vw, 12px) clamp(15px, 1.6vw, 24px); }
+
+@media (max-width: 960px) {
+  #evidence .vd-grid--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plat-grid, .clash-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .ev-cols { grid-template-columns: 1fr; }
+  #evidence-example .ev-ref .vd-prompt { font-size: clamp(12px, 3.3vw, 14px); line-height: 1.5; }
+  #evidence-blank .ev-ref .vd-prompt { font-size: clamp(12.5px, 3.4vw, 14.5px); line-height: 1.5; }
+  .prompt-slide .vd-prompt { font-size: clamp(12px, 3.25vw, 14px); line-height: 1.5; }
+  #evidence .vd-grid--5 { grid-template-columns: 1fr; }
+  .tip-slide .vd-grid .vd-card p { font-size: clamp(14px, 3.8vw, 17px); }
+  .tip-slide .vd-grid .vd-card h3 { font-size: clamp(16px, 4.2vw, 19.5px); }
+  .fix-box .vd-prompt { font-size: clamp(13.5px, 3.7vw, 16.5px); }
+  #motion-def .vd-flow { flex-direction: column; }
+  #motion-def .vd-flow__arrow { transform: rotate(90deg); align-self: center; font-size: 18px; }
+  #motion-def .vd-flow__step h3 { font-size: clamp(15px, 4vw, 18px); }
+  #motion-def .vd-flow__step p { font-size: clamp(12.5px, 3.4vw, 15px); }
+  #insert-3ways .vd-tbl { font-size: clamp(12px, 3.2vw, 14px); }
+  #insert-3ways .vd-tbl th, #insert-3ways .vd-tbl td { padding: 6px 8px; }
+  .plat-grid .vd-card p, .plat-grid .vd-card .vd-ul li { font-size: clamp(13.5px, 3.5vw, 16px); }
+  .clash-grid .vd-card p { font-size: clamp(13px, 3.4vw, 15.5px); }
+}
+
+/* ---------- 22 스크린 내 하단 여백 ---------- */
+#final-check { padding-bottom: clamp(4px, .8vh, 10px); }
+
+</style>
+<link rel="icon" href="favicon.ico?v=20261222c" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261222c">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=20261222c">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261222c">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8F4A54">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="화엄세계">
+<script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();});if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
+<script src="assets/ga4.js?v=20261228a"></script>
+</head>
+<body data-page-id="dongguk">
+<main>
+<section class="gate" data-apps-gate>
+    <div class="gate__card">
+      <span class="gate__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      <span class="eyebrow">콘텐츠 제작 — 홍보 자료 4종</span>
+      <h1 class="gate__title">AI로 만드는 홍보 자료 4종</h1>
+      <p class="gate__desc">근거자료 준비부터 카드뉴스·인포그래픽·모션그래픽·참여형 퀴즈 제작, 내 웹앱 삽입까지 담은 슬라이드입니다. 앱과 도구와 같은 진입 코드를 사용합니다.</p>
+      <form class="gate__form">
+        <div class="field">
+          <label class="field__label" for="appsPw">진입 코드</label>
+          <input id="appsPw" type="password" autocomplete="off" placeholder="진입 코드를 입력해 주세요">
+        </div>
+        <span class="gate__err" role="status"></span>
+        <button class="btn btn--block" type="submit">발표자료 열기</button>
+      </form>
+      <span class="gate__hint">앱과 도구에서 먼저 열었다면 다시 입력하지 않아도 됩니다.</span>
+    </div>
+  </section>
+
+  <div data-apps-content hidden>
+    <div class="vd-deck" id="vdDeck" role="region" aria-label="AI로 만드는 홍보 자료 4종 발표 슬라이드">
+      <div class="vd-progress" aria-hidden="true"><span class="vd-progress__bar" id="vdProgressBar"></span></div>
+
+      <div class="vd-topbar">
+        <a class="vd-back" href="dongguk.html">← 강의 목록</a>
+        <span class="vd-hint"><kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>F</kbd> 전체화면 · <kbd>Home</kbd> 처음 · <kbd>End</kbd> 끝</span>
+      </div>
+
+
+      <section class="vd-slide vd-slide--cover is-active" id="cover" data-group="표지" data-title="표지 — AI로 만드는 홍보 자료 4종">
+        <div class="vd-inner">
+          <p class="vd-kicker">CONTENT · 홍보 자료 제작</p>
+          <p class="vd-cover-badge">근거자료 준비부터 4종 제작 · 내 웹앱 삽입까지</p>
+          <h1 class="vd-cover-title">AI로 만드는<br>홍보 자료 4종</h1>
+          <p class="vd-cover-quote">카드뉴스 · 인포그래픽 · 모션그래픽 · 퀴즈</p>
+          <div class="vd-cover-meta">
+            <span>① 카드뉴스</span>
+            <span>② 인포그래픽</span>
+            <span>③ 모션그래픽(안내 영상)</span>
+            <span>④ 참여형 퀴즈</span>
+            <span>＋ 내 웹앱에 붙이기</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="toc" data-group="목차" data-title="목차 — 근거자료에서 내 앱까지 한눈에" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">목차</p>
+          <h2 class="vd-title">한눈에 보는 흐름 — 근거자료에서 내 앱까지</h2>
+          <p class="vd-lead">근거자료 → ① 카드뉴스 → ② 인포그래픽 → ③ 모션그래픽 → ④ 참여형 퀴즈 → 내 앱에 붙이기. 누르면 그 장으로 갑니다.</p>
+          <div class="vd-steps">
+            <button class="vd-step" type="button" data-vd-go="rules5"><span class="vd-step__num">01</span><strong>근거자료 준비</strong><span>균일 규칙 5가지 · 필수 근거자료 5가지 · 공통 예시 · 빈칸 틀</span></button>
+            <button class="vd-step" type="button" data-vd-go="cardnews-def"><span class="vd-step__num">02</span><strong>① 카드뉴스</strong><span>정의 → 제작 프롬프트 → 주의점·팁</span></button>
+            <button class="vd-step" type="button" data-vd-go="info-def"><span class="vd-step__num">03</span><strong>② 인포그래픽</strong><span>정의 → 제작 프롬프트 → 주의점·팁</span></button>
+            <button class="vd-step" type="button" data-vd-go="motion-def"><span class="vd-step__num">04</span><strong>③ 모션그래픽(안내 영상)</strong><span>정의 → 제작 프롬프트 → 주의점·팁</span></button>
+            <button class="vd-step" type="button" data-vd-go="quiz-def"><span class="vd-step__num">05</span><strong>④ 참여형 퀴즈</strong><span>정의 → 제작 프롬프트 → 주의점·팁</span></button>
+            <button class="vd-step" type="button" data-vd-go="insert-3ways"><span class="vd-step__num">06</span><strong>내 앱에 붙이기</strong><span>3가지 방법 · 플랫폼별 적용 · 충돌 방지 프롬프트 · 최종 점검</span></button>
+          </div>
+          <p class="vd-sub">각 파트는 「정의 → 제작 프롬프트 → 주의점·팁」 순서입니다. 모든 프롬프트와 예시 근거자료에는 복사 버튼이 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="rules5" data-group="공통 준비" data-title="어떤 AI를 써도 균일한 결과 — 5가지 규칙" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">공통 준비 ①</p>
+          <h2 class="vd-title">어떤 AI를 써도 균일한 결과를 뽑는 5가지 규칙</h2>
+          <p class="vd-lead">ChatGPT · Gemini · Claude — 대화창은 달라도 <strong>같은 틀</strong>을 넣으면 결과가 비슷해집니다. 이 덱의 모든 프롬프트에 아래 다섯 가지를 똑같이 박았습니다.</p>
+          <div class="vd-rules">
+            <div class="vd-rule"><span class="vd-rule__n">1</span><div><h3>추상어 대신 수치 고정</h3><p>“예쁘게” 대신 <strong>색(HEX) · 글자 크기(px) · 비율(1:1 · 16:9) · 정지 시간(초)</strong>을 숫자로 적는다.</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">2</span><div><h3>HTML 1파일 + 외부 의존성 0</h3><p>외부 사진·유료 폰트·CDN 라이브러리 없이 <strong>inline SVG · CSS · 순수 JS</strong>만 있는 HTML 1개. 인터넷 없이 파일을 열어도 그대로 보인다.</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">3</span><div><h3>2단계 승인 — 1차 글·장면표 OK → 2차 HTML 1블록</h3><p>1차에서 <strong>글·장면표</strong>만 받아 OK를 받은 뒤 2차에서 <strong>HTML 코드 1블록</strong>을 받는다. 한 번에 다 시키면 초보는 꼬임에서 못 빠져나온다.</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">4</span><div><h3>근거자료 잠금 — 없는 숫자는 지어내지 않기</h3><p>근거자료 안의 숫자·문장만 쓰고, 없는 값·일정은 <strong>[빈칸]</strong>으로 둔다. 공식 미공표 항목은 수치·그래프로 쓰지 않는다.</p></div></div>
+            <div class="vd-rule"><span class="vd-rule__n">5</span><div><h3>끝에 고정 자기 검수표 출력</h3><p>① 쓴 숫자+출처 목록 ② 지어낸 값 0건 ③ 어르신이 헷갈릴 말 2개 ④ 390px 가로 넘침 확인.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide" id="evidence" data-group="공통 준비" data-title="최소 필수 근거자료 5가지" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">공통 준비 ②</p>
+          <h2 class="vd-title">최소 필수 근거자료 5가지 — 이것만 있으면 4종이 다 나온다</h2>
+          <p class="vd-lead">이 다섯 칸이 비면 AI는 빈칸을 <strong>상상으로</strong> 채웁니다. 결과물의 품질은 프롬프트가 아니라 <strong>근거자료</strong>가 정합니다.</p>
+          <div class="vd-grid vd-grid--5 dg-cards">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">① 검증된 숫자 표</span><h3>수치 + 기준일 + 출처</h3><p>숫자마다 <strong>출처·기준일</strong>을 붙이고, <strong>공식 미공표 항목</strong>까지 따로 적어 둡니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">② 모집 5요소</span><h3>누구에게 · 언제 · 어디서 · 비용 · 신청</h3><p>대상·인원, 일시·장소, 참가비·준비물, 신청 방법, 담당·문의.</p></div>
+            <div class="vd-card"><span class="vd-card__label">③ 핵심 한 줄 + 독자·말투</span><h3>“혼자가 아닌 봄을 함께”</h3><p>“<strong>65세 이상 어르신</strong>이 폰으로 본다 · 큰 글씨 <strong>존댓말</strong> · 어려운 외래어 금지”를 못 박습니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">④ 오해 vs 사실 2~4쌍</span><h3>퀴즈 정답·해설, 첫 장 훅</h3><p>“오해: 강남은 젊은 동네” → “사실: 5년 새 14.6%→18.0%”.</p></div>
+            <div class="vd-card"><span class="vd-card__label">⑤ 금지선</span><h3>개인정보 · 지어내기 · 외래어 금지</h3><p>실명·실제 전화번호·이메일 <strong>0건</strong>, 근거자료에 없는 숫자·일정 금지.</p></div>
+          </div>
+          <p class="vd-quote">4종마다 하나씩 더 — 카드뉴스는 <strong>장수·장당 한 줄·마지막 신청 행동</strong>, 인포그래픽은 <strong>주인공 숫자 1개·비교 기준</strong>, 모션그래픽은 <strong>장면 순서·정지 초</strong>, 퀴즈는 <strong>문항 수·해설·출처</strong>를 근거자료에 적어 둡니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide ev-slide" id="evidence-example" data-group="공통 준비" data-title="공통 예시 근거자료 1벌 — 동네에서 다시 잇는 봄" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">공통 준비 ③ · 복사 가능</p>
+          <h2 class="vd-title">공통 예시 근거자료 1벌 — 「동네에서 다시 잇는 봄」</h2>
+          <p class="vd-lead">실제 공식 통계 · 공식 미공표 · 가상 예시 모집 안내를 나눠 둔 한 벌입니다. <strong>[복사]</strong>를 눌러 프롬프트의 <strong>[근거자료]</strong> 자리에 그대로 붙여 넣으세요.</p>
+          <div class="vd-promptwrap vd-promptwrap--light ev-ref">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">공통 예시 근거자료 · 전체 원문</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <div class="ev-cols">
+              <pre class="vd-prompt" id="evExampleL">[공통 예시 근거자료 1벌 — 「동네에서 다시 잇는 봄」]
+※ 사업·모집 안내는 가상 예시이고, 아래 '실제 공식 통계'는 검증된 진짜 숫자입니다. 숫자를 바꾸거나 더하지 마세요.
+
+■ 1. 실제 공식 통계 (출처·기준일 확인 완료 — 그대로 쓸 것)
+① 강남구 65세 이상 인구 비율(5년): 2021년 말 14.6% → 2022년 말 15.4% → 2023년 말 15.9% → 2024년 말 16.4% → 2025년 말 17.1% → 2026년 11월 18.0%(17.97%, 5년간 +3.4%p · +23.3%) / 출처: 행정안전부 주민등록 인구통계 · 통계청 KOSIS e-지방지표
+② 강남구 독거노인가구 비율(5년): 2021년 5.5% → 2022년 5.9% → 2023년 6.1% → 2024년 6.5% → 2025년 6.9%(+1.4%p · +25.5%) / 출처: 통계청 KOSIS e-지방지표
+③ 대치4동 65세 이상 인구 비율: 2023년 11월 11.3% → 2024년 11월 12.0% → 2025년 11월 12.7% → 2026년 11월 13.4%(2,411명 / 18,055명) / 출처: 행정안전부 주민등록 인구통계(2026.11)
+④ 대치4동 70세 이상 1인가구: 384세대(전체 9,643세대 중 3.98%) / 출처: 행정안전부 주민등록(2026.11)
+⑤ 대치4동 독거노인 중 기초생활보장 수급권자: 117명 / 452명 = 25.9%(4명 중 1명 · 강남구 25.7% · 서울시 28.1%) / 출처: 서울시 「독거노인 현황(동별)」(2021년 기준)
+⑥ 전국 상대적 노인빈곤율(비교 참고): 65세 이상 처분가능소득 기준 35.9% / 출처: 국가데이터처 가계금융복지조사(2024년) · 66세 이상 39.7%(OECD 평균 14.8%) / 출처: OECD 「한눈에 보는 연금 2025」
+
+■ 2. 공식 미공표 항목 (절대 지어내지 말 것 · 그래프 금지)
+- 강남구·대치4동 단위 노인빈곤율: 공식 미공표
+- 대치4동 65~69세 단독 1인가구 수: 60대에 합산돼 분리 미공표</pre>
+              <pre class="vd-prompt" id="evExampleR">■ 3. 가상 예시 모집 안내 [가상 예시 — 실명·실제 연락처 아님]
+- 사업명: 동네에서 다시 잇는 봄(노인 1인가구·일반가구 문화예술 교류)
+- 대상·인원: 대치4동 거주 65세 이상 주민 20명(선착순)
+- 일시·장소: 2027년 4월~12월 · 매주 화요일 14:00~15:30 · OO노인복지관(가상 예시)
+- 참가비·준비물: 무료(0원) · 별도 준비물 없음
+- 신청 방법: 안내 페이지 신청서 또는 전화 접수(02-OOO-OOOO) · 담당 OO복지사
+
+■ 4. 오해 vs 사실 (퀴즈·카드뉴스 첫 장 훅 재료)
+1. 오해: “강남구는 젊은 동네라 고령화가 느리다” → 사실: 5년 새 14.6% → 18.0%로 3.4%p 증가(2021~2026.11)
+2. 오해: “강남 독거노인은 경제적 어려움이 거의 없다” → 사실: 대치4동 독거노인 4명 중 1명(25.9%, 2021년 기준)이 기초수급권자
+3. 오해: “대치4동 노인빈곤율 공식 숫자를 바로 찾아 쓸 수 있다” → 사실: 구·동 단위 노인빈곤율은 공식 미공표(전국 수치 35.9%만 있음)
+4. 오해: “대치4동 65~69세 1인가구 수만 따로 뽑을 수 있다” → 사실: 주민등록 통계에서 60대에 합산돼 분리 집계되지 않음
+
+■ 5. 핵심 한 줄 · 독자 · 말투
+“혼자가 아닌 봄을 함께” · 독자: 65세 이상 어르신·지역 주민 · 말투: 큰 글씨 존댓말, 어려운 외래어 대신 쉬운 말
+
+■ 6. 금지선
+실명·실제 전화번호·이메일 0건 / 근거자료에 없는 숫자·일정 지어내지 않기 / 공식 미공표 항목은 수치·그래프로 쓰지 않기</pre>
+            </div>
+            <pre class="vd-prompt" id="evExample" hidden>[공통 예시 근거자료 1벌 — 「동네에서 다시 잇는 봄」]
+※ 사업·모집 안내는 가상 예시이고, 아래 '실제 공식 통계'는 검증된 진짜 숫자입니다. 숫자를 바꾸거나 더하지 마세요.
+
+■ 1. 실제 공식 통계 (출처·기준일 확인 완료 — 그대로 쓸 것)
+① 강남구 65세 이상 인구 비율(5년): 2021년 말 14.6% → 2022년 말 15.4% → 2023년 말 15.9% → 2024년 말 16.4% → 2025년 말 17.1% → 2026년 11월 18.0%(17.97%, 5년간 +3.4%p · +23.3%) / 출처: 행정안전부 주민등록 인구통계 · 통계청 KOSIS e-지방지표
+② 강남구 독거노인가구 비율(5년): 2021년 5.5% → 2022년 5.9% → 2023년 6.1% → 2024년 6.5% → 2025년 6.9%(+1.4%p · +25.5%) / 출처: 통계청 KOSIS e-지방지표
+③ 대치4동 65세 이상 인구 비율: 2023년 11월 11.3% → 2024년 11월 12.0% → 2025년 11월 12.7% → 2026년 11월 13.4%(2,411명 / 18,055명) / 출처: 행정안전부 주민등록 인구통계(2026.11)
+④ 대치4동 70세 이상 1인가구: 384세대(전체 9,643세대 중 3.98%) / 출처: 행정안전부 주민등록(2026.11)
+⑤ 대치4동 독거노인 중 기초생활보장 수급권자: 117명 / 452명 = 25.9%(4명 중 1명 · 강남구 25.7% · 서울시 28.1%) / 출처: 서울시 「독거노인 현황(동별)」(2021년 기준)
+⑥ 전국 상대적 노인빈곤율(비교 참고): 65세 이상 처분가능소득 기준 35.9% / 출처: 국가데이터처 가계금융복지조사(2024년) · 66세 이상 39.7%(OECD 평균 14.8%) / 출처: OECD 「한눈에 보는 연금 2025」
+
+■ 2. 공식 미공표 항목 (절대 지어내지 말 것 · 그래프 금지)
+- 강남구·대치4동 단위 노인빈곤율: 공식 미공표
+- 대치4동 65~69세 단독 1인가구 수: 60대에 합산돼 분리 미공표
+
+■ 3. 가상 예시 모집 안내 [가상 예시 — 실명·실제 연락처 아님]
+- 사업명: 동네에서 다시 잇는 봄(노인 1인가구·일반가구 문화예술 교류)
+- 대상·인원: 대치4동 거주 65세 이상 주민 20명(선착순)
+- 일시·장소: 2027년 4월~12월 · 매주 화요일 14:00~15:30 · OO노인복지관(가상 예시)
+- 참가비·준비물: 무료(0원) · 별도 준비물 없음
+- 신청 방법: 안내 페이지 신청서 또는 전화 접수(02-OOO-OOOO) · 담당 OO복지사
+
+■ 4. 오해 vs 사실 (퀴즈·카드뉴스 첫 장 훅 재료)
+1. 오해: “강남구는 젊은 동네라 고령화가 느리다” → 사실: 5년 새 14.6% → 18.0%로 3.4%p 증가(2021~2026.11)
+2. 오해: “강남 독거노인은 경제적 어려움이 거의 없다” → 사실: 대치4동 독거노인 4명 중 1명(25.9%, 2021년 기준)이 기초수급권자
+3. 오해: “대치4동 노인빈곤율 공식 숫자를 바로 찾아 쓸 수 있다” → 사실: 구·동 단위 노인빈곤율은 공식 미공표(전국 수치 35.9%만 있음)
+4. 오해: “대치4동 65~69세 1인가구 수만 따로 뽑을 수 있다” → 사실: 주민등록 통계에서 60대에 합산돼 분리 집계되지 않음
+
+■ 5. 핵심 한 줄 · 독자 · 말투
+“혼자가 아닌 봄을 함께” · 독자: 65세 이상 어르신·지역 주민 · 말투: 큰 글씨 존댓말, 어려운 외래어 대신 쉬운 말
+
+■ 6. 금지선
+실명·실제 전화번호·이메일 0건 / 근거자료에 없는 숫자·일정 지어내지 않기 / 공식 미공표 항목은 수치·그래프로 쓰지 않기</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#evExample">복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide prompt-slide ev-slide" id="evidence-blank" data-group="공통 준비" data-title="복붙용 내 팀 근거자료 빈칸 틀" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">공통 준비 ④ · 복사 가능</p>
+          <h2 class="vd-title">복붙용 「내 팀 근거자료 빈칸 틀」 — 대괄호만 우리 팀 내용으로</h2>
+          <p class="vd-lead"><strong>[복사]</strong>를 눌러 새 AI 대화창에 붙여 넣고, 대괄호 <strong>[ ]</strong> 안을 우리 팀 숫자로 바꾸세요. 칸은 <strong>6개</strong> — ② 숫자 → ③ 미공표 → ④ 모집 → ⑤ 오해/사실 → ① 한 줄 → ⑥ 금지선 순서로 채웁니다.</p>
+          <div class="vd-promptwrap vd-promptwrap--light ev-ref">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">내 팀 근거자료 빈칸 틀 · 전체 원문</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <div class="ev-cols">
+              <pre class="vd-prompt" id="evBlankL">[내 팀 근거자료 틀 — 대괄호 [ ] 안을 우리 팀 내용으로 바꿔 쓰세요]
+
+① 주제 · 핵심 한 줄 · 독자
+- 사업명: [ ]
+- 핵심 한 줄: [예: 혼자가 아닌 봄을 함께]
+- 독자·말투: [예: 65세 이상 어르신·지역 주민 / 큰 글씨 존댓말, 쉬운 말]
+
+② 검증된 숫자 표 (숫자마다 출처·기준일 필수)
+- [항목]: [수치] / 기준일: [ ] / 출처: [ ]
+- [항목]: [수치] / 기준일: [ ] / 출처: [ ]
+- [항목]: [수치] / 기준일: [ ] / 출처: [ ]
+
+③ 공식 미공표 항목 (지어내면 안 되는 것)
+- [항목]: 공식 미공표</pre>
+              <pre class="vd-prompt" id="evBlankR">④ 모집 5요소 [가상 예시 — 실명·실제 연락처 금지]
+- 대상·인원: [ ]
+- 일시·장소: [ ]
+- 참가비·준비물: [ ]
+- 신청 방법: [ ]
+- 담당·문의: [OO복지사 · 02-OOO-OOOO]
+
+⑤ 오해 vs 사실 (2~4쌍)
+1. 오해: “[ ]” → 사실: [ ]
+2. 오해: “[ ]” → 사실: [ ]
+3. 오해: “[ ]” → 사실: [ ]
+
+⑥ 금지선
+- 실명·실제 전화번호·이메일 0건 / 근거자료에 없는 숫자·일정 지어내지 않기 / 공식 미공표 항목은 수치·그래프로 쓰지 않기</pre>
+            </div>
+            <pre class="vd-prompt" id="evBlank" hidden>[내 팀 근거자료 틀 — 대괄호 [ ] 안을 우리 팀 내용으로 바꿔 쓰세요]
+
+① 주제 · 핵심 한 줄 · 독자
+- 사업명: [ ]
+- 핵심 한 줄: [예: 혼자가 아닌 봄을 함께]
+- 독자·말투: [예: 65세 이상 어르신·지역 주민 / 큰 글씨 존댓말, 쉬운 말]
+
+② 검증된 숫자 표 (숫자마다 출처·기준일 필수)
+- [항목]: [수치] / 기준일: [ ] / 출처: [ ]
+- [항목]: [수치] / 기준일: [ ] / 출처: [ ]
+- [항목]: [수치] / 기준일: [ ] / 출처: [ ]
+
+③ 공식 미공표 항목 (지어내면 안 되는 것)
+- [항목]: 공식 미공표
+
+④ 모집 5요소 [가상 예시 — 실명·실제 연락처 금지]
+- 대상·인원: [ ]
+- 일시·장소: [ ]
+- 참가비·준비물: [ ]
+- 신청 방법: [ ]
+- 담당·문의: [OO복지사 · 02-OOO-OOOO]
+
+⑤ 오해 vs 사실 (2~4쌍)
+1. 오해: “[ ]” → 사실: [ ]
+2. 오해: “[ ]” → 사실: [ ]
+3. 오해: “[ ]” → 사실: [ ]
+
+⑥ 금지선
+- 실명·실제 전화번호·이메일 0건 / 근거자료에 없는 숫자·일정 지어내지 않기 / 공식 미공표 항목은 수치·그래프로 쓰지 않기</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#evBlank">복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide def-slide" id="cardnews-def" data-group="PART 1 · 카드뉴스" data-title="카드뉴스 — 정의와 언제 쓰나" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 1 · 카드뉴스 ① 정의</p>
+          <h2 class="vd-title">카드뉴스 — 모바일에서 옆으로 넘겨 보는 장별 요약 홍보물</h2>
+          <p class="vd-lead">한 장에 메시지 하나. 손가락으로 넘기며 읽고, <strong>마지막 장에서 신청</strong>까지 이어 줍니다.</p>
+          <div class="vd-grid vd-grid--3 dg-cards">
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">카드뉴스</span><h3>여러 장을 옆으로 넘기며 읽기</h3><p>한 장에 <strong>메시지 1개</strong>. 폰에서 세로로 길게 내리지 않고 한 장씩 넘겨 읽는 홍보물.</p></div>
+            <div class="vd-card"><span class="vd-card__label">인포그래픽</span><h3>한 장에 숫자·비교를 압축</h3><p>여러 장이 아니라 <strong>한 장 그림</strong> 안에 추이·비율을 모아 인쇄·게시할 때 씁니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">블로그 글</span><h3>글로 길게 설명</h3><p>검색에 걸리는 것이 목적. 넘기며 읽는 <strong>장별 카드</strong>와는 쓰임이 다릅니다.</p></div>
+          </div>
+          <p class="vd-quote"><strong>언제 쓰나</strong> — 행사·사업 모집을 폰으로 빠르게 알릴 때 · 카톡·SNS 공유 · QR로 연결할 때. 이렇게 만듭니다: <strong>1장 훅 → 2~3장 통계·배경 → 4장 활동 → 5장 모집 5요소 → 6장 신청 행동</strong>.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide prompt-slide" id="cardnews-prompt" data-group="PART 1 · 카드뉴스" data-title="카드뉴스 제작 프롬프트" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 1 · 카드뉴스 ② 제작 프롬프트</p>
+          <h2 class="vd-title">카드뉴스 제작 프롬프트 — 6장 고정 · 2단계 출력</h2>
+          <p class="vd-sub">05번 공통 예시(또는 06번 내 팀 틀)를 <strong>[근거자료]</strong> 자리에 붙여 넣고 복사하세요. <strong>[대괄호]</strong>만 우리 팀 내용으로 바꿉니다.</p>
+          <div class="vd-promptwrap">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">카드뉴스 제작 프롬프트 · 전체 원문</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <pre class="vd-prompt" id="cnPrompt">너는 복지관 홍보물을 만드는 웹 디자이너다. 아래 [근거자료]만 사용해 "모바일 카드뉴스"를 HTML 1개 파일로 만들어 줘.
+
+[근거자료]
+<span class="vd-var">(05번 공통 예시 근거자료 또는 06번 내 팀 근거자료를 여기에 붙여 넣기)</span>
+
+[규칙 — 어느 AI에서도 같은 결과가 나오게]
+1) 출력은 2단계. 1차에서는 6장 카드의 표(장 번호·제목·본문 2~3줄·쓴 숫자와 출처)만 먼저 보여 주고 "이대로 만들까요?"라고 물어. 내가 OK 하면 2차에서 HTML 코드 1블록만 출력해.
+2) 6장 고정: 1장 훅(오해 깨기) → 2~3장 통계·배경 → 4장 활동 소개 → 5장 모집 5요소 → 6장 신청 행동(신청 방법·문의). 장은 더도 덜도 아닌 6장.
+3) 장당 메시지 1개, 본문 2~3줄(장당 80자 안팎).
+4) 비율 1080×1080(정사각) 카드가 화면 가운데 놓이고, 390px 폰에서 가로 넘침 0. 좌우 [이전]·[다음] 버튼(최소 높이 48px)과 키보드 ←, → 로 넘기기. 지금 몇 장인지 "2 / 6"으로 표시.
+5) 색은 HEX로 고정: 배경 #FFFCFD, 글자 #1F1A1B, 강조 #8F4A54, 보조 #7C6F72, 강조 배경 #fdf4f6. 본문 18px 이상, 주인공 숫자 44px 이상, 제목 28px 이상. 폰트 system-ui, "Noto Sans KR", sans-serif.
+6) 숫자·출처·기준일은 [근거자료]에 있는 것만. 없는 숫자·일정은 지어내지 말고 [빈칸]. 6장 아래에 출처·기준일을 고정. 공식 미공표 항목은 수치·그래프로 쓰지 말고 글로만 안내.
+7) 외부 의존성 0: 외부 사진·아이콘 라이브러리·CDN·유료 폰트 없이 HTML 1파일(inline SVG·CSS·순수 JS)로. 인터넷 없이 파일을 열어도 그대로 보여야 해.
+8) 개인정보 0건: 실명·실제 전화번호·이메일 금지(근거자료의 가상 표기만).
+9) 맨 끝에 [자기 검수표]: ① 쓴 숫자+출처 목록 ② 지어낸 값 유무 ③ 어르신이 헷갈릴 말 2개 ④ 390px 가로 넘침 확인.</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#cnPrompt">프롬프트 복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide tip-slide" id="cardnews-tips" data-group="PART 1 · 카드뉴스" data-title="카드뉴스 — 주의점·팁과 받아치기 한 줄" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 1 · 카드뉴스 ③ 주의점·팁</p>
+          <h2 class="vd-title">카드뉴스 주의점·팁 — 첫 장은 훅, 마지막 장은 신청</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card"><span class="vd-card__label">첫 장 훅</span><h3>“강남은 젊은 동네?” — 오해 한 줄로 시작</h3><p>첫 장에서 <strong>넘길 이유</strong>를 줍니다. 통계 나열은 2~3장부터.</p></div>
+            <div class="vd-card"><span class="vd-card__label">마지막 장 신청 행동</span><h3>모집 5요소를 한 장에</h3><p>누구·언제·어디서·무료·신청 방법 + 전화·QR. 마지막 장은 꼭 <strong>행동</strong>으로 끝납니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">장당 2~3줄 제한</span><h3>AI는 글자를 꾹꾹 눌러 담는다</h3><p>장당 <strong>80자 안팎</strong>. 넘치면 문장을 덜어내고, 덜어낸 내용은 다른 장과 합칩니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">폰에서 확인</span><h3>390px 가로 넘침·잘림 0</h3><p>글자 <strong>18px 이상</strong>, 버튼 <strong>48px 이상</strong>. 넘기기 버튼과 “2 / 6” 표시가 보이는지.</p></div>
+          </div>
+          <div class="vd-promptwrap fix-box">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">받아치기 한 줄 — AI가 글자를 너무 많이 넣었을 때</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <pre class="vd-prompt" id="cnFix">글자가 너무 많아. 지금 카드뉴스 각 장을 본문 2~3줄(80자 안팎)로 줄이고, 덜어낸 내용은 버리지 말고 2차에서 1장으로 합쳐 보여 줘. 모든 장이 390px 폰에서 안 잘리게 다시 확인해.</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#cnFix">복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide def-slide" id="info-def" data-group="PART 2 · 인포그래픽" data-title="인포그래픽 — 정의와 언제 쓰나" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 2 · 인포그래픽 ① 정의</p>
+          <h2 class="vd-title">인포그래픽 — 숫자·흐름·비교를 한 장 그림으로 압축</h2>
+          <p class="vd-lead">한 장만 봐도 <strong>핵심 숫자가 눈에 들어오게</strong> 그린 자료. 인쇄해서 붙이거나 게시할 때 힘을 냅니다.</p>
+          <div class="vd-grid vd-grid--3 dg-cards">
+            <div class="vd-card"><span class="vd-card__label">카드뉴스</span><h3>여러 장을 넘기며 읽기</h3><p>폰에서 옆으로 넘기는 <strong>장별 홍보물</strong>. 이야기 순서가 중요합니다.</p></div>
+            <div class="vd-card vd-card--accent"><span class="vd-card__label">인포그래픽</span><h3>한 장 안에 숫자·추이·비교</h3><p><strong>그래프</strong>로 한눈에 압축. 인쇄(A4)·벽면 게시에 강합니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">표</span><h3>정확하지만 추세가 안 보임</h3><p>숫자는 정확하지만 <strong>한눈에 추세</strong>가 안 보여, 일반 주민에게는 어렵습니다.</p></div>
+          </div>
+          <p class="vd-quote"><strong>언제 쓰나</strong> — 5년 변화처럼 <strong>추이</strong>가 있을 때 · “4명 중 1명”처럼 <strong>비율</strong>이 있을 때 · A4 인쇄물·벽면 게시. 주인공 숫자는 딱 하나만 고릅니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide prompt-slide" id="info-prompt" data-group="PART 2 · 인포그래픽" data-title="인포그래픽 제작 프롬프트" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 2 · 인포그래픽 ② 제작 프롬프트</p>
+          <h2 class="vd-title">인포그래픽 제작 프롬프트 — 세로 1장 · A4 인쇄 포함</h2>
+          <p class="vd-sub">05번 공통 예시(또는 06번 내 팀 틀)를 <strong>[근거자료]</strong> 자리에 붙여 넣고 복사하세요.</p>
+          <div class="vd-promptwrap">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">인포그래픽 제작 프롬프트 · 전체 원문</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <pre class="vd-prompt" id="infPrompt">너는 복지관 통계를 한 장 그림으로 그리는 정보 디자이너다. 아래 [근거자료]만 사용해 "인포그래픽 한 장"(세로형 HTML 1개 파일)을 만들어 줘.
+
+[근거자료]
+<span class="vd-var">(05번 공통 예시 근거자료 또는 06번 내 팀 근거자료를 여기에 붙여 넣기)</span>
+
+[규칙 — 어느 AI에서도 같은 결과가 나오게]
+1) 출력은 2단계. 1차에서는 표만 먼저 보여 줘: 주인공 숫자 1개, 그래프 종류와 연도·수치 표, 아래에 들어갈 출처·기준일, 카드 문구. 내가 OK 하면 2차에서 HTML 코드 1블록만 출력해.
+2) 세로 1장(A4 비율 210:297, 최대 너비 800px). A4 인쇄용 @media print 포함 — 인쇄 여백 12mm, 1페이지에 전부 들어가고 아래가 잘리지 않게.
+3) 주인공 숫자는 1개만. 가장 강한 숫자 하나를 48px 이상 크게 강조하고, 나머지 숫자는 20px 안팎 보조로.
+4) 연도별 비교는 inline SVG 막대그래프 1개: 연도별 값을 막대 옆 숫자 라벨로 표시. 막대 길이는 실제 비율(값÷최댓값)로 계산하고 축은 0에서 시작해 과장하지 않는다.
+5) 공식 미공표 항목은 그래프·수치로 그리지 말고 "공식 미공표" 안내 문구로만. [근거자료]에 없는 숫자·연도는 지어내지 말고 [빈칸].
+6) 하단에 출처·기준일을 고정 표시. 색은 HEX로 고정: 배경 #FFFCFD, 글자 #1F1A1B, 강조 #8F4A54, 보조 #7C6F72, 막대 보조 #E8CBD1. 폰트 system-ui, "Noto Sans KR", sans-serif.
+7) 외부 의존성 0: 외부 사진·차트 라이브러리·CDN 없이 HTML 1파일(inline SVG·CSS·순수 JS)로. 390px 폰에서 가로 넘침 0.
+8) 개인정보 0건: 실명·실제 전화번호·이메일 금지.
+9) 맨 끝에 [자기 검수표]: ① 쓴 숫자+출처 목록 ② 막대 길이 계산식 ③ 미공표 항목을 그래프로 그리지 않았는지 ④ 지어낸 값 유무.</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#infPrompt">프롬프트 복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide tip-slide" id="info-tips" data-group="PART 2 · 인포그래픽" data-title="인포그래픽 — 주의점·팁과 받아치기 한 줄" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 2 · 인포그래픽 ③ 주의점·팁</p>
+          <h2 class="vd-title">인포그래픽 주의점·팁 — 주인공 숫자는 하나만</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card"><span class="vd-card__label">주인공 숫자 1개만</span><h3>숫자가 여럿이면 아무것도 안 보인다</h3><p>48px 이상으로 <strong>하나만</strong> 크게. 나머지 숫자는 20px 안팎 보조로.</p></div>
+            <div class="vd-card"><span class="vd-card__label">막대 길이 = 실제 비율</span><h3>14.6% → 18.0%는 약 1.23배</h3><p>축은 <strong>0에서 시작</strong>하고, 막대 길이를 숫자와 눈으로 대조합니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">미공표 수치 억지 그래프 금지</span><h3>없는 숫자는 그리지 않는다</h3><p>대치4동 노인빈곤율처럼 공식 숫자가 없으면 <strong>“공식 미공표”</strong> 안내만.</p></div>
+            <div class="vd-card"><span class="vd-card__label">인쇄 전 확인</span><h3>A4 한 장에 다 들어오는지</h3><p>인쇄 미리보기로 <strong>아래 잘림 0</strong>. 글자가 너무 작아졌으면 숫자를 덜어냅니다.</p></div>
+          </div>
+          <div class="vd-promptwrap fix-box">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">받아치기 한 줄 — A4 인쇄에서 아래가 잘릴 때</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <pre class="vd-prompt" id="infFix">A4로 인쇄하면 아래가 잘려. 세로 1장이 A4 한 페이지(여백 12mm)에 다 들어가게 글자 크기와 간격을 줄이고, 인쇄 미리보기 기준으로 잘림이 없는지 다시 확인해 줘. 막대 길이는 실제 비율 그대로 유지해.</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#infFix">복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide def-slide" id="motion-def" data-group="PART 3 · 모션그래픽" data-title="모션그래픽(안내 영상) — 정의와 언제 쓰나" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 3 · 모션그래픽 ① 정의</p>
+          <h2 class="vd-title">모션그래픽(안내 영상) — 여러 장면이 순서대로 넘어가는 짧은 안내 영상</h2>
+          <p class="vd-lead">기관 소개 영상처럼 <strong>한 장면이 아니라 여러 장면이 이어지며</strong> 이야기를 전합니다. 정지한 포스터 1장과는 다릅니다.</p>
+          <div class="vd-vs">
+            <div class="vd-vs__item vd-vs__item--old">
+              <span class="vd-vs__label">모션 포스터</span>
+              <strong>정지 1장이 살짝 움직임</strong>
+              <p>포스터 <strong>1장</strong> 안에서 글자·아이콘만 살짝 움직이는 것 — 움직이는 전단지.</p>
+            </div>
+            <span class="vd-vs__arrow" aria-hidden="true">→</span>
+            <div class="vd-vs__item vd-vs__item--new">
+              <span class="vd-vs__label">모션그래픽(안내 영상)</span>
+              <strong>여러 장면이 시간 순서대로 전환</strong>
+              <p><strong>여러 장면</strong>이 넘어가며 제목 → 배경·숫자 → 핵심 내용 → 일정·신청 → 마무리 초대까지 들려주는 영상형 콘텐츠.</p>
+            </div>
+          </div>
+          <div class="vd-flow">
+            <div class="vd-flow__step"><span class="vd-flow__num">1</span><h3>제목</h3><p>사업 이름과 한 줄</p></div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step"><span class="vd-flow__num">2</span><h3>배경·숫자</h3><p>5년 새 14.6→18.0%</p></div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step"><span class="vd-flow__num">3</span><h3>문제·공감</h3><p>혼자 보내는 하루</p></div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step"><span class="vd-flow__num">4</span><h3>핵심 활동</h3><p>문화예술 교류</p></div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step"><span class="vd-flow__num">5</span><h3>일정·신청</h3><p>매주 화 14:00 · 무료</p></div>
+            <span class="vd-flow__arrow" aria-hidden="true">→</span>
+            <div class="vd-flow__step"><span class="vd-flow__num">6</span><h3>마무리 초대</h3><p>“함께해요”</p></div>
+          </div>
+          <p class="vd-sub">언제 쓰나 — 행사 안내·기관 소개를 30~60초 영상처럼 보여 줄 때 · 화면에 틀어 두는 소개 · QR로 연결.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide prompt-slide" id="motion-prompt" data-group="PART 3 · 모션그래픽" data-title="모션그래픽(안내 영상) 제작 프롬프트" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 3 · 모션그래픽 ② 제작 프롬프트</p>
+          <h2 class="vd-title">모션그래픽 제작 프롬프트 — 6장면 · 다 뜬 뒤 3초 정지</h2>
+          <p class="vd-sub">05번 공통 예시(또는 06번 내 팀 틀)를 <strong>[근거자료]</strong> 자리에 붙여 넣고 복사하세요. 1차 장면표 승인 뒤 2차 HTML을 받습니다.</p>
+          <div class="vd-promptwrap">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">모션그래픽(안내 영상) 제작 프롬프트 · 전체 원문</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <pre class="vd-prompt" id="moPrompt">너는 안내 영상을 만드는 웹 모션 디자이너다. 아래 [근거자료]만 사용해 "모션그래픽 안내 영상"을 브라우저에서 바로 재생되는 HTML 1개 파일로 만들어 줘.
+
+[근거자료]
+<span class="vd-var">(05번 공통 예시 근거자료 또는 06번 내 팀 근거자료를 여기에 붙여 넣기)</span>
+
+[규칙 — 어느 AI에서도 같은 결과가 나오게]
+1) 출력은 2단계. 1차에서는 6장면 대본표만 보여 줘: 장면 번호·제목·큰 자막·쓴 숫자와 출처·등장 시간(초)·정지 시간(초). 정지 시간은 장면마다 3초 이상. 내가 OK 하면 2차에서 HTML 코드 1블록만 출력해.
+2) 6장면 고정 흐름: 1 제목 → 2 배경·숫자 → 3 문제·공감 → 4 핵심 활동 → 5 일정·신청 → 6 마무리 초대.
+3) 무대는 16:9 비율(aspect-ratio:16/9, 1920×1080 기준 좌표를 비율로 유지). 390px 폰에서도 가로 넘침 0.
+4) 장면 전환은 inline SVG + CSS 애니메이션(opacity·translate로 요소 순차 등장). 각 장면은 모든 요소가 다 뜬 뒤 최소 3초 이상 완전히 멈춰 읽을 시간을 준다. 정지 중에는 글자·그림이 움직이지 않는다.
+5) 하단 조작 줄 고정: [재생/일시정지] [이전 장면] [다음 장면] [처음부터] + "2 / 6" 장면 진행 표시. 버튼 최소 높이 44px. 자동 재생으로 시작하고 일시정지하면 멈춘다. 키보드 Space=재생/일시정지, ←/→=장면 이동.
+6) 소리가 없어도 이해되게: 장면마다 큰 자막(제목 36px 이상, 본문 22px 이상), 핵심 숫자 60px 이상. 글자는 화면당 40자 안팎.
+7) 색은 HEX로 고정: 배경 #FFFCFD, 글자 #1F1A1B, 강조 #8F4A54, 강조 배경 #fdf4f6, 보조 #7C6F72. 폰트 system-ui, "Noto Sans KR", sans-serif.
+8) 숫자·일정·출처는 [근거자료]에 있는 것만. 없는 값은 지어내지 말고 [빈칸]. 마지막 장에 신청 방법 5요소와 출처·기준일.
+9) 외부 의존성 0: 외부 영상·사진·음악·CDN 없이 HTML 1파일(inline SVG·CSS·순수 JS)로. 개인정보 0건.
+10) 맨 끝에 [자기 검수표]: ① 쓴 숫자+출처 목록 ② 장면별 "다 뜬 뒤 정지 초" 실측값(예: 1장면 3.2초) ③ 지어낸 값 유무 ④ 390px 가로 넘침 확인.</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#moPrompt">프롬프트 복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide tip-slide" id="motion-tips" data-group="PART 3 · 모션그래픽" data-title="모션그래픽 — 주의점·팁과 받아치기 한 줄" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 3 · 모션그래픽 ③ 주의점·팁</p>
+          <h2 class="vd-title">모션그래픽 주의점·팁 — 3초 정지, 무음 자막, MP4 뽑기</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card"><span class="vd-card__label">3초 정지 원칙</span><h3>빠르게 넘어가면 못 읽는다</h3><p>모든 요소가 다 뜬 뒤 <strong>최소 3초 이상 완전히 멈춰야</strong> 어르신이 읽습니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">무음에서도 이해되는 큰 자막</span><h3>카톡·게시판에서는 소리가 꺼져 있다</h3><p>제목 <strong>36px 이상</strong>, 본문 <strong>22px 이상</strong>. 소리·효과음에 기대지 않습니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">MP4가 필요하면 화면 녹화</span><h3>전체화면으로 열어 1회 녹화</h3><p>브라우저 전체화면 → 화면 녹화(<strong>Win+Alt+R</strong> / <strong>Shift+Cmd+5</strong>) → 처음부터 끝까지 한 번 재생 → 저장.</p></div>
+            <div class="vd-card"><span class="vd-card__label">녹화할 때 주의</span><h3>조작 줄이 찍히지 않게</h3><p>녹화를 시작한 뒤 버튼을 누르지 말고 <strong>자동 재생</strong>을 기다렸다가 끝까지 둡니다.</p></div>
+          </div>
+          <div class="vd-promptwrap fix-box">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">받아치기 한 줄 — 장면이 너무 빨리 넘어갈 때</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <pre class="vd-prompt" id="moFix">장면이 너무 빨리 넘어가서 못 읽어. 각 장면은 모든 요소가 다 뜬 뒤 3초 이상 멈추게, 요소 등장도 0.5초 안쪽으로 천천히 바꿔 줘. 바뀐 장면별 정지 초를 표로 다시 알려 줘.</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#moFix">복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide def-slide" id="quiz-def" data-group="PART 4 · 참여형 퀴즈" data-title="참여형 퀴즈 — 정의와 언제 쓰나" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 4 · 참여형 퀴즈 ① 정의</p>
+          <h2 class="vd-title">참여형 퀴즈 — 오해를 재미있게 바로잡고 신청으로 이어 주는 활동지</h2>
+          <p class="vd-lead">보기를 누르면 <strong>바로 정답·해설</strong>이 떠오르며 “어? 진짜네” 하고 기억에 남습니다. 단순 시험·설문과는 다릅니다.</p>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl dg-tbl">
+              <thead><tr><th>구분</th><th>단순 시험</th><th>설문</th><th>참여형 퀴즈</th></tr></thead>
+              <tbody>
+                <tr><th>목적</th><td>점수·등수 매기기</td><td>의견 수집(정답 없음)</td><td><strong>오해를 바로잡고 홍보·신청으로 연결</strong></td></tr>
+                <tr><th>누르면</th><td>정답만 표시</td><td>보기 선택 기록</td><td><strong>즉시 정답·틀림 + 해설 1줄 + 출처·기준일</strong></td></tr>
+                <tr><th>끝</th><td>성적표</td><td>결과 표</td><td><strong>점수 요약 + 다시 풀기 + 신청 안내</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-quote"><strong>언제 쓰나</strong> — “강남엔 노인이 적다?” 같은 통념을 깨며 프로그램을 알릴 때 · 행사 부스 · QR · SNS. 흐름: <strong>오해 → 선택 → 즉시 정답·해설 → 점수 요약 → 신청 안내</strong>.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide prompt-slide" id="quiz-prompt" data-group="PART 4 · 참여형 퀴즈" data-title="참여형 퀴즈 제작 프롬프트" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 4 · 참여형 퀴즈 ② 제작 프롬프트</p>
+          <h2 class="vd-title">참여형 퀴즈 제작 프롬프트 — 4문항 · 즉시 해설 · 신청 안내</h2>
+          <p class="vd-sub">05번 공통 예시(또는 06번 내 팀 틀)를 <strong>[근거자료]</strong> 자리에 붙여 넣고 복사하세요.</p>
+          <div class="vd-promptwrap">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">참여형 퀴즈 제작 프롬프트 · 전체 원문</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <pre class="vd-prompt" id="qzPrompt">너는 복지관 프로그램을 알리는 웹 퀴즈를 만드는 개발자다. 아래 [근거자료]만 사용해 "참여형 퀴즈"를 HTML 1개 파일로 만들어 줘.
+
+[근거자료]
+<span class="vd-var">(05번 공통 예시 근거자료 또는 06번 내 팀 근거자료를 여기에 붙여 넣기)</span>
+
+[규칙 — 어느 AI에서도 같은 결과가 나오게]
+1) 출력은 2단계. 1차에서는 4문항 표만 먼저 보여 줘: 문항·보기·정답·해설 1줄·출처와 기준일. 내가 OK 하면 2차에서 HTML 코드 1블록만 출력해.
+2) 문항은 4개 고정, O/X 또는 2~4지선다. 모든 문항은 [근거자료]의 "오해 → 사실"에서 만든다.
+3) 보기를 누르면 즉시: 맞음/틀림 표시(색 + 글자 둘 다) + 해설 1줄 + 출처·기준일. 틀렸으면 정답을 보여 주고 [다음 문항] 버튼을 띄운다.
+4) 버튼 최소 높이 48px, 글자 18px 이상. 화면에는 한 번에 한 문항만. 390px 폰에서 가로 넘침 0.
+5) 마지막에 점수 요약(예: "4문항 중 3개 정답") + [다시 풀기] 버튼 + 신청 안내 영역(모집 5요소·신청 방법·문의).
+6) 개인정보 입력칸(이름·전화번호·이메일)은 넣지 않는다. 점수는 브라우저 안에서만 계산하고 어디에도 보내지 않는다.
+7) 숫자·해설·출처는 [근거자료]에 있는 것만. 없는 숫자는 지어내지 말고 [빈칸]. 공식 미공표 항목은 정답 숫자로 쓰지 말고 "공식 미공표"를 맞히는 문제로만 쓸 수 있다.
+8) 색은 HEX로 고정: 배경 #FFFCFD, 글자 #1F1A1B, 강조 #8F4A54, 맞음 #2F5E4E, 틀림 #a62c3e, 보기 배경 #FFFCFD. 폰트 system-ui, "Noto Sans KR", sans-serif.
+9) 외부 의존성 0: HTML 1파일(inline SVG·CSS·순수 JS)로. 인터넷 없이 파일을 열어도 동작한다.
+10) 맨 끝에 [자기 검수표]: ① 문항별 정답·해설의 원자료 대조 ② 쓴 숫자+출처 목록 ③ 지어낸 값 유무 ④ 개인정보 입력칸 0개.</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#qzPrompt">프롬프트 복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide tip-slide" id="quiz-tips" data-group="PART 4 · 참여형 퀴즈" data-title="참여형 퀴즈 — 주의점·팁과 받아치기 한 줄" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 4 · 참여형 퀴즈 ③ 주의점·팁</p>
+          <h2 class="vd-title">참여형 퀴즈 주의점·팁 — 정답은 원자료와 글자 하나까지</h2>
+          <div class="vd-grid vd-grid--2">
+            <div class="vd-card"><span class="vd-card__label">정답·해설 숫자 원자료 대조</span><h3>“3.4%p”는 근거자료와 똑같이</h3><p>해설에 쓴 숫자·출처·기준일을 <strong>근거자료와 글자 하나까지</strong> 맞춥니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">큰 버튼 · 명확한 대비</span><h3>버튼 48px 이상</h3><p>색만으로 맞음/틀림을 구분하지 말고 <strong>“맞아요 / 아쉬워요” 글자</strong>도 함께.</p></div>
+            <div class="vd-card"><span class="vd-card__label">틀려도 기분 상하지 않는 말투</span><h3>“아쉬워요! 정답은 ○○예요”</h3><p>비난·조롱 금지. 틀렸을 때도 <strong>해설 한 줄</strong>로 끝냅니다.</p></div>
+            <div class="vd-card"><span class="vd-card__label">개인정보 입력칸 0개</span><h3>이름·전화번호를 묻지 않는다</h3><p>점수는 <strong>브라우저 안에서만</strong> 계산하고 어디에도 보내지 않습니다.</p></div>
+          </div>
+          <div class="vd-promptwrap fix-box">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">받아치기 한 줄 — 보기가 헷갈릴 때</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <pre class="vd-prompt" id="qzFix">2번 문항의 보기 ③이 너무 헷갈려. 정답과 비슷해서 헷갈리는 오답은 근거자료에 없는 숫자나 다른 지역·다른 해를 섞지 말고, 초등학생도 바로 구분되게 다시 써 줘. 정답·해설은 근거자료와 글자 하나까지 같게.</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#qzFix">복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide def-slide" id="insert-3ways" data-group="PART 5 · 내 앱에 붙이기" data-title="내 앱·화엄세계에 붙이는 3가지 방법" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 5 · 내 앱에 붙이기 ①</p>
+          <h2 class="vd-title">내 앱·화엄세계에 붙이는 3가지 방법 — 쉬운 순서로</h2>
+          <div class="vd-tblwrap">
+            <table class="vd-tbl">
+              <thead><tr><th>방법</th><th>언제 쓰나</th><th>난이도</th><th>충돌 위험</th></tr></thead>
+              <tbody>
+                <tr><th>① 새 파일 + 링크 버튼</th><td>같은 폴더에 <span class="vd-code">quiz.html</span>처럼 따로 올리고 <span class="vd-code">&lt;a href=&quot;quiz.html&quot;&gt;</span> 버튼으로 연결 — 카드뉴스·퀴즈 <strong>단독 열기</strong></td><td>가장 쉬움</td><td><strong>0%</strong> · 독립 파일 · QR 단독 가능</td></tr>
+                <tr><th>② &lt;iframe&gt; 창</th><td>페이지 중간에 작은 창처럼 띄우기 — <strong>화엄세계·정적 사이트 중간 삽입</strong></td><td>쉬움</td><td><strong>0%</strong> · 스타일·스크립트 격리</td></tr>
+                <tr><th>③ 코드 직접 합치기</th><td>한 HTML 안에 합치기 — <strong>GAS 단일 파일·한 화면 통합</strong></td><td>AI 주문 필수</td><td>높음 · CSS·JS 이름 충돌</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vd-quote"><strong>추천 순서</strong> — ①로 시작합니다. 여러 페이지 중간에 끼울 때는 ②, GAS처럼 파일이 하나뿐일 때만 ③(21번 프롬프트)을 씁니다.</p>
+        </div>
+      </section>
+
+      <section class="vd-slide def-slide" id="insert-platform" data-group="PART 5 · 내 앱에 붙이기" data-title="플랫폼별 적용법 — 정적 사이트 vs GAS 단독 웹앱" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 5 · 내 앱에 붙이기 ②</p>
+          <h2 class="vd-title">플랫폼별 적용법 — 정적 사이트 vs GAS 단독 웹앱</h2>
+          <div class="vd-grid vd-grid--2 plat-grid">
+            <div class="vd-card vd-card--accent">
+              <span class="vd-card__label">정적 사이트 — 화엄세계 · GitHub Pages · Vercel</span>
+              <h3>&lt;iframe&gt; 필수 3속성</h3>
+              <ul class="vd-ul">
+                <li><span class="vd-code">width:100%</span> — 폰 폭에 맞춰 늘어남</li>
+                <li>넉넉한 <span class="vd-code">height</span> — 안쪽 <strong>이중 스크롤 방지</strong></li>
+                <li><span class="vd-code">title=&quot;설명&quot;</span> — 접근성(화면 낭독기)</li>
+              </ul>
+              <div class="vd-promptwrap vd-promptwrap--light plat-code">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">iframe 예시 코드</span></div>
+            <pre class="vd-prompt" id="iframeSnippet">&lt;iframe src="quiz.html" title="참여형 퀴즈"
+  style="width:100%; height:820px; border:0; display:block"&gt;&lt;/iframe&gt;</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#iframeSnippet">복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+            </div>
+            <div class="vd-card">
+              <span class="vd-card__label">GAS 단독 웹앱 — Apps Script HTML 서비스</span>
+              <h3>별도 파일 폴더가 없다</h3>
+              <ul class="vd-ul">
+                <li><span class="vd-code">?page=</span> 분기 — HTML 파일을 따로 만들고 주소로 갈라 보여 줌</li>
+                <li><span class="vd-code">index.html</span> 섹션 합치기 — 21번 프롬프트로 코드 통합</li>
+                <li><strong>외부 iframe 차단 주의</strong> — GAS 웹앱을 다른 사이트 iframe에 넣거나 GAS 안에 외부 페이지를 넣으면 <span class="vd-code">X-Frame-Options</span>로 막힐 수 있음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="vd-grid vd-grid--2 clash-grid">
+            <div class="vd-card"><span class="vd-card__label">초보가 자주 터지는 2대 충돌 ①</span><h3>CSS 이름 충돌</h3><p>두 파일 모두 <span class="vd-code">.btn</span>·<span class="vd-code">.card</span>를 쓰면 뒤에 온 스타일이 <strong>기존 앱을 바꿔 버립니다</strong> → 고유 접두사 <span class="vd-code">.w7-</span></p></div>
+            <div class="vd-card"><span class="vd-card__label">초보가 자주 터지는 2대 충돌 ②</span><h3>JS 변수 충돌</h3><p>두 파일 모두 <span class="vd-code">let cur = 0;</span>를 쓰면 변수 덮어쓰기·오류 → 즉시실행함수 <span class="vd-code">(function(){ ... })()</span>(IIFE) 안에 가둡니다</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide prompt-slide" id="insert-prompt" data-group="PART 5 · 내 앱에 붙이기" data-title="충돌 방지 붙여넣기 프롬프트" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">PART 5 · 내 앱에 붙이기 ③ · 복사 가능</p>
+          <h2 class="vd-title">충돌 방지 「붙여넣기 프롬프트」 — 기존 앱은 그대로, 새 홍보물만 합치기</h2>
+          <p class="vd-sub">기존 웹앱 코드와 새 홍보 HTML을 <strong>함께</strong> 붙여 넣고 복사하세요. CSS 접두사·JS 격리로 기존 앱이 안 깨집니다.</p>
+          <div class="vd-promptwrap">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">충돌 방지 붙여넣기 프롬프트 · 전체 원문</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <pre class="vd-prompt" id="insPrompt">너는 기존 웹앱을 망가뜨리지 않고 새 홍보물을 합치는 프런트엔드 개발자다. 아래 [기존 웹앱 코드]와 [새 홍보 HTML]을 하나의 index.html로 합쳐 줘.
+
+[기존 웹앱 코드]
+<span class="vd-var">(지금 쓰는 index.html 전체를 여기에 붙여 넣기)</span>
+
+[새 홍보 HTML]
+<span class="vd-var">(카드뉴스·인포그래픽·모션그래픽·퀴즈 파일의 HTML 전체를 여기에 붙여 넣기)</span>
+
+[규칙 — 절대 지킬 것]
+1) 기존 디자인·글자·버튼·기능(저장·조회·링크)은 하나도 바꾸지 마. 지우거나 이름 바꾸지도 마.
+2) 새 홍보물의 CSS는 모두 고유 접두사 .w7- 로 시작하는 클래스로만 쓴다(예: .w7-card, .w7-btn). 기존 클래스 .card·.btn·.title 과 겹치면 안 된다.
+3) 새 홍보물의 JS는 즉시실행함수 (IIFE) (function(){ ... })() 안에 가둬 변수·함수 이름이 기존 앱과 절대 겹치지 않게 한다. 전역 변수를 새로 만들지 않는다.
+4) 홍보물은 <span class="vd-var">[원하는 위치: 예: 첫 화면 아래 "우리 사업 알리기" 칸]</span>에 넣는다. 모바일 390px에서 가로 넘침 0, 이중 스크롤 0(홍보물 높이는 내용에 맞춰 자동), 버튼 최소 높이 48px.
+5) 출력 순서: 먼저 ① 바꾼 위치를 5줄 이내로 설명 → ② 전체 index.html 코드 1블록. 코드 안에 주석으로 "여기부터 추가"·"여기까지 추가"를 표시한다.
+6) 화면이 잘못되면 원인과 고칠 곳만 짚어 줘. 요청하지 않은 리디자인·정렬 변경은 하지 마.
+7) 개인정보 0건: 실명·실제 전화번호·이메일 금지. 외부 의존성 0(외부 라이브러리·CDN·폰트 링크 추가 금지).
+8) 맨 끝에 [자기 검수표]: ① 기존 클래스·함수 이름이 그대로인지 ② 새 클래스가 전부 .w7- 접두사인지 ③ 새 JS가 즉시실행함수 안에 있는지 ④ 390px 가로 넘침·이중 스크롤 0.</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#insPrompt">프롬프트 복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-slide tip-slide" id="final-check" data-group="점검" data-title="최종 점검 체크리스트" hidden>
+        <div class="vd-inner">
+          <p class="vd-kicker">최종 점검</p>
+          <h2 class="vd-title">최종 점검 체크리스트 — 내보내기 전에 여덟 가지만</h2>
+          <ol class="vd-check vd-check--2">
+            <li><span class="vd-check__n">1</span><span>쓴 숫자마다 <strong>출처·기준일</strong>을 붙였다</span></li>
+            <li><span class="vd-check__n">2</span><span><strong>공식 미공표</strong> 항목을 수치·그래프로 쓰지 않았다</span></li>
+            <li><span class="vd-check__n">3</span><span>실명·실제 전화번호·이메일 <strong>0건</strong> (가상 표기만)</span></li>
+            <li><span class="vd-check__n">4</span><span>390px 모바일에서 <strong>가로 넘침</strong> 0 — 옆 스크롤이 없다</span></li>
+            <li><span class="vd-check__n">5</span><span><strong>이중 스크롤</strong> 0 — iframe·삽입 칸 높이를 내용에 맞췄다</span></li>
+            <li><span class="vd-check__n">6</span><span><strong>글자 크기</strong> — 본문 18px+, 주인공 숫자 44px+, 버튼 48px+</span></li>
+            <li><span class="vd-check__n">7</span><span><strong>돌아가기</strong> 버튼 — “← 돌아가기” 또는 강의 목록 링크가 있다</span></li>
+            <li><span class="vd-check__n">8</span><span>하단에 <strong>출처·기준일</strong>과 화엄세계 꼬리말이 있다</span></li>
+          </ol>
+          <div class="vd-promptwrap fix-box">
+            <div class="vd-promptwrap__head"><span class="vd-card__label">AI 코드가 중간에 끊길 때 쓰는 한 줄</span><span class="vd-tag vd-tag--rose">그대로 복사</span></div>
+            <pre class="vd-prompt" id="contFix">방금 끊긴 부분의 바로 다음 줄부터 코드 블록으로 이어서 써 줘.</pre>
+            <div class="vd-copyrow"><button class="vd-copybtn" type="button" data-vd-copy="#contFix">복사</button><span class="vd-feedback" role="status"></span></div>
+          </div>
+          <div class="vd-linkrow">
+            <a class="vd-linkbtn" href="dongguk.html">강의 목록으로</a>
+            <a class="vd-linkbtn vd-linkbtn--ghost" href="#cover">처음(표지)으로</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="vd-bar" role="group" aria-label="슬라이드 조작">
+        <button class="vd-bar__btn" type="button" data-vd-nav="prev" aria-label="이전 슬라이드">← 이전</button>
+        <button class="vd-bar__btn vd-bar__btn--accent" type="button" data-vd-nav="next" aria-label="다음 슬라이드">다음 →</button>
+        <span class="vd-bar__sep" aria-hidden="true"></span>
+        <button class="vd-bar__btn" type="button" data-vd-nav="toc" aria-haspopup="dialog" aria-controls="vdTocOverlay">목차</button>
+        <button class="vd-bar__btn" type="button" data-vd-nav="fs" aria-pressed="false">전체화면</button>
+      </div>
+
+      <a class="vd-credit" href="https://bachteardc-rgb.github.io/hwaeom/" target="_blank" rel="noopener">화엄세계 — 복지계 DX·AX 경험 공유</a>
+
+      <div class="vd-toast" id="vdToast" role="status" aria-live="polite"></div>
+
+      <div class="vd-overlay" id="vdTocOverlay" role="dialog" aria-modal="true" aria-label="목차">
+        <div class="vd-toc-panel">
+          <div class="vd-toc-head">
+            <strong>목차</strong>
+            <button class="vd-tocclose" type="button" id="vdTocClose">닫기</button>
+          </div>
+          <div class="vd-toc-list" id="vdTocList"></div>
+        </div>
+      </div>
+
+      <div class="vd-zoom" id="vdZoom" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+        <div class="vd-zoom__inner">
+          <img id="vdZoomImg" src="" alt="">
+          <div class="vd-zoom__bar">
+            <span id="vdZoomCap"></span>
+            <button class="vd-tocclose" type="button" id="vdZoomClose">닫기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vd-sr" id="vdLive" aria-live="polite"></div>
+    </div>
+  </div>
+</main>
+<script src="assets/control.js?v=20261224a"></script>
+<script>
+(function () {
+  var gate = document.querySelector('[data-apps-gate]');
+  var content = document.querySelector('[data-apps-content]');
+  var deck = document.getElementById('vdDeck');
+  var started = false;
+
+  function initDeck() {
+    if (started || !deck) return;
+    started = true;
+    var slides = Array.prototype.slice.call(deck.querySelectorAll('.vd-slide'));
+    var total = slides.length;
+    var bar = document.getElementById('vdProgressBar');
+    var prevBtn = deck.querySelector('[data-vd-nav="prev"]');
+    var nextBtn = deck.querySelector('[data-vd-nav="next"]');
+    var fsBtn = deck.querySelector('[data-vd-nav="fs"]');
+    var tocBtn = deck.querySelector('[data-vd-nav="toc"]');
+    var overlay = document.getElementById('vdTocOverlay');
+    var tocList = document.getElementById('vdTocList');
+    var tocClose = document.getElementById('vdTocClose');
+    var live = document.getElementById('vdLive');
+    var toast = document.getElementById('vdToast');
+    var zoom = document.getElementById('vdZoom');
+    var zoomImg = document.getElementById('vdZoomImg');
+    var zoomCap = document.getElementById('vdZoomCap');
+    var zoomClose = document.getElementById('vdZoomClose');
+    var cur = 0;
+    var toastTimer = null;
+
+    /* 목차 오버레이 자동 생성 (data-group / data-title 기준) */
+    var groups = [];
+    slides.forEach(function (s, i) {
+      var g = s.getAttribute('data-group') || 'AI로 만드는 홍보 자료 4종';
+      var found = null;
+      for (var k = 0; k < groups.length; k++) { if (groups[k].name === g) { found = groups[k]; break; } }
+      if (!found) { found = { name: g, items: [] }; groups.push(found); }
+      found.items.push({ idx: i, title: s.getAttribute('data-title') || ('슬라이드 ' + (i + 1)) });
+    });
+    if (tocList) {
+      groups.forEach(function (g) {
+        var gh = document.createElement('div');
+        gh.className = 'vd-toc-group';
+        gh.textContent = g.name;
+        tocList.appendChild(gh);
+        g.items.forEach(function (it) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'vd-toc-item';
+          b.setAttribute('data-vd-go', String(it.idx));
+          b.textContent = it.title;
+          tocList.appendChild(b);
+        });
+      });
+    }
+
+    function slideLabel(s) { return s ? (s.getAttribute('data-title') || '') : ''; }
+
+    function show(idx) {
+      idx = Math.max(0, Math.min(total - 1, idx));
+      cur = idx;
+      slides.forEach(function (s, i) {
+        if (i === idx) { s.removeAttribute('hidden'); s.classList.add('is-active'); }
+        else { s.setAttribute('hidden', ''); s.classList.remove('is-active'); }
+      });
+      if (bar) bar.style.transform = 'scaleX(' + ((idx + 1) / total) + ')';
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) nextBtn.disabled = (idx === total - 1);
+      var slideEl = slides[idx];
+      slideEl.scrollTop = 0;
+      if (live) live.textContent = slideLabel(slideEl);
+      try { if (slideEl.id) history.replaceState(null, '', '#' + slideEl.id); } catch (e) {}
+      var items = tocList ? tocList.querySelectorAll('.vd-toc-item') : [];
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.toggle('is-current', items[i].getAttribute('data-vd-go') === String(idx));
+      }
+    }
+    function next() { if (cur < total - 1) show(cur + 1); }
+    function prev() { if (cur > 0) show(cur - 1); }
+    function indexOfId(id) {
+      for (var i = 0; i < slides.length; i++) if (slides[i].id === id) return i;
+      return -1;
+    }
+    function goValue(v) {
+      if (v === null || v === undefined) return;
+      if (/^\d+$/.test(String(v))) { show(parseInt(v, 10)); return; }
+      var i = indexOfId(String(v));
+      if (i >= 0) show(i);
+    }
+    function openToc() {
+      if (!overlay) return;
+      overlay.classList.add('is-open');
+      var curItem = tocList ? tocList.querySelector('.vd-toc-item.is-current') : null;
+      if (curItem && curItem.scrollIntoView) curItem.scrollIntoView({ block: 'center' });
+      if (tocClose) tocClose.focus();
+    }
+    function closeToc() { if (overlay) overlay.classList.remove('is-open'); }
+
+    /* 전체화면 */
+    function isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    function toggleFs() {
+      var el = document.documentElement;
+      if (!isFs()) {
+        var req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) { try { var p = req.call(el); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+      } else {
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) { try { ex.call(document); } catch (e) {} }
+      }
+    }
+    function syncFsBtn() {
+      if (!fsBtn) return;
+      fsBtn.textContent = isFs() ? '전체화면 끄기' : '전체화면';
+      fsBtn.setAttribute('aria-pressed', isFs() ? 'true' : 'false');
+    }
+    document.addEventListener('fullscreenchange', syncFsBtn);
+    document.addEventListener('webkitfullscreenchange', syncFsBtn);
+    if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) && fsBtn) {
+      fsBtn.style.display = 'none';
+    }
+
+    /* 복사 */
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('is-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2200);
+    }
+    function handleCopy(btn) {
+      var sel = btn.getAttribute('data-vd-copy');
+      var target = sel ? document.querySelector(sel) : null;
+      if (!target) return;
+      var text = target.textContent.replace(/^\s+|\s+$/g, '');
+      if (!text) return;
+      copyText(text).then(function (ok) {
+        if (!ok) { showToast('복사가 막혔습니다. 직접 선택해서 복사해 주세요.'); return; }
+        if (!btn.getAttribute('data-vd-label')) btn.setAttribute('data-vd-label', btn.textContent);
+        btn.classList.add('is-copied');
+        btn.textContent = '복사됨';
+        var fb = btn.parentElement ? btn.parentElement.querySelector('.vd-feedback') : null;
+        if (fb) fb.textContent = '복사 완료 — 새 대화창에 붙여 넣으세요.';
+        showToast('복사됐습니다. 이제 붙여 넣기만 하면 됩니다.');
+        setTimeout(function () {
+          btn.classList.remove('is-copied');
+          btn.textContent = btn.getAttribute('data-vd-label') || '복사';
+          if (fb) fb.textContent = '';
+        }, 1800);
+      });
+    }
+
+    /* 사진 확대 */
+    function openZoom(img) {
+      if (!zoom || !zoomImg) return;
+      zoomImg.src = img.src;
+      zoomImg.alt = img.alt || '';
+      if (zoomCap) {
+        var fig = img.closest ? img.closest('figure') : null;
+        var cap = fig ? fig.querySelector('figcaption') : null;
+        zoomCap.textContent = cap ? cap.textContent : (img.alt || '');
+      }
+      zoom.classList.add('is-open');
+    }
+    function closeZoom() { if (zoom) zoom.classList.remove('is-open'); }
+
+    /* 클릭 위임 */
+    deck.addEventListener('click', function (e) {
+      var navBtn = e.target.closest ? e.target.closest('[data-vd-nav]') : null;
+      if (navBtn) {
+        var act = navBtn.getAttribute('data-vd-nav');
+        if (act === 'prev') prev();
+        else if (act === 'next') next();
+        else if (act === 'toc') { if (overlay && overlay.classList.contains('is-open')) closeToc(); else openToc(); }
+        else if (act === 'fs') toggleFs();
+        return;
+      }
+      var goBtn = e.target.closest ? e.target.closest('[data-vd-go]') : null;
+      if (goBtn) {
+        goValue(goBtn.getAttribute('data-vd-go'));
+        closeToc();
+        return;
+      }
+      var copyBtn = e.target.closest ? e.target.closest('[data-vd-copy]') : null;
+      if (copyBtn) { handleCopy(copyBtn); return; }
+      var zoomEl = e.target.closest ? e.target.closest('[data-vd-zoom]') : null;
+      if (zoomEl) { openZoom(zoomEl); return; }
+      if (e.target === overlay) closeToc();
+      if (e.target === zoom) closeZoom();
+    });
+    if (tocClose) tocClose.addEventListener('click', closeToc);
+    if (zoomClose) zoomClose.addEventListener('click', closeZoom);
+
+    /* 키보드 */
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target || {};
+      var tag = (t.tagName || '').toLowerCase();
+      var editable = (tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable);
+      var interactive = (tag === 'button' || tag === 'a' || editable);
+      if (e.key === 'Escape') {
+        if (zoom && zoom.classList.contains('is-open')) { closeZoom(); return; }
+        if (overlay && overlay.classList.contains('is-open')) { closeToc(); return; }
+        return;
+      }
+      if (zoom && zoom.classList.contains('is-open')) return;
+      if (overlay && overlay.classList.contains('is-open')) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') return;
+        return;
+      }
+      if (editable) return;
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); next(); }
+      else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); }
+      else if (k === 'Home') { e.preventDefault(); show(0); }
+      else if (k === 'End') { e.preventDefault(); show(total - 1); }
+      else if (k === ' ' || k === 'Spacebar') {
+        if (interactive) return;
+        e.preventDefault();
+        if (e.shiftKey) prev(); else next();
+      } else if (k === 'f' || k === 'F') {
+        if (editable) return;
+        e.preventDefault(); toggleFs();
+      }
+    });
+
+    /* 모바일 좌우 스와이프 */
+    var tx = 0, ty = 0, tt = 0, tracking = false;
+    deck.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      var t = e.touches[0];
+      tx = t.clientX; ty = t.clientY; tt = Date.now(); tracking = true;
+    }, { passive: true });
+    deck.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      if (Date.now() - tt > 900) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if (e.target && e.target.closest && e.target.closest('a, button, input, textarea, select, .vd-tblwrap')) return;
+      if (dx < 0) next(); else prev();
+    }, { passive: true });
+
+    /* 해시로 열기 */
+    var startIdx = 0;
+    if (location.hash && location.hash.length > 1) {
+      var h = decodeURIComponent(location.hash.slice(1));
+      var hi = indexOfId(h);
+      if (hi >= 0) startIdx = hi;
+    }
+    show(startIdx);
+    syncFsBtn();
+    window.addEventListener('hashchange', function () {
+      if (location.hash && location.hash.length > 1) {
+        var hi2 = indexOfId(decodeURIComponent(location.hash.slice(1)));
+        if (hi2 >= 0) show(hi2);
+      }
+    });
+  }
+
+  function unlock() {
+    if (gate) gate.setAttribute('hidden', '');
+    if (content) content.removeAttribute('hidden');
+    document.body.classList.add('vd-deck-on');
+    initDeck();
+  }
+
+  if (gate && content) {
+    /* 잠금 상태를 확인하기 전에는 비밀번호 화면을 먼저 띄우지 않는다 */
+    gate.setAttribute('hidden', '');
+    function ctrlUnlocked(){ try { return window.HWAEOM_CTRL ? window.HWAEOM_CTRL.autoUnlocked('dongguk') : sessionStorage.getItem('hwaeom_apps_unlocked') === '1'; } catch (ex) { return false; } }
+    function ctrlApply(){ if (ctrlUnlocked()) { unlock(); } else { gate.removeAttribute('hidden'); content.setAttribute('hidden', ''); } }
+    if (window.HWAEOM_CTRL && window.HWAEOM_CTRL.state && window.HWAEOM_CTRL.state.loaded && ctrlUnlocked()) { unlock(); }
+    else if (window.HWAEOM_CTRL && window.HWAEOM_CTRL.ready && window.HWAEOM_CTRL.ready.then) { window.HWAEOM_CTRL.ready.then(ctrlApply); window.addEventListener('hwaeom:ctrl', ctrlApply); setTimeout(function(){ if (gate.hasAttribute('hidden') && content.hasAttribute('hidden')) ctrlApply(); }, 5000); }
+    else { ctrlApply(); }
+    var TARGET_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
+    function allowedHash(hex) {
+      if (!hex) return false;
+      if (window.HWAEOM_CLASS) return window.HWAEOM_CLASS.accept(hex, TARGET_HASH);
+      if (window.HWAEOM_CTRL) return window.HWAEOM_CTRL.acceptCode(hex);
+      return hex === TARGET_HASH;
+    }
+    var input = gate.querySelector('#appsPw');
+    var err = gate.querySelector('.gate__err');
+    function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        var buf = new TextEncoder().encode(str);
+        return window.crypto.subtle.digest('SHA-256', buf).then(function (hashBuf) {
+          return Array.prototype.map.call(new Uint8Array(hashBuf), function (b) { return ('00' + b.toString(16)).slice(-2); }).join('');
+        });
+      }
+      return Promise.resolve('');
+    }
+    gate.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = (input.value || '').trim();
+      if (!val) { err.textContent = '진입 코드를 입력해 주세요.'; input.focus(); return; }
+      sha256Hex(val).then(function (hex) {
+        if (!allowedHash(hex)) { err.textContent = '진입 코드가 맞지 않습니다.'; input.focus(); return; }
+        try { sessionStorage.setItem('hwaeom_apps_unlocked', '1'); } catch (ex) {}
+        unlock();
+      });
+    });
+    input.addEventListener('input', function () { err.textContent = ''; });
+  } else if (deck) {
+    unlock();
+  }
+})();
+</script>
+</body>
+</html>
