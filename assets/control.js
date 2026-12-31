@@ -27,11 +27,12 @@
   var UNLOCK_PREFIX = 'hwaeom_ctrl_unlocked_';
   var RELOAD_GUARD_KEY = 'hwaeom_ctrl_reload_guard';
   var DEFAULT_MASTER_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
-  var LOCK_KEYS = ['temple', 'index', 'media', 'journey', 'dalmuri', 'apps', 'guestbook', 'slides', 'manual', 'monk', 'general', 'dongguk'];
+  var LOCK_KEYS = ['temple', 'index', 'media', 'journey', 'dalmuri', 'apps', 'guestbook', 'slides', 'manual', 'monk', 'general', 'dongguk', 'monk-training'];
   var DEFAULT_LOCKS = {
     temple: false, index: false, media: false, journey: false, dalmuri: false,
     apps: true, guestbook: false,
-    slides: true, manual: true, monk: true, general: true, dongguk: true
+    slides: true, manual: true, monk: true, general: true, dongguk: true,
+    'monk-training': false
   };
   var PAGES = {
     temple: { num: '01', label: '조용한 산사', file: 'temple.html', group: 'menu' },
@@ -41,6 +42,7 @@
     dalmuri: { num: '05', label: '달무리', file: 'dalmuri.html', group: 'menu' },
     apps: { num: '06', label: '앱과 도구', file: 'apps.html', group: 'menu' },
     guestbook: { num: '07', label: '방문록', file: 'guestbook.html', group: 'menu' },
+    'monk-training': { num: '10', label: '승려연수교육', file: 'monk-training.html', group: 'menu' },
     admin: { num: '08', label: '보관함', file: 'admin.html', group: 'always' },
     control: { num: '09', label: '관리자 모드', file: 'control.html', group: 'always' },
     slides: { num: '자료', label: '바이브코딩 슬라이드', file: 'vibecoding-slides.html', group: 'resource' },

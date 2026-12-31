@@ -58,6 +58,9 @@
   .ct-sw__body { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
   .ct-sw__label { font-size: 14.5px; font-weight: 600; color: var(--ink); word-break: keep-all; }
   .ct-sw__file { font-size: 11.5px; color: var(--muted); }
+  .ct-sw.is-locked { border-color: rgba(143,74,84,0.45); }
+  .ct-sw__state { flex: none; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-alt); color: var(--muted); white-space: nowrap; }
+  .ct-sw__state.is-locked { background: var(--rose); border-color: var(--rose); color: #fff; }
   .ct-sw input { position: absolute; opacity: 0; width: 44px; height: 24px; margin: 0; cursor: pointer; right: 14px; }
   .ct-sw__track { width: 44px; height: 24px; border-radius: 999px; background: #D8CFD1; position: relative; transition: background 0.2s; flex: none; }
   .ct-sw__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
@@ -264,9 +267,9 @@
           <h2 class="ct-card__title">탭별 잠금 설정</h2>
           <p class="ct-card__desc">
             스위치를 켜면 방문자가 그 페이지를 열 때 진입 코드(또는 그날의 수업 QR 비밀번호)를 묻습니다.
-            상단 메뉴 01~07과 자료 페이지 4종을 켜고 끌 수 있고, 08 보관함·09 관리자 모드·수업 도구는 관리자 전용이라 항상 잠겨 있습니다.
+            상단 메뉴 01~07·10과 자료 페이지(11 동국대 강의 포함)를 켜고 끌 수 있고, 08 보관함·09 관리자 모드·수업 도구는 항상 잠겨 있습니다.
           </p>
-          <h3 class="ct-lock-group-title">상단 메뉴 (01~07)</h3>
+          <h3 class="ct-lock-group-title">상단 메뉴 (01~07 · 10)</h3>
           <div class="ct-switch-list" data-lock-group="menu"></div>
           <h3 class="ct-lock-group-title">자료 페이지</h3>
           <div class="ct-switch-list" data-lock-group="resource"></div>
@@ -487,7 +490,7 @@
   </div>
 </footer>
 
-<script src="assets/control.js?v=20261224log2"></script>
+<script src="assets/control.js?v=20270101a"></script>
 <script src="assets/qrcode.js"></script>
 <script>
 (function () {
@@ -639,10 +642,11 @@
       groups[g].forEach(function (k) {
         var p = C.PAGES[k];
         var on = !!C.state.locks[k];
-        html += '<label class="ct-sw">' +
+        html += '<label class="ct-sw' + (on ? ' is-locked' : '') + '">' +
           '<span class="ct-sw__num">' + escHtml(p.num) + '</span>' +
           '<span class="ct-sw__body"><span class="ct-sw__label">' + escHtml(p.label) + '</span>' +
           '<span class="ct-sw__file">' + escHtml(p.file) + '</span></span>' +
+          '<span class="ct-sw__state' + (on ? ' is-locked' : '') + '" data-lock-state="' + k + '">' + (on ? '잠김' : '열림') + '</span>' +
           '<input type="checkbox" role="switch" data-lock-key="' + k + '"' + (on ? ' checked' : '') + ' aria-label="' + escHtml(p.label) + ' 잠금">' +
           '<span class="ct-sw__track" aria-hidden="true"></span>' +
           '</label>';
@@ -654,6 +658,19 @@
   function bindLocks() {
     var btn = $('[data-save-locks]');
     if (!btn) return;
+    /* 스위치를 누르는 즉시 배지(잠김↔열림)를 바꾸고, 저장 버튼을 눌러야 반영됨을 알린다 */
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute || !t.getAttribute('data-lock-key')) return;
+      var k = t.getAttribute('data-lock-key');
+      var on = !!t.checked;
+      var badge = $('[data-lock-state="' + k + '"]');
+      if (badge) { badge.textContent = on ? '잠김' : '열림'; badge.classList.toggle('is-locked', on); }
+      var card = t.closest ? t.closest('.ct-sw') : null;
+      if (card) card.classList.toggle('is-locked', on);
+      var m = $('[data-msg="locks"]');
+      if (m) m.textContent = '스위치를 바꿨습니다. 저장 버튼을 눌러야 방문자에게 적용됩니다.';
+    });
     btn.addEventListener('click', function () {
       var msg = $('[data-msg="locks"]');
       var locks = {};

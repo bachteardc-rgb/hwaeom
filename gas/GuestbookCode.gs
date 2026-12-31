@@ -40,11 +40,12 @@ var VIEW_PAGE_RE = /^[a-z0-9_-]{1,40}$/;
 /* 기존 공통 진입 코드의 SHA-256 해시. 관리자 비밀번호의 초기값도 같다. */
 var DEFAULT_MASTER_HASH = 'bdd8a9344453fa829b30a64c89956fe9af84d811eefb309f58796c43c2e6ff6d';
 var HEX64 = /^[0-9a-f]{64}$/;
-var LOCK_KEYS = ['temple', 'index', 'media', 'journey', 'dalmuri', 'apps', 'guestbook', 'slides', 'manual', 'monk', 'general', 'dongguk'];
+var LOCK_KEYS = ['temple', 'index', 'media', 'journey', 'dalmuri', 'apps', 'guestbook', 'slides', 'manual', 'monk', 'general', 'dongguk', 'monk-training'];
 var DEFAULT_LOCKS = {
   temple: false, index: false, media: false, journey: false, dalmuri: false,
   apps: true, guestbook: false,
-  slides: true, manual: true, monk: true, general: true, dongguk: true
+  slides: true, manual: true, monk: true, general: true, dongguk: true,
+  'monk-training': false
 };
 
 /* ───────────────────────── 방문록 (기존 동작 유지) ───────────────────────── */
