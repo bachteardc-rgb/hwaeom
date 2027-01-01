@@ -31,6 +31,44 @@
 <meta name="apple-mobile-web-app-title" content="화엄세계">
 <script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();});if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}</script>
 <script src="assets/ga4.js?v=20261228a"></script>
+<style>
+/* DX 성과 영상 + 슬라이드 뷰어 (journey.html 전용) */
+#dx-report { padding: 28px 0 32px; }
+#dx-report .dx-head { margin: 0 0 14px; }
+#dx-report .dx-head .h2 { margin: 0; }
+#dx-report .media-item { gap: 0; margin: 0 auto; max-width: 960px; }
+#dx-report .media-item .frame { padding: 0; overflow: hidden; cursor: default; }
+#dx-report .media-item video { width: 100%; height: 100%; object-fit: contain; display: block; background: #0F1014; }
+.dx-gallery { max-width: 960px; margin: 16px auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.dx-thumb { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dx-thumb__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #1F1A1B; transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
+.dx-thumb:hover .dx-thumb__img, .dx-thumb:focus-visible .dx-thumb__img { border-color: var(--rose); box-shadow: 0 0 0 2px rgba(143, 74, 84, .3); }
+.dx-thumb:focus-visible { outline: none; }
+.dx-thumb__cap { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 12.5px; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dx-thumb__num { flex: 0 0 auto; font-size: 11.5px; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--rose); }
+.dx-thumb__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dx-lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: rgba(15, 16, 20, .92); color: #F5F1F2; }
+#dx-lightbox[hidden] { display: none; }
+.dx-lb__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; }
+.dx-lb__info { display: flex; align-items: baseline; gap: 10px; min-width: 0; font-size: 14px; }
+.dx-lb__count { flex: 0 0 auto; font-size: 13px; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: #E7B6BF; }
+.dx-lb__title { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dx-lb__stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px 12px; }
+.dx-lb__stage img { display: block; width: auto; height: auto; max-width: 96vw; max-height: calc(100vh - 136px); max-height: calc(100dvh - 136px); object-fit: contain; border-radius: 4px; background: #0F1014; }
+.dx-lb__nav { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.dx-lb__btn { min-height: 44px; min-width: 76px; padding: 0 18px; border: 1px solid rgba(245, 241, 242, .28); border-radius: 999px; background: rgba(245, 241, 242, .06); color: #F5F1F2; font-size: 14px; letter-spacing: .02em; cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease); }
+.dx-lb__btn:hover { background: rgba(245, 241, 242, .14); border-color: rgba(245, 241, 242, .55); }
+.dx-lb__btn:focus-visible { outline: 2px solid #E7B6BF; outline-offset: 2px; }
+.dx-lb__nav .dx-lb__btn { flex: 1 1 0; max-width: 220px; }
+@media (max-width: 640px) {
+  #dx-report { padding: 20px 0 24px; }
+  #dx-report .dx-head { margin: 0 0 12px; }
+  .dx-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .dx-thumb__cap { font-size: 12px; }
+  .dx-lb__stage { padding: 4px 8px; }
+  .dx-lb__btn { min-width: 0; }
+}
+</style>
 </head>
 <body data-page-id="journey">
 
@@ -71,34 +109,179 @@
     </div>
   </section>
 
-  <section class="section section--pink">
+  <section class="section section--pink" id="dx-report">
     <div class="wrap">
-      <div class="section-head">
-        <div class="section-head__title">
-          <span class="eyebrow">Motion Report</span>
-          <h2 class="h2">숫자로 보는 <em>디지털전환 성과</em></h2>
-          <p class="lead">
-            서울시사회복지사협회 「열매똑똑 Smart work」 2기(2025.09~2026.04) 13회기 내부평가 결과를 16장 모션그래픽으로 담았습니다.
-          </p>
-        </div>
-        <div class="section-head__aside">
-          <span class="mark mark--quiet">16장 · 1분 38초</span>
-        </div>
+      <div class="dx-head">
+        <h2 class="h2">숫자로 보는 <em>디지털전환 성과</em></h2>
       </div>
 
-      <article class="media-item" id="video-dx-analysis" style="max-width:960px;margin:0 auto;">
-        <div class="frame" style="padding:0;overflow:hidden;">
-          <video controls preload="metadata" playsinline poster="assets/video/daechi_dx_analysis_poster.jpg?v=20270101dx" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <article class="media-item" id="video-dx-analysis">
+        <div class="frame">
+          <video controls preload="metadata" playsinline poster="assets/video/daechi_dx_analysis_poster.jpg?v=20270101dx">
             <source src="assets/video/daechi_dx_analysis_2025_2026.mp4?v=20270101dx" type="video/mp4">
           </video>
         </div>
-        <div class="media-item__cap" style="flex-wrap:wrap;">
-          <span class="media-item__title">디지털전환 성과분석 모션그래픽</span>
-          <span class="media-item__meta">16 : 9 · 1분 38초 · 16장 (안내 2초 · 본문 6초 정지) · 무음</span>
-        </div>
       </article>
+
+      <div class="dx-gallery" id="dx-gallery" role="group" aria-label="성과분석 슬라이드 16장 크게 보기">
+        <button type="button" class="dx-thumb" data-slide="0" aria-label="01 표지 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_01.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="디지털전환 성과분석 표지">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">01</span><span class="dx-thumb__label">표지</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="1" aria-label="02 사업 개요 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_02.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="사업 개요 — 열매똑똑 13회기 내부평가">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">02</span><span class="dx-thumb__label">사업 개요</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="2" aria-label="03 업무능력 LOF 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_03.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="지표 1 업무능력 기능수준척도(LOF) 안내">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">03</span><span class="dx-thumb__label">업무능력 LOF</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="3" aria-label="04 업무능력 변화 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_04.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="업무능력(LOF) 회차별 변화">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">04</span><span class="dx-thumb__label">업무능력 변화</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="4" aria-label="05 업무능력 요약 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_05.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="업무능력(LOF) 요약">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">05</span><span class="dx-thumb__label">업무능력 요약</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="5" aria-label="06 업무효율성 BARS 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_06.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="지표 2 업무효율성 행동기준 평정척도(BARS) 안내">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">06</span><span class="dx-thumb__label">업무효율성 BARS</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="6" aria-label="07 업무효율성 변화 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_07.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="업무효율성(BARS) 회차별 변화">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">07</span><span class="dx-thumb__label">업무효율성 변화</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="7" aria-label="08 업무효율성 요약 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_08.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="업무효율성(BARS) 요약">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">08</span><span class="dx-thumb__label">업무효율성 요약</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="8" aria-label="09 업무스트레스 SIS 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_09.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="지표 3 업무스트레스 단일문항척도(SIS) 안내">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">09</span><span class="dx-thumb__label">업무스트레스 SIS</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="9" aria-label="10 스트레스 변화 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_10.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="업무스트레스(SIS) 회차별 변화">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">10</span><span class="dx-thumb__label">스트레스 변화</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="10" aria-label="11 스트레스 요약 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_11.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="업무스트레스(SIS) 요약">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">11</span><span class="dx-thumb__label">스트레스 요약</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="11" aria-label="12 만족도 15문항 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_12.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="지표 4 프로그램 만족 척도(15문항) 안내">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">12</span><span class="dx-thumb__label">만족도 15문항</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="12" aria-label="13 만족도 문항별 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_13.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="프로그램 만족도 15문항 결과">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">13</span><span class="dx-thumb__label">만족도 문항별</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="13" aria-label="14 만족도 요약 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_14.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="프로그램 만족도 요약">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">14</span><span class="dx-thumb__label">만족도 요약</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="14" aria-label="15 종합 성과 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_15.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="종합 성과 — 전 영역 목표 달성">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">15</span><span class="dx-thumb__label">종합 성과</span></span>
+        </button>
+        <button type="button" class="dx-thumb" data-slide="15" aria-label="16 마무리 크게 보기">
+          <img class="dx-thumb__img" src="assets/dx-slides/slide_16.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="마무리 — 도입의 두려움을 넘어, 모두가 성장한 디지털전환">
+          <span class="dx-thumb__cap"><span class="dx-thumb__num">16</span><span class="dx-thumb__label">마무리</span></span>
+        </button>
+      </div>
     </div>
   </section>
+
+  <div id="dx-lightbox" hidden role="dialog" aria-modal="true" aria-label="성과분석 슬라이드 보기">
+    <div class="dx-lb__bar">
+      <div class="dx-lb__info">
+        <span class="dx-lb__count" id="dx-lb-count">01 / 16</span>
+        <span class="dx-lb__title" id="dx-lb-title"></span>
+      </div>
+      <button type="button" class="dx-lb__btn" id="dx-lb-close">닫기</button>
+    </div>
+    <div class="dx-lb__stage" id="dx-lb-stage">
+      <img id="dx-lb-img" alt="" decoding="async">
+    </div>
+    <div class="dx-lb__nav">
+      <button type="button" class="dx-lb__btn" id="dx-lb-prev">이전</button>
+      <button type="button" class="dx-lb__btn" id="dx-lb-next">다음</button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var gallery = document.getElementById('dx-gallery');
+    var lb = document.getElementById('dx-lightbox');
+    if (!gallery || !lb) return;
+    var btns = Array.prototype.slice.call(gallery.querySelectorAll('.dx-thumb'));
+    if (!btns.length) return;
+    var imgEl = document.getElementById('dx-lb-img');
+    var titleEl = document.getElementById('dx-lb-title');
+    var countEl = document.getElementById('dx-lb-count');
+    var btnClose = document.getElementById('dx-lb-close');
+    var btnPrev = document.getElementById('dx-lb-prev');
+    var btnNext = document.getElementById('dx-lb-next');
+    var stage = document.getElementById('dx-lb-stage');
+    var slides = btns.map(function (b) {
+      var im = b.querySelector('img');
+      var lab = b.querySelector('.dx-thumb__label');
+      return { src: im.getAttribute('src'), alt: im.getAttribute('alt') || '', label: lab ? lab.textContent.trim() : '' };
+    });
+    var cur = 0, lastFocus = null, locked = false, prevOverflow = '', touchX = null, touchY = null;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function preload(i) {
+      var s = slides[((i % slides.length) + slides.length) % slides.length];
+      if (!s) return;
+      var p = new Image();
+      p.src = s.src;
+    }
+    function render(i) {
+      cur = ((i % slides.length) + slides.length) % slides.length;
+      var s = slides[cur];
+      imgEl.src = s.src;
+      imgEl.alt = s.alt;
+      titleEl.textContent = s.label;
+      countEl.textContent = pad(cur + 1) + ' / ' + pad(slides.length);
+      preload(cur + 1);
+      preload(cur - 1);
+    }
+    function open(i) {
+      lastFocus = document.activeElement;
+      render(i);
+      lb.hidden = false;
+      if (!locked) { prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; locked = true; }
+      btnClose.focus();
+    }
+    function close() {
+      lb.hidden = true;
+      if (locked) { document.body.style.overflow = prevOverflow || ''; locked = false; }
+      imgEl.removeAttribute('src');
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    }
+    lb.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (touchX === null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      touchX = touchY = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) render(dx < 0 ? cur + 1 : cur - 1);
+    }, { passive: true });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage) close(); });
+    btnClose.addEventListener('click', close);
+    btnPrev.addEventListener('click', function () { render(cur - 1); });
+    btnNext.addEventListener('click', function () { render(cur + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); render(cur + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); render(cur - 1); }
+    });
+    btns.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); });
+  })();
+  </script>
 
   <section class="section section--cream">
     <div class="wrap">
