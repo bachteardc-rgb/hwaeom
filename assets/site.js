@@ -401,7 +401,7 @@
     input.addEventListener('input', function () { err.textContent = ''; });
   }
 
-  /* ---------- 조용한 산사: 4-4-4 호흡 + 타이머 + 싱잉볼 + 오늘의 구절 ---------- */
+  /* ---------- 조용한 산사: 3-7-8 호흡 + 타이머 + 싱잉볼 + 오늘의 구절 ---------- */
   var breath = document.querySelector('[data-breath]');
   if (breath) {
     var circle = breath.querySelector('.breath__circle');
@@ -410,11 +410,11 @@
     var startBtn = breath.querySelector('[data-breath-start]');
     var stopBtn = breath.querySelector('[data-breath-stop]');
     var soundBtn = document.querySelector('[data-sound]');
-    var tick = null, phase = 0, left = 4, total = 0, remainTotal = 0, soundOn = false, audioCtx = null;
+    var tick = null, phase = 0, left = 3, total = 0, remainTotal = 0, soundOn = false, audioCtx = null;
     var cycle = [
-      { name: '들이쉬어요', secs: 4 },
-      { name: '머물러요', secs: 4 },
-      { name: '내쉬어요', secs: 4 }
+      { name: '들이쉬어요', secs: 3 },
+      { name: '머물러요', secs: 7 },
+      { name: '내쉬어요', secs: 8 }
     ];
 
     function playBell(freq) {
@@ -515,8 +515,9 @@
     reset();
     countEl.textContent = fmt(total);
 
-    /* 법구경 마음 위로 10선 순환 */
+    /* 대념처경 뜻글 1선 + 법구경 마음 위로 10선 순환 */
     var verses = [
+      { t: '몸은 여기에 있는데,\n마음만 자꾸 어제와 내일을 떠돕니다.\n한 번 숨을 느끼는 것만으로도,\n지친 마음이 비로소 제 자리로 돌아와 쉽니다.', s: '' },
       { t: '모든 일은 마음이 앞장서고 마음에서 비롯됩니다.\n맑고 고운 마음으로 말하고 행하면 기쁨이 그 뒤를 따릅니다, 마치 그림자가 몸을 떠나지 않듯이.', s: '법구경 쌍품 2게' },
       { t: '이 세상에서 미움은 미움으로 결코 가라앉지 않습니다.\n미움을 내려놓을 때 비로소 잦아드나니, 이것이 예부터 변치 않는 이치입니다.', s: '법구경 쌍품 5게' },
       { t: '붙잡기 어렵고 가볍게 흔들리며 끌리는 대로 헤매는 마음을 다스리는 일은 복됩니다.\n길들여진 마음이 고요한 평안을 가져오기 때문입니다.', s: '법구경 마음품 35게' },
@@ -535,8 +536,10 @@
     if (vBox && vText && vSrc) {
       vBox.addEventListener('click', function () {
         vIdx = (vIdx + 1) % verses.length;
-        vText.innerHTML = '“' + verses[vIdx].t.replace('\n', '<br>') + '”';
-        vSrc.textContent = verses[vIdx].s + ' · 눌러서 다음 구절';
+        var v = verses[vIdx];
+        var lines = v.t.replace(/\n/g, '<br>');
+        vText.innerHTML = v.s ? ('“' + lines + '”') : lines;
+        vSrc.textContent = v.s ? (v.s + ' · 눌러서 다음 구절 보기') : '눌러서 다음 구절 보기';
       });
     }
   }
